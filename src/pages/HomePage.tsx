@@ -147,8 +147,14 @@ export function HomePage() {
     setProgress(0);
 
     try {
-      let currentBytes = pdfBytes;
+      // Create a fresh copy of the bytes to avoid any potential buffer detachment issues
+      let currentBytes = new Uint8Array(pdfBytes.buffer, pdfBytes.byteOffset, pdfBytes.byteLength);
       const originalName = pdfFile.name.replace(/\.pdf$/i, '');
+
+      // Validate PDF header
+      if (currentBytes.length < 5 || new TextDecoder().decode(currentBytes.slice(0, 5)) !== '%PDF-') {
+        throw new Error('Invalid PDF file: missing PDF header');
+      }
 
       // Apply metadata sanitization first
       if (metadataSanitized) {
