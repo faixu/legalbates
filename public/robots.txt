@@ -1,0 +1,6 @@
+# LegalBates robots.txt - placeholder, overwritten by build script
+
+User-agent: *
+Allow: /
+
+Sitemap: https://legalbates.com/sitemap.xml

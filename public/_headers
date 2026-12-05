@@ -1,0 +1,38 @@
+/*
+  # Security Headers for LegalBates
+  # Applied to all routes via Cloudflare Pages _headers
+
+  # Prevent MIME type sniffing
+  X-Content-Type-Options: nosniff
+
+  # Prevent clickjacking
+  X-Frame-Options: DENY
+
+  # Referrer policy
+  Referrer-Policy: strict-origin-when-cross-origin
+
+  # Permissions policy - disable unnecessary browser features
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+  # Content Security Policy
+  # Allow self, blob: for PDF generation, data: for inline images
+  # NOTE: For Google AdSense, add these domains to script-src and frame-src:
+  #   https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net
+  #   https://tpc.googlesyndication.com https://www.googletagservices.com
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';
+
+/assets/*
+  # Cache static assets for 1 year (immutable)
+  Cache-Control: public, max-age=31536000, immutable
+
+/pdf.worker.min.mjs
+  # Cache PDF.js worker for 1 year
+  Cache-Control: public, max-age=31536000, immutable
+
+/sitemap.xml
+  # Cache sitemap for 1 day
+  Cache-Control: public, max-age=86400
+
+/robots.txt
+  # Cache robots.txt for 1 day
+  Cache-Control: public, max-age=86400

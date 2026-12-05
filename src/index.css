@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-nordic-50 text-nordic-900 font-sans;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  * {
+    @apply border-nordic-200;
+  }
+
+  ::selection {
+    @apply bg-accent/20 text-nordic-900;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-white;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-accent rounded-lg border border-accent hover:bg-accent-hover transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-nordic-700 bg-white border border-nordic-300 rounded-lg hover:bg-nordic-50 transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-nordic-600 hover:text-nordic-900 hover:bg-nordic-100 rounded-lg transition-colors duration-150;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 text-sm text-nordic-900 bg-white border border-nordic-300 rounded-lg placeholder:text-nordic-400 focus:border-accent focus:ring-2 focus:ring-accent/20 transition-colors duration-150;
+  }
+
+  .label-text {
+    @apply block text-sm font-medium text-nordic-700 mb-1.5;
+  }
+
+  .card {
+    @apply bg-white border border-nordic-200 rounded-xl shadow-card overflow-hidden;
+  }
+
+  .card-hover {
+    @apply transition-shadow duration-200 hover:shadow-card-hover;
+  }
+
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+
+  .animate-pulse-subtle {
+    animation: pulseSubtle 2s ease-in-out infinite;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseSubtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* PDF.js canvas rendering fixes */
+.pdf-canvas-container {
+  @apply relative w-full h-auto;
+}
+
+.pdf-canvas-container canvas {
+  @apply w-full h-auto block;
+}
+
+/* Redaction overlay styles */
+.redaction-overlay {
+  @apply absolute border-2 border-red-600 bg-red-600/20 cursor-crosshair;
+}
+
+.redaction-overlay.confirmed {
+  @apply border-red-700 bg-red-700/30;
+}
+
+/* Progress bar */
+.progress-bar {
+  @apply h-2 bg-nordic-200 rounded-full overflow-hidden;
+}
+
+.progress-bar-fill {
+  @apply h-full bg-accent transition-all duration-300 ease-out;
+}
+
+/* File dropzone */
+.dropzone-active {
+  @apply border-accent bg-accent/5;
+}
+
+/* Tooltip */
+.tooltip {
+  @apply absolute z-50 px-3 py-1.5 text-xs font-medium text-white bg-nordic-900 rounded shadow-lg opacity-0 invisible transition-all duration-150;
+}
+
+.tooltip-show {
+  @apply opacity-100 visible;
+}
