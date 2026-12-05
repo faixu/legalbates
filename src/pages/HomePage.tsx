@@ -2,10 +2,12 @@ import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { FileDropzone } from '../components/FileDropzone';
 import { PreviewViewer } from '../components/PreviewViewer';
 import { ProgressIndicator } from '../components/ProgressIndicator';
+import { RedactionOptions, RedactionPattern } from '../components/RedactionOptions';
 import { SEO, generateFAQStructuredData } from '../components/SEO';
 import { applyBatesNumbering, BatesConfig, generatePreviewBatesText } from '../lib/batesEngine';
 import { applyFlattenedRedactions, RedactionBox } from '../lib/redactionEngine';
 import { sanitizeMetadata, extractMetadata } from '../lib/metadataEngine';
+import { searchTextInPDF, matchesToRedactionBoxes, SearchPattern, RedactionMatch } from '../lib/textRedaction';
 import * as pdfjsLib from 'pdfjs-dist';
 
 const pdfjsWorker = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url);
@@ -77,6 +79,18 @@ export function HomePage() {
   const [error, setError] = useState<string | null>(null);
   const pdfDocRef = useRef<pdfjsLib.PDFDocumentProxy | null>(null);
 
+  // Redaction options state
+  const [presetPatterns, setPresetPatterns] = useState<RedactionPattern[]>([
+    { id: 'ssn', label: 'SSN (Social Security Numbers)', regex: /\b\d{3}[-\s]?\d{2}[-\s]?\d{4}\b/g, enabled: true },
+    { id: 'account', label: 'Account Numbers (ACCT)', regex: /\b(?:ACCT|ACCOUNT|Acct)[:\s]*[\d\-]{8,}/gi, enabled: true },
+    { id: 'ein', label: 'EIN (Tax IDs)', regex: /\b\d{2}[-\s]?\d{7}\b/g, enabled: true },
+    { id: 'phone', label: 'Phone Numbers (TEL)', regex: /(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b/g, enabled: true },
+    { id: 'date', label: 'Dates / Date Placeholders', regex: /\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2},?\s+\d{4}\b|\b\d{1,2}[/\-]\d{1,2}[/\-]\d{2,4}\b|\b\d{4}[/\-]\d{1,2}[/\-]\d{1,2}\b|DATE\s+PLACEHOLDER\s+\d+/gi, enabled: true },
+  ]);
+  const [customPatterns, setCustomPatterns] = useState('');
+  const [detectedMatches, setDetectedMatches] = useState<RedactionMatch[]>([]);
+  const [isScanning, setIsScanning] = useState(false);
+
   const handleFileSelect = useCallback(async (file: File) => {
     setError(null);
     setProgressStage('loading');
@@ -137,6 +151,77 @@ export function HomePage() {
   const handleToggleRedactionMode = useCallback(() => {
     setIsRedactionMode((prev) => !prev);
   }, []);
+
+  const handlePresetPatternsChange = useCallback((patterns: RedactionPattern[]) => {
+    setPresetPatterns(patterns);
+  }, []);
+
+  const handleCustomPatternsChange = useCallback((patterns: string) => {
+    setCustomPatterns(patterns);
+  }, []);
+
+  const handleScan = useCallback(async () => {
+    if (!pdfFile) return;
+
+    setIsScanning(true);
+    setDetectedMatches([]);
+    setError(null);
+
+    try {
+      // Build search patterns from enabled presets and custom patterns
+      const patterns: { id: string; regex: RegExp; label: string }[] = [];
+
+      // Add enabled preset patterns
+      presetPatterns.forEach(p => {
+        if (p.enabled) {
+          patterns.push({ id: p.id, regex: p.regex, label: p.label });
+        }
+      });
+
+      // Add custom patterns
+      if (customPatterns.trim()) {
+        const customLines = customPatterns
+          .split(/[,\n]+/)
+          .map(s => s.trim())
+          .filter(s => s.length > 0);
+
+        customLines.forEach((pattern, index) => {
+          try {
+            const escaped = pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            patterns.push({
+              id: `custom-${index}`,
+              regex: new RegExp(escaped, 'gi'),
+              label: `Custom: "${pattern}"`
+            });
+          } catch {
+            // Invalid regex, skip
+          }
+        });
+      }
+
+      if (patterns.length === 0) {
+        setError('Please enable at least one preset pattern or add custom patterns');
+        return;
+      }
+
+      setIsScanning(true);
+      const matches = await searchTextInPDF(pdfFile, patterns);
+      setDetectedMatches(matches);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Failed to scan PDF';
+      setError(`Scan failed: ${msg}`);
+    } finally {
+      setIsScanning(false);
+    }
+  }, [pdfFile, presetPatterns, customPatterns]);
+
+  const handleApplyDetectedRedactions = useCallback(() => {
+    if (detectedMatches.length === 0) return;
+
+    const newBoxes = matchesToRedactionBoxes(detectedMatches) as RedactionBox[];
+    setRedactionBoxes(prev => [...prev, ...newBoxes]);
+    setIsRedactionMode(false);
+  }, [detectedMatches]);
 
   // For PreviewViewer: render a page to canvas at given scale using a FRESH read from the File
   const renderPageToCanvas = useCallback(
@@ -509,47 +594,59 @@ export function HomePage() {
                 </div>
 
                 <div className="border-t border-legal-200 pt-4 space-y-4">
-                  {/* Redaction */}
-                  <label className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={redactionBoxes.length > 0 || isRedactionMode}
-                      onChange={() => handleToggleRedactionMode()}
-                      className="w-4 h-4 text-royal-600 border-legal-300 rounded focus:ring-royal-600 focus:ring-2"
-                    />
-                    <span className="font-medium text-legal-900">Enable Redaction</span>
-                  </label>
-                  {pdfFile && (redactionBoxes.length > 0 || isRedactionMode) && (
-                    <div className="guide-line-indent">
-                      <div className="relative">
-                        <div className="guide-line" />
-                        <div className="space-y-2 pl-2">
-                          <p className="text-sm text-legal-600">
-                            {isRedactionMode ? 'Click and drag on preview to draw redaction boxes' : `${redactionBoxes.length} redaction box(es) drawn`}
-                          </p>
-                          <button
-                            type="button"
-                            onClick={handleToggleRedactionMode}
-                            className="btn-secondary text-sm"
-                          >
-                            {isRedactionMode ? 'Exit Redaction Mode' : 'Draw Redaction Boxes'}
-                          </button>
-                          {redactionBoxes.length > 0 && (
-                            <button
-                              type="button"
-                              onClick={() => handleRedactionBoxesChange([])}
-                              className="btn-ghost text-sm text-red-600 hover:text-red-700"
-                            >
-                              Clear All Redactions
-                            </button>
-                          )}
-                        </div>
+                  {/* Redaction Options - New UI */}
+                  <RedactionOptions
+                    pdfFile={pdfFile}
+                    presetPatterns={presetPatterns}
+                    onPresetPatternsChange={handlePresetPatternsChange}
+                    customPatterns={customPatterns}
+                    onCustomPatternsChange={handleCustomPatternsChange}
+                    detectedMatches={detectedMatches}
+                    onScan={handleScan}
+                    onApply={handleApplyDetectedRedactions}
+                    isScanning={isScanning}
+                  />
+
+                  {/* Manual Redaction Mode */}
+                  <div className="border-t border-legal-200 pt-4">
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={isRedactionMode}
+                        onChange={() => handleToggleRedactionMode()}
+                        className="w-4 h-4 text-royal-600 border-legal-300 rounded focus:ring-royal-600 focus:ring-2"
+                      />
+                      <span className="font-medium text-legal-900">Manual Redaction Mode</span>
+                    </label>
+                    {isRedactionMode && (
+                      <div className="mt-2 space-y-2 pl-2 border-l-2 border-royal-200">
+                        <p className="text-sm text-legal-600">
+                          Click and drag on preview to draw redaction boxes
+                        </p>
+                        <button
+                          type="button"
+                          onClick={handleToggleRedactionMode}
+                          className="btn-secondary text-sm"
+                        >
+                          Exit Redaction Mode
+                        </button>
                       </div>
-                    </div>
-                  )}
-                  {!pdfFile && (
-                    <p className="text-sm text-legal-400 italic">Upload a PDF to enable redaction tools</p>
-                  )}
+                    )}
+                    {redactionBoxes.length > 0 && (
+                      <div className="mt-2 space-y-2">
+                        <p className="text-sm text-legal-600">
+                          {redactionBoxes.length} manual redaction box{redactionBoxes.length !== 1 ? 'es' : ''} drawn
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => handleRedactionBoxesChange([])}
+                          className="btn-ghost text-sm text-red-600 hover:text-red-700"
+                        >
+                          Clear All Manual Redactions
+                        </button>
+                      </div>
+                    )}
+                  </div>
 
                   {/* Metadata Sanitization */}
                   <label className="flex items-center gap-2 cursor-pointer">
