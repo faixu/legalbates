@@ -152,24 +152,26 @@ export function PreviewViewer({
   );
 
   const drawOverlays = useCallback(() => {
-    if (!overlayCanvasRef.current || !pageViewport) return;
+    if (!overlayCanvasRef.current || !canvasRef.current || !pageViewport) return;
 
-    const canvas = overlayCanvasRef.current;
-    const ctx = canvas.getContext('2d');
+    const overlayCanvas = overlayCanvasRef.current;
+    const pdfCanvas = canvasRef.current;
+    const ctx = overlayCanvas.getContext('2d');
     if (!ctx) return;
 
     // Clear overlay canvas
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, overlayCanvas.width, overlayCanvas.height);
 
     // Draw redaction boxes
     const boxes = getPageRedactionBoxes(currentPage - 1);
     for (const box of boxes) {
-      // Manual boxes are stored as normalized ratios (0-1), auto boxes are in canvas pixels
+      // Manual boxes are stored as normalized ratios (0-1) relative to PDF canvas
+      // Auto boxes from text search are in PDF canvas pixel coordinates (at preview scale)
       const isManual = box.type === 'manual';
-      const x = isManual ? box.x * canvas.width : box.x;
-      const y = isManual ? box.y * canvas.height : box.y;
-      const width = isManual ? box.width * canvas.width : box.width;
-      const height = isManual ? box.height * canvas.height : box.height;
+      const x = isManual ? box.x * pdfCanvas.width : box.x;
+      const y = isManual ? box.y * pdfCanvas.height : box.y;
+      const width = isManual ? box.width * pdfCanvas.width : box.width;
+      const height = isManual ? box.height * pdfCanvas.height : box.height;
 
       ctx.fillStyle = isManual ? 'rgba(220, 38, 38, 0.3)' : 'rgba(234, 88, 12, 0.3)';
       ctx.strokeStyle = isManual ? '#dc2626' : '#ea580c';
@@ -252,13 +254,14 @@ export function PreviewViewer({
 
   const handleMouseDown = useCallback(
     (e: React.MouseEvent<HTMLCanvasElement>) => {
-      if (!isRedactionMode || !overlayCanvasRef.current) return;
+      if (!isRedactionMode || !canvasRef.current || !overlayCanvasRef.current) return;
 
-      const canvas = overlayCanvasRef.current;
-      const rect = canvas.getBoundingClientRect();
-      // Convert CSS pixels to canvas pixels (accounts for devicePixelRatio)
-      const scaleX = canvas.width / rect.width;
-      const scaleY = canvas.height / rect.height;
+      // Use PDF canvas as authoritative rendering surface for coordinate capture
+      const pdfCanvas = canvasRef.current;
+      const rect = pdfCanvas.getBoundingClientRect();
+      // Convert CSS pixels to canvas pixels (accounts for devicePixelRatio & any CSS scaling)
+      const scaleX = pdfCanvas.width / rect.width;
+      const scaleY = pdfCanvas.height / rect.height;
       const x = (e.clientX - rect.left) * scaleX;
       const y = (e.clientY - rect.top) * scaleY;
 
@@ -271,13 +274,13 @@ export function PreviewViewer({
 
   const handleMouseMove = useCallback(
     (e: React.MouseEvent<HTMLCanvasElement>) => {
-      if (!isDrawingRef.current || !isRedactionMode || !overlayCanvasRef.current) return;
+      if (!isDrawingRef.current || !isRedactionMode || !canvasRef.current) return;
 
-      const canvas = overlayCanvasRef.current;
-      const rect = canvas.getBoundingClientRect();
-      // Convert CSS pixels to canvas pixels (accounts for devicePixelRatio)
-      const scaleX = canvas.width / rect.width;
-      const scaleY = canvas.height / rect.height;
+      const pdfCanvas = canvasRef.current;
+      const rect = pdfCanvas.getBoundingClientRect();
+      // Convert CSS pixels to canvas pixels (accounts for devicePixelRatio & any CSS scaling)
+      const scaleX = pdfCanvas.width / rect.width;
+      const scaleY = pdfCanvas.height / rect.height;
       const x = (e.clientX - rect.left) * scaleX;
       const y = (e.clientY - rect.top) * scaleY;
 
@@ -295,17 +298,17 @@ export function PreviewViewer({
   );
 
   const handleMouseUp = useCallback(() => {
-    if (!isDrawingRef.current || !isRedactionMode || !currentBoxRef.current || !overlayCanvasRef.current) return;
+    if (!isDrawingRef.current || !isRedactionMode || !currentBoxRef.current || !canvasRef.current) return;
 
-    const canvas = overlayCanvasRef.current;
+    const pdfCanvas = canvasRef.current;
     const box = currentBoxRef.current;
     if (box.width > 5 && box.height > 5) {
-      // Store as normalized ratios (0-1) relative to canvas dimensions
+      // Store as normalized ratios (0-1) relative to PDF canvas dimensions
       onRedactionBoxAdd({
-        x: box.x / canvas.width,
-        y: box.y / canvas.height,
-        width: box.width / canvas.width,
-        height: box.height / canvas.height,
+        x: box.x / pdfCanvas.width,
+        y: box.y / pdfCanvas.height,
+        width: box.width / pdfCanvas.width,
+        height: box.height / pdfCanvas.height,
         type: 'manual',
       });
     }
