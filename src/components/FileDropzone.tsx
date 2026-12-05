@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 
 interface FileDropzoneProps {
   onFileSelect: (file: File) => void;
@@ -19,6 +19,7 @@ export function FileDropzone({
 }: FileDropzoneProps) {
   const [isDragActive, setIsDragActive] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const validateFile = useCallback((file: File): boolean => {
     if (!acceptedTypes.includes(file.type)) {
@@ -78,9 +79,9 @@ export function FileDropzone({
         <div className="p-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 flex-shrink-0 bg-nordic-100 rounded-lg flex items-center justify-center">
+              <div className="w-12 h-12 flex-shrink-0 bg-legal-100 rounded-lg flex items-center justify-center">
                 <svg
-                  className="w-6 h-6 text-nordic-500"
+                  className="w-6 h-6 text-legal-500"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -95,8 +96,8 @@ export function FileDropzone({
                 </svg>
               </div>
               <div>
-                <p className="font-medium text-nordic-900 truncate max-w-md">{currentFile.name}</p>
-                <p className="text-sm text-nordic-500">
+                <p className="font-medium text-legal-900 truncate max-w-md">{currentFile.name}</p>
+                <p className="text-sm text-legal-500">
                   {(currentFile.size / (1024 * 1024)).toFixed(2)} MB
                 </p>
               </div>
@@ -135,23 +136,26 @@ export function FileDropzone({
     <div className="card">
       <div
         className={`p-8 text-center border-2 border-dashed rounded-lg transition-all duration-200 ${
-          isDragActive ? 'dropzone-active' : 'border-nordic-300 hover:border-nordic-400'
+          isDragActive ? 'dropzone-active' : 'border-legal-300 hover:border-legal-400'
         } ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
         onDrop={handleDrop}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
+        onClick={() => {
+          if (!disabled) fileInputRef.current?.click();
+        }}
         role="button"
         tabIndex={disabled ? -1 : 0}
         onKeyDown={(e) => {
           if (!disabled && (e.key === 'Enter' || e.key === ' ')) {
             e.preventDefault();
-            document.getElementById('file-input')?.click();
+            fileInputRef.current?.click();
           }
         }}
         aria-label="Drop zone for PDF files"
       >
         <input
-          id="file-input"
+          ref={fileInputRef}
           type="file"
           accept={acceptedTypes.join(',')}
           onChange={handleFileSelect}
@@ -160,7 +164,7 @@ export function FileDropzone({
           aria-label="Select PDF file"
         />
         <svg
-          className="mx-auto w-12 h-12 text-nordic-400"
+          className="mx-auto w-12 h-12 text-legal-400"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -173,10 +177,10 @@ export function FileDropzone({
             d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
           />
         </svg>
-        <p className="mt-4 text-nordic-700">
-          <span className="font-medium text-accent">Click or drag & drop</span> a PDF file here
+        <p className="mt-4 text-legal-700">
+          <span className="font-medium text-royal-600">Click or drag &amp; drop</span> a PDF file here
         </p>
-        <p className="mt-1 text-sm text-nordic-500">
+        <p className="mt-1 text-sm text-legal-500">
           Up to {maxSizeMB} MB &bull; PDF only &bull; Processed locally in your browser
         </p>
         {error && <p className="mt-3 text-sm text-red-600" role="alert">{error}</p>}
