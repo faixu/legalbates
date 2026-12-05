@@ -164,21 +164,28 @@ export function PreviewViewer({
     // Draw redaction boxes
     const boxes = getPageRedactionBoxes(currentPage - 1);
     for (const box of boxes) {
-      ctx.fillStyle = box.type === 'manual' ? 'rgba(220, 38, 38, 0.3)' : 'rgba(234, 88, 12, 0.3)';
-      ctx.strokeStyle = box.type === 'manual' ? '#dc2626' : '#ea580c';
+      // Manual boxes are stored as normalized ratios (0-1), auto boxes are in canvas pixels
+      const isManual = box.type === 'manual';
+      const x = isManual ? box.x * canvas.width : box.x;
+      const y = isManual ? box.y * canvas.height : box.y;
+      const width = isManual ? box.width * canvas.width : box.width;
+      const height = isManual ? box.height * canvas.height : box.height;
+
+      ctx.fillStyle = isManual ? 'rgba(220, 38, 38, 0.3)' : 'rgba(234, 88, 12, 0.3)';
+      ctx.strokeStyle = isManual ? '#dc2626' : '#ea580c';
       ctx.lineWidth = 2;
-      ctx.fillRect(box.x, box.y, box.width, box.height);
-      ctx.strokeRect(box.x, box.y, box.width, box.height);
+      ctx.fillRect(x, y, width, height);
+      ctx.strokeRect(x, y, width, height);
 
       // Draw label
       ctx.font = '11px system-ui';
-      ctx.fillStyle = box.type === 'manual' ? '#dc2626' : '#ea580c';
-      ctx.fillRect(box.x, box.y - 18, 80, 16);
+      ctx.fillStyle = isManual ? '#dc2626' : '#ea580c';
+      ctx.fillRect(x, y - 18, 80, 16);
       ctx.fillStyle = 'white';
       ctx.fillText(
-        box.type === 'manual' ? 'Manual' : box.type.replace('auto-', '').toUpperCase(),
-        box.x + 4,
-        box.y - 4
+        isManual ? 'Manual' : box.type.replace('auto-', '').toUpperCase(),
+        x + 4,
+        y - 4
       );
     }
 
@@ -245,11 +252,15 @@ export function PreviewViewer({
 
   const handleMouseDown = useCallback(
     (e: React.MouseEvent<HTMLCanvasElement>) => {
-      if (!isRedactionMode || !containerRef.current) return;
+      if (!isRedactionMode || !overlayCanvasRef.current) return;
 
-      const rect = containerRef.current.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
+      const canvas = overlayCanvasRef.current;
+      const rect = canvas.getBoundingClientRect();
+      // Convert CSS pixels to canvas pixels (accounts for devicePixelRatio)
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const x = (e.clientX - rect.left) * scaleX;
+      const y = (e.clientY - rect.top) * scaleY;
 
       isDrawingRef.current = true;
       startPointRef.current = { x, y };
@@ -260,11 +271,15 @@ export function PreviewViewer({
 
   const handleMouseMove = useCallback(
     (e: React.MouseEvent<HTMLCanvasElement>) => {
-      if (!isDrawingRef.current || !isRedactionMode || !containerRef.current) return;
+      if (!isDrawingRef.current || !isRedactionMode || !overlayCanvasRef.current) return;
 
-      const rect = containerRef.current.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
+      const canvas = overlayCanvasRef.current;
+      const rect = canvas.getBoundingClientRect();
+      // Convert CSS pixels to canvas pixels (accounts for devicePixelRatio)
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const x = (e.clientX - rect.left) * scaleX;
+      const y = (e.clientY - rect.top) * scaleY;
 
       const startX = startPointRef.current.x;
       const startY = startPointRef.current.y;
@@ -280,15 +295,17 @@ export function PreviewViewer({
   );
 
   const handleMouseUp = useCallback(() => {
-    if (!isDrawingRef.current || !isRedactionMode || !currentBoxRef.current) return;
+    if (!isDrawingRef.current || !isRedactionMode || !currentBoxRef.current || !overlayCanvasRef.current) return;
 
+    const canvas = overlayCanvasRef.current;
     const box = currentBoxRef.current;
     if (box.width > 5 && box.height > 5) {
+      // Store as normalized ratios (0-1) relative to canvas dimensions
       onRedactionBoxAdd({
-        x: box.x,
-        y: box.y,
-        width: box.width,
-        height: box.height,
+        x: box.x / canvas.width,
+        y: box.y / canvas.height,
+        width: box.width / canvas.width,
+        height: box.height / canvas.height,
         type: 'manual',
       });
     }

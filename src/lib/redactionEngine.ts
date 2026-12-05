@@ -37,15 +37,27 @@ export async function applyRedactions(
 
   for (const [pageIndex, boxes] of boxesByPage.entries()) {
     const page = pages[pageIndex];
-    const { height } = page.getSize();
+    const { width, height } = page.getSize();
 
     for (const box of boxes) {
-      // Convert from preview coordinates (which are at display scale) to PDF points
-      // The preview is rendered at a certain scale, we need to map back
-      const pdfX = box.x / SCALE_FACTOR;
-      const pdfY = (height - box.y - box.height) / SCALE_FACTOR;
-      const pdfWidth = box.width / SCALE_FACTOR;
-      const pdfHeight = box.height / SCALE_FACTOR;
+      // Check if box is stored as normalized ratios (manual redactions: 0-1 range)
+      const isNormalized = box.x <= 1 && box.y <= 1 && box.width <= 1 && box.height <= 1;
+
+      let pdfX: number, pdfY: number, pdfWidth: number, pdfHeight: number;
+
+      if (isNormalized) {
+        // Normalized coordinates: multiply by page dimensions
+        pdfX = box.x * width;
+        pdfY = height - (box.y * height) - (box.height * height); // Invert Y axis
+        pdfWidth = box.width * width;
+        pdfHeight = box.height * height;
+      } else {
+        // Preview canvas pixels at display scale: convert via SCALE_FACTOR
+        pdfX = box.x / SCALE_FACTOR;
+        pdfY = (height - box.y - box.height) / SCALE_FACTOR;
+        pdfWidth = box.width / SCALE_FACTOR;
+        pdfHeight = box.height / SCALE_FACTOR;
+      }
 
       // Draw opaque black rectangle
       page.drawRectangle({
@@ -97,12 +109,28 @@ export async function applyFlattenedRedactions(
     const boxes = boxesByPage.get(i) || [];
     for (const box of boxes) {
       ctx.fillStyle = '#000000';
-      ctx.fillRect(
-        box.x * previewToRasterScale,
-        box.y * previewToRasterScale,
-        box.width * previewToRasterScale,
-        box.height * previewToRasterScale
-      );
+
+      // Check if box is stored as normalized ratios (manual redactions: 0-1 range)
+      // vs preview canvas pixels (auto redactions: larger values)
+      const isNormalized = box.x <= 1 && box.y <= 1 && box.width <= 1 && box.height <= 1;
+
+      if (isNormalized) {
+        // Normalized coordinates: multiply by offscreen canvas dimensions (200 DPI)
+        ctx.fillRect(
+          box.x * canvas.width,
+          box.y * canvas.height,
+          box.width * canvas.width,
+          box.height * canvas.height
+        );
+      } else {
+        // Preview canvas pixels: apply scale factor
+        ctx.fillRect(
+          box.x * previewToRasterScale,
+          box.y * previewToRasterScale,
+          box.width * previewToRasterScale,
+          box.height * previewToRasterScale
+        );
+      }
     }
 
     // Convert canvas to image and embed in new PDF
