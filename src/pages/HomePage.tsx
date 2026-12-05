@@ -46,9 +46,21 @@ const FAQ_DATA = [
   },
 ];
 
+// Helper: read a fresh ArrayBuffer from the File
+async function readFileBytes(file: File): Promise<ArrayBuffer> {
+  return file.arrayBuffer();
+}
+
+// Helper: validate PDF header from ArrayBuffer
+function validatePdfHeader(buffer: ArrayBuffer): boolean {
+  if (buffer.byteLength < 5) return false;
+  const view = new Uint8Array(buffer, 0, 5);
+  const header = String.fromCharCode(...view);
+  return header === '%PDF-';
+}
+
 export function HomePage() {
   const [pdfFile, setPdfFile] = useState<File | null>(null);
-  const [pdfBytes, setPdfBytes] = useState<Uint8Array | null>(null);
   const [pageCount, setPageCount] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
   const [batesConfig, setBatesConfig] = useState<BatesConfig>(DEFAULT_BATES_CONFIG);
@@ -63,7 +75,6 @@ export function HomePage() {
   const [outputBytes, setOutputBytes] = useState<Uint8Array | null>(null);
   const [outputFileName, setOutputFileName] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [showOptions, setShowOptions] = useState(true);
   const pdfDocRef = useRef<pdfjsLib.PDFDocumentProxy | null>(null);
 
   const handleFileSelect = useCallback(async (file: File) => {
@@ -73,23 +84,28 @@ export function HomePage() {
     setProgress(0);
 
     try {
-      const arrayBuffer = await file.arrayBuffer();
-      const bytes = new Uint8Array(arrayBuffer);
-      setPdfBytes(bytes);
-      setPdfFile(file);
+      // Read fresh bytes for preview
+      const previewBuffer: ArrayBuffer = (await file.arrayBuffer()) as ArrayBuffer;
+      if (!validatePdfHeader(previewBuffer)) {
+        throw new Error('Invalid PDF file: missing PDF header');
+      }
 
-      const loadingTask = pdfjsLib.getDocument({ data: bytes });
+      const loadingTask = pdfjsLib.getDocument({ data: previewBuffer });
       pdfDocRef.current = await loadingTask.promise;
       const count = pdfDocRef.current.numPages;
       setPageCount(count);
       setCurrentPage(1);
 
-      const meta = await extractMetadata(bytes);
+      // Read fresh bytes for metadata extraction
+      const metaBuffer: ArrayBuffer = (await file.arrayBuffer()) as ArrayBuffer;
+      const meta = await extractMetadata(new Uint8Array(metaBuffer));
       setMetadata(meta);
 
+      setPdfFile(file);
       setProgressStage('idle');
     } catch (err) {
-      setError('Failed to load PDF. Please try another file.');
+      const msg = err instanceof Error ? err.message : 'Failed to load PDF. Please try another file.';
+      setError(msg);
       setProgressStage('error');
       setProgressMessage('Failed to load PDF');
     }
@@ -97,7 +113,6 @@ export function HomePage() {
 
   const handleClearFile = useCallback(() => {
     setPdfFile(null);
-    setPdfBytes(null);
     setPageCount(0);
     setCurrentPage(1);
     setBatesConfig(DEFAULT_BATES_CONFIG);
@@ -123,10 +138,13 @@ export function HomePage() {
     setIsRedactionMode((prev) => !prev);
   }, []);
 
+  // For PreviewViewer: render a page to canvas at given scale using a FRESH read from the File
   const renderPageToCanvas = useCallback(
-    async (pageIndex: number, scale: number): Promise<HTMLCanvasElement> => {
-      if (!pdfDocRef.current) throw new Error('PDF not loaded');
-      const page = await pdfDocRef.current.getPage(pageIndex + 1);
+    async (pageIndex: number, scale: number, file: File): Promise<HTMLCanvasElement> => {
+      const buffer = await file.arrayBuffer();
+      const loadingTask = pdfjsLib.getDocument({ data: buffer });
+      const pdfDoc = await loadingTask.promise;
+      const page = await pdfDoc.getPage(pageIndex + 1);
       const viewport = page.getViewport({ scale });
       const canvas = document.createElement('canvas');
       canvas.width = viewport.width;
@@ -139,7 +157,8 @@ export function HomePage() {
   );
 
   const processPdf = useCallback(async () => {
-    if (!pdfBytes || !pdfFile) return;
+    const file = pdfFile;
+    if (!file) return;
 
     setError(null);
     setProgressStage('processing');
@@ -147,34 +166,41 @@ export function HomePage() {
     setProgress(0);
 
     try {
-      // Create a fresh copy of the bytes to avoid any potential buffer detachment issues
-      let currentBytes = new Uint8Array(pdfBytes.buffer, pdfBytes.byteOffset, pdfBytes.byteLength);
-      const originalName = pdfFile.name.replace(/\.pdf$/i, '');
-
-      // Validate PDF header
-      if (currentBytes.length < 5 || new TextDecoder().decode(currentBytes.slice(0, 5)) !== '%PDF-') {
+      // Read fresh bytes for processing
+      const processBuffer = await file.arrayBuffer();
+      if (!validatePdfHeader(processBuffer)) {
         throw new Error('Invalid PDF file: missing PDF header');
       }
+
+      // Explicitly cast to ArrayBuffer to avoid Uint8Array<ArrayBufferLike> type issues
+      const processArrayBuffer: ArrayBuffer = processBuffer;
+      let currentBytes: Uint8Array = new Uint8Array(processArrayBuffer.slice(0));
+      const originalName = file.name.replace(/\.pdf$/i, '');
 
       // Apply metadata sanitization first
       if (metadataSanitized) {
         setProgressMessage('Sanitizing metadata...');
         setProgress(20);
-        currentBytes = await sanitizeMetadata(currentBytes, { stripAll: true });
+        currentBytes = (await sanitizeMetadata(currentBytes, { stripAll: true })) as Uint8Array;
       }
 
       // Apply redactions if any
       if (redactionBoxes.length > 0) {
         setProgressMessage('Applying redactions (200 DPI flattening)...');
         setProgress(40);
-        currentBytes = await applyFlattenedRedactions(currentBytes, { dpi: 200, boxes: redactionBoxes }, renderPageToCanvas, 1.5);
+        currentBytes = (await applyFlattenedRedactions(
+          currentBytes,
+          { dpi: 200, boxes: redactionBoxes },
+          (pageIndex, scale) => renderPageToCanvas(pageIndex, scale, file),
+          1.5
+        )) as Uint8Array;
       }
 
       // Apply Bates numbering
       setProgressMessage('Applying Bates numbering...');
       setProgress(70);
       const batesResult = await applyBatesNumbering(currentBytes, batesConfig);
-      currentBytes = batesResult.pdfBytes;
+      currentBytes = batesResult.pdfBytes as Uint8Array;
 
       setProgressMessage('Finalizing...');
       setProgress(90);
@@ -194,7 +220,7 @@ export function HomePage() {
       setProgressStage('error');
       setProgressMessage('Processing failed');
     }
-  }, [pdfBytes, pdfFile, batesConfig, redactionBoxes, metadataSanitized, renderPageToCanvas]);
+  }, [pdfFile, batesConfig, redactionBoxes, metadataSanitized, renderPageToCanvas]);
 
   const handleDownload = useCallback(() => {
     if (outputBytes && outputFileName) {
@@ -268,7 +294,7 @@ export function HomePage() {
             />
 
             {/* Live Bates Stamp Preview Card */}
-            {pdfBytes && (
+            {pdfFile && (
               <div className="card animate-slide-up">
                 <div className="px-4 py-3 border-b border-legal-200 flex items-center gap-2">
                   <svg className="w-5 h-5 text-royal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -279,7 +305,8 @@ export function HomePage() {
                 </div>
                 <div className="p-4">
                   <PreviewViewer
-                    pdfBytes={pdfBytes}
+                    pdfBytes={null}
+                    pdfFile={pdfFile}
                     currentPage={currentPage}
                     totalPages={pageCount}
                     onPageChange={setCurrentPage}
@@ -305,7 +332,7 @@ export function HomePage() {
             <div className="card sticky top-24 animate-slide-up">
               <div className="p-4 border-b border-legal-200 flex items-center gap-2">
                 <svg className="w-5 h-5 text-royal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31-2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
                 <h2 className="font-semibold text-legal-900">Processing Options</h2>
@@ -492,7 +519,7 @@ export function HomePage() {
                     />
                     <span className="font-medium text-legal-900">Enable Redaction</span>
                   </label>
-                  {pdfBytes && (redactionBoxes.length > 0 || isRedactionMode) && (
+                  {pdfFile && (redactionBoxes.length > 0 || isRedactionMode) && (
                     <div className="guide-line-indent">
                       <div className="relative">
                         <div className="guide-line" />
@@ -520,7 +547,7 @@ export function HomePage() {
                       </div>
                     </div>
                   )}
-                  {!pdfBytes && (
+                  {!pdfFile && (
                     <p className="text-sm text-legal-400 italic">Upload a PDF to enable redaction tools</p>
                   )}
 
@@ -543,7 +570,7 @@ export function HomePage() {
                 <div className="pt-4 border-t border-legal-200">
                   <button
                     onClick={processPdf}
-                    disabled={progressStage === 'processing' || progressStage === 'loading' || !pdfBytes}
+                    disabled={progressStage === 'processing' || progressStage === 'loading' || !pdfFile}
                     className="btn-primary w-full py-3 text-lg disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {progressStage === 'complete' ? 'Download Processed PDF' : 'Process &amp; Download PDF'}

@@ -12,7 +12,8 @@ export interface RedactionBox {
 }
 
 interface PreviewViewerProps {
-  pdfBytes: Uint8Array | null;
+  pdfBytes: Uint8Array | null; // kept for backward compat, not used
+  pdfFile: File | null;
   currentPage: number;
   totalPages: number;
   onPageChange: (page: number) => void;
@@ -32,7 +33,7 @@ const pdfjsWorker = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.u
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker.href;
 
 export function PreviewViewer({
-  pdfBytes,
+  pdfFile,
   currentPage,
   totalPages,
   onPageChange,
@@ -52,18 +53,12 @@ export function PreviewViewer({
   const startPointRef = useRef({ x: 0, y: 0 });
   const currentBoxRef = useRef<{ x: number; y: number; width: number; height: number } | null>(null);
 
-  useEffect(() => {
-    if (pdfBytes) {
-      loadPdf(pdfBytes);
-    } else {
-      setPdfDoc(null);
-    }
-  }, [pdfBytes]);
-
-  const loadPdf = async (bytes: Uint8Array) => {
+  // Load PDF doc for navigation/page count - read fresh from file
+  const loadPdf = useCallback(async (file: File) => {
     setIsRendering(true);
     try {
-      const loadingTask = pdfjsLib.getDocument({ data: bytes });
+      const buffer: ArrayBuffer = (await file.arrayBuffer()) as ArrayBuffer;
+      const loadingTask = pdfjsLib.getDocument({ data: buffer });
       const doc = await loadingTask.promise;
       setPdfDoc(doc);
     } catch (error) {
@@ -71,14 +66,25 @@ export function PreviewViewer({
     } finally {
       setIsRendering(false);
     }
-  };
+  }, []);
 
-  const renderPage = useCallback(async (pageNum: number) => {
-    if (!pdfDoc || !canvasRef.current) return;
+  useEffect(() => {
+    if (pdfFile) {
+      loadPdf(pdfFile);
+    } else {
+      setPdfDoc(null);
+    }
+  }, [pdfFile, loadPdf]);
+
+  const renderPage = useCallback(async (pageNum: number, file: File) => {
+    if (!canvasRef.current) return;
 
     setIsRendering(true);
     try {
-      const page = await pdfDoc.getPage(pageNum);
+      const buffer: ArrayBuffer = (await file.arrayBuffer()) as ArrayBuffer;
+      const loadingTask = pdfjsLib.getDocument({ data: buffer });
+      const doc = await loadingTask.promise;
+      const page = await doc.getPage(pageNum);
       const viewport = page.getViewport({ scale });
       setPageViewport(viewport);
 
@@ -100,11 +106,13 @@ export function PreviewViewer({
     } finally {
       setIsRendering(false);
     }
-  }, [pdfDoc, scale]);
+  }, [scale]);
 
   useEffect(() => {
-    renderPage(currentPage);
-  }, [currentPage, renderPage]);
+    if (pdfFile) {
+      renderPage(currentPage, pdfFile);
+    }
+  }, [currentPage, pdfFile, renderPage]);
 
   const handleMouseDown = useCallback(
     (e: React.MouseEvent<HTMLCanvasElement>) => {
@@ -260,21 +268,23 @@ export function PreviewViewer({
     if (!ctx) return;
 
     // Redraw the page
-    renderPage(currentPage).then(() => {
-      drawRedactionBoxes(ctx);
-      drawBatesPreview(ctx);
-      drawCurrentBox(ctx);
-    });
-  }, [redactionBoxes, batesPreviewText, batesConfig, currentPage, drawRedactionBoxes, drawBatesPreview, drawCurrentBox, renderPage]);
+    if (pdfFile) {
+      renderPage(currentPage, pdfFile).then(() => {
+        drawRedactionBoxes(ctx);
+        drawBatesPreview(ctx);
+        drawCurrentBox(ctx);
+      });
+    }
+  }, [redactionBoxes, batesPreviewText, batesConfig, currentPage, pdfFile, drawRedactionBoxes, drawBatesPreview, drawCurrentBox, renderPage]);
 
   const pageBoxes = getPageRedactionBoxes(currentPage - 1);
 
-  if (!pdfBytes) {
+  if (!pdfFile) {
     return (
       <div className="card flex-1 flex items-center justify-center min-h-[400px]">
         <div className="text-center p-8">
           <svg
-            className="mx-auto w-16 h-16 text-nordic-300"
+            className="mx-auto w-16 h-16 text-legal-300"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -287,8 +297,8 @@ export function PreviewViewer({
               d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"
             />
           </svg>
-          <p className="mt-4 text-nordic-500">Drop a PDF to preview</p>
-          <p className="mt-1 text-sm text-nordic-400">All processing happens locally in your browser</p>
+          <p className="mt-4 text-legal-500">Drop a PDF to preview</p>
+          <p className="mt-1 text-sm text-legal-400">All processing happens locally in your browser</p>
         </div>
       </div>
     );
@@ -311,14 +321,14 @@ export function PreviewViewer({
             />
             {isRendering && (
               <div className="absolute inset-0 flex items-center justify-center bg-white/80 z-10">
-                <div className="animate-spin rounded-full h-8 w-8 border-2 border-nordic-300 border-t-accent" aria-label="Rendering page" />
+                <div className="animate-spin rounded-full h-8 w-8 border-2 border-legal-300 border-t-royal-600" aria-label="Rendering page" />
               </div>
             )}
           </div>
         </div>
       </div>
 
-      <div className="flex items-center justify-between p-4 border-t border-nordic-200 bg-nordic-50">
+      <div className="flex items-center justify-between p-4 border-t border-legal-200 bg-legal-50">
         <div className="flex items-center gap-4">
           <button
             onClick={() => onPageChange(Math.max(1, currentPage - 1))}
@@ -330,7 +340,7 @@ export function PreviewViewer({
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
           </button>
-          <span className="text-sm font-medium text-nordic-700">
+          <span className="text-sm font-medium text-legal-700">
             Page {currentPage} of {totalPages}
           </span>
           <button
@@ -347,7 +357,7 @@ export function PreviewViewer({
 
         <div className="flex items-center gap-2">
           {pageBoxes.length > 0 && (
-            <span className="text-xs text-nordic-500 bg-nordic-100 px-2 py-1 rounded">
+            <span className="text-xs text-legal-500 bg-legal-100 px-2 py-1 rounded">
               {pageBoxes.length} redaction{pageBoxes.length !== 1 ? 's' : ''}
             </span>
           )}
