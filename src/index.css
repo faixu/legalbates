@@ -13,46 +13,46 @@
   }
 
   body {
-    @apply bg-nordic-50 text-nordic-900 font-sans;
+    @apply bg-legal-50 text-legal-900 font-sans antialiased;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 
   * {
-    @apply border-nordic-200;
+    @apply border-legal-200;
   }
 
   ::selection {
-    @apply bg-accent/20 text-nordic-900;
+    @apply bg-royal-200 text-legal-900;
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-white;
+    @apply outline-none ring-2 ring-royal-600 ring-offset-2 ring-offset-white;
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-accent rounded-lg border border-accent hover:bg-accent-hover transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-royal-600 rounded-lg border border-royal-600 hover:bg-royal-700 transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-nordic-700 bg-white border border-nordic-300 rounded-lg hover:bg-nordic-50 transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-legal-700 bg-white border border-legal-300 rounded-lg hover:bg-legal-50 transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-nordic-600 hover:text-nordic-900 hover:bg-nordic-100 rounded-lg transition-colors duration-150;
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-legal-600 hover:text-legal-900 hover:bg-legal-100 rounded-lg transition-colors duration-150;
   }
 
   .input-field {
-    @apply w-full px-4 py-2.5 text-sm text-nordic-900 bg-white border border-nordic-300 rounded-lg placeholder:text-nordic-400 focus:border-accent focus:ring-2 focus:ring-accent/20 transition-colors duration-150;
+    @apply w-full px-4 py-2.5 text-sm text-legal-900 bg-white border border-legal-300 rounded-lg placeholder:text-legal-400 focus:border-royal-600 focus:ring-2 focus:ring-royal-600/20 transition-colors duration-150;
   }
 
   .label-text {
-    @apply block text-sm font-medium text-nordic-700 mb-1.5;
+    @apply block text-sm font-medium text-legal-700 mb-1.5;
   }
 
   .card {
-    @apply bg-white border border-nordic-200 rounded-xl shadow-card overflow-hidden;
+    @apply bg-white border border-legal-200 rounded-xl shadow-card overflow-hidden;
   }
 
   .card-hover {
@@ -61,6 +61,18 @@
 
   .section-container {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .nav-link {
+    @apply px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-150 text-legal-600 hover:text-legal-900 hover:bg-legal-100;
+  }
+
+  .nav-link-active {
+    @apply bg-royal-600 text-white hover:bg-royal-700;
+  }
+
+  .dropdown-trigger {
+    @apply flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-legal-600 hover:text-legal-900 hover:bg-legal-100 transition-colors duration-150 cursor-pointer;
   }
 }
 
@@ -117,23 +129,45 @@
 
 /* Progress bar */
 .progress-bar {
-  @apply h-2 bg-nordic-200 rounded-full overflow-hidden;
+  @apply h-2 bg-legal-200 rounded-full overflow-hidden;
 }
 
 .progress-bar-fill {
-  @apply h-full bg-accent transition-all duration-300 ease-out;
+  @apply h-full bg-royal-600 transition-all duration-300 ease-out;
 }
 
 /* File dropzone */
 .dropzone-active {
-  @apply border-accent bg-accent/5;
+  @apply border-royal-600 bg-royal-50;
 }
 
 /* Tooltip */
 .tooltip {
-  @apply absolute z-50 px-3 py-1.5 text-xs font-medium text-white bg-nordic-900 rounded shadow-lg opacity-0 invisible transition-all duration-150;
+  @apply absolute z-50 px-3 py-1.5 text-xs font-medium text-white bg-legal-900 rounded shadow-lg opacity-0 invisible transition-all duration-150;
 }
 
 .tooltip-show {
   @apply opacity-100 visible;
+}
+
+/* Vertical guide line for nested controls */
+.guide-line {
+  @apply absolute left-6 top-0 bottom-0 w-0.5 bg-legal-200;
+}
+
+.guide-line-indent {
+  @apply pl-10 relative;
+}
+
+/* Dropdown menu */
+.dropdown-menu {
+  @apply absolute right-0 mt-2 w-56 bg-white border border-legal-200 rounded-lg shadow-lg py-1 z-50 animate-fade-in;
+}
+
+.dropdown-item {
+  @apply block px-4 py-2 text-sm text-legal-700 hover:bg-legal-50 hover:text-legal-900 transition-colors;
+}
+
+.dropdown-divider {
+  @apply border-t border-legal-200 my-1;
 }

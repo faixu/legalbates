@@ -1,12 +1,8 @@
 import React, { useState, useCallback, useRef, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { FileDropzone } from '../components/FileDropzone';
 import { PreviewViewer } from '../components/PreviewViewer';
-import { BatesConfigPanel } from '../components/BatesConfigPanel';
-import { RedactionTool } from '../components/RedactionTool';
-import { MetadataPanel } from '../components/MetadataPanel';
 import { ProgressIndicator } from '../components/ProgressIndicator';
-import { SEO, generateSoftwareApplicationStructuredData, generateFAQStructuredData } from '../components/SEO';
+import { SEO, generateFAQStructuredData } from '../components/SEO';
 import { applyBatesNumbering, BatesConfig, generatePreviewBatesText } from '../lib/batesEngine';
 import { applyFlattenedRedactions, RedactionBox } from '../lib/redactionEngine';
 import { sanitizeMetadata, extractMetadata } from '../lib/metadataEngine';
@@ -24,7 +20,7 @@ const DEFAULT_BATES_CONFIG: BatesConfig = {
   zeroPadding: 5,
   position: 'bottom-right',
   fontSize: 10,
-  color: '#1E3A5F',
+  color: '#2563EB',
 };
 
 const FAQ_DATA = [
@@ -59,7 +55,7 @@ export function HomePage() {
   const [redactionBoxes, setRedactionBoxes] = useState<RedactionBox[]>([]);
   const [isRedactionMode, setIsRedactionMode] = useState(false);
   const [metadata, setMetadata] = useState<Awaited<ReturnType<typeof extractMetadata>> | null>(null);
-  const [metadataSanitized, setMetadataSanitized] = useState(false);
+  const [metadataSanitized, setMetadataSanitized] = useState(true);
   const [progressStage, setProgressStage] = useState<'idle' | 'loading' | 'processing' | 'saving' | 'complete' | 'error'>('idle');
   const [progress, setProgress] = useState(0);
   const [progressMessage, setProgressMessage] = useState('');
@@ -67,6 +63,7 @@ export function HomePage() {
   const [outputBytes, setOutputBytes] = useState<Uint8Array | null>(null);
   const [outputFileName, setOutputFileName] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [showOptions, setShowOptions] = useState(true);
   const pdfDocRef = useRef<pdfjsLib.PDFDocumentProxy | null>(null);
 
   const handleFileSelect = useCallback(async (file: File) => {
@@ -89,7 +86,6 @@ export function HomePage() {
 
       const meta = await extractMetadata(bytes);
       setMetadata(meta);
-      setMetadataSanitized(false);
 
       setProgressStage('idle');
     } catch (err) {
@@ -108,7 +104,6 @@ export function HomePage() {
     setRedactionBoxes([]);
     setIsRedactionMode(false);
     setMetadata(null);
-    setMetadataSanitized(false);
     setOutputBytes(null);
     setOutputFileName('');
     setError(null);
@@ -127,12 +122,6 @@ export function HomePage() {
   const handleToggleRedactionMode = useCallback(() => {
     setIsRedactionMode((prev) => !prev);
   }, []);
-
-  const handleSanitizeMetadata = useCallback(async () => {
-    if (!pdfBytes) return;
-    setMetadataSanitized(true);
-    // Metadata will be applied during final processing
-  }, [pdfBytes]);
 
   const renderPageToCanvas = useCallback(
     async (pageIndex: number, scale: number): Promise<HTMLCanvasElement> => {
@@ -243,12 +232,13 @@ export function HomePage() {
       />
 
       <div className="animate-fade-in">
-        <header className="mb-8">
-          <h1 className="text-3xl md:text-4xl font-semibold text-nordic-900 tracking-tight">
-            LegalBates Workspace
+        {/* Centered Hero Header */}
+        <header className="text-center mb-12">
+          <h1 className="text-3xl md:text-4xl font-bold text-legal-900 tracking-tight">
+            Bates Stamp &amp; Permanently Redact PDFs
           </h1>
-          <p className="mt-3 text-lg text-nordic-600 max-w-2xl">
-            Bates stamping, permanent redaction, and metadata sanitization — all client-side, zero uploads.
+          <p className="mt-4 text-lg text-legal-500 max-w-2xl mx-auto text-balance">
+            Professional legal document processing in your browser. Zero server retention. No signup. Free forever.
           </p>
         </header>
 
@@ -258,8 +248,11 @@ export function HomePage() {
           </div>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 flex flex-col gap-6">
+        {/* Two-Column Main Workspace */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          {/* Left Column: Upload + Preview (8 cols) */}
+          <div className="lg:col-span-8 space-y-6">
+            {/* Upload Dropzone Card */}
             <FileDropzone
               onFileSelect={handleFileSelect}
               currentFile={pdfFile}
@@ -267,9 +260,17 @@ export function HomePage() {
               disabled={progressStage === 'processing' || progressStage === 'loading'}
             />
 
+            {/* Live Bates Stamp Preview Card */}
             {pdfBytes && (
-              <div className="flex flex-col lg:flex-row gap-6">
-                <div className="flex-1 min-w-0">
+              <div className="card animate-slide-up">
+                <div className="p-4 border-b border-legal-200 flex items-center gap-2">
+                  <svg className="w-5 h-5 text-royal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                  <h2 className="font-semibold text-legal-900">Live Bates Stamp Preview</h2>
+                </div>
+                <div className="p-4">
                   <PreviewViewer
                     pdfBytes={pdfBytes}
                     currentPage={currentPage}
@@ -288,134 +289,256 @@ export function HomePage() {
                     }}
                   />
                 </div>
-
-                <div className="w-full lg:w-80 flex flex-col gap-6">
-                  <BatesConfigPanel
-                    config={batesConfig}
-                    onConfigChange={handleBatesConfigChange}
-                    pageCount={pageCount}
-                    previewText={previewText}
-                  />
-
-                  <RedactionTool
-                    redactionBoxes={redactionBoxes}
-                    onRedactionBoxesChange={handleRedactionBoxesChange}
-                    currentPage={currentPage}
-                    totalPages={pageCount}
-                    pageTextContent=""
-                    isRedactionMode={isRedactionMode}
-                    onToggleRedactionMode={handleToggleRedactionMode}
-                  />
-
-                  <MetadataPanel
-                    metadata={metadata}
-                    onSanitize={handleSanitizeMetadata}
-                    isSanitizing={false}
-                    sanitized={metadataSanitized}
-                  />
-
-                  <div className="pt-4 border-t border-nordic-200">
-                    <button
-                      onClick={processPdf}
-                      disabled={progressStage === 'processing' || progressStage === 'loading'}
-                      className="btn-primary w-full py-3 text-lg"
-                    >
-                      <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                      </svg>
-                      {progressStage === 'complete' ? 'Download Processed PDF' : 'Process & Download PDF'}
-                    </button>
-                    <p className="mt-2 text-xs text-nordic-500 text-center">
-                      Output includes Bates stamps, redactions (200 DPI flattened), and sanitized metadata
-                    </p>
-                  </div>
-                </div>
               </div>
             )}
           </div>
 
-          <div className="lg:col-span-1">
-            <div className="card h-fit sticky top-24">
-              <div className="p-6">
-                <h3 className="text-lg font-semibold text-nordic-900 mb-4">How It Works</h3>
-                <ol className="space-y-4 text-sm text-nordic-600">
-                  <li className="flex gap-3">
-                    <span className="flex-shrink-0 w-6 h-6 rounded-full bg-accent text-white text-xs font-medium flex items-center justify-center">1</span>
-                    <span>Drop a PDF (up to 50 MB)</span>
-                  </li>
-                  <li className="flex gap-3">
-                    <span className="flex-shrink-0 w-6 h-6 rounded-full bg-accent text-white text-xs font-medium flex items-center justify-center">2</span>
-                    <span>Configure Bates numbering (prefix, position, style)</span>
-                  </li>
-                  <li className="flex gap-3">
-                    <span className="flex-shrink-0 w-6 h-6 rounded-full bg-accent text-white text-xs font-medium flex items-center justify-center">3</span>
-                    <span>Draw redaction boxes or auto-detect PII (SSN, phone, email)</span>
-                  </li>
-                  <li className="flex gap-3">
-                    <span className="flex-shrink-0 w-6 h-6 rounded-full bg-accent text-white text-xs font-medium flex items-center justify-center">4</span>
-                    <span>Enable metadata sanitization</span>
-                  </li>
-                  <li className="flex gap-3">
-                    <span className="flex-shrink-0 w-6 h-6 rounded-full bg-accent text-white text-xs font-medium flex items-center justify-center">5</span>
-                    <span>Download — all processing in your browser</span>
-                  </li>
-                </ol>
+          {/* Right Column: Processing Options (4 cols) */}
+          <div className="lg:col-span-4">
+            <div className="card sticky top-24 animate-slide-up">
+              <div className="p-4 border-b border-legal-200 flex items-center gap-2">
+                <svg className="w-5 h-5 text-royal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <h2 className="font-semibold text-legal-900">Processing Options</h2>
+              </div>
 
-                <div className="mt-6 pt-6 border-t border-nordic-200">
-                  <h4 className="font-medium text-nordic-900 mb-3">Workflow Presets</h4>
-                  <div className="space-y-2">
-                    <Link to="/bates-stamp-court-exhibits" className="btn-secondary w-full justify-start text-sm">
-                      Court Exhibits
-                    </Link>
-                    <Link to="/discovery-production-bates-numbering" className="btn-secondary w-full justify-start text-sm">
-                      Discovery Production
-                    </Link>
-                    <Link to="/redact-ssn-and-pii-pdf" className="btn-secondary w-full justify-start text-sm">
-                      Redact SSN & PII
-                    </Link>
-                    <Link to="/confidential-stamp-pdf" className="btn-secondary w-full justify-start text-sm">
-                      Confidential Stamp
-                    </Link>
-                    <Link to="/financial-document-redaction" className="btn-secondary w-full justify-start text-sm">
-                      Financial Redaction
-                    </Link>
-                    <Link to="/hipaa-medical-records-redaction" className="btn-secondary w-full justify-start text-sm">
-                      HIPAA Medical Records
-                    </Link>
-                    <Link to="/paralegal-exhibit-generator" className="btn-secondary w-full justify-start text-sm">
-                      Paralegal Exhibit Generator
-                    </Link>
+              <div className="p-4 space-y-6">
+                {/* Enable Bates Numbering */}
+                <div className="space-y-4">
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={true}
+                      disabled
+                      className="w-4 h-4 text-royal-600 border-legal-300 rounded focus:ring-royal-600 focus:ring-2"
+                    />
+                    <span className="font-medium text-legal-900">Enable Bates Numbering</span>
+                  </label>
+
+                  {/* Nested controls with guide line */}
+                  <div className="guide-line-indent">
+                    <div className="relative">
+                      <div className="guide-line" />
+                      <div className="space-y-4 pl-2">
+                        {/* Row 1: Prefix & Suffix */}
+                        <div className="grid grid-cols-2 gap-3">
+                          <div>
+                            <label htmlFor="prefix" className="label-text">Prefix</label>
+                            <input
+                              id="prefix"
+                              type="text"
+                              value={batesConfig.prefix}
+                              onChange={(e) => handleBatesConfigChange({ prefix: e.target.value })}
+                              className="input-field font-mono"
+                              placeholder="EXH-"
+                              maxLength={10}
+                            />
+                          </div>
+                          <div>
+                            <label htmlFor="suffix" className="label-text">Suffix (optional)</label>
+                            <input
+                              id="suffix"
+                              type="text"
+                              value={batesConfig.suffix}
+                              onChange={(e) => handleBatesConfigChange({ suffix: e.target.value })}
+                              className="input-field font-mono"
+                              placeholder="(optional)"
+                              maxLength={10}
+                            />
+                          </div>
+                        </div>
+
+                        {/* Row 2: Start Number & Zero Padding */}
+                        <div className="grid grid-cols-2 gap-3">
+                          <div>
+                            <label htmlFor="startNumber" className="label-text">Start Number</label>
+                            <div className="flex items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() => handleBatesConfigChange({ startNumber: Math.max(1, batesConfig.startNumber - 1) })}
+                                className="w-8 h-8 rounded-lg border border-legal-300 bg-white hover:bg-legal-50 flex items-center justify-center transition-colors"
+                                aria-label="Decrease start number"
+                              >
+                                <svg className="w-4 h-4 text-legal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 12H4"/></svg>
+                              </button>
+                              <input
+                                id="startNumber"
+                                type="number"
+                                value={batesConfig.startNumber}
+                                onChange={(e) => handleBatesConfigChange({ startNumber: Math.max(1, parseInt(e.target.value) || 1) })}
+                                className="input-field font-mono text-center w-20"
+                                min="1"
+                                max="99999999"
+                              />
+                              <button
+                                type="button"
+                                onClick={() => handleBatesConfigChange({ startNumber: batesConfig.startNumber + 1 })}
+                                className="w-8 h-8 rounded-lg border border-legal-300 bg-white hover:bg-legal-50 flex items-center justify-center transition-colors"
+                                aria-label="Increase start number"
+                              >
+                                <svg className="w-4 h-4 text-legal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4"/></svg>
+                              </button>
+                            </div>
+                          </div>
+                          <div>
+                            <label htmlFor="zeroPadding" className="label-text">Zero Padding (3-8)</label>
+                            <div className="flex items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() => handleBatesConfigChange({ zeroPadding: Math.max(3, batesConfig.zeroPadding - 1) })}
+                                className="w-8 h-8 rounded-lg border border-legal-300 bg-white hover:bg-legal-50 flex items-center justify-center transition-colors"
+                                aria-label="Decrease zero padding"
+                              >
+                                <svg className="w-4 h-4 text-legal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 12H4"/></svg>
+                              </button>
+                              <input
+                                id="zeroPadding"
+                                type="number"
+                                value={batesConfig.zeroPadding}
+                                onChange={(e) => handleBatesConfigChange({ zeroPadding: Math.min(8, Math.max(3, parseInt(e.target.value) || 3)) })}
+                                className="input-field font-mono text-center w-20"
+                                min="3"
+                                max="8"
+                              />
+                              <button
+                                type="button"
+                                onClick={() => handleBatesConfigChange({ zeroPadding: Math.min(8, batesConfig.zeroPadding + 1) })}
+                                className="w-8 h-8 rounded-lg border border-legal-300 bg-white hover:bg-legal-50 flex items-center justify-center transition-colors"
+                                aria-label="Increase zero padding"
+                              >
+                                <svg className="w-4 h-4 text-legal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4"/></svg>
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Position */}
+                        <div>
+                          <label className="label-text">Position</label>
+                          <select
+                            value={batesConfig.position}
+                            onChange={(e) => handleBatesConfigChange({ position: e.target.value as BatesConfig['position'] })}
+                            className="input-field"
+                          >
+                            <option value="top-left">Top Left</option>
+                            <option value="top-center">Top Center</option>
+                            <option value="top-right">Top Right</option>
+                            <option value="bottom-left">Bottom Left</option>
+                            <option value="bottom-center">Bottom Center</option>
+                            <option value="bottom-right">Bottom Right</option>
+                          </select>
+                        </div>
+
+                        {/* Font Size */}
+                        <div>
+                          <label className="label-text">Font Size</label>
+                          <div className="flex items-center gap-4">
+                            <input
+                              type="range"
+                              min="8"
+                              max="24"
+                              value={batesConfig.fontSize}
+                              onChange={(e) => handleBatesConfigChange({ fontSize: parseInt(e.target.value) })}
+                              className="flex-1 h-2 bg-legal-200 rounded-lg appearance-none accent-royal-600"
+                            />
+                            <span className="font-mono text-legal-700 min-w-[3rem] text-right">{batesConfig.fontSize}pt</span>
+                          </div>
+                        </div>
+
+                        {/* Color */}
+                        <div>
+                          <label className="label-text">Color</label>
+                          <div className="flex items-center gap-4">
+                            <input
+                              type="color"
+                              value={batesConfig.color}
+                              onChange={(e) => handleBatesConfigChange({ color: e.target.value })}
+                              className="w-10 h-10 rounded-lg border border-legal-300 cursor-pointer"
+                            />
+                            <input
+                              type="text"
+                              value={batesConfig.color}
+                              onChange={(e) => handleBatesConfigChange({ color: e.target.value })}
+                              className="input-field font-mono text-legal-900"
+                              maxLength={7}
+                              pattern="#[0-9a-fA-F]{6}"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                <div className="mt-6 pt-6 border-t border-nordic-200">
-                  <h4 className="font-medium text-nordic-900 mb-3">Privacy Guarantee</h4>
-                  <ul className="space-y-2 text-sm text-nordic-600">
-                    <li className="flex items-center gap-2">
-                      <svg className="w-4 h-4 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                      Zero server uploads
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <svg className="w-4 h-4 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                      No tracking or analytics
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <svg className="w-4 h-4 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                      No account required
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <svg className="w-4 h-4 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                      Works offline after first load
-                    </li>
-                  </ul>
+                <div className="border-t border-legal-200 pt-4 space-y-4">
+                  {/* Redaction */}
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={redactionBoxes.length > 0 || isRedactionMode}
+                      onChange={() => handleToggleRedactionMode()}
+                      className="w-4 h-4 text-royal-600 border-legal-300 rounded focus:ring-royal-600 focus:ring-2"
+                    />
+                    <span className="font-medium text-legal-900">Enable Redaction</span>
+                  </label>
+                  {(redactionBoxes.length > 0 || isRedactionMode) && (
+                    <div className="guide-line-indent">
+                      <div className="relative">
+                        <div className="guide-line" />
+                        <div className="space-y-2 pl-2">
+                          <p className="text-sm text-legal-600">
+                            {isRedactionMode ? 'Click and drag on preview to draw redaction boxes' : `${redactionBoxes.length} redaction box(es) drawn`}
+                          </p>
+                          <button
+                            type="button"
+                            onClick={handleToggleRedactionMode}
+                            className="btn-secondary text-sm"
+                          >
+                            {isRedactionMode ? 'Exit Redaction Mode' : 'Draw Redaction Boxes'}
+                          </button>
+                          {redactionBoxes.length > 0 && (
+                            <button
+                              type="button"
+                              onClick={() => handleRedactionBoxesChange([])}
+                              className="btn-ghost text-sm text-red-600 hover:text-red-700"
+                            >
+                              Clear All Redactions
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Metadata Sanitization */}
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={metadataSanitized}
+                      onChange={(e) => setMetadataSanitized(e.target.checked)}
+                      className="w-4 h-4 text-royal-600 border-legal-300 rounded focus:ring-royal-600 focus:ring-2"
+                    />
+                    <span className="font-medium text-legal-900">Metadata Sanitization</span>
+                  </label>
+                  <p className="guide-line-indent pl-2 text-sm text-legal-500">
+                    Strips Title, Author, Subject, Keywords, Creator, Producer, CreationDate, ModDate
+                  </p>
+                </div>
+
+                {/* Process Button */}
+                <div className="pt-4 border-t border-legal-200">
+                  <button
+                    onClick={processPdf}
+                    disabled={progressStage === 'processing' || progressStage === 'loading' || !pdfBytes}
+                    className="btn-primary w-full py-3 text-lg disabled:opacity-50"
+                  >
+                    {progressStage === 'complete' ? 'Download Processed PDF' : 'Process &amp; Download PDF'}
+                  </button>
+                  <p className="mt-2 text-xs text-legal-500 text-center">
+                    Output includes Bates stamps, redactions (200 DPI flattened), and sanitized metadata
+                  </p>
                 </div>
               </div>
             </div>

@@ -7,7 +7,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        nordic: {
+        legal: {
           50: '#F8FAFC',
           100: '#F1F5F9',
           200: '#E2E8F0',
@@ -20,10 +20,17 @@ export default {
           900: '#0F172A',
           950: '#020617',
         },
-        accent: {
-          DEFAULT: '#1E3A5F',
-          hover: '#152D4A',
-          light: '#2D5A8A',
+        royal: {
+          50: '#EFF6FF',
+          100: '#DBEAFE',
+          200: '#BFDBFE',
+          300: '#93C5FD',
+          400: '#60A5FA',
+          500: '#3B82F6',
+          600: '#2563EB',
+          700: '#1D4ED8',
+          800: '#1E40AF',
+          900: '#1E3A8A',
         },
       },
       fontFamily: {
