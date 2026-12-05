@@ -61,7 +61,7 @@ export async function searchTextInPDF(
         const endCharIndex = match.index + matchText.length - 1;
 
         // Find bounding boxes for the matched text
-        const bbox = getBBoxForMatch(charPositions, startCharIndex, endCharIndex, viewport);
+        const bbox = getBBoxForMatch(charPositions, startCharIndex, endCharIndex, viewport, scale);
 
         if (bbox.length > 0) {
           matches.push({
@@ -89,7 +89,8 @@ function getBBoxForMatch(
   charPositions: { charIndex: number; item: any }[],
   startCharIndex: number,
   endCharIndex: number,
-  viewport: any
+  viewport: any,
+  scale: number
 ): { x: number; y: number; width: number; height: number }[] {
   const matchedItems = new Set<any>();
 
@@ -105,17 +106,17 @@ function getBBoxForMatch(
   matchedItems.forEach(item => {
     if (item.transform && item.transform.length >= 6) {
       // PDF.js text item transform: [a, b, c, d, e, f]
-      // x = e, y = f (in text space)
-      // Need to transform to viewport space
+      // e, f are in text space (PDF points, 1/72 inch)
+      // Need to transform to viewport pixel space
       const [a, b, c, d, e, f] = item.transform;
 
-      // Convert to viewport coordinates (viewport is already at the target scale)
-      const x = e;
-      const y = viewport.height - f; // Flip Y coordinate: PDF bottom-left -> viewport top-left
+      // Convert to viewport coordinates: text points * scale = viewport pixels
+      const x = e * scale;
+      const y = viewport.height - (f * scale); // Flip Y: PDF bottom-left -> viewport top-left
 
-      // Estimate width/height from font size
-      const fontSize = item.fontSize || 12;
-      const width = item.width || matchWidth(item);
+      // Estimate width/height from font size (fontSize is in points, scale to viewport pixels)
+      const fontSize = (item.fontSize || 12) * scale;
+      const width = (item.width || matchWidth(item)) * scale;
       const height = fontSize * 1.2; // Add some padding
 
       bboxes.push({ x, y: y - height, width, height });
