@@ -161,7 +161,7 @@ export function HomePage() {
       if (redactionBoxes.length > 0) {
         setProgressMessage('Applying redactions (200 DPI flattening)...');
         setProgress(40);
-        currentBytes = await applyFlattenedRedactions(currentBytes, { dpi: 200, boxes: redactionBoxes }, renderPageToCanvas);
+        currentBytes = await applyFlattenedRedactions(currentBytes, { dpi: 200, boxes: redactionBoxes }, renderPageToCanvas, 1.5);
       }
 
       // Apply Bates numbering
@@ -182,8 +182,9 @@ export function HomePage() {
       setProgressMessage('PDF ready for download');
       setProgress(100);
     } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : 'Unknown error';
       console.error('Processing error:', err);
-      setError('Failed to process PDF. Please try again.');
+      setError(`Failed to process PDF: ${errorMessage}. Please try again.`);
       setProgressStage('error');
       setProgressMessage('Processing failed');
     }
@@ -233,11 +234,11 @@ export function HomePage() {
 
       <div className="animate-fade-in">
         {/* Centered Hero Header */}
-        <header className="text-center mb-8">
+        <header className="text-center mb-6">
           <h1 className="text-3xl md:text-4xl font-bold text-legal-900 tracking-tight">
             Bates Stamp & Permanently Redact PDFs
           </h1>
-          <p className="mt-3 text-lg text-legal-400 max-w-2xl mx-auto text-balance">
+          <p className="mt-2 text-lg text-legal-400 max-w-2xl mx-auto text-balance">
             Professional legal document processing in your browser. Zero server retention. No signup. Free forever.
           </p>
         </header>
@@ -249,7 +250,7 @@ export function HomePage() {
         )}
 
         {/* Two-Column Main Workspace */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
           {/* Left Column: Upload + Preview (8 cols) */}
           <div className="lg:col-span-8 space-y-6">
             {/* Upload Dropzone Card */}
@@ -433,18 +434,18 @@ export function HomePage() {
 
                         {/* Font Size */}
                         <div>
-                          <div className="flex items-center justify-between mb-1.5">
-                            <label className="label-text mb-0">Font Size</label>
-                            <span className="font-mono text-legal-700 text-sm">{batesConfig.fontSize}pt</span>
+                          <label className="label-text">Font Size</label>
+                          <div className="flex items-center gap-4">
+                            <input
+                              type="range"
+                              min="8"
+                              max="24"
+                              value={batesConfig.fontSize}
+                              onChange={(e) => handleBatesConfigChange({ fontSize: parseInt(e.target.value) })}
+                              className="flex-1 h-2 bg-legal-200 rounded-lg appearance-none accent-royal-600"
+                            />
+                            <span className="font-mono text-legal-700 min-w-[3rem] text-right text-sm">{batesConfig.fontSize}pt</span>
                           </div>
-                          <input
-                            type="range"
-                            min="8"
-                            max="24"
-                            value={batesConfig.fontSize}
-                            onChange={(e) => handleBatesConfigChange({ fontSize: parseInt(e.target.value) })}
-                            className="w-full h-2 bg-legal-200 rounded-lg appearance-none accent-royal-600"
-                          />
                         </div>
 
                         {/* Color */}
@@ -539,9 +540,9 @@ export function HomePage() {
                     disabled={progressStage === 'processing' || progressStage === 'loading' || !pdfBytes}
                     className="btn-primary w-full py-3 text-lg disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    {progressStage === 'complete' ? 'Download Processed PDF' : 'Process & Download PDF'}
+                    {progressStage === 'complete' ? 'Download Processed PDF' : 'Process &amp; Download PDF'}
                   </button>
-                  <p className="mt-2 text-xs text-legal-500 text-center">
+                  <p className="mt-2 text-xs text-legal-600 text-center">
                     Output includes Bates stamps, redactions (200 DPI flattened), and sanitized metadata
                   </p>
                 </div>

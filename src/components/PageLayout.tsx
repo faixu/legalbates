@@ -80,7 +80,7 @@ export function PageLayout() {
                   {link.label}
                 </Link>
               ))}
-              <Link to="/contact" className="text-sm text-legal-500 hover:text-legal-700 transition-colors">
+              <Link to="/contact" className="text-sm text-legal-500 hover:text-legal-700 transition-colors font-medium">
                 Contact
               </Link>
             </div>

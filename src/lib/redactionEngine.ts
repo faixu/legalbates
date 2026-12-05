@@ -35,12 +35,6 @@ export async function applyRedactions(
     boxesByPage.get(box.pageIndex)!.push(box);
   }
 
-  // For each page with redactions, we need to rasterize at 200 DPI, draw black boxes, and re-embed
-  // Since pdf-lib doesn't support rasterization, we'll use a different approach:
-  // Draw opaque black rectangles over the content areas using pdf-lib directly
-  // This is a "burn-in" approach - the text underneath remains but is covered
-  // For true 200 DPI flattening, we'd need canvas rasterization which requires pdfjs-dist
-
   for (const [pageIndex, boxes] of boxesByPage.entries()) {
     const page = pages[pageIndex];
     const { height } = page.getSize();
@@ -72,7 +66,8 @@ export async function applyRedactions(
 export async function applyFlattenedRedactions(
   pdfBytes: Uint8Array,
   options: RedactionOptions,
-  renderPageToCanvas: (pageIndex: number, scale: number) => Promise<HTMLCanvasElement>
+  renderPageToCanvas: (pageIndex: number, scale: number) => Promise<HTMLCanvasElement>,
+  previewScale: number = 1.5
 ): Promise<Uint8Array> {
   const pdfDoc = await PDFDocument.load(pdfBytes);
   const pages = pdfDoc.getPages();
@@ -87,6 +82,9 @@ export async function applyFlattenedRedactions(
     boxesByPage.get(box.pageIndex)!.push(box);
   }
 
+  // Scale factor to convert from preview canvas coordinates to 200 DPI canvas coordinates
+  const previewToRasterScale = SCALE_FACTOR / previewScale;
+
   for (let i = 0; i < pages.length; i++) {
     const page = pages[i];
     const { width, height } = page.getSize();
@@ -95,16 +93,29 @@ export async function applyFlattenedRedactions(
     const canvas = await renderPageToCanvas(i, SCALE_FACTOR);
     const ctx = canvas.getContext('2d')!;
 
-    // Draw redaction boxes on canvas
+    // Draw redaction boxes on canvas - convert coordinates from preview scale to 200 DPI scale
     const boxes = boxesByPage.get(i) || [];
     for (const box of boxes) {
       ctx.fillStyle = '#000000';
-      ctx.fillRect(box.x, box.y, box.width, box.height);
+      ctx.fillRect(
+        box.x * previewToRasterScale,
+        box.y * previewToRasterScale,
+        box.width * previewToRasterScale,
+        box.height * previewToRasterScale
+      );
     }
 
     // Convert canvas to image and embed in new PDF
-    const imageData = canvas.toDataURL('image/png');
-    const image = await newPdf.embedPng(imageData);
+    // Use blob instead of data URL to avoid memory issues with large images
+    const blob = await new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob((blob) => {
+        if (blob) resolve(blob);
+        else reject(new Error('Failed to create blob from canvas'));
+      }, 'image/png');
+    });
+
+    const arrayBuffer = await blob.arrayBuffer();
+    const image = await newPdf.embedPng(new Uint8Array(arrayBuffer));
 
     const newPage = newPdf.addPage([width, height]);
     newPage.drawImage(image, {
