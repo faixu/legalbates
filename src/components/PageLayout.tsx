@@ -73,14 +73,14 @@ export function PageLayout() {
               <Link to="/guides" className="nav-link">Guides</Link>
             </nav>
 
-            {/* Right: Legal Links + Contact Button */}
+            {/* Right: Legal Links + Contact Link */}
             <div className="hidden md:flex items-center gap-4">
               {LEGAL_LINKS.map((link) => (
                 <Link key={link.path} to={link.path} className="text-sm text-legal-500 hover:text-legal-700 transition-colors">
                   {link.label}
                 </Link>
               ))}
-              <Link to="/contact" className="btn-primary text-sm">
+              <Link to="/contact" className="text-sm text-legal-500 hover:text-legal-700 transition-colors">
                 Contact
               </Link>
             </div>

@@ -19,8 +19,8 @@ const DEFAULT_BATES_CONFIG: BatesConfig = {
   startNumber: 1,
   zeroPadding: 5,
   position: 'bottom-right',
-  fontSize: 10,
-  color: '#2563EB',
+  fontSize: 9,
+  color: '#000000',
 };
 
 const FAQ_DATA = [
@@ -233,11 +233,11 @@ export function HomePage() {
 
       <div className="animate-fade-in">
         {/* Centered Hero Header */}
-        <header className="text-center mb-12">
+        <header className="text-center mb-8">
           <h1 className="text-3xl md:text-4xl font-bold text-legal-900 tracking-tight">
-            Bates Stamp &amp; Permanently Redact PDFs
+            Bates Stamp & Permanently Redact PDFs
           </h1>
-          <p className="mt-4 text-lg text-legal-500 max-w-2xl mx-auto text-balance">
+          <p className="mt-3 text-lg text-legal-400 max-w-2xl mx-auto text-balance">
             Professional legal document processing in your browser. Zero server retention. No signup. Free forever.
           </p>
         </header>
@@ -249,7 +249,7 @@ export function HomePage() {
         )}
 
         {/* Two-Column Main Workspace */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left Column: Upload + Preview (8 cols) */}
           <div className="lg:col-span-8 space-y-6">
             {/* Upload Dropzone Card */}
@@ -263,7 +263,7 @@ export function HomePage() {
             {/* Live Bates Stamp Preview Card */}
             {pdfBytes && (
               <div className="card animate-slide-up">
-                <div className="p-4 border-b border-legal-200 flex items-center gap-2">
+                <div className="px-4 py-3 border-b border-legal-200 flex items-center gap-2">
                   <svg className="w-5 h-5 text-royal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -332,7 +332,7 @@ export function HomePage() {
                               value={batesConfig.prefix}
                               onChange={(e) => handleBatesConfigChange({ prefix: e.target.value })}
                               className="input-field font-mono"
-                              placeholder="EXH-"
+                              placeholder="e.g., EXH-001"
                               maxLength={10}
                             />
                           </div>
@@ -433,37 +433,39 @@ export function HomePage() {
 
                         {/* Font Size */}
                         <div>
-                          <label className="label-text">Font Size</label>
-                          <div className="flex items-center gap-4">
-                            <input
-                              type="range"
-                              min="8"
-                              max="24"
-                              value={batesConfig.fontSize}
-                              onChange={(e) => handleBatesConfigChange({ fontSize: parseInt(e.target.value) })}
-                              className="flex-1 h-2 bg-legal-200 rounded-lg appearance-none accent-royal-600"
-                            />
-                            <span className="font-mono text-legal-700 min-w-[3rem] text-right">{batesConfig.fontSize}pt</span>
+                          <div className="flex items-center justify-between mb-1.5">
+                            <label className="label-text mb-0">Font Size</label>
+                            <span className="font-mono text-legal-700 text-sm">{batesConfig.fontSize}pt</span>
                           </div>
+                          <input
+                            type="range"
+                            min="8"
+                            max="24"
+                            value={batesConfig.fontSize}
+                            onChange={(e) => handleBatesConfigChange({ fontSize: parseInt(e.target.value) })}
+                            className="w-full h-2 bg-legal-200 rounded-lg appearance-none accent-royal-600"
+                          />
                         </div>
 
                         {/* Color */}
                         <div>
                           <label className="label-text">Color</label>
-                          <div className="flex items-center gap-4">
+                          <div className="flex items-center gap-3">
                             <input
                               type="color"
                               value={batesConfig.color}
                               onChange={(e) => handleBatesConfigChange({ color: e.target.value })}
-                              className="w-10 h-10 rounded-lg border border-legal-300 cursor-pointer"
+                              className="w-10 h-10 rounded-lg border-0 cursor-pointer appearance-none"
+                              aria-label="Bates stamp color"
                             />
                             <input
                               type="text"
                               value={batesConfig.color}
                               onChange={(e) => handleBatesConfigChange({ color: e.target.value })}
-                              className="input-field font-mono text-legal-900"
+                              className="input-field font-mono text-legal-900 flex-1 max-w-xs"
                               maxLength={7}
                               pattern="#[0-9a-fA-F]{6}"
+                              placeholder="#000000"
                             />
                           </div>
                         </div>
@@ -483,7 +485,7 @@ export function HomePage() {
                     />
                     <span className="font-medium text-legal-900">Enable Redaction</span>
                   </label>
-                  {(redactionBoxes.length > 0 || isRedactionMode) && (
+                  {pdfBytes && (redactionBoxes.length > 0 || isRedactionMode) && (
                     <div className="guide-line-indent">
                       <div className="relative">
                         <div className="guide-line" />
@@ -511,6 +513,9 @@ export function HomePage() {
                       </div>
                     </div>
                   )}
+                  {!pdfBytes && (
+                    <p className="text-sm text-legal-400 italic">Upload a PDF to enable redaction tools</p>
+                  )}
 
                   {/* Metadata Sanitization */}
                   <label className="flex items-center gap-2 cursor-pointer">
@@ -532,9 +537,9 @@ export function HomePage() {
                   <button
                     onClick={processPdf}
                     disabled={progressStage === 'processing' || progressStage === 'loading' || !pdfBytes}
-                    className="btn-primary w-full py-3 text-lg disabled:opacity-50"
+                    className="btn-primary w-full py-3 text-lg disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    {progressStage === 'complete' ? 'Download Processed PDF' : 'Process &amp; Download PDF'}
+                    {progressStage === 'complete' ? 'Download Processed PDF' : 'Process & Download PDF'}
                   </button>
                   <p className="mt-2 text-xs text-legal-500 text-center">
                     Output includes Bates stamps, redactions (200 DPI flattened), and sanitized metadata

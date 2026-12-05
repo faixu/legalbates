@@ -180,7 +180,7 @@ export function FileDropzone({
         <p className="mt-4 text-legal-700">
           <span className="font-medium text-royal-600">Click or drag &amp; drop</span> a PDF file here
         </p>
-        <p className="mt-1 text-sm text-legal-500">
+        <p className="mt-1 text-sm text-legal-600">
           Up to {maxSizeMB} MB &bull; PDF only &bull; Processed locally in your browser
         </p>
         {error && <p className="mt-3 text-sm text-red-600" role="alert">{error}</p>}
