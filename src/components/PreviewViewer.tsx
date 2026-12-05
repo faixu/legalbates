@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import * as pdfjsLib from 'pdfjs-dist';
 
 export interface RedactionBox {
@@ -45,6 +45,7 @@ export function PreviewViewer({
   scale = 1.5,
 }: PreviewViewerProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const overlayCanvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [isRendering, setIsRendering] = useState(false);
   const [pdfDoc, setPdfDoc] = useState<pdfjsLib.PDFDocumentProxy | null>(null);
@@ -52,6 +53,7 @@ export function PreviewViewer({
   const isDrawingRef = useRef(false);
   const startPointRef = useRef({ x: 0, y: 0 });
   const currentBoxRef = useRef<{ x: number; y: number; width: number; height: number } | null>(null);
+  const renderTaskRef = useRef<pdfjsLib.RenderTask | null>(null);
 
   // Load PDF doc for navigation/page count - read fresh from file
   const loadPdf = useCallback(async (file: File) => {
@@ -76,8 +78,15 @@ export function PreviewViewer({
     }
   }, [pdfFile, loadPdf]);
 
-  const renderPage = useCallback(async (pageNum: number, file: File) => {
+  // Render the PDF page - only re-runs when page, scale, or file changes
+  const renderPage = useCallback(async (pageNum: number, file: File, renderScale: number) => {
     if (!canvasRef.current) return;
+
+    // Cancel any in-flight render task
+    if (renderTaskRef.current) {
+      renderTaskRef.current.cancel();
+      renderTaskRef.current = null;
+    }
 
     setIsRendering(true);
     try {
@@ -85,7 +94,7 @@ export function PreviewViewer({
       const loadingTask = pdfjsLib.getDocument({ data: buffer });
       const doc = await loadingTask.promise;
       const page = await doc.getPage(pageNum);
-      const viewport = page.getViewport({ scale });
+      const viewport = page.getViewport({ scale: renderScale });
       setPageViewport(viewport);
 
       const canvas = canvasRef.current;
@@ -95,24 +104,144 @@ export function PreviewViewer({
       canvas.width = viewport.width;
       canvas.height = viewport.height;
 
+      // Also size the overlay canvas
+      if (overlayCanvasRef.current) {
+        const overlayCanvas = overlayCanvasRef.current;
+        overlayCanvas.width = viewport.width;
+        overlayCanvas.height = viewport.height;
+        overlayCanvas.style.width = `${viewport.width}px`;
+        overlayCanvas.style.height = `${viewport.height}px`;
+      }
+
       const renderContext = {
         canvasContext: context,
         viewport,
       };
 
-      await page.render(renderContext).promise;
+      renderTaskRef.current = page.render(renderContext);
+      await renderTaskRef.current.promise;
     } catch (error) {
-      console.error('Failed to render page:', error);
+      // Ignore cancellation errors
+      if (error instanceof Error && error.name !== 'RenderingCancelledException') {
+        console.error('Failed to render page:', error);
+      }
     } finally {
       setIsRendering(false);
+      renderTaskRef.current = null;
     }
-  }, [scale]);
+  }, []);
 
+  // Render PDF page only when page, scale, or file changes
   useEffect(() => {
     if (pdfFile) {
-      renderPage(currentPage, pdfFile);
+      renderPage(currentPage, pdfFile, scale);
     }
-  }, [currentPage, pdfFile, renderPage]);
+    return () => {
+      if (renderTaskRef.current) {
+        renderTaskRef.current.cancel();
+        renderTaskRef.current = null;
+      }
+    };
+  }, [currentPage, pdfFile, scale, renderPage]);
+
+  const getPageRedactionBoxes = useCallback(
+    (pageIndex: number) => {
+      return redactionBoxes.filter((box) => box.pageIndex === pageIndex);
+    },
+    [redactionBoxes]
+  );
+
+  const drawOverlays = useCallback(() => {
+    if (!overlayCanvasRef.current || !pageViewport) return;
+
+    const canvas = overlayCanvasRef.current;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    // Clear overlay canvas
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Draw redaction boxes
+    const boxes = getPageRedactionBoxes(currentPage - 1);
+    for (const box of boxes) {
+      ctx.fillStyle = box.type === 'manual' ? 'rgba(220, 38, 38, 0.3)' : 'rgba(234, 88, 12, 0.3)';
+      ctx.strokeStyle = box.type === 'manual' ? '#dc2626' : '#ea580c';
+      ctx.lineWidth = 2;
+      ctx.fillRect(box.x, box.y, box.width, box.height);
+      ctx.strokeRect(box.x, box.y, box.width, box.height);
+
+      // Draw label
+      ctx.font = '11px system-ui';
+      ctx.fillStyle = box.type === 'manual' ? '#dc2626' : '#ea580c';
+      ctx.fillRect(box.x, box.y - 18, 80, 16);
+      ctx.fillStyle = 'white';
+      ctx.fillText(
+        box.type === 'manual' ? 'Manual' : box.type.replace('auto-', '').toUpperCase(),
+        box.x + 4,
+        box.y - 4
+      );
+    }
+
+    // Draw Bates preview
+    if (batesPreviewText && batesConfig) {
+      const { position, fontSize, color } = batesConfig;
+      const { width, height } = pageViewport;
+
+      ctx.font = `${fontSize}px Helvetica`;
+      ctx.fillStyle = color;
+      const textWidth = ctx.measureText(batesPreviewText).width;
+      const padding = 20;
+
+      let x: number;
+      let y: number;
+
+      switch (position) {
+        case 'top-left':
+          x = padding;
+          y = padding + fontSize;
+          break;
+        case 'top-center':
+          x = (width - textWidth) / 2;
+          y = padding + fontSize;
+          break;
+        case 'top-right':
+          x = width - textWidth - padding;
+          y = padding + fontSize;
+          break;
+        case 'bottom-left':
+          x = padding;
+          y = height - padding;
+          break;
+        case 'bottom-center':
+          x = (width - textWidth) / 2;
+          y = height - padding;
+          break;
+        case 'bottom-right':
+        default:
+          x = width - textWidth - padding;
+          y = height - padding;
+          break;
+      }
+
+      ctx.fillText(batesPreviewText, x, y);
+    }
+
+    // Draw current drawing box
+    if (currentBoxRef.current) {
+      const box = currentBoxRef.current;
+      ctx.fillStyle = 'rgba(220, 38, 38, 0.2)';
+      ctx.strokeStyle = '#dc2626';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 5]);
+      ctx.strokeRect(box.x, box.y, box.width, box.height);
+      ctx.setLineDash([]);
+    }
+  }, [currentPage, pageViewport, getPageRedactionBoxes, batesPreviewText, batesConfig]);
+
+  // Redraw overlays only when overlay-related state changes (not when PDF changes)
+  useEffect(() => {
+    drawOverlays();
+  }, [drawOverlays]);
 
   const handleMouseDown = useCallback(
     (e: React.MouseEvent<HTMLCanvasElement>) => {
@@ -168,115 +297,6 @@ export function PreviewViewer({
     currentBoxRef.current = null;
   }, [isRedactionMode, onRedactionBoxAdd]);
 
-  const getPageRedactionBoxes = useCallback(
-    (pageIndex: number) => {
-      return redactionBoxes.filter((box) => box.pageIndex === pageIndex);
-    },
-    [redactionBoxes]
-  );
-
-  const drawBatesPreview = useCallback(
-    (ctx: CanvasRenderingContext2D) => {
-      if (!batesPreviewText || !batesConfig || !pageViewport) return;
-
-      const { position, fontSize, color } = batesConfig;
-      const { width, height } = pageViewport;
-
-      ctx.font = `${fontSize}px Helvetica`;
-      ctx.fillStyle = color;
-      const textWidth = ctx.measureText(batesPreviewText).width;
-      const padding = 20;
-
-      let x: number;
-      let y: number;
-
-      switch (position) {
-        case 'top-left':
-          x = padding;
-          y = padding + fontSize;
-          break;
-        case 'top-center':
-          x = (width - textWidth) / 2;
-          y = padding + fontSize;
-          break;
-        case 'top-right':
-          x = width - textWidth - padding;
-          y = padding + fontSize;
-          break;
-        case 'bottom-left':
-          x = padding;
-          y = height - padding;
-          break;
-        case 'bottom-center':
-          x = (width - textWidth) / 2;
-          y = height - padding;
-          break;
-        case 'bottom-right':
-        default:
-          x = width - textWidth - padding;
-          y = height - padding;
-          break;
-      }
-
-      ctx.fillText(batesPreviewText, x, y);
-    },
-    [batesPreviewText, batesConfig, pageViewport]
-  );
-
-  const drawRedactionBoxes = useCallback(
-    (ctx: CanvasRenderingContext2D) => {
-      const boxes = getPageRedactionBoxes(currentPage - 1);
-      for (const box of boxes) {
-        ctx.fillStyle = box.type === 'manual' ? 'rgba(220, 38, 38, 0.3)' : 'rgba(234, 88, 12, 0.3)';
-        ctx.strokeStyle = box.type === 'manual' ? '#dc2626' : '#ea580c';
-        ctx.lineWidth = 2;
-        ctx.fillRect(box.x, box.y, box.width, box.height);
-        ctx.strokeRect(box.x, box.y, box.width, box.height);
-
-        // Draw label
-        ctx.font = '11px system-ui';
-        ctx.fillStyle = box.type === 'manual' ? '#dc2626' : '#ea580c';
-        ctx.fillRect(box.x, box.y - 18, 80, 16);
-        ctx.fillStyle = 'white';
-        ctx.fillText(
-          box.type === 'manual' ? 'Manual' : box.type.replace('auto-', '').toUpperCase(),
-          box.x + 4,
-          box.y - 4
-        );
-      }
-    },
-    [currentPage, getPageRedactionBoxes]
-  );
-
-  const drawCurrentBox = useCallback((ctx: CanvasRenderingContext2D) => {
-    if (currentBoxRef.current) {
-      const box = currentBoxRef.current;
-      ctx.fillStyle = 'rgba(220, 38, 38, 0.2)';
-      ctx.strokeStyle = '#dc2626';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([5, 5]);
-      ctx.strokeRect(box.x, box.y, box.width, box.height);
-      ctx.setLineDash([]);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!canvasRef.current || !pageViewport) return;
-
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    // Redraw the page
-    if (pdfFile) {
-      renderPage(currentPage, pdfFile).then(() => {
-        drawRedactionBoxes(ctx);
-        drawBatesPreview(ctx);
-        drawCurrentBox(ctx);
-      });
-    }
-  }, [redactionBoxes, batesPreviewText, batesConfig, currentPage, pdfFile, drawRedactionBoxes, drawBatesPreview, drawCurrentBox, renderPage]);
-
   const pageBoxes = getPageRedactionBoxes(currentPage - 1);
 
   if (!pdfFile) {
@@ -312,11 +332,17 @@ export function PreviewViewer({
             <canvas
               ref={canvasRef}
               className="block"
+              style={{ pointerEvents: 'none' }}
+              aria-hidden="true"
+            />
+            <canvas
+              ref={overlayCanvasRef}
+              className="absolute top-0 left-0 block"
               onMouseDown={handleMouseDown}
               onMouseMove={handleMouseMove}
               onMouseUp={handleMouseUp}
               onMouseLeave={handleMouseUp}
-              style={{ cursor: isRedactionMode ? 'crosshair' : 'default' }}
+              style={{ cursor: isRedactionMode ? 'crosshair' : 'default', pointerEvents: isRedactionMode ? 'auto' : 'none' }}
               aria-label={isRedactionMode ? 'Click and drag to draw redaction box' : 'PDF preview'}
             />
             {isRendering && (

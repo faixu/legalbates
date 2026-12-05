@@ -205,7 +205,8 @@ export function HomePage() {
       }
 
       setIsScanning(true);
-      const matches = await searchTextInPDF(pdfFile, patterns);
+      // Use scale 1.5 to match PreviewViewer's default preview scale
+      const matches = await searchTextInPDF(pdfFile, patterns, 1.5);
       setDetectedMatches(matches);
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Failed to scan PDF';

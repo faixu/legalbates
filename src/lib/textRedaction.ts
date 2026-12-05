@@ -17,10 +17,12 @@ export interface SearchPattern {
 
 /**
  * Search for text patterns in a PDF and return matches with bounding boxes
+ * @param scale - The viewport scale to use for coordinate calculation (should match preview render scale)
  */
 export async function searchTextInPDF(
   file: File,
-  patterns: SearchPattern[]
+  patterns: SearchPattern[],
+  scale: number = 1.0
 ): Promise<RedactionMatch[]> {
   const buffer = await file.arrayBuffer();
   const loadingTask = pdfjsLib.getDocument({ data: buffer });
@@ -30,7 +32,7 @@ export async function searchTextInPDF(
   for (let pageIndex = 0; pageIndex < pdfDoc.numPages; pageIndex++) {
     const page = await pdfDoc.getPage(pageIndex + 1);
     const textContent = await page.getTextContent();
-    const viewport = page.getViewport({ scale: 1.0 });
+    const viewport = page.getViewport({ scale });
 
     // Group text items by proximity to handle wrapped text
     const textItems = textContent.items as TextItem[];
@@ -106,16 +108,15 @@ function getBBoxForMatch(
       // x = e, y = f (in text space)
       // Need to transform to viewport space
       const [a, b, c, d, e, f] = item.transform;
-      const scale = 1.0; // viewport scale
 
-      // Convert to viewport coordinates
-      const x = (e * scale);
-      const y = viewport.height - (f * scale); // Flip Y coordinate
+      // Convert to viewport coordinates (viewport is already at the target scale)
+      const x = e;
+      const y = viewport.height - f; // Flip Y coordinate: PDF bottom-left -> viewport top-left
 
       // Estimate width/height from font size
       const fontSize = item.fontSize || 12;
-      const width = (item.width || matchWidth(item)) * scale;
-      const height = fontSize * scale * 1.2; // Add some padding
+      const width = item.width || matchWidth(item);
+      const height = fontSize * 1.2; // Add some padding
 
       bboxes.push({ x, y: y - height, width, height });
     }
