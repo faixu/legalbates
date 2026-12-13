@@ -146,6 +146,24 @@
     </image:image>
   </url>
   <url>
+    <loc>https://www.legalbates.com/bates-numbering-guide</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/pdf-redaction-guide</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.legalbates.com/compare/legalbates-vs-smallpdf-sejda</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -171,6 +189,48 @@
     <image:image>
       <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
     </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/compare/legalbates-vs-adobe-acrobat</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/compare/legalbates-vs-foxit-pdf-editor</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/compare/legalbates-vs-ilovepdf</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/compare/legalbates-vs-logikcull-everlaw</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/compare/all-tools</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.legalbates.com/court-exhibits</loc>
@@ -348,6 +408,18 @@
   </url>
   <url>
     <loc>https://www.legalbates.com/guides/malformed-pdf-structure</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/guides/legal-pdf-how-to-questions</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/research/state-of-client-side-pdf-security-2026</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

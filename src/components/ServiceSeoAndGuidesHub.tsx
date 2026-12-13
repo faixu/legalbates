@@ -42,9 +42,13 @@ import {
 import { BatesFormatPreviewer } from './BatesFormatPreviewer';
 import { SampleDiscoveryBatchGuideWidget } from './SampleDiscoveryBatchGuideWidget';
 import { MockExhibitRedactionWalkthrough } from './MockExhibitRedactionWalkthrough';
+import { HowToQuestionsGuideSection } from './HowToQuestionsGuideSection';
 import type { DefSampleBatchItem } from '../utils/seoSamplePdfs';
 import { WorkflowNextStepBanner } from './WorkflowNextStepBanner';
 import { getDescriptiveLinkTitle } from '../data/linkTitles';
+import { AuthorBylineBanner } from './AuthorBylineBanner';
+import { getGuideVideoBySlug, getUpwardPillarHubForRoute } from '../data/guides';
+import { EDITORIAL_DATES, TECHNICAL_REVIEWER } from '../data/authors';
 
 function navigateInternalLink(
   e: React.MouseEvent<HTMLAnchorElement>,
@@ -291,12 +295,14 @@ export const ProofAndTrustSection: React.FC<ProofAndTrustSectionProps> = ({
             </div>
             <div>
               <div className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
-                Authored &amp; Maintained By · {proof.authorReviewedDate}
+                Authored &amp; Maintained By · Last Updated: {EDITORIAL_DATES.updatedLabel} · {proof.authorReviewedDate}
               </div>
               <h3 className="text-sm sm:text-base font-bold text-[#0F172A] mt-0.5">
                 {proof.authorName}
               </h3>
-              <p className="text-xs text-[#475569] font-medium">{proof.authorRole}</p>
+              <p className="text-xs text-[#475569] font-medium">
+                {proof.authorRole} · Reviewed for Technical &amp; Workflow Accuracy: {TECHNICAL_REVIEWER.name}
+              </p>
               <p className="text-xs text-[#475569] mt-1.5 leading-relaxed max-w-3xl">
                 {proof.authorBio}
               </p>
@@ -559,7 +565,7 @@ export const GuidesTopicalHubView: React.FC<GuidesTopicalHubViewProps> = ({
                 Written &amp; Reviewed by Faisal Hassan Dar, Lead Legal PDF Systems Engineer — LegalBates Editorial Team
               </div>
               <p className="text-xs text-[#475569]">
-                Specializing in client-side <code className="font-mono text-[#0F172A]">pdf-lib</code> / <code className="font-mono text-[#0F172A]">pdfjs-dist</code> browser architecture, FRCP Rule 5.2, and HIPAA Safe Harbor formatting · <strong className="text-[#0F172A]">Last Reviewed: December 10, 2026</strong>
+                Specializing in client-side <code className="font-mono text-[#0F172A]">pdf-lib</code> / <code className="font-mono text-[#0F172A]">pdfjs-dist</code> browser architecture, FRCP Rule 5.2, and HIPAA Safe Harbor formatting · <strong className="text-[#0F172A]">Last Updated: {EDITORIAL_DATES.updatedLabel}</strong> · Reviewed for Technical &amp; Workflow Accuracy: {TECHNICAL_REVIEWER.name} ({EDITORIAL_DATES.reviewedLabel})
               </p>
               <p className="text-[11px] text-[#475569]">
                 LegalBates provides local PDF processing software and technical workflow documentation—it does not constitute legal advice.
@@ -827,6 +833,11 @@ export const GuideArticlePageView: React.FC<GuideArticlePageViewProps> = ({
           {article.summary}
         </p>
 
+        <AuthorBylineBanner
+          onNavigateToRoute={onNavigateToRoute}
+          className="mt-5"
+        />
+
         {/* Top Callout Card (#F8FAFC) with Direct Royal-Blue CTA Button */}
         {article.topCallout ? (
           <div
@@ -903,6 +914,46 @@ export const GuideArticlePageView: React.FC<GuideArticlePageViewProps> = ({
           onLoadMockExhibitInRedactor={onLoadMockExhibitInRedactor}
         />
       )}
+
+      {/* 31 Legal PDF How-To Questions Explorer */}
+      {article.slug === 'legal-pdf-how-to-questions' && (
+        <HowToQuestionsGuideSection onNavigateToRoute={onNavigateToRoute} />
+      )}
+
+      {/* Privacy-Enhanced YouTube Video Walkthrough (Synced with VideoObject JSON-LD) */}
+      {(() => {
+        const videoSpec = getGuideVideoBySlug(article.slug);
+        if (!videoSpec) return null;
+        return (
+          <section
+            data-testid="guide-video-walkthrough"
+            aria-label={videoSpec.title}
+            className="max-w-4xl mx-auto bg-white rounded-2xl border border-[#E2E8F0] p-6 sm:p-8 shadow-2xs space-y-4"
+          >
+            <div className="space-y-1">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+                Video Walkthrough
+              </div>
+              <h2 className="text-lg sm:text-xl font-bold text-[#0F172A]">
+                {videoSpec.title}
+              </h2>
+              <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                {videoSpec.embedCaption}
+              </p>
+            </div>
+            <div className="aspect-video w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-950">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${videoSpec.youtubeId}`}
+                title={videoSpec.title}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="w-full h-full border-0"
+              />
+            </div>
+          </section>
+        );
+      })()}
 
       {/* Main Article Body */}
       <article className="max-w-4xl mx-auto bg-white rounded-2xl border border-[#E2E8F0] p-6 sm:p-8 shadow-2xs space-y-6">
@@ -1091,7 +1142,7 @@ export const GuideArticlePageView: React.FC<GuideArticlePageViewProps> = ({
                 {proof.authorName}
               </div>
               <p className="text-xs text-[#475569] font-medium">
-                {proof.authorRole} · <strong className="text-[#0F172A]">{proof.authorReviewedDate}</strong>
+                {proof.authorRole} · <strong className="text-[#0F172A]">Last Updated: {EDITORIAL_DATES.updatedLabel}</strong> · Reviewed for Technical &amp; Workflow Accuracy: {TECHNICAL_REVIEWER.name} ({EDITORIAL_DATES.reviewedLabel})
               </p>
               <p className="text-xs text-[#475569] leading-relaxed">
                 {proof.authorBio}
@@ -1215,6 +1266,34 @@ export const ServiceRouteSeoSection: React.FC<ServiceRouteSeoSectionProps> = ({
           onNavigateToRoute={onNavigateToRoute}
         />
       )}
+
+      {/* Upward Canonical Pillar Hub Link */}
+      {(() => {
+        const pillarHub = showWorkflowNextStep ? getUpwardPillarHubForRoute(route) : null;
+        if (!pillarHub) return null;
+        return (
+          <div className="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="space-y-0.5">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
+                Topic Pillar Architecture
+              </div>
+              <p className="text-xs sm:text-sm text-[#334155]">
+                <strong className="text-[#0F172A]">{pillarHub.hubLabel}:</strong>{' '}
+                {pillarHub.hubDescription}
+              </p>
+            </div>
+            <a
+              href={pillarHub.hubRoute}
+              title={getDescriptiveLinkTitle(pillarHub.hubRoute, pillarHub.hubLabel)}
+              onClick={(e) => navigateInternalLink(e, pillarHub.hubRoute, onNavigateToRoute)}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-[#2563EB] hover:border-[#2563EB] shrink-0 whitespace-nowrap"
+            >
+              <span>Open {pillarHub.hubLabel}</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        );
+      })()}
 
       {/* 0. AEO Direct Answer Blocks & Entity Summary (Homepage only — avoids cross-page boilerplate repetition) */}
       {isHomeRoute && (
@@ -1497,7 +1576,7 @@ export const ServiceRouteSeoSection: React.FC<ServiceRouteSeoSectionProps> = ({
         </div>
       )}
 
-      {/* 5. Route-Specific & Query Fan-Out Frequently Asked Questions (Synced 1:1 with FAQPage JSON-LD) */}
+      {/* 5. Route-Specific & Query Fan-Out Frequently Asked Questions (Synced 1:1 with QAPage JSON-LD) */}
       {synchronizedFaqs.length > 0 && (
         <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-2xs">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">

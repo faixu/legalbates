@@ -221,7 +221,7 @@ export function getGeoAeoBundleForRoute(rawRoute: string): GeoAeoRouteBundle {
 
 /**
  * Merges route-specific FAQs with core Query Fan-Out FAQs (deduplicated by question)
- * so visible FAQ sections and FAQPage JSON-LD remain 100% synchronized word-for-word.
+ * so visible FAQ sections and QAPage JSON-LD remain 100% synchronized word-for-word.
  */
 export function mergeDeduplicatedFaqs(
   routeFaqs: SeoFaqItem[],

@@ -15,6 +15,7 @@
   "max_file_size_mb": 50,
   "resources": {
     "ard_manifest": "https://www.legalbates.com/.well-known/ard.json",
+    "ai_catalog": "https://www.legalbates.com/.well-known/ai-catalog.json",
     "llms_txt": "https://www.legalbates.com/llms.txt",
     "llms_full_txt": "https://www.legalbates.com/llms-full.txt",
     "markdown_index": "https://www.legalbates.com/index.md",
@@ -90,15 +91,47 @@
     {
       "identifier": "urn:air:legalbates.com:docs:ai-catalog",
       "displayName": "LegalBates Discovery JSON Catalog",
-      "type": "application/json",
-      "mediaType": "application/json",
+      "type": "application/ai-catalog+json",
+      "mediaType": "application/ai-catalog+json",
       "url": "https://www.legalbates.com/.well-known/ai-catalog.json",
-      "description": "Machine-readable JSON resource catalog mirroring LegalBates agent endpoints and human-facing interactive legal PDF routes.",
+      "description": "Machine-readable ARD AI Catalog resource listing LegalBates agent endpoints and human-facing interactive legal PDF routes.",
       "representativeQueries": [
-        "Fetch LegalBates JSON catalog of agentic and web tools",
+        "Fetch LegalBates AI catalog of agentic and web tools",
         "Inspect LegalBates structured discovery catalog metadata",
         "List machine-consumable endpoints exposed by LegalBates",
-        "Read client-side execution guarantees in JSON format"
+        "Read client-side execution guarantees in AI catalog format"
+      ],
+      "category": "Agentic Discovery",
+      "auth": "none"
+    },
+    {
+      "identifier": "urn:air:legalbates.com:docs:ard-manifest",
+      "displayName": "LegalBates ARD Resource Manifest",
+      "type": "application/json",
+      "mediaType": "application/json",
+      "url": "https://www.legalbates.com/.well-known/ard.json",
+      "description": "Agentic Resource Discovery (ARD) JSON manifest enumerating LegalBates machine-readable specs and interactive web tool endpoints.",
+      "representativeQueries": [
+        "Inspect LegalBates ARD discovery manifest",
+        "Verify LegalBates well-known ARD metadata",
+        "List machine-readable endpoints and human tool pages for LegalBates",
+        "Read LegalBates discovery capability declarations"
+      ],
+      "category": "Agentic Discovery",
+      "auth": "none"
+    },
+    {
+      "identifier": "urn:air:legalbates.com:docs:sitemap-xml",
+      "displayName": "LegalBates Canonical XML Sitemap",
+      "type": "application/xml",
+      "mediaType": "application/xml",
+      "url": "https://www.legalbates.com/sitemap.xml",
+      "description": "Complete UTF-8 XML sitemap listing every canonical indexable LegalBates tool, practice guide, hub, and competitor comparison URL.",
+      "representativeQueries": [
+        "Fetch LegalBates XML sitemap of all canonical URLs",
+        "Enumerate all Bates numbering and PDF redaction pages on LegalBates",
+        "Check lastmod timestamps for LegalBates legal PDF pages",
+        "Discover LegalBates hub and spoke pages via sitemap.xml"
       ],
       "category": "Agentic Discovery",
       "auth": "none"

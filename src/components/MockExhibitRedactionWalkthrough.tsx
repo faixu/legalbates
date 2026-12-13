@@ -211,7 +211,17 @@ export const MockExhibitRedactionWalkthrough: React.FC<MockExhibitRedactionWalkt
                   Why Pattern Scan + Review Beats Manual Find-and-Blackout
                 </h3>
                 <p className="text-xs sm:text-sm text-[#334155] leading-relaxed">
-                  Under FRCP Rule 5.2, only the last four digits of a financial account number may
+                  Under{' '}
+                  <a
+                    href="https://www.uscourts.gov/rules-policies/current-rules-practice-procedure/federal-rules-civil-procedure"
+                    title="U.S. Courts Federal Rules of Civil Procedure (FRCP Rule 5.2)"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#2563EB] underline underline-offset-2"
+                  >
+                    FRCP Rule 5.2
+                  </a>
+                  , only the last four digits of a financial account number may
                   remain unsealed. Selecting{' '}
                   <strong className="text-[#0F172A]">Financial (Account, ABA, SWIFT, IBAN)</strong>{' '}
                   scans every line on Page 1 and stages all three repeated instances of{' '}

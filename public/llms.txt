@@ -37,7 +37,11 @@ For complete architecture specifications, comparison tables, FAQs, and technical
 
 ## Guides & Comparisons
 
+- [Bates Numbering Pillar Hub](https://www.legalbates.com/bates-numbering-guide): Canonical hub organizing 7 Bates numbering, exhibit, batch, and margin workflows with an anti-cannibalization matrix.
+- [PDF Redaction Pillar Hub](https://www.legalbates.com/pdf-redaction-guide): Canonical hub organizing 7 permanent 300-DPI redaction workflows across FRCP Rule 5.2, HIPAA Safe Harbor, and financial discovery.
+- [State of Client-Side PDF Security Report (2026)](https://www.legalbates.com/research/state-of-client-side-pdf-security-2026): Engineering benchmark report comparing 300-DPI raster burn-in, XMP sanitization, and zero-upload browser execution against overlay redaction and cloud PDF platforms.
 - [Legal PDF Practice Guides Hub](https://www.legalbates.com/guides): Complete editorial library covering Bates numbering rules, FRCP 5.2 redaction, metadata hygiene, and zero-upload legal workflows.
+- [31 Legal PDF How-To Questions & Answers](https://www.legalbates.com/guides/legal-pdf-how-to-questions): Searchable knowledge base answering 31 legal PDF how-to questions across Bates numbering, permanent redaction, metadata security, and court exhibit filing.
 - [Bates numbering best practices](https://www.legalbates.com/guides/bates-numbering-best-practices): Legal industry standards for Bates stamping discovery PDFs—including prefix conventions (SMITH-000001), 6–8 digit zero-padding, safe bottom-right margins, and Confidential/AEO designations.
 - [Bates Numbering Examples & Formatting Guide](https://www.legalbates.com/guides/bates-number-examples): Interactive Bates Format Previewer and litigation reference table covering Plaintiff (`PLTF-000001`), Defendant (`DEF-000001-CONFIDENTIAL`), Multi-Volume (`VOL2-PLTF-001481`), Exhibit, and Subpoena conventions.
 - [History of the Bates Numbering Machine](https://www.legalbates.com/guides/bates-numbering-machine-history): How Edwin G. Bates’s 1891 mechanical self-advancing Bates stamp machine evolved into modern browser-based PDF Bates numbering.
@@ -55,6 +59,11 @@ For complete architecture specifications, comparison tables, FAQs, and technical
 - [LegalBates vs. Smallpdf & Sejda](https://www.legalbates.com/compare/legalbates-vs-smallpdf-sejda): Privacy, daily limit, redaction flattening, and cost comparison against cloud PDF sites.
 - [Adobe Acrobat Bates Stamping Alternative Comparison](https://www.legalbates.com/compare/adobe-acrobat-bates-stamping-alternative): Side-by-side comparison of free browser Bates stamping versus Adobe Acrobat Pro subscriptions.
 - [LegalBates vs. Xodo PDF Redaction](https://www.legalbates.com/compare/legalbates-vs-xodo-pdf-redaction): Comparison of zero-upload local raster redaction against Xodo cloud and paid plans.
+- [LegalBates vs. Adobe Acrobat](https://www.legalbates.com/compare/legalbates-vs-adobe-acrobat): Comparison of browser privacy, Bates sequencing, and redaction locks versus paid Adobe Acrobat Pro seats.
+- [LegalBates vs. Foxit PDF Editor](https://www.legalbates.com/compare/legalbates-vs-foxit-pdf-editor): Comparison of zero-install browser tools against Foxit PDF Editor Pro licensing.
+- [LegalBates vs. iLovePDF](https://www.legalbates.com/compare/legalbates-vs-ilovepdf): Confidentiality, daily quota, and legal Bates comparison against remote iLovePDF cloud processing.
+- [LegalBates vs. Logikcull & Everlaw](https://www.legalbates.com/compare/legalbates-vs-logikcull-everlaw): Cost and cloud ingestion comparison for targeted Rule 34 productions vs. enterprise e-discovery.
+- [LegalBates vs. All Legal & Cloud PDF Tools (Matrix)](https://www.legalbates.com/compare/all-tools): Master 7-platform comparison matrix evaluating upload risk, pricing, redaction permanence, Bates logs, and XMP scrubbing.
 
 ## Company & Machine-Readable Resources
 

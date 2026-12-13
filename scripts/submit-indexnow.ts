@@ -1,8 +1,8 @@
-import { submitIndexNowBatch } from '../src/utils/indexNow';
+import { submitToIndexNow } from '../src/utils/indexNow';
 
 async function main() {
-  const args = process.argv.slice(2).filter((arg) => arg.startsWith('https://'));
-  const result = await submitIndexNowBatch(args.length > 0 ? args : undefined);
+  const args = process.argv.slice(2).map((arg) => arg.trim()).filter(Boolean);
+  const result = await submitToIndexNow(args.length > 0 ? args : undefined);
   console.log(JSON.stringify(result, null, 2));
   if (!result.ok) {
     process.exitCode = 1;

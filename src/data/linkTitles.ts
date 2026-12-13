@@ -46,9 +46,19 @@ export const ROUTE_LINK_TITLES: Record<string, string> = {
   '/guides/pdf-metadata-removal-before-discovery-production': 'PDF Metadata Removal Before Discovery',
   '/guides/malformed-pdf-structure': 'Malformed PDF Structure Repair Guide',
   '/guides/how-client-side-redaction-works': 'How Client-Side Redaction Works',
+  '/guides/legal-pdf-how-to-questions': '31 Legal PDF How-To Questions Guide',
+  '/bates-numbering-guide': 'Bates Numbering Pillar Hub',
+  '/pdf-redaction-guide': 'PDF Redaction Pillar Hub',
+  '/research/state-of-client-side-pdf-security-2026':
+    'State of Client-Side PDF Security 2026 Research Report',
   '/compare/legalbates-vs-smallpdf-sejda': 'LegalBates vs Smallpdf and Sejda',
   '/compare/adobe-acrobat-bates-stamping-alternative': 'Adobe Acrobat Bates Alternative Comparison',
   '/compare/legalbates-vs-xodo-pdf-redaction': 'LegalBates vs Xodo PDF Redaction',
+  '/compare/legalbates-vs-adobe-acrobat': 'LegalBates vs Adobe Acrobat Comparison',
+  '/compare/legalbates-vs-foxit-pdf-editor': 'LegalBates vs Foxit PDF Editor Comparison',
+  '/compare/legalbates-vs-ilovepdf': 'LegalBates vs iLovePDF Cloud Upload Risks',
+  '/compare/legalbates-vs-logikcull-everlaw': 'LegalBates vs Logikcull and Everlaw Comparison',
+  '/compare/all-tools': 'Compare All PDF Competitors Matrix',
   '/tools': 'All Legal PDF Tools',
   '/about': 'About LegalBates',
   '/contact': 'Contact LegalBates',
@@ -67,11 +77,10 @@ export const ROUTE_LINK_TITLES: Record<string, string> = {
   'https://www.facebook.com/profile.php?id=61597376314108': 'LegalBates on Facebook',
   'https://youtube.com/shorts/How2JmGHaRA?feature=share': 'LegalBates on YouTube',
   'https://postyourstartup.com/startup/legalbates?ref=badge': 'LegalBates Featured on PostYourStartup',
-  'https://www.law.cornell.edu/rules/frcp/rule_34': 'Cornell LII FRCP Rule 34 Reference',
-  'https://www.law.cornell.edu/rules/frcp/rule_5.2': 'Cornell LII FRCP Rule 5.2 Reference',
-  'https://www.law.cornell.edu/rules/frcp/rule_26': 'Cornell LII FRCP Rule 26 Reference',
-  'https://www.law.cornell.edu/rules/fre/rule_901': 'Cornell LII FRE Rule 901 Reference',
-  'https://www.law.cornell.edu/rules/fre/rule_1006': 'Cornell LII FRE Rule 1006 Reference',
+  'https://www.uscourts.gov/rules-policies/current-rules-practice-procedure/federal-rules-civil-procedure':
+    'U.S. Courts Federal Rules of Civil Procedure (FRCP)',
+  'https://www.uscourts.gov/rules-policies/current-rules-practice-procedure/federal-rules-evidence':
+    'U.S. Courts Federal Rules of Evidence (FRE)',
   'https://www.hhs.gov/hipaa/for-professionals/privacy/special-topics/de-identification/index.html':
     'HHS HIPAA Safe Harbor De-Identification Guidance',
   'https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/rule_1_6_confidentiality_of_information/':

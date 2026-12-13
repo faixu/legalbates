@@ -2,28 +2,28 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Clean, factual Competitor & Privacy Comparison Landing Page component for:
- * - /compare/legalbates-vs-smallpdf-sejda
- * - /compare/adobe-acrobat-bates-stamping-alternative
- * - /compare/legalbates-vs-xodo-pdf-redaction
+ * Clean, factual Competitor & Privacy Comparison Landing Page component across all 8 /compare/* routes.
  */
 
 import React from 'react';
 import {
   ArrowRight,
-  Calendar,
   CheckCircle2,
   HelpCircle,
   Scale,
   ShieldCheck,
 } from 'lucide-react';
 import {
+  ALL_COMPETITOR_MATRIX_ROWS,
   COMPARISON_PAGES,
+  COMPARISON_ROUTES,
   type ComparisonRoute,
 } from '../data/asymmetricSeoData';
+import { getDescriptiveLinkTitle } from '../data/linkTitles';
 import { ToolBreadcrumbs } from './InternalLinkingSection';
 import { ZeroUploadProofBadge } from './ZeroUploadProofBadge';
 import { RelatedLegalWorkflowsHub } from './RelatedLegalWorkflowsHub';
+import { AuthorBylineBanner } from './AuthorBylineBanner';
 
 interface ComparisonLandingPageProps {
   route: ComparisonRoute;
@@ -62,15 +62,10 @@ export const ComparisonLandingPage: React.FC<ComparisonLandingPageProps> = ({
         <p className="text-base sm:text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
           {page.subtitle}
         </p>
-        <div className="inline-flex items-center gap-1.5 text-xs text-slate-600">
-          <Calendar className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
-          <span>
-            Hands-on comparison verified{' '}
-            <time dateTime={page.reviewUpdatedDate} className="font-semibold text-slate-700">
-              December 9, 2026
-            </time>
-          </span>
-        </div>
+        <AuthorBylineBanner
+          onNavigateToRoute={onNavigateToRoute}
+          className="max-w-3xl mx-auto mt-3"
+        />
 
         {/* Direct Local Tool Launch CTAs */}
         <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
@@ -92,6 +87,40 @@ export const ComparisonLandingPage: React.FC<ComparisonLandingPageProps> = ({
             <span>{page.secondaryCtaLabel}</span>
           </a>
         </div>
+
+        {/* Cross-Comparison Route Switcher */}
+        <nav
+          aria-label="LegalBates Competitor Comparison Pages"
+          data-testid="comparison-route-switcher"
+          className="pt-4 flex flex-wrap items-center justify-center gap-2"
+        >
+          {COMPARISON_ROUTES.map((cmpRoute) => {
+            const cmp = COMPARISON_PAGES[cmpRoute];
+            const isActive = cmpRoute === route;
+            const shortLabel =
+              cmpRoute === '/compare/all-tools'
+                ? 'All Competitors Matrix'
+                : cmpRoute === '/compare/adobe-acrobat-bates-stamping-alternative'
+                ? 'Acrobat Alternative'
+                : cmp.h1.split(':')[0].replace('LegalBates vs. ', 'vs. ');
+            return (
+              <a
+                key={cmpRoute}
+                href={cmpRoute}
+                title={getDescriptiveLinkTitle(cmpRoute, cmp.h1)}
+                onClick={(e) => handleNav(e, cmpRoute)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                  isActive
+                    ? 'bg-[#2563EB] border-[#2563EB] text-white'
+                    : 'bg-white border-slate-200 text-slate-700 hover:border-[#2563EB] hover:text-[#2563EB]'
+                }`}
+              >
+                {shortLabel}
+              </a>
+            );
+          })}
+        </nav>
       </header>
 
       {/* Executive Summary Card */}
@@ -174,6 +203,67 @@ export const ComparisonLandingPage: React.FC<ComparisonLandingPageProps> = ({
         </div>
       </section>
 
+      {route === '/compare/all-tools' && (
+        <section
+          aria-label="Master 7-Platform Legal PDF Competitor Comparison Matrix"
+          data-testid="all-competitors-matrix-table"
+          className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xs"
+        >
+          <div className="px-6 py-5 border-b border-slate-200 bg-[#F8FAFC]">
+            <h2 className="text-xl font-bold text-[#0F172A]">
+              Master 7-Platform Legal PDF &amp; eDiscovery Comparison Matrix
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 mt-1">
+              Side-by-side matrix comparing Upload Risk, Cost/Pricing, Redaction Permanence, Bates Sequencing, Metadata Purge, and Account Requirement.
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 bg-white">
+                  <th scope="col" className="py-3 px-4 font-semibold text-[#0F172A]">Platform</th>
+                  <th scope="col" className="py-3 px-4 font-semibold text-slate-700">Upload Risk</th>
+                  <th scope="col" className="py-3 px-4 font-semibold text-slate-700">Cost / Pricing</th>
+                  <th scope="col" className="py-3 px-4 font-semibold text-slate-700">Redaction Permanence</th>
+                  <th scope="col" className="py-3 px-4 font-semibold text-slate-700">Bates Sequencing</th>
+                  <th scope="col" className="py-3 px-4 font-semibold text-slate-700">Metadata Purge</th>
+                  <th scope="col" className="py-3 px-4 font-semibold text-slate-700">Account Required</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200">
+                {ALL_COMPETITOR_MATRIX_ROWS.map((row, idx) => (
+                  <tr
+                    key={row.tool}
+                    className={idx === 0 ? 'bg-blue-50/35 align-top' : 'align-top'}
+                  >
+                    <th scope="row" className="py-3.5 px-4 font-semibold text-[#0F172A] whitespace-nowrap">
+                      {row.route && row.route !== '/compare/all-tools' ? (
+                        <a
+                          href={row.route}
+                          title={getDescriptiveLinkTitle(row.route, row.tool)}
+                          onClick={(e) => handleNav(e, row.route!)}
+                          className="text-[#2563EB] hover:underline"
+                        >
+                          {row.tool}
+                        </a>
+                      ) : (
+                        <span className="text-[#2563EB]">{row.tool}</span>
+                      )}
+                    </th>
+                    <td className="py-3.5 px-4 text-slate-700">{row.uploadRisk}</td>
+                    <td className="py-3.5 px-4 text-slate-700">{row.pricing}</td>
+                    <td className="py-3.5 px-4 text-slate-700">{row.redactionMethod}</td>
+                    <td className="py-3.5 px-4 text-slate-700">{row.batesSequencing}</td>
+                    <td className="py-3.5 px-4 text-slate-700">{row.metadataPurge}</td>
+                    <td className="py-3.5 px-4 text-slate-700 whitespace-nowrap">{row.accountRequired}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
       {/* Balanced Trade-Off Verdict (Google Reviews System Alignment) */}
       <section
         aria-labelledby="balanced-verdict-heading"
@@ -251,7 +341,7 @@ export const ComparisonLandingPage: React.FC<ComparisonLandingPageProps> = ({
         </a>
       </section>
 
-      {/* Visible Q&A Section (Synced 1:1 with FAQPage JSON-LD) */}
+      {/* Visible Q&A Section (Synced 1:1 with QAPage JSON-LD) */}
       <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-4">
         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
           <HelpCircle className="w-4 h-4" aria-hidden="true" />

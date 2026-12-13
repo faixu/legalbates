@@ -258,11 +258,12 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
     assert.equal(cluster.h1, check.h1);
   }
 
-  // Guides Hub + 13 standalone guide article routes
-  assert.equal(GUIDE_HUB_ARTICLES.length, 13);
-  assert.equal(GUIDE_ARTICLE_ROUTES.length, 13);
+  // Guides Hub + 14 standalone guide article routes
+  assert.equal(GUIDE_HUB_ARTICLES.length, 14);
+  assert.equal(GUIDE_ARTICLE_ROUTES.length, 14);
   assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/bates-numbering-machine-history'));
   assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/malformed-pdf-structure'));
+  assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/legal-pdf-how-to-questions'));
   const cloudCompareDef = getRouteSeoPageDefinition('/guides/client-side-bates-stamping-vs-cloud-ediscovery');
   assert.equal(cloudCompareDef.title, 'Client-Side Bates vs. Cloud E-Discovery | LegalBates');
   assert.equal(
@@ -276,8 +277,12 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
     assert.ok(matched, `Expected standalone guide article for ${guideRoute}`);
     const graph = buildRouteJsonLdGraph(guideRoute)['@graph'] as Array<Record<string, unknown>>;
     assert.ok(
-      graph.some((node) => node['@type'] === 'Article' && typeof node['keywords'] === 'string'),
-      `Expected Article JSON-LD with keywords on ${guideRoute}`
+      graph.some(
+        (node) =>
+          (node['@type'] === 'Article' || node['@type'] === 'TechArticle') &&
+          typeof node['keywords'] === 'string'
+      ),
+      `Expected Article/TechArticle JSON-LD with keywords on ${guideRoute}`
     );
     assert.ok(
       graph.some((node) => node['@type'] === 'SoftwareApplication'),
@@ -292,8 +297,16 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
       `Expected ImageObject JSON-LD on ${guideRoute}`
     );
     assert.ok(
-      graph.some((node) => node['@type'] === 'FAQPage') && graph.some((node) => node['@type'] === 'HowTo'),
-      `Expected FAQPage and HowTo JSON-LD on ${guideRoute}`
+      graph.some((node) => node['@type'] === 'QAPage'),
+      `Expected QAPage JSON-LD on ${guideRoute}`
+    );
+    assert.ok(
+      !graph.some((node) => node['@type'] === 'HowTo'),
+      `Deprecated HowTo schema must not be emitted on ${guideRoute}`
+    );
+    assert.ok(
+      !graph.some((node) => node['@type'] === 'FAQPage'),
+      `Legacy FAQPage must not be emitted on ${guideRoute}`
     );
   }
 
@@ -406,7 +419,7 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
   const serverTsContent = fs.readFileSync(path.resolve(process.cwd(), 'server.ts'), 'utf-8');
 
   assert.equal(HIGH_INTENT_PRESET_ROUTES.length, 4);
-  assert.equal(COMPARISON_ROUTES.length, 3);
+  assert.equal(COMPARISON_ROUTES.length, 8);
 
   const courtPreset = HIGH_INTENT_PRESETS['/bates-stamp-court-exhibits'];
   assert.equal(courtPreset.batesOverrides.prefix, 'EXH-');
@@ -445,10 +458,10 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
 
     const graph = buildRouteJsonLdGraph(route)['@graph'] as Array<Record<string, unknown>>;
     assert.ok(
-      graph.some((node) => node['@type'] === 'HowTo') &&
-        graph.some((node) => node['@type'] === 'FAQPage') &&
+      !graph.some((node) => node['@type'] === 'HowTo') &&
+        graph.some((node) => node['@type'] === 'QAPage') &&
         graph.some((node) => node['@type'] === 'SoftwareApplication'),
-      `Expected SoftwareApplication + HowTo + FAQPage JSON-LD on ${route}`
+      `Expected SoftwareApplication + QAPage (without deprecated HowTo) JSON-LD on ${route}`
     );
     if (!route.startsWith('/guides/')) {
       assert.ok(
@@ -586,7 +599,8 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
       )
     );
     assert.ok(graph.some((n) => n['@type'] === 'Person'));
-    assert.ok(graph.some((n) => n['@type'] === 'HowTo') && graph.some((n) => n['@type'] === 'FAQPage'));
+    assert.ok(!graph.some((n) => n['@type'] === 'HowTo') && graph.some((n) => n['@type'] === 'QAPage'));
+    assert.ok(!graph.some((n) => n['@type'] === 'FAQPage'));
     assert.ok(!graph.some((n) => n['@type'] === 'LocalBusiness'));
 
     const renderedHtml = renderStaticRouteHtml(keyRoute, mockTemplate);
@@ -670,8 +684,8 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
     assert.ok(
       graph.some((n) => n['@type'] === expectedRouteSchemaType) &&
         graph.some((n) => n['@type'] === 'SoftwareApplication') &&
-        graph.some((n) => n['@type'] === 'FAQPage') &&
-        graph.some((n) => n['@type'] === 'HowTo')
+        graph.some((n) => n['@type'] === 'QAPage') &&
+        !graph.some((n) => n['@type'] === 'HowTo')
     );
   }
 
@@ -833,17 +847,28 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
     assert.equal(manifest.canonical_url, 'https://www.legalbates.com/', `${label} canonical_url`);
     assert.equal(manifest.resources.ard_manifest, 'https://www.legalbates.com/.well-known/ard.json', `${label} ard_manifest`);
     assert.equal(manifest.resources.llms_txt, 'https://www.legalbates.com/llms.txt', `${label} llms_txt`);
-    assert.ok(Array.isArray(manifest.entries) && manifest.entries.length === 5, `${label} must list 5 machine-consumable ARD entries`);
+    assert.ok(Array.isArray(manifest.entries) && manifest.entries.length === 7, `${label} must list 7 machine-consumable ARD entries`);
     assert.ok(Array.isArray(manifest.human_pages) && manifest.human_pages.length === 15, `${label} must separate 15 text/html pages into human_pages`);
     assert.ok(!JSON.stringify(manifest).includes('LegalPDFTools'), `${label} must not reference legacy brand`);
     assert.ok(!JSON.stringify(manifest).includes('/ocr-pdf'), `${label} must not reference removed /ocr-pdf route`);
 
+    const aiCatalogEntry = (manifest.entries as Array<Record<string, unknown>>).find(
+      (e) => typeof e.identifier === 'string' && e.identifier.endsWith(':ai-catalog')
+    );
+    assert.equal(
+      aiCatalogEntry?.mediaType,
+      'application/ai-catalog+json',
+      `${label} ai-catalog entry must declare application/ai-catalog+json`
+    );
+
     const seenIdentifiers = new Set<string>();
     const allowedAgentMediaTypes = new Set([
+      'application/ai-catalog+json',
       'application/mcp-server-card+json',
       'text/markdown',
       'text/plain',
       'application/json',
+      'application/xml',
     ]);
     for (const [groupName, items] of [
       ['entries', manifest.entries as Array<Record<string, unknown>>],
@@ -890,9 +915,14 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
       });
     }
   }
+  assert.equal(
+    aiCatalog.mediaType,
+    'application/ai-catalog+json',
+    'ai-catalog.json root mediaType must be application/ai-catalog+json'
+  );
 
-  // 5. Validate WebMCP tool registration via navigator.modelContext.registerTool()
-  const { registerLegalBatesWebMcpTools } = await import('./webMcpTools');
+  // 5. Validate WebMCP dual feature detection (navigator.modelContext + document.modelContext) and tool registration
+  const { detectWebMcpContexts, registerLegalBatesWebMcpTools } = await import('./webMcpTools');
   const registeredTools: Array<{
     name: string;
     description: string;
@@ -915,6 +945,49 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
   });
   assert.equal(previewResult.firstBates, 'SMITH-000001');
   assert.equal(previewResult.lastBates, 'SMITH-000010');
+
+  // Verify detectWebMcpContexts detects both navigator.modelContext and document.modelContext with deduplication
+  const origNav = globalThis.navigator;
+  const origDoc = (globalThis as Record<string, unknown>).document;
+  const navTools: string[] = [];
+  const docTools: string[] = [];
+  const navCtx = { registerTool: (tool: { name: string }) => { navTools.push(tool.name); } };
+  const docCtx = { registerTool: (tool: { name: string }) => { docTools.push(tool.name); } };
+  Object.defineProperty(globalThis, 'navigator', {
+    configurable: true,
+    value: { modelContext: navCtx },
+  });
+  Object.defineProperty(globalThis, 'document', {
+    configurable: true,
+    value: { modelContext: docCtx },
+  });
+  try {
+    const detectedBoth = detectWebMcpContexts();
+    assert.equal(detectedBoth.hasNavigatorModelContext, true);
+    assert.equal(detectedBoth.hasDocumentModelContext, true);
+    assert.equal(detectedBoth.isSupported, true);
+    assert.equal(detectedBoth.contexts.length, 2);
+    assert.equal(registerLegalBatesWebMcpTools(), 8);
+    assert.equal(navTools.length, 4);
+    assert.equal(docTools.length, 4);
+    // Calling again is idempotent via WeakSet
+    assert.equal(registerLegalBatesWebMcpTools(), 0);
+
+    // Identical object reference on both navigator & document is deduplicated
+    Object.defineProperty(globalThis, 'document', {
+      configurable: true,
+      value: { modelContext: navCtx },
+    });
+    const deduped = detectWebMcpContexts();
+    assert.equal(deduped.contexts.length, 1);
+  } finally {
+    Object.defineProperty(globalThis, 'navigator', { configurable: true, value: origNav });
+    if (origDoc === undefined) {
+      delete (globalThis as Record<string, unknown>).document;
+    } else {
+      Object.defineProperty(globalThis, 'document', { configurable: true, value: origDoc });
+    }
+  }
 });
 
 test('URL structure best practices: lowercase hyphenated paths, zero fragments/underscores/parent-relative links, 301/308 canonicalization, true HTTP 404, and December 2026 audit checks', async () => {
@@ -1491,5 +1564,202 @@ test('Link Accessibility & SEO: every <a> across HTML templates, TSX components,
     }
   }
 });
+
+test('Topic Cluster Hubs, 8 Comparison Pages, 31 How-To Questions, and Sitewide QAPage Schema Migration', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const {
+    ALL_PUBLISHED_SITEMAP_ROUTES,
+    buildRouteJsonLdGraph,
+    renderStaticRouteHtml,
+  } = await import('../data/seoRoutesRegistry');
+  const { TOPIC_CLUSTER_HUBS, TOPIC_CLUSTER_HUB_ROUTES } = await import('../data/topicClusterHubs');
+  const { COMPARISON_ROUTES, ALL_COMPETITOR_MATRIX_ROWS } = await import('../data/asymmetricSeoData');
+  const { HOW_TO_QUESTIONS_CATALOG } = await import('../data/howToQuestionsCatalog');
+
+  const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
+  assert.ok(!indexHtml.includes('"FAQPage"'), 'index.html must not emit legacy FAQPage schema');
+  assert.ok(indexHtml.includes('"QAPage"'), 'index.html must emit QAPage schema');
+
+  // 1. Validate QAPage shape and zero FAQPage across ALL published routes
+  for (const route of ALL_PUBLISHED_SITEMAP_ROUTES) {
+    const graphObj = buildRouteJsonLdGraph(route);
+    const graph = graphObj['@graph'] as Array<Record<string, unknown>>;
+    assert.ok(
+      !graph.some((n) => n['@type'] === 'FAQPage'),
+      `Legacy FAQPage node must not appear on ${route}`
+    );
+    const qaNode = graph.find((n) => n['@type'] === 'QAPage');
+    assert.ok(qaNode, `Expected QAPage node on ${route}`);
+    const mainEntity = qaNode!['mainEntity'] as Record<string, unknown>;
+    assert.equal(mainEntity?.['@type'], 'Question', `QAPage mainEntity must be Question on ${route}`);
+    assert.equal(mainEntity?.['answerCount'], 1, `QAPage Question must have answerCount 1 on ${route}`);
+    const accepted = mainEntity?.['acceptedAnswer'] as Record<string, unknown>;
+    assert.equal(accepted?.['@type'], 'Answer', `QAPage acceptedAnswer must be Answer on ${route}`);
+    assert.ok(typeof accepted?.['text'] === 'string' && (accepted['text'] as string).length > 10);
+  }
+
+  // 2. Validate Bates Numbering and PDF Redaction Pillar Hubs with 7 spokes each
+  assert.deepEqual(TOPIC_CLUSTER_HUB_ROUTES, ['/bates-numbering-guide', '/pdf-redaction-guide']);
+  for (const hubRoute of TOPIC_CLUSTER_HUB_ROUTES) {
+    const hub = TOPIC_CLUSTER_HUBS[hubRoute];
+    assert.equal(hub.spokes.length, 7, `Expected 7 differentiated spokes on ${hubRoute}`);
+    const rendered = renderStaticRouteHtml(hubRoute, indexHtml);
+    assert.ok(rendered.includes('spoke-differentiation-matrix'), `Missing spoke-differentiation-matrix on ${hubRoute}`);
+    for (const spoke of hub.spokes) {
+      assert.ok(rendered.includes(`href="${spoke.route}"`), `Missing spoke link ${spoke.route} on ${hubRoute}`);
+    }
+  }
+
+  // 3. Validate 8 Competitor Comparison pages and master /compare/all-tools matrix
+  assert.equal(COMPARISON_ROUTES.length, 8);
+  assert.ok(ALL_COMPETITOR_MATRIX_ROWS.length >= 7);
+  const allToolsHtml = renderStaticRouteHtml('/compare/all-tools', indexHtml);
+  assert.ok(allToolsHtml.includes('all-competitors-matrix-table'), 'Expected all-competitors-matrix-table on /compare/all-tools');
+
+  // 4. Validate 31 How-To Questions Catalog & /guides/legal-pdf-how-to-questions static HTML
+  assert.equal(HOW_TO_QUESTIONS_CATALOG.length, 31, 'Expected exactly 31 how-to questions in catalog');
+  const howToHtml = renderStaticRouteHtml('/guides/legal-pdf-how-to-questions', indexHtml);
+  for (let n = 1; n <= 31; n++) {
+    const code = `Q${String(n).padStart(2, '0')}`;
+    assert.ok(howToHtml.includes(code), `Expected ${code} in /guides/legal-pdf-how-to-questions static HTML`);
+  }
+});
+
+test('E-E-A-T Authorship, Zero HowTo/FAQPage Schema, Official .gov Citations, 5-Criteria Comparisons, 2026 Research Report, VideoObject, and Boilerplate Reduction', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const {
+    ALL_PUBLISHED_SITEMAP_ROUTES,
+    buildRouteJsonLdGraph,
+    renderStaticRouteHtml,
+  } = await import('../data/seoRoutesRegistry');
+  const { COMPARISON_PAGES, COMPARISON_ROUTES } = await import('../data/asymmetricSeoData');
+  const {
+    EDITORIAL_DATES,
+    EDITORIAL_REVIEW_POLICY,
+    OFFICIAL_STATUTORY_URLS,
+    PRIMARY_AUTHOR,
+    TECHNICAL_REVIEWER,
+  } = await import('../data/authors');
+  const { RESEARCH_REPORT_ROUTE, RESEARCH_REPORT_CONTENT } = await import('../data/researchReport');
+
+  const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
+  assert.ok(!indexHtml.includes('"HowTo"'), 'index.html must not emit deprecated HowTo schema');
+  assert.ok(!indexHtml.includes('"FAQPage"'), 'index.html must not emit deprecated FAQPage schema');
+
+  // 1. Zero deprecated HowTo or FAQPage across ALL published routes
+  for (const route of ALL_PUBLISHED_SITEMAP_ROUTES) {
+    const graphObj = buildRouteJsonLdGraph(route);
+    const graph = graphObj['@graph'] as Array<Record<string, unknown>>;
+    assert.ok(!graph.some((n) => n['@type'] === 'HowTo'), `Deprecated HowTo found on ${route}`);
+    assert.ok(!graph.some((n) => n['@type'] === 'FAQPage'), `Deprecated FAQPage found on ${route}`);
+  }
+
+  // 2. Person author & reviewedBy + visible E-E-A-T editorial attribution on guides, hubs, comparisons, research, and trust pages
+  for (const editorialRoute of [
+    '/guides/how-to-add-bates-numbers-to-pdf',
+    '/guides/why-black-boxes-fail-pdf-redaction',
+    '/bates-numbering-guide',
+    '/pdf-redaction-guide',
+    '/compare/adobe-acrobat-bates-stamping-alternative',
+    RESEARCH_REPORT_ROUTE,
+  ]) {
+    const graph = buildRouteJsonLdGraph(editorialRoute)['@graph'] as Array<Record<string, unknown>>;
+    const articleNode = graph.find(
+      (n) => n['@type'] === 'Article' || n['@type'] === 'TechArticle'
+    );
+    assert.ok(articleNode, `Expected Article or TechArticle on ${editorialRoute}`);
+    assert.ok(articleNode!['author'], `Expected author on ${editorialRoute}`);
+    assert.ok(articleNode!['reviewedBy'], `Expected reviewedBy on ${editorialRoute}`);
+    assert.ok(
+      graph.some(
+        (n) => n['@type'] === 'Person' && n['name'] === PRIMARY_AUTHOR.name
+      ),
+      `Expected Primary Author Person schema on ${editorialRoute}`
+    );
+    assert.ok(
+      graph.some(
+        (n) => n['@type'] === 'Person' && n['name'] === TECHNICAL_REVIEWER.name
+      ),
+      `Expected Technical Reviewer Person schema on ${editorialRoute}`
+    );
+  }
+
+  const aboutHtml = renderStaticRouteHtml('/about', indexHtml);
+  assert.ok(aboutHtml.includes(PRIMARY_AUTHOR.name), 'About page static HTML must include primary author name');
+  assert.ok(aboutHtml.includes(TECHNICAL_REVIEWER.name), 'About page static HTML must include technical reviewer name');
+  assert.ok(
+    aboutHtml.includes(EDITORIAL_REVIEW_POLICY.heading.replace(/&/g, '&amp;')),
+    'About page static HTML must include Editorial Review Policy'
+  );
+  assert.ok(aboutHtml.includes(EDITORIAL_DATES.updatedLabel), 'About page static HTML must include updated date');
+
+  // 3. Official .gov statutory links (uscourts.gov & hhs.gov) replacing Cornell LII
+  const seoRegistrySource = fs.readFileSync(path.resolve(process.cwd(), 'src/data/seoRoutesRegistry.ts'), 'utf-8');
+  assert.ok(!seoRegistrySource.includes('law.cornell.edu'), 'Cornell LII links must be replaced with official uscourts.gov URLs');
+  assert.ok(aboutHtml.includes(OFFICIAL_STATUTORY_URLS.FRCP_RULE_5_2));
+  assert.ok(aboutHtml.includes(OFFICIAL_STATUTORY_URLS.HIPAA_SAFE_HARBOR));
+  assert.ok(aboutHtml.includes(OFFICIAL_STATUTORY_URLS.FRE_RULE_901_902));
+
+  // 4. All 8 comparison pages cover all 5 core evaluation criteria + Best For
+  const requiredCriteriaSubstrings = [
+    'Processing Architecture',
+    'Redaction Permanence',
+    'Metadata',
+    'Bates',
+    'Cost',
+  ];
+  for (const cmpRoute of COMPARISON_ROUTES) {
+    const cmp = COMPARISON_PAGES[cmpRoute];
+    assert.ok(cmp.comparisonRows.length >= 5, `Expected >=5 criteria rows on ${cmpRoute}`);
+    const criteriaJoined = cmp.comparisonRows.map((r) => r.criterion).join(' | ');
+    for (const req of requiredCriteriaSubstrings) {
+      assert.ok(
+        criteriaJoined.toLowerCase().includes(req.toLowerCase()),
+        `Comparison page ${cmpRoute} missing criterion matching "${req}"`
+      );
+    }
+    const cmpHtml = renderStaticRouteHtml(cmpRoute, indexHtml);
+    assert.ok(
+      cmpHtml.includes('When to Choose LegalBates') && cmpHtml.includes('Is the Better Fit'),
+      `Comparison page ${cmpRoute} static HTML must include When to Choose / Best For guidance`
+    );
+  }
+
+  // 5. Linkable 2026 Research Report (TechArticle, QAPage, benchmark tables, APA/BibTeX)
+  assert.ok(ALL_PUBLISHED_SITEMAP_ROUTES.includes(RESEARCH_REPORT_ROUTE));
+  const reportGraph = buildRouteJsonLdGraph(RESEARCH_REPORT_ROUTE)['@graph'] as Array<Record<string, unknown>>;
+  assert.ok(reportGraph.some((n) => n['@type'] === 'TechArticle'), 'Research report must emit TechArticle JSON-LD');
+  assert.ok(reportGraph.some((n) => n['@type'] === 'QAPage'), 'Research report must emit QAPage JSON-LD');
+  const reportHtml = renderStaticRouteHtml(RESEARCH_REPORT_ROUTE, indexHtml);
+  assert.ok(reportHtml.includes(RESEARCH_REPORT_CONTENT.tables[0].title.replace(/&/g, '&amp;')));
+  assert.ok(reportHtml.includes(RESEARCH_REPORT_CONTENT.tables[1].title.replace(/&/g, '&amp;')));
+  assert.ok(reportHtml.includes('Cite This Report'));
+
+  // 6. VideoObject JSON-LD & privacy-enhanced YouTube embed on /guides/how-to-add-bates-numbers-to-pdf + CSP allowlist
+  const batesGuideRoute = '/guides/how-to-add-bates-numbers-to-pdf';
+  const batesGuideGraph = buildRouteJsonLdGraph(batesGuideRoute)['@graph'] as Array<Record<string, unknown>>;
+  const videoNode = batesGuideGraph.find((n) => n['@type'] === 'VideoObject');
+  assert.ok(videoNode, 'Expected VideoObject JSON-LD on /guides/how-to-add-bates-numbers-to-pdf');
+  assert.equal(videoNode!['embedUrl'], 'https://www.youtube-nocookie.com/embed/How2JmGHaRA');
+  const batesGuideHtml = renderStaticRouteHtml(batesGuideRoute, indexHtml);
+  assert.ok(batesGuideHtml.includes('https://www.youtube-nocookie.com/embed/How2JmGHaRA'));
+
+  for (const cfgFile of ['server.ts', 'vercel.json', 'public/_headers']) {
+    const cfgContent = fs.readFileSync(path.resolve(process.cwd(), cfgFile), 'utf-8');
+    assert.ok(
+      cfgContent.includes('https://www.youtube-nocookie.com'),
+      `${cfgFile} CSP frame-src must allow https://www.youtube-nocookie.com`
+    );
+  }
+
+  // 7. Boilerplate reduction on non-homepage static routes (<20% footer duplication)
+  const homeHtml = renderStaticRouteHtml('/', indexHtml);
+  assert.ok(homeHtml.includes('Court &amp; Discovery Tools'), 'Homepage static HTML keeps full 3-column directory footer');
+  assert.ok(!batesGuideHtml.includes('Court &amp; Discovery Tools'), 'Non-homepage static HTML omits repeated 3-column directory footer');
+});
+
+
 
 

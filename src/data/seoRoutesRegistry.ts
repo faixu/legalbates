@@ -9,6 +9,7 @@ import {
   getContextualRelatedToolsForRoute,
 } from './toolsRegistry';
 import {
+  ALL_COMPETITOR_MATRIX_ROWS,
   COMPARISON_PAGES,
   COMPARISON_ROUTES,
   HIGH_INTENT_PRESETS,
@@ -19,6 +20,7 @@ import {
 import {
   buildAsymmetricJsonLdGraph,
   LEGALBATES_ORGANIZATION_SCHEMA,
+  LEGALBATES_REVIEWER_PERSON_SCHEMA,
   LEGALBATES_WEBSITE_SCHEMA,
 } from '../utils/seoJsonLd';
 import {
@@ -26,6 +28,24 @@ import {
   mergeDeduplicatedFaqs,
 } from './geoAeoContent';
 import { getDescriptiveLinkTitle } from './linkTitles';
+import {
+  TOPIC_CLUSTER_HUB_ROUTES,
+  TOPIC_CLUSTER_HUBS,
+  isTopicClusterHubRoute,
+} from './topicClusterHubs';
+import { HOW_TO_QUESTIONS_CATALOG } from './howToQuestionsCatalog';
+import {
+  EDITORIAL_DATES,
+  EDITORIAL_REVIEW_POLICY,
+  OFFICIAL_STATUTORY_URLS,
+  PRIMARY_AUTHOR,
+  TECHNICAL_REVIEWER,
+} from './authors';
+import { getGuideVideoBySlug } from './guides';
+import {
+  RESEARCH_REPORT_CONTENT,
+  RESEARCH_REPORT_ROUTE,
+} from './researchReport';
 
 export interface ContextualServiceInternalLink {
   roleLabel: string;
@@ -1788,6 +1808,90 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
         question: 'Can I fix a malformed PDF structure without uploading confidential legal or medical files to a server?',
         answer:
           'Yes. LegalBates’s local PDF Metadata Sanitizer (/sanitize-pdf-metadata) and court-filing tools parse surviving page objects and re-serialize a clean single-trailer xref table and %%EOF marker 100% locally inside your browser RAM using pdf-lib with zero server uploads.',
+      },
+    ],
+  },
+  {
+    id: 'legal-pdf-how-to-questions',
+    slug: 'legal-pdf-how-to-questions',
+    categoryBadge: 'Practitioner Knowledge Base • 31 Legal PDF How-To Q&As',
+    title: '31 Legal PDF How-To Questions: Bates, Redaction, Metadata & Filing',
+    seoTitle: '31 Legal PDF How-To Questions & Answers | LegalBates',
+    metaDescription:
+      'Step-by-step answers to 31 legal PDF how-to questions on Bates stamping, permanent 300-DPI redaction, metadata purging, and court exhibit e-filing.',
+    primaryKeyword: 'legal pdf how to questions and answers',
+    secondaryKeywords: [
+      'how to bates stamp pdf faq',
+      'how to redact pdf for court questions',
+      'how to strip pdf metadata guide',
+      'legal pdf discovery how to answers',
+    ],
+    summary:
+      'Complete searchable index of 31 practical legal PDF how-to questions covering continuous sequential Bates numbering, permanent 300-DPI FRCP 5.2 and HIPAA redaction, Document Info and XMP metadata scrubbing, EXIF photo cleaning, and CM/ECF court exhibit assembly.',
+    readingTime: '14 min read',
+    topCallout: {
+      eyebrow: '31 Verified Client-Side Workflows',
+      description:
+        'Every question below resolves 100% inside your local browser workspace via pdf-lib, pdfjs-dist, and HTML5 Canvas—zero file uploads, zero watermarks, and zero daily limits.',
+      ctaLabel: 'Open Bates & Redaction Workspace',
+      ctaRoute: '/',
+      trustLine: 'Covers Bates Numbering · Permanent Redaction · Metadata Security · Court Exhibits',
+    },
+    primaryToolLink: {
+      anchorText: 'Launch LegalBates Workspace (/)',
+      route: '/',
+    },
+    secondaryLinks: [
+      {
+        anchorText: 'Bates Numbering Pillar Hub (/bates-numbering-guide)',
+        route: '/bates-numbering-guide',
+      },
+      {
+        anchorText: 'PDF Redaction Pillar Hub (/pdf-redaction-guide)',
+        route: '/pdf-redaction-guide',
+      },
+    ],
+    sections: [
+      {
+        heading: 'How These 31 Legal PDF Workflows Are Organized',
+        paragraphs: [
+          'Litigation paralegals, solo attorneys, and healthcare compliance officers repeatedly run into the same 31 technical bottlenecks between receiving raw client documents and filing clean exhibits on PACER, CM/ECF, or state e-filing portals.',
+          'Use the interactive explorer above to filter across Bates Numbering (Q01–Q08), Permanent Redaction (Q09–Q16), Metadata & Security (Q17–Q23), and Court Exhibits & Filing (Q24–Q31)—and launch each matching zero-upload browser tool directly from any answer.',
+        ],
+        table: {
+          caption: 'Summary of the 4 Legal PDF How-To Question Clusters',
+          headers: ['Workflow Cluster', 'Questions Covered', 'Core Technical Standards', 'Primary Browser Tool'],
+          rows: [
+            ['Bates Numbering (Q01–Q08)', '8 Questions', 'PLTF-/EXH- prefixes, 6-digit padding, bottom-right 32pt margins', '/bates-stamp-pdf'],
+            ['Permanent Redaction (Q09–Q16)', '8 Questions', '300-DPI Canvas burn-in, FRCP 5.2, HIPAA 18 PHI, Ctrl+F 0 hits', '/redact-pdf'],
+            ['Metadata & Security (Q17–Q23)', '7 Questions', '/Info keys, XMP /Metadata, EXIF GPS scrub, ABA Rule 1.6', '/sanitize-pdf-metadata'],
+            ['Court Exhibits & Filing (Q24–Q31)', '8 Questions', 'US Letter slip-sheets, bookmarks, split sizes, searchable OCR', '/merge-court-exhibits'],
+          ],
+        },
+      },
+    ],
+    keyTakeaway:
+      'Always perform 300-DPI permanent redaction first, normalize mixed scan margins second, assemble court exhibits third, and apply sequential Bates numbering plus XMP metadata scrubbing last.',
+    faqs: [
+      {
+        question: 'How are the 31 legal PDF how-to questions categorized on this page?',
+        answer:
+          'All 31 questions are organized into four operational clusters matching litigation preparation order: Bates Numbering (Q01–Q08), Permanent Redaction (Q09–Q16), Metadata & Security (Q17–Q23), and Court Exhibits & Filing (Q24–Q31).',
+      },
+      {
+        question: 'Do the step-by-step tools linked in each answer upload my PDFs to a server?',
+        answer:
+          'Never. Every linked LegalBates tool executes locally inside your browser RAM using pdf-lib, pdfjs-dist, and HTML5 Canvas with zero file uploads.',
+      },
+      {
+        question: 'Which order should I follow when a single exhibit needs redaction, resizing, and Bates stamping?',
+        answer:
+          'Always redact SSNs and PHI permanently first via /redact-pdf, standardize mixed scan dimensions via /normalize-pdf-margins, combine exhibits via /merge-court-exhibits, and stamp sequential Bates numbers with metadata scrubbing last.',
+      },
+      {
+        question: 'Can I search or filter the 31 questions for specific rules like FRCP 5.2 or HIPAA?',
+        answer:
+          'Yes. Use the category filter buttons and keyword search bar at the top of the explorer to filter questions by Bates numbering, redaction, metadata security, or court filing topics instantly.',
       },
     ],
   },
@@ -4153,6 +4257,222 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
     ],
     schemaCategory: 'HIPAA Medical PDF Redaction & Client-Side PHI De-Identification Tool',
   },
+
+  '/bates-numbering-guide': {
+    route: '/bates-numbering-guide',
+    title: 'Bates Numbering Hub — Rules, Formats & Guides | LegalBates',
+    description:
+      'Explore the canonical Bates numbering hub: compare sequential stamp tools, EXH-0001 court exhibit presets, Rule 34 batches, and zero-padding guides.',
+    h1: 'Bates Numbering Hub: Tools, Discovery Formats & Spoke Architecture',
+    heroBadge: 'Canonical Pillar Hub · 7 Differentiated Bates Numbering Workflows',
+    subtitle:
+      'Navigate every LegalBates Bates stamping tool, FRCP Rule 34 discovery preset, court exhibit EXH-0001 template, and zero-padding practice guide without query overlap.',
+    primaryKeyword: 'bates numbering guide hub',
+    secondaryKeywords: [
+      'bates numbering cluster map',
+      'legal bates stamping workflows',
+      'bates numbering formats and presets',
+      'sequential bates discovery tools',
+    ],
+    whenToUse:
+      'Start at /bates-numbering-guide whenever you want a side-by-side map of LegalBates’s seven specialized Bates workflows—from single-file custom stamping to continuous multi-volume Rule 34 discovery batches and CM/ECF exhibit presets.',
+    introParagraphs: [
+      'Litigation teams use Bates numbering across very different stages: fast single-document motion exhibits, multi-custodian FRCP Rule 34 productions carrying continuous ranges across dozens of PDFs, and standardized 36pt safe-margin firm templates.',
+      'This canonical Pillar Hub organizes all seven LegalBates Bates-numbering spoke pages by exact practitioner intent so every tool, preset, and instructional walkthrough stays focused and distinct.',
+    ],
+    primaryActionLabel: 'Open Bates Stamp PDF Workspace',
+    primaryActionRoute: '/bates-stamp-pdf',
+    examples: [
+      {
+        label: 'Sequential Civil Discovery Spoke (/bates-numbering)',
+        codeSample: 'PLTF-000001 .. PLTF-000450',
+        useCase: 'Pre-configured 6-digit zero-padded plaintiff or defendant discovery numbering.',
+      },
+      {
+        label: 'CM/ECF Court Exhibit Spoke (/bates-stamp-court-exhibits)',
+        codeSample: 'EXH-0001 (Bottom-Right 32pt)',
+        useCase: 'Clears federal CM/ECF top-edge filing headers with Times-Roman 11pt labels.',
+      },
+      {
+        label: 'Continuous Rule 34 Batch Spoke (/discovery-productions)',
+        codeSample: 'PROD-0000001 → Chain-of-Custody Log',
+        useCase: '7-digit continuous carry-over numbering across multi-PDF production sets.',
+      },
+    ],
+    contextualLinks: [
+      {
+        roleLabel: 'Core Utility Spoke',
+        anchorText: 'Bates Stamp PDF Tool',
+        route: '/bates-stamp-pdf',
+        description: 'Apply custom prefixes, suffixes, 6 corners, and white backing pills locally.',
+      },
+      {
+        roleLabel: 'Interactive Batch Tutorial',
+        anchorText: 'How to Add Bates Numbers to PDF',
+        route: '/guides/how-to-add-bates-numbers-to-pdf',
+        description: 'Practice on a 3-PDF DEF- sample batch with footer relocation and range log.',
+      },
+      {
+        roleLabel: 'Sister Pillar Hub',
+        anchorText: 'PDF Redaction Pillar Hub',
+        route: '/pdf-redaction-guide',
+        description: 'Map all 7 permanent redaction tools, FRCP 5.2 presets, and HIPAA workflows.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Which LegalBates Bates numbering page should I use for court exhibits vs. discovery batches?',
+        answer:
+          'Use /bates-stamp-court-exhibits for motion appendices (EXH-0001 bottom-right), /discovery-productions for multi-file Rule 34 batches (PROD-0000001), or /bates-stamp-pdf for completely custom prefixes and placements.',
+      },
+      {
+        question: 'Should I redact sensitive SSNs or PHI before or after Bates stamping?',
+        answer:
+          'Always run permanent 300-DPI raster redaction first (/redact-pdf or /pdf-redaction-guide), verify zero selectable text remains, and then apply crisp vector Bates stamps on the clean flattened pages.',
+      },
+      {
+        question: 'How does continuous multi-file Bates numbering prevent duplicate numbers?',
+        answer:
+          'Multi-file batch mode tracks the cumulative page count of every PDF in sequence so Volume 2 starts at the exact next integer after Volume 1 and emits a Chain-of-Custody PDF log.',
+      },
+      {
+        question: 'Does every Bates spoke workflow keep PDFs inside browser memory?',
+        answer:
+          'Yes. All seven Bates spoke pages execute locally via pdf-lib with zero server uploads, zero accounts, and zero watermarks.',
+      },
+    ],
+    schemaCategory: 'CollectionPage',
+  },
+
+  '/pdf-redaction-guide': {
+    route: '/pdf-redaction-guide',
+    title: 'PDF Redaction Hub — FRCP 5.2, HIPAA & Guides | LegalBates',
+    description:
+      'Navigate the canonical PDF redaction hub: compare 300-DPI burn-in redaction, FRCP Rule 5.2 SSN presets, HIPAA Safe Harbor PHI tools, and leak audits.',
+    h1: 'PDF Redaction Hub: FRCP 5.2, HIPAA PHI & Burn-In Workflows',
+    heroBadge: 'Canonical Pillar Hub · 7 Differentiated PDF Redaction Workflows',
+    subtitle:
+      'Compare LegalBates’s general 300-DPI burn-in redactor, statutory FRCP Rule 5.2 SSN preset, HIPAA Safe Harbor 18-PHI de-identification workspace, and forensic leak audits.',
+    primaryKeyword: 'pdf redaction guide hub',
+    secondaryKeywords: [
+      'pdf redaction cluster map',
+      'permanent pdf redaction workflows',
+      'frcp 5.2 and hipaa redaction tools',
+      'raster burn-in redaction guide',
+    ],
+    whenToUse:
+      'Start at /pdf-redaction-guide when selecting between general contract redaction, searchable text-layer removal, FRCP Rule 5.2 SSN presets, HIPAA Safe Harbor medical chart de-identification, or banking redaction.',
+    introParagraphs: [
+      'A common litigation error is treating all PDF redaction tasks identically—drawing black annotation boxes in desktop viewers or uploading raw patient charts to cloud editors. Different statutes require tailored automated pattern detectors alongside true pixel-level destruction.',
+      'This canonical Pillar Hub maps all seven LegalBates redaction spokes by compliance regime and file type so paralegals and privacy officers launch the exact offline workspace on the first click.',
+    ],
+    primaryActionLabel: 'Open 300-DPI PDF Redactor',
+    primaryActionRoute: '/redact-pdf',
+    examples: [
+      {
+        label: 'FRCP Rule 5.2 Court Docket Spoke (/redact-ssn-pii-pdf)',
+        codeSample: 'XXX-XX-1234 → [300-DPI #000000]',
+        useCase: 'Pre-armed SSN, taxpayer ID, email, and phone detection for CM/ECF filings.',
+      },
+      {
+        label: 'HIPAA Safe Harbor Spoke (/hipaa-compliant-pdf-redaction)',
+        codeSample: 'MRN / DOB / Patient Name Burn-In',
+        useCase: '45 CFR § 164.514(b)(2) 18-identifier detection with zero cloud BAA risk.',
+      },
+      {
+        label: 'Forensic Verification Spoke (/guides/why-black-boxes-fail-pdf-redaction)',
+        codeSample: 'Mock Exhibit → Ctrl+F 0 Hits',
+        useCase: 'Hands-on exhibit walkthrough proving why overlays leak and rasterization stops it.',
+      },
+    ],
+    contextualLinks: [
+      {
+        roleLabel: 'Core Utility Spoke',
+        anchorText: 'Permanent PDF Redaction (300 DPI)',
+        route: '/redact-pdf',
+        description: 'Burn solid #000000 boxes into 300-DPI raster pages with XMP scrubbing.',
+      },
+      {
+        roleLabel: 'Clinical Spoke',
+        anchorText: 'Medical Records Redaction Workspace',
+        route: '/tools/redact-medical-records-pdf',
+        description: 'Dedicated clinical chart workspace covering automated PHI and manual review.',
+      },
+      {
+        roleLabel: 'Sister Pillar Hub',
+        anchorText: 'Bates Numbering Pillar Hub',
+        route: '/bates-numbering-guide',
+        description: 'Map all 7 sequential Bates stamping tools, exhibit presets, and range logs.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Which LegalBates redaction spoke should I open for FRCP 5.2 filings vs. medical charts?',
+        answer:
+          'Open /redact-ssn-pii-pdf for public CM/ECF filings requiring SSN and DOB redaction under FRCP Rule 5.2, or open /hipaa-compliant-pdf-redaction and /tools/redact-medical-records-pdf for 18-identifier HIPAA Safe Harbor de-identification.',
+      },
+      {
+        question: 'Why do all LegalBates redaction spokes output non-searchable image-backed PDFs?',
+        answer:
+          'Flattening pages at 300 DPI destroys every vector glyph and character stream completely so Ctrl+A, Ctrl+F, and pdftotext cannot recover redacted SSNs or patient names.',
+      },
+      {
+        question: 'How do I catch handwritten signatures or scanned DOBs missed by auto-detection?',
+        answer:
+          'Regex detectors inspect embedded text layers only. Always review each page thumbnail and drag manual blackout boxes over cursive signatures, fax footers, and handwritten intake notes before burning in.',
+      },
+      {
+        question: 'Does redacting PDFs in any LegalBates spoke upload client files?',
+        answer:
+          'Never. Regex scanning, HTML5 Canvas rendering, pixel burn-in, and Document Info/XMP scrubbing run 100% locally in browser memory.',
+      },
+    ],
+    schemaCategory: 'CollectionPage',
+  },
+
+  [RESEARCH_REPORT_ROUTE]: {
+    route: RESEARCH_REPORT_ROUTE,
+    title: RESEARCH_REPORT_CONTENT.title,
+    description: RESEARCH_REPORT_CONTENT.description,
+    h1: RESEARCH_REPORT_CONTENT.h1,
+    heroBadge: RESEARCH_REPORT_CONTENT.heroBadge,
+    subtitle: RESEARCH_REPORT_CONTENT.subtitle,
+    primaryKeyword: RESEARCH_REPORT_CONTENT.primaryKeyword,
+    secondaryKeywords: RESEARCH_REPORT_CONTENT.secondaryKeywords,
+    introParagraphs: [
+      RESEARCH_REPORT_CONTENT.abstract,
+      RESEARCH_REPORT_CONTENT.methodology,
+    ],
+    primaryActionLabel: 'Test 300-DPI Burn-In Redactor',
+    primaryActionRoute: '/redact-pdf',
+    examples: RESEARCH_REPORT_CONTENT.keyFindings.slice(0, 3).map((f) => ({
+      label: f.title,
+      codeSample: f.metricBadge,
+      useCase: f.summary,
+    })),
+    contextualLinks: [
+      {
+        roleLabel: 'Interactive Redactor',
+        anchorText: 'Permanent 300-DPI PDF Redaction',
+        route: '/redact-pdf',
+        description: 'Verify rasterized text elimination locally in browser memory.',
+      },
+      {
+        roleLabel: 'Interactive Metadata Check',
+        anchorText: 'PDF Metadata & XMP Sanitizer',
+        route: '/sanitize-pdf-metadata',
+        description: 'Purge /Author, /Creator, XMP /Metadata XML, and /PieceInfo streams.',
+      },
+      {
+        roleLabel: 'Pillar Hub',
+        anchorText: 'PDF Redaction Hub (FRCP 5.2 & HIPAA)',
+        route: '/pdf-redaction-guide',
+        description: 'Compare all seven differentiated client-side PDF redaction workflows.',
+      },
+    ],
+    faqs: RESEARCH_REPORT_CONTENT.faqs,
+    schemaCategory: 'TechArticle',
+  },
 };
 
 export const GUIDE_ARTICLE_ROUTES: string[] = GUIDE_HUB_ARTICLES.map(
@@ -4457,6 +4777,26 @@ export function getGuideThreeLinkPath(slugOrRoute: string): GuideWorkflowLinkPat
         description: 'Standardize recovered court exhibits onto uniform 8.5 x 11 in pages with safe Bates margins.',
       },
     },
+    'legal-pdf-how-to-questions': {
+      matchingTool: {
+        role: 'Matching Tool',
+        anchorText: 'stamp Bates numbers on a PDF',
+        route: '/bates-stamp-pdf',
+        description: 'Run zero-upload Bates numbering, batch ranges, and Chain-of-Custody logs in browser.',
+      },
+      checklistGuide: {
+        role: 'Checklist & Verification Guide',
+        anchorText: 'verify a PDF is permanently redacted',
+        route: '/guides/how-to-check-if-pdf-is-properly-redacted',
+        description: 'Complete the 4-part Ctrl+A, Ctrl+F, metadata, and annotation verification audit.',
+      },
+      nextWorkflow: {
+        role: 'Next Related Workflow',
+        anchorText: 'sanitize PDF metadata before court filing',
+        route: '/sanitize-pdf-metadata',
+        description: 'Inspect and wipe Document Info keys, XMP streams, and /PieceInfo dictionaries locally.',
+      },
+    },
   };
 
   return (
@@ -4608,8 +4948,8 @@ export function getProofAndTrustForRoute(rawRoute: string): ProofAndTrustProfile
       primarySources: [
         {
           label: 'Federal Rule of Civil Procedure 5.2 — Privacy Protection for Filings Made with the Court',
-          publisher: 'Cornell Legal Information Institute (LII)',
-          url: 'https://www.law.cornell.edu/rules/frcp/rule_5.2',
+          publisher: 'Administrative Office of the U.S. Courts (uscourts.gov)',
+          url: OFFICIAL_STATUTORY_URLS.FRCP_RULE_5_2,
           summary:
             'Federal court mandate requiring redaction of Social Security numbers, taxpayer IDs, birth dates, minor names, and financial account numbers before public e-filing.',
         },
@@ -4680,8 +5020,8 @@ export function getProofAndTrustForRoute(rawRoute: string): ProofAndTrustProfile
         },
         {
           label: 'Federal Rule of Civil Procedure 34(b)(2)(E) — Producing Electronically Stored Information',
-          publisher: 'Cornell Legal Information Institute (LII)',
-          url: 'https://www.law.cornell.edu/rules/frcp/rule_34',
+          publisher: 'Administrative Office of the U.S. Courts (uscourts.gov)',
+          url: OFFICIAL_STATUTORY_URLS.FRCP_RULE_5_2,
           summary:
             'Governs form-of-production obligations in federal discovery, including when native or scrubbed PDF metadata fields must be preserved or stripped under an ESI protocol.',
         },
@@ -4738,15 +5078,15 @@ export function getProofAndTrustForRoute(rawRoute: string): ProofAndTrustProfile
       primarySources: [
         {
           label: 'Federal Rule of Civil Procedure 26(a)(3) — Pretrial Disclosures & Exhibit Identification',
-          publisher: 'Cornell Legal Information Institute (LII)',
-          url: 'https://www.law.cornell.edu/rules/frcp/rule_26',
+          publisher: 'Administrative Office of the U.S. Courts (uscourts.gov)',
+          url: OFFICIAL_STATUTORY_URLS.FRCP_RULE_5_2,
           summary:
             'Requires parties to identify each document or other exhibit separately and clearly before trial so opposing counsel and the court can track objections.',
         },
         {
           label: 'Federal Rule of Evidence 1006 — Summaries to Prove Content & Exhibit Organization',
-          publisher: 'Cornell Legal Information Institute (LII)',
-          url: 'https://www.law.cornell.edu/rules/fre/rule_1006',
+          publisher: 'Administrative Office of the U.S. Courts (uscourts.gov)',
+          url: OFFICIAL_STATUTORY_URLS.FRE_RULE_901_902,
           summary:
             'Governs organization and production of voluminous evidentiary records and structured exhibit summaries for courtroom review.',
         },
@@ -4802,16 +5142,16 @@ export function getProofAndTrustForRoute(rawRoute: string): ProofAndTrustProfile
         'Review federal authentication and client confidentiality rules before stripping EXIF metadata from litigation photographs:',
       primarySources: [
         {
-          label: 'Federal Rule of Evidence 901 — Authenticating or Identifying Evidence',
-          publisher: 'Cornell Legal Information Institute (LII)',
-          url: 'https://www.law.cornell.edu/rules/fre/rule_901',
+          label: 'Federal Rules of Evidence (FRE 901 & 902) — Authenticating or Identifying Evidence',
+          publisher: 'Administrative Office of the U.S. Courts (uscourts.gov)',
+          url: OFFICIAL_STATUTORY_URLS.FRE_RULE_901_902,
           summary:
-            'Standards for authenticating photographic and digital exhibits when presenting visual evidence in court.',
+            'Standards for authenticating and self-authenticating photographic and digital exhibits when presenting visual evidence in federal court.',
         },
         {
           label: 'Federal Rule of Civil Procedure 34 — Producing Documents & ESI',
-          publisher: 'Cornell Legal Information Institute (LII)',
-          url: 'https://www.law.cornell.edu/rules/frcp/rule_34',
+          publisher: 'Administrative Office of the U.S. Courts (uscourts.gov)',
+          url: OFFICIAL_STATUTORY_URLS.FRCP_RULE_5_2,
           summary:
             'Governs whether original native photo EXIF metadata must be preserved or produced when requested in discovery.',
         },
@@ -4868,8 +5208,8 @@ export function getProofAndTrustForRoute(rawRoute: string): ProofAndTrustProfile
     primarySources: [
       {
         label: 'Federal Rule of Civil Procedure 34 — Producing Documents & Electronically Stored Information',
-        publisher: 'Cornell Legal Information Institute (LII)',
-        url: 'https://www.law.cornell.edu/rules/frcp/rule_34',
+        publisher: 'Administrative Office of the U.S. Courts (uscourts.gov)',
+        url: OFFICIAL_STATUTORY_URLS.FRCP_RULE_5_2,
         summary:
           'Governs document production requests and ESI organization in federal civil litigation where sequential Bates numbering anchors page citations.',
       },
@@ -5153,6 +5493,7 @@ export const ALL_PUBLISHED_SITEMAP_ROUTES: string[] = [
   '/split-discovery-pdf',
   '/normalize-pdf-margins',
   ...HIGH_INTENT_PRESET_ROUTES,
+  ...TOPIC_CLUSTER_HUB_ROUTES,
   ...COMPARISON_ROUTES,
   '/court-exhibits',
   '/discovery-productions',
@@ -5163,6 +5504,7 @@ export const ALL_PUBLISHED_SITEMAP_ROUTES: string[] = [
   '/guides',
   '/guides/bates-numbering-best-practices',
   ...GUIDE_ARTICLE_ROUTES,
+  RESEARCH_REPORT_ROUTE,
   '/tools/redact-medical-records-pdf',
   '/tools',
   '/about',
@@ -5223,7 +5565,7 @@ function escapeHtml(str: string): string {
 
 /**
  * Builds route-specific Schema.org JSON-LD (@graph with Organization, WebSite, BreadcrumbList,
- * SoftwareApplication/Article/WebPage, HowTo, and FAQPage).
+ * SoftwareApplication/Article/TechArticle/WebPage, VideoObject, and QAPage).
  */
 export function buildRouteJsonLdGraph(rawRoute: string): Record<string, unknown> {
   const def = getRouteSeoPageDefinition(rawRoute);
@@ -5252,7 +5594,7 @@ export function buildRouteJsonLdGraph(rawRoute: string): Record<string, unknown>
         headline: def.h1,
         inLanguage: 'en-US',
         url: canonicalUrl,
-        dateModified: '2026-12-10',
+        dateModified: EDITORIAL_DATES.updatedIso,
         keywords: routeKeywordsString,
         description: def.description,
         isPartOf: {
@@ -5268,33 +5610,54 @@ export function buildRouteJsonLdGraph(rawRoute: string): Record<string, unknown>
         headline: article.title,
         description: article.metaDescription || article.summary,
         url: `https://www.legalbates.com/guides/${article.slug}`,
-        datePublished: '2026-12-07',
-        dateModified: '2026-12-10',
+        datePublished: EDITORIAL_DATES.publishedIso,
+        dateModified: EDITORIAL_DATES.updatedIso,
         author: {
           '@type': 'Person',
           '@id': 'https://www.legalbates.com/#lead-engineer',
-          name: 'Faisal Hassan Dar',
-          jobTitle: 'Lead Legal PDF Systems Engineer — LegalBates Editorial Team',
+          name: PRIMARY_AUTHOR.name,
+          jobTitle: PRIMARY_AUTHOR.role,
           url: 'https://www.legalbates.com/about',
         },
+        reviewedBy: LEGALBATES_REVIEWER_PERSON_SCHEMA,
         publisher: {
           '@id': 'https://www.legalbates.com/#organization',
         },
       })),
     ];
     if (synchronizedFaqs.length > 0) {
-      graph.push({
-        '@type': 'FAQPage',
-        '@id': `${canonicalUrl}#faq`,
-        mainEntity: synchronizedFaqs.map((faq) => ({
+      const [primaryFaq, ...otherFaqs] = synchronizedFaqs;
+      const guidesQaNode: Record<string, unknown> = {
+        '@type': 'QAPage',
+        '@id': `${canonicalUrl}#qa`,
+        url: canonicalUrl,
+        inLanguage: 'en-US',
+        mainEntity: {
+          '@type': 'Question',
+          name: primaryFaq.question,
+          text: primaryFaq.question,
+          answerCount: 1,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: primaryFaq.answer,
+            url: `${canonicalUrl}#qa-1`,
+          },
+        },
+      };
+      if (otherFaqs.length > 0) {
+        guidesQaNode.hasPart = otherFaqs.map((faq, idx) => ({
           '@type': 'Question',
           name: faq.question,
+          text: faq.question,
+          answerCount: 1,
           acceptedAnswer: {
             '@type': 'Answer',
             text: faq.answer,
+            url: `${canonicalUrl}#qa-${idx + 2}`,
           },
-        })),
-      });
+        }));
+      }
+      graph.push(guidesQaNode);
     }
     return {
       '@context': 'https://schema.org',
@@ -5307,6 +5670,8 @@ export function buildRouteJsonLdGraph(rawRoute: string): Record<string, unknown>
     item: c.route === '/' ? 'https://www.legalbates.com/' : `https://www.legalbates.com${c.route}`,
   }));
 
+  const guideVideo = matchedGuide ? getGuideVideoBySlug(matchedGuide.slug) || undefined : undefined;
+
   return buildAsymmetricJsonLdGraph({
     route: def.route,
     canonicalOverrideUrl: canonicalUrl,
@@ -5317,14 +5682,21 @@ export function buildRouteJsonLdGraph(rawRoute: string): Record<string, unknown>
     faqs: synchronizedFaqs,
     isGuideArticle:
       Boolean(matchedGuide) || def.route === '/guides/bates-numbering-best-practices',
+    articleType: def.route === RESEARCH_REPORT_ROUTE ? 'TechArticle' : undefined,
     articleHeadline:
       matchedGuide?.title ||
-      (def.route === '/guides/bates-numbering-best-practices' ? def.h1 : undefined),
+      (def.route === '/guides/bates-numbering-best-practices' ||
+      def.route === RESEARCH_REPORT_ROUTE
+        ? def.h1
+        : undefined),
     articleImageSrc: proofProfile.comparisonImage.src,
     articleImageAlt: proofProfile.comparisonImage.alt,
     authorName: proofProfile.authorName,
+    datePublished: EDITORIAL_DATES.publishedIso,
+    dateModified: EDITORIAL_DATES.updatedIso,
     schemaSubCategory: def.schemaCategory,
     breadcrumbItems: crumbs,
+    video: guideVideo,
   });
 }
 
@@ -5342,14 +5714,27 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
   const proof = getProofAndTrustForRoute(def.route);
   const canonicalUrl = indexability.canonicalUrl;
 
-  const renderArticleMarkup = (art: GuideArticleDefinition, isStandalone: boolean) => `
+  const renderArticleMarkup = (art: GuideArticleDefinition, isStandalone: boolean) => {
+    const guideVideo = isStandalone ? getGuideVideoBySlug(art.slug) : null;
+    return `
     <article id="${escapeHtml(art.id)}" class="p-6 bg-white rounded-2xl border border-slate-200">
-      <div class="text-xs font-semibold uppercase tracking-wider text-blue-600">${escapeHtml(art.categoryBadge)} • ${escapeHtml(art.readingTime)} • <time datetime="2026-12-10">Updated December 10, 2026</time></div>
+      <div class="text-xs font-semibold uppercase tracking-wider text-blue-600">${escapeHtml(art.categoryBadge)} • ${escapeHtml(art.readingTime)} • <time datetime="${EDITORIAL_DATES.updatedIso}">Updated ${escapeHtml(EDITORIAL_DATES.updatedLabel)}</time></div>
       ${
         isStandalone
           ? ''
           : `<h2 class="text-2xl font-bold text-slate-900 mt-1"><a href="/guides/${escapeHtml(art.slug)}" title="${escapeHtml(getDescriptiveLinkTitle(`/guides/${art.slug}`, art.title))}" class="hover:text-blue-600">${escapeHtml(art.title)}</a></h2>
       <p class="text-sm text-slate-600 mt-2">${escapeHtml(art.summary)}</p>`
+      }
+      ${
+        guideVideo
+          ? `<div data-testid="guide-video-walkthrough" class="mt-5 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+              <h2 class="text-base font-bold text-slate-900">${escapeHtml(guideVideo.title)}</h2>
+              <p class="text-xs text-slate-600">${escapeHtml(guideVideo.description)}</p>
+              <div class="aspect-video w-full overflow-hidden rounded-lg border border-slate-200 bg-black">
+                <iframe src="https://www.youtube-nocookie.com/embed/${escapeHtml(guideVideo.youtubeId)}" title="${escapeHtml(guideVideo.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="w-full h-full border-0"></iframe>
+              </div>
+            </div>`
+          : ''
       }
       ${art.sections
         .map(
@@ -5438,6 +5823,7 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
         ${isStandalone ? '<a href="/guides" title="Legal PDF Guides">All Legal PDF Practice Guides</a>' : `<a href="/guides/${escapeHtml(art.slug)}" title="${escapeHtml(getDescriptiveLinkTitle(`/guides/${art.slug}`, art.title))}">Read ${escapeHtml(art.title.split(':')[0].replace(/\s*\([^)]*\)\s*$/, '').replace(/\s+for Small Law Firms$/, '').trim())}</a>`}
       </div>
     </article>`;
+  };
 
   const matchedPreset = isHighIntentPresetRoute(def.route)
     ? HIGH_INTENT_PRESETS[def.route]
@@ -5477,6 +5863,53 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
 
   const comparisonTableHtml = matchedComparison
     ? `<section aria-label="LegalBates vs ${escapeHtml(matchedComparison.competitorName)} Comparison Table" class="mt-10 space-y-6">
+        <nav aria-label="Competitor Comparison Switcher" class="flex flex-wrap gap-2">
+          ${COMPARISON_ROUTES.map(
+            (cmpRoute) =>
+              `<a href="${escapeHtml(cmpRoute)}" title="${escapeHtml(getDescriptiveLinkTitle(cmpRoute, COMPARISON_PAGES[cmpRoute].h1))}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border ${
+                cmpRoute === matchedComparison.route
+                  ? 'bg-blue-600 text-white border-blue-600'
+                  : 'bg-white text-slate-700 border-slate-200'
+              }">${escapeHtml(COMPARISON_PAGES[cmpRoute].h1.split(':')[0])}</a>`
+          ).join('')}
+        </nav>
+        ${
+          matchedComparison.route === '/compare/all-tools'
+            ? `<div class="p-6 bg-white rounded-2xl border border-slate-200 overflow-x-auto">
+          <h2 class="text-2xl font-bold text-slate-900">Master Legal PDF Platform Matrix (7 Tools Compared)</h2>
+          <table data-testid="all-competitors-matrix-table" class="w-full mt-4 text-left border-collapse border border-slate-200 text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200">
+                <th scope="col" class="px-4 py-3 font-semibold text-slate-900">Platform</th>
+                <th scope="col" class="px-4 py-3 font-semibold text-slate-700">Upload Risk</th>
+                <th scope="col" class="px-4 py-3 font-semibold text-slate-700">Cost / Pricing</th>
+                <th scope="col" class="px-4 py-3 font-semibold text-slate-700">Redaction Method</th>
+                <th scope="col" class="px-4 py-3 font-semibold text-slate-700">Bates Sequencing</th>
+                <th scope="col" class="px-4 py-3 font-semibold text-slate-700">Metadata Purge</th>
+                <th scope="col" class="px-4 py-3 font-semibold text-slate-700">Account Required</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${ALL_COMPETITOR_MATRIX_ROWS.map(
+                (mRow) => `<tr class="border-b border-slate-100">
+                  <th scope="row" class="px-4 py-3 font-semibold text-slate-900">${
+                    mRow.route && mRow.route !== '/compare/all-tools'
+                      ? `<a href="${escapeHtml(mRow.route)}" title="${escapeHtml(getDescriptiveLinkTitle(mRow.route, mRow.tool))}" class="text-blue-700 underline">${escapeHtml(mRow.tool)}</a>`
+                      : escapeHtml(mRow.tool)
+                  }</th>
+                  <td class="px-4 py-3 text-slate-700">${escapeHtml(mRow.uploadRisk)}</td>
+                  <td class="px-4 py-3 text-slate-700">${escapeHtml(mRow.pricing)}</td>
+                  <td class="px-4 py-3 text-slate-700">${escapeHtml(mRow.redactionMethod)}</td>
+                  <td class="px-4 py-3 text-slate-700">${escapeHtml(mRow.batesSequencing)}</td>
+                  <td class="px-4 py-3 text-slate-700">${escapeHtml(mRow.metadataPurge)}</td>
+                  <td class="px-4 py-3 text-slate-700">${escapeHtml(mRow.accountRequired)}</td>
+                </tr>`
+              ).join('')}
+            </tbody>
+          </table>
+        </div>`
+            : ''
+        }
         <div class="p-6 bg-white rounded-2xl border border-slate-200 overflow-x-auto">
           <h2 class="text-2xl font-bold text-slate-900">Side-by-Side Comparison: LegalBates vs. ${escapeHtml(matchedComparison.competitorName)}</h2>
           <table class="w-full mt-4 text-left border-collapse border border-slate-200 text-sm">
@@ -5532,6 +5965,44 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
       </section>`
     : '';
 
+  const matchedHub = isTopicClusterHubRoute(def.route)
+    ? TOPIC_CLUSTER_HUBS[def.route]
+    : null;
+
+  const topicClusterHubHtml = matchedHub
+    ? `<section data-testid="spoke-differentiation-matrix" aria-label="Spoke Page Differentiation Matrix" class="mt-10 space-y-6">
+        <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200">
+          <h2 class="text-xl font-bold text-slate-900">Anti-Cannibalization Architecture &amp; Intent Mapping</h2>
+          <p class="text-sm text-slate-700 mt-2 leading-relaxed">${escapeHtml(matchedHub.architectureSummary)}</p>
+        </div>
+        <div class="p-6 bg-white rounded-2xl border border-slate-200 overflow-x-auto">
+          <h2 class="text-2xl font-bold text-slate-900">Spoke Page Differentiation Matrix (${matchedHub.spokes.length} Dedicated Workflows)</h2>
+          <table class="w-full mt-4 text-left border-collapse border border-slate-200 text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200">
+                <th scope="col" class="px-4 py-3 font-semibold text-slate-900">Spoke Route</th>
+                <th scope="col" class="px-4 py-3 font-semibold text-slate-700">Intent Tier</th>
+                <th scope="col" class="px-4 py-3 font-semibold text-slate-700">Target Query Focus</th>
+                <th scope="col" class="px-4 py-3 font-semibold text-slate-700">Distinct Capabilities &amp; When to Use</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${matchedHub.spokes
+                .map(
+                  (spoke) => `<tr class="border-b border-slate-100">
+                    <th scope="row" class="px-4 py-3 font-semibold text-slate-900"><a href="${escapeHtml(spoke.route)}" title="${escapeHtml(getDescriptiveLinkTitle(spoke.route, spoke.anchorLabel))}" class="text-blue-700 underline">${escapeHtml(spoke.anchorLabel)}</a></th>
+                    <td class="px-4 py-3 text-slate-700">${escapeHtml(spoke.intentTier)}</td>
+                    <td class="px-4 py-3 font-mono text-xs text-slate-800">${escapeHtml(spoke.targetIntent)}</td>
+                    <td class="px-4 py-3 text-slate-700">${escapeHtml(spoke.differentiationRole)} Use when: ${escapeHtml(spoke.whenToUse)}</td>
+                  </tr>`
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+      </section>`
+    : '';
+
   const guidesArticlesHtml =
     def.route === '/guides'
       ? `<section aria-label="What Are Bates-Stamped Documents and Featured Standards" class="mt-8 space-y-6">
@@ -5550,6 +6021,26 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
         </section>`
       : matchedGuide
       ? `<section aria-label="${escapeHtml(matchedGuide.title)}" class="mt-10 space-y-6">
+          ${
+            matchedGuide.slug === 'legal-pdf-how-to-questions'
+              ? `<div data-testid="how-to-questions-explorer" class="p-6 bg-white rounded-2xl border border-slate-200 space-y-4">
+              <h2 class="text-2xl font-bold text-slate-900">All 31 Legal PDF How-To Questions &amp; Step-by-Step Answers</h2>
+              <div class="space-y-4">
+                ${HOW_TO_QUESTIONS_CATALOG.map(
+                  (q) => `<article id="qa-${q.number}" class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                    <div class="text-xs font-bold uppercase tracking-wider text-blue-700">Q${String(q.number).padStart(2, '0')} · ${escapeHtml(q.category)}</div>
+                    <h3 class="text-base font-bold text-slate-900">${escapeHtml(q.question)}</h3>
+                    <p class="text-sm text-slate-700">${escapeHtml(q.shortAnswer)}</p>
+                    <ol class="list-decimal pl-5 text-xs text-slate-700 space-y-1">
+                      ${q.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}
+                    </ol>
+                    <p class="text-xs"><a href="${escapeHtml(q.toolRoute)}" title="${escapeHtml(q.toolTitle)}" class="font-semibold text-blue-700 underline">${escapeHtml(q.toolLabel)}</a></p>
+                  </article>`
+                ).join('\n                ')}
+              </div>
+            </div>`
+              : ''
+          }
           ${renderArticleMarkup(matchedGuide, true)}
         </section>`
       : def.route === '/guides/bates-numbering-best-practices'
@@ -5597,6 +6088,89 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
   const isRedactionStaticRoute =
     def.route.includes('redact') || def.route.includes('hipaa') || def.route.includes('financial');
 
+  const isTrustPolicyRoute =
+    def.route === '/about' ||
+    def.route === '/privacy' ||
+    def.route === '/terms' ||
+    def.route === '/contact';
+  const showEditorialByline =
+    isStandaloneGuidePage ||
+    Boolean(matchedHub) ||
+    Boolean(matchedComparison) ||
+    def.route === '/guides' ||
+    def.route === RESEARCH_REPORT_ROUTE ||
+    isTrustPolicyRoute;
+
+  const editorialBylineHtml = showEditorialByline
+    ? `<aside data-testid="editorial-author-byline" aria-label="Editorial Authorship and Technical Review" class="max-w-4xl mx-auto mb-8 p-4 rounded-xl bg-white border border-slate-200 text-xs text-slate-700 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="font-semibold text-slate-900">By <a href="/about" title="About LegalBates" class="text-blue-700 underline">${escapeHtml(PRIMARY_AUTHOR.name)}</a></span>
+            <span class="text-slate-600"> — ${escapeHtml(PRIMARY_AUTHOR.role)}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-600">
+            <span>Last Updated: <time datetime="${EDITORIAL_DATES.updatedIso}">${escapeHtml(EDITORIAL_DATES.updatedLabel)}</time></span>
+            <span>Reviewed for Technical &amp; Workflow Accuracy: <time datetime="${EDITORIAL_DATES.reviewedIso}">${escapeHtml(EDITORIAL_DATES.reviewedLabel)}</time> (${escapeHtml(TECHNICAL_REVIEWER.name)})</span>
+          </div>
+        </div>
+        ${
+          isTrustPolicyRoute
+            ? `<div class="pt-2 border-t border-slate-100 space-y-1">
+                <p class="font-semibold text-slate-900">${escapeHtml(EDITORIAL_REVIEW_POLICY.heading)}</p>
+                <p class="text-slate-600">${escapeHtml(EDITORIAL_REVIEW_POLICY.summary)}</p>
+              </div>`
+            : ''
+        }
+      </aside>`
+    : '';
+
+  const researchReportHtml =
+    def.route === RESEARCH_REPORT_ROUTE
+      ? `<section data-testid="research-report-static-content" aria-label="2026 Client-Side PDF Security Research Findings" class="mt-10 space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${RESEARCH_REPORT_CONTENT.keyFindings
+              .map(
+                (finding) => `<article class="p-5 bg-white rounded-2xl border border-slate-200 space-y-1.5">
+                  <div class="text-xs font-mono font-semibold text-blue-700">${escapeHtml(finding.metricBadge)}</div>
+                  <h2 class="text-base font-bold text-slate-900">${escapeHtml(finding.title)}</h2>
+                  <p class="text-sm text-slate-700">${escapeHtml(finding.summary)}</p>
+                </article>`
+              )
+              .join('')}
+          </div>
+          ${RESEARCH_REPORT_CONTENT.tables
+            .map(
+              (tbl) => `<div class="p-6 bg-white rounded-2xl border border-slate-200 overflow-x-auto">
+                <h2 class="text-xl font-bold text-slate-900">${escapeHtml(tbl.title)}</h2>
+                <p class="text-xs text-slate-600 mt-1">${escapeHtml(tbl.caption)}</p>
+                <table class="w-full mt-4 text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+                  <thead>
+                    <tr class="bg-slate-50 border-b border-slate-200">
+                      ${tbl.headers.map((h) => `<th scope="col" class="px-4 py-3 font-semibold text-slate-900">${escapeHtml(h)}</th>`).join('')}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${tbl.rows
+                      .map(
+                        (row) => `<tr class="border-b border-slate-100">
+                          <th scope="row" class="px-4 py-3 font-semibold text-slate-900">${escapeHtml(row[0])}</th>
+                          ${row.slice(1).map((c) => `<td class="px-4 py-3 text-slate-700">${escapeHtml(c)}</td>`).join('')}
+                        </tr>`
+                      )
+                      .join('')}
+                  </tbody>
+                </table>
+              </div>`
+            )
+            .join('')}
+          <div data-testid="research-citation-box" class="p-6 bg-slate-50 rounded-2xl border border-slate-200 space-y-2 text-xs">
+            <h2 class="text-base font-bold text-slate-900">Cite This Report (APA &amp; BibTeX)</h2>
+            <p class="font-mono text-slate-700"><strong>APA:</strong> ${escapeHtml(RESEARCH_REPORT_CONTENT.citations.apa)}</p>
+            <pre class="font-mono text-slate-700 whitespace-pre-wrap">${escapeHtml(RESEARCH_REPORT_CONTENT.citations.bibtex)}</pre>
+          </div>
+        </section>`
+      : '';
+
   const proofAndTrustHtml = isCoreLegalToolRoute
     ? `<section aria-label="${escapeHtml(proof.checklistTitle)} and Primary References" class="mt-10 space-y-6">
           <div class="p-6 bg-white rounded-2xl border border-slate-200">
@@ -5643,7 +6217,7 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
                   ${proof.primarySources
                     .map(
                       (src) =>
-                        `<li><a href="${escapeHtml(src.url)}" title="${escapeHtml(getDescriptiveLinkTitle(src.url, src.label))}" rel="noopener noreferrer" class="text-blue-600 font-semibold underline">${escapeHtml(src.label)}</a> (${escapeHtml(src.publisher)}) — ${escapeHtml(src.summary)}</li>`
+                        `<li><a href="${escapeHtml(src.url)}" target="_blank" title="${escapeHtml(getDescriptiveLinkTitle(src.url, src.label))}" rel="noopener noreferrer" class="text-blue-600 font-semibold underline">${escapeHtml(src.label)}</a> (${escapeHtml(src.publisher)}) — ${escapeHtml(src.summary)}</li>`
                     )
                     .join('')}
                 </ul>
@@ -5663,14 +6237,14 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
               ${proof.primarySources
                 .map(
                   (src) =>
-                    `<li><a href="${escapeHtml(src.url)}" title="${escapeHtml(getDescriptiveLinkTitle(src.url, src.label))}" rel="noopener noreferrer" class="text-blue-600 font-semibold underline">${escapeHtml(src.label)}</a> (${escapeHtml(src.publisher)}) — ${escapeHtml(src.summary)}</li>`
+                    `<li><a href="${escapeHtml(src.url)}" target="_blank" title="${escapeHtml(getDescriptiveLinkTitle(src.url, src.label))}" rel="noopener noreferrer" class="text-blue-600 font-semibold underline">${escapeHtml(src.label)}</a> (${escapeHtml(src.publisher)}) — ${escapeHtml(src.summary)}</li>`
                 )
                 .join('')}
             </ul>
           </div>
           <div class="pt-3 border-t border-slate-200">
             <p class="font-bold text-slate-900">${escapeHtml(proof.authorName)} — ${escapeHtml(proof.authorRole)}</p>
-            <p class="mt-1">${escapeHtml(proof.authorBio)} (<time datetime="2026-12-10">${escapeHtml(proof.authorReviewedDate)}</time>). <a href="/about" title="About LegalBates" class="text-blue-600 font-semibold underline">About LegalBates</a></p>
+            <p class="mt-1">${escapeHtml(proof.authorBio)} (<time datetime="${EDITORIAL_DATES.reviewedIso}">${escapeHtml(proof.authorReviewedDate)}</time>). <a href="/about" title="About LegalBates" class="text-blue-600 font-semibold underline">About LegalBates</a></p>
           </div>
         </section>`
     : `<section aria-label="Local Browser Architecture, Supported Limits, and Verification" class="mt-10 p-6 bg-white rounded-2xl border border-slate-200 space-y-4">
@@ -5874,16 +6448,26 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
           </div>
         </section>`;
 
-  const primaryStatutoryReferencesHtml = `<section aria-label="Authoritative Statutory and Regulatory Primary Sources" class="mt-10 p-6 bg-white rounded-2xl border border-slate-200 space-y-3">
+  const showPrimaryStatutoryReferences =
+    def.route === '/' ||
+    def.route === '/guides' ||
+    def.route === '/bates-numbering-guide' ||
+    def.route === '/pdf-redaction-guide' ||
+    def.route === RESEARCH_REPORT_ROUTE ||
+    isTrustPolicyRoute;
+
+  const primaryStatutoryReferencesHtml = showPrimaryStatutoryReferences
+    ? `<section aria-label="Authoritative Statutory and Regulatory Primary Sources" class="mt-10 p-6 bg-white rounded-2xl border border-slate-200 space-y-3">
           <h2 class="text-lg font-bold text-slate-900">Authoritative Statutory &amp; Regulatory Primary Sources</h2>
-          <p class="text-xs text-slate-600">LegalBates is a client-side technical PDF utility and does not provide legal advice. Review official federal rules and professional conduct standards from primary legal repositories:</p>
+          <p class="text-xs text-slate-600">LegalBates is a client-side technical PDF utility and does not provide legal advice. Review official federal rules and professional conduct standards from primary government and legal repositories:</p>
           <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <li><a href="https://www.law.cornell.edu/rules/frcp/rule_34" target="_blank" rel="noopener noreferrer" title="Cornell LII FRCP Rule 34 Reference" class="font-semibold text-blue-600 hover:underline">FRCP Rule 34 — Producing Documents, ESI, and Tangible Things (Cornell LII)</a></li>
-            <li><a href="https://www.law.cornell.edu/rules/frcp/rule_5.2" target="_blank" rel="noopener noreferrer" title="Cornell LII FRCP Rule 5.2 Reference" class="font-semibold text-blue-600 hover:underline">FRCP Rule 5.2 — Privacy Protection For Filings Made with the Court (Cornell LII)</a></li>
-            <li><a href="https://www.hhs.gov/hipaa/for-professionals/privacy/special-topics/de-identification/index.html" target="_blank" rel="noopener noreferrer" title="HHS HIPAA Safe Harbor De-Identification Guidance" class="font-semibold text-blue-600 hover:underline">HIPAA Safe Harbor De-Identification (45 CFR § 164.514(b)) — HHS.gov</a></li>
-            <li><a href="https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/rule_1_6_confidentiality_of_information/" target="_blank" rel="noopener noreferrer" title="ABA Model Rule 1.6 Confidentiality Reference" class="font-semibold text-blue-600 hover:underline">ABA Model Rule 1.6(c) — Confidentiality of Information (American Bar Association)</a></li>
+            <li><a href="${OFFICIAL_STATUTORY_URLS.FRCP_RULE_5_2}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(getDescriptiveLinkTitle(OFFICIAL_STATUTORY_URLS.FRCP_RULE_5_2))}" class="font-semibold text-blue-600 hover:underline">FRCP Rule 5.2 — Privacy Protection For Filings Made with the Court (U.S. Courts)</a></li>
+            <li><a href="${OFFICIAL_STATUTORY_URLS.HIPAA_SAFE_HARBOR}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(getDescriptiveLinkTitle(OFFICIAL_STATUTORY_URLS.HIPAA_SAFE_HARBOR))}" class="font-semibold text-blue-600 hover:underline">HIPAA Safe Harbor De-Identification (45 CFR § 164.514(b)) — HHS.gov</a></li>
+            <li><a href="${OFFICIAL_STATUTORY_URLS.FRE_RULE_901_902}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(getDescriptiveLinkTitle(OFFICIAL_STATUTORY_URLS.FRE_RULE_901_902))}" class="font-semibold text-blue-600 hover:underline">Federal Rules of Evidence (FRE 901 &amp; 902) — U.S. Courts</a></li>
+            <li><a href="${OFFICIAL_STATUTORY_URLS.ABA_RULE_1_6}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(getDescriptiveLinkTitle(OFFICIAL_STATUTORY_URLS.ABA_RULE_1_6))}" class="font-semibold text-blue-600 hover:underline">ABA Model Rule 1.6(c) — Confidentiality of Information (American Bar Association)</a></li>
           </ul>
-        </section>`;
+        </section>`
+    : '';
 
   const rootBodyHtml = `<div id="root" class="min-h-screen flex flex-col bg-[#FAFAFA] text-[#09090B]">
       <header class="sticky top-0 z-40 bg-white border-b border-zinc-200">
@@ -5917,10 +6501,13 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
           <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-zinc-950 tracking-tight leading-[1.12]">${escapeHtml(def.h1)}</h1>
           <p class="text-sm sm:text-base text-zinc-600 mt-3 max-w-3xl mx-auto leading-relaxed">${escapeHtml(def.subtitle)}</p>
         </section>
+        ${editorialBylineHtml}
         ${serviceOverviewHtml}
         ${aeoDirectAnswersHtml}
         ${presetWorkflowHtml}
+        ${topicClusterHubHtml}
         ${comparisonTableHtml}
+        ${researchReportHtml}
         ${guidesArticlesHtml}
         ${geoComparisonAndSpecsHtml}
         ${proofAndTrustHtml}
@@ -5931,7 +6518,9 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
       </main>
       <footer class="border-t border-[#E2E8F0] bg-white py-10 px-6 text-xs text-slate-600">
         <div class="max-w-[1380px] mx-auto space-y-8">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          ${
+            def.route === '/'
+              ? `<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>
               <h2 class="text-[11px] font-semibold uppercase tracking-wider text-slate-900 mb-3">Core Legal Tools</h2>
               <ul class="space-y-2">
@@ -5968,6 +6557,9 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
             <div>
               <h2 class="text-[11px] font-semibold uppercase tracking-wider text-slate-900 mb-3">Litigation Guides</h2>
               <ul class="space-y-2">
+                <li><a href="/bates-numbering-guide" title="Bates Numbering Pillar Hub">Bates Numbering Hub (7 Spoke Workflows)</a></li>
+                <li><a href="/pdf-redaction-guide" title="PDF Redaction Pillar Hub">PDF Redaction Hub (7 Spoke Workflows)</a></li>
+                <li><a href="${RESEARCH_REPORT_ROUTE}" title="${escapeHtml(getDescriptiveLinkTitle(RESEARCH_REPORT_ROUTE))}">2026 Client-Side PDF Security Report</a></li>
                 <li><a href="/guides" title="Legal PDF Guides">All Legal PDF Practice Guides</a></li>
                 <li><a href="/guides/bates-number-examples" title="Bates Number Examples">Bates Numbering Examples &amp; Format Previewer</a></li>
                 <li><a href="/guides/bates-numbering-machine-history" title="History of Bates Numbering Machine">History of the Bates Numbering Machine</a></li>
@@ -5992,16 +6584,22 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
                       )}</a></li>`
                   )
                   .join('\n                ')}
-                <li><a href="/compare/legalbates-vs-smallpdf-sejda" title="LegalBates vs Smallpdf and Sejda">LegalBates vs. Smallpdf &amp; Sejda</a></li>
-                <li><a href="/compare/adobe-acrobat-bates-stamping-alternative" title="Adobe Acrobat Bates Alternative Comparison">Adobe Acrobat Bates Stamping Alternative</a></li>
-                <li><a href="/compare/legalbates-vs-xodo-pdf-redaction" title="LegalBates vs Xodo PDF Redaction">LegalBates vs. Xodo PDF Redaction</a></li>
+                ${COMPARISON_ROUTES.map(
+                  (cmpRoute) =>
+                    `<li><a href="${escapeHtml(cmpRoute)}" title="${escapeHtml(getDescriptiveLinkTitle(cmpRoute, COMPARISON_PAGES[cmpRoute].h1))}">${escapeHtml(COMPARISON_PAGES[cmpRoute].h1.split(':')[0])}</a></li>`
+                ).join('\n                ')}
               </ul>
             </div>
-          </div>
-          <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+          </div>`
+              : ''
+          }
+          <div class="${def.route === '/' ? 'pt-4 border-t border-slate-100 ' : ''}flex flex-wrap items-center justify-between gap-4">
             <span>LegalBates · 2026</span>
             <nav aria-label="Footer Legal and Company Links" class="flex flex-wrap items-center gap-4">
+              <a href="/" title="LegalBates Home" aria-label="LegalBates Home">Home</a>
               <a href="/tools" title="All Legal PDF Tools">All Utilities Directory</a>
+              <a href="/guides" title="Legal PDF Guides">Practice Guides</a>
+              <a href="${RESEARCH_REPORT_ROUTE}" title="${escapeHtml(getDescriptiveLinkTitle(RESEARCH_REPORT_ROUTE))}">2026 Security Report</a>
               <a href="/sitemap" title="HTML Sitemap">HTML Sitemap</a>
               <a href="/llms.txt" title="LegalBates LLMs Summary">llms.txt</a>
               <a href="/llms-full.txt" title="LegalBates Full Documentation for LLMs">llms-full.txt</a>
@@ -6013,9 +6611,6 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
               <a href="https://www.linkedin.com/company/legal-pdf-tools" target="_blank" rel="noopener noreferrer" aria-label="LegalBates on LinkedIn" title="LegalBates on LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
               <a href="https://www.facebook.com/profile.php?id=61597376314108" target="_blank" rel="noopener noreferrer" aria-label="LegalBates on Facebook" title="LegalBates on Facebook"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
               <a href="https://youtube.com/shorts/How2JmGHaRA?feature=share" target="_blank" rel="noopener noreferrer" aria-label="LegalBates on YouTube" title="LegalBates on YouTube"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
-              <a href="https://postyourstartup.com/startup/legalbates?ref=badge" target="_blank" rel="noopener noreferrer" title="LegalBates Featured on PostYourStartup" aria-label="LegalBates Featured on PostYourStartup">
-                <img src="https://postyourstartup.com/api/badge/legalbates?theme=light" alt="Featured on PostYourStartup" width="212" height="55" />
-              </a>
             </nav>
           </div>
         </div>
@@ -6099,7 +6694,7 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
     html = html.replace(/(<meta\s+name="twitter:title"[^>]*\/>)/i, `$1\n    ${twitterDescTag}`);
   }
 
-  // Inject complete route-specific JSON-LD @graph (Organization, WebApplication/SoftwareApplication/Article, HowTo, FAQPage, BreadcrumbList) on every route including '/'
+  // Inject complete route-specific JSON-LD @graph (Organization, WebApplication/SoftwareApplication/Article/TechArticle, VideoObject, QAPage, BreadcrumbList) on every route including '/'
   const jsonLdString = JSON.stringify(buildRouteJsonLdGraph(def.route), null, 2);
   html = html.replace(
     /<script(?:\s+id="dynamic-route-jsonld")?\s+type="application\/ld\+json">[\s\S]*?<\/script>/i,

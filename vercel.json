@@ -104,7 +104,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' blob: https://www.googletagmanager.com https://www.google-analytics.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://partner.googleadservices.com https://*.googleadservices.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://www.googletagservices.com https://fundingchoicesmessages.google.com https://tpc.googlesyndication.com https://*.adtrafficquality.google https://www.google.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; worker-src 'self' blob:; connect-src 'self' blob: data: https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://*.doubleclick.net https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://www.google.com https://www.clarity.ms https://*.clarity.ms; frame-src 'self' blob: https://googleads.g.doubleclick.net https://*.doubleclick.net https://tpc.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';"
+          "value": "default-src 'self'; script-src 'self' blob: https://www.googletagmanager.com https://www.google-analytics.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://partner.googleadservices.com https://*.googleadservices.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://www.googletagservices.com https://fundingchoicesmessages.google.com https://tpc.googlesyndication.com https://*.adtrafficquality.google https://www.google.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; worker-src 'self' blob:; connect-src 'self' blob: data: https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://*.doubleclick.net https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://www.google.com https://www.clarity.ms https://*.clarity.ms; frame-src 'self' blob: https://www.youtube-nocookie.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://tpc.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';"
         },
         { "key": "Cross-Origin-Opener-Policy", "value": "same-origin-allow-popups" },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
@@ -162,7 +162,7 @@
       ]
     },
     {
-      "source": "/legalbates-indexnow-20261211.txt",
+      "source": "/eea65bbeb9624deda5ad030d24b70ed8.txt",
       "headers": [
         { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
       ]
@@ -202,7 +202,7 @@
     {
       "source": "/.well-known/ai-catalog.json",
       "headers": [
-        { "key": "Content-Type", "value": "application/json; charset=utf-8" },
+        { "key": "Content-Type", "value": "application/ai-catalog+json; charset=utf-8" },
         { "key": "Access-Control-Allow-Origin", "value": "*" }
       ]
     },
@@ -258,9 +258,16 @@
     { "source": "/redact-ssn-pii-pdf", "destination": "/redact-ssn-pii-pdf/index.html" },
     { "source": "/hipaa-compliant-pdf-redaction", "destination": "/hipaa-compliant-pdf-redaction/index.html" },
     { "source": "/remove-pdf-metadata-before-filing", "destination": "/remove-pdf-metadata-before-filing/index.html" },
+    { "source": "/bates-numbering-guide", "destination": "/bates-numbering-guide/index.html" },
+    { "source": "/pdf-redaction-guide", "destination": "/pdf-redaction-guide/index.html" },
     { "source": "/compare/legalbates-vs-smallpdf-sejda", "destination": "/compare/legalbates-vs-smallpdf-sejda/index.html" },
     { "source": "/compare/adobe-acrobat-bates-stamping-alternative", "destination": "/compare/adobe-acrobat-bates-stamping-alternative/index.html" },
     { "source": "/compare/legalbates-vs-xodo-pdf-redaction", "destination": "/compare/legalbates-vs-xodo-pdf-redaction/index.html" },
+    { "source": "/compare/legalbates-vs-adobe-acrobat", "destination": "/compare/legalbates-vs-adobe-acrobat/index.html" },
+    { "source": "/compare/legalbates-vs-foxit-pdf-editor", "destination": "/compare/legalbates-vs-foxit-pdf-editor/index.html" },
+    { "source": "/compare/legalbates-vs-ilovepdf", "destination": "/compare/legalbates-vs-ilovepdf/index.html" },
+    { "source": "/compare/legalbates-vs-logikcull-everlaw", "destination": "/compare/legalbates-vs-logikcull-everlaw/index.html" },
+    { "source": "/compare/all-tools", "destination": "/compare/all-tools/index.html" },
     { "source": "/court-exhibits", "destination": "/court-exhibits/index.html" },
     { "source": "/discovery-productions", "destination": "/discovery-productions/index.html" },
     { "source": "/redact-ssn-pii", "destination": "/redact-ssn-pii/index.html" },
@@ -282,6 +289,8 @@
     { "source": "/guides/adobe-acrobat-redaction-bates-alternative", "destination": "/guides/adobe-acrobat-redaction-bates-alternative/index.html" },
     { "source": "/guides/how-to-check-if-pdf-is-properly-redacted", "destination": "/guides/how-to-check-if-pdf-is-properly-redacted/index.html" },
     { "source": "/guides/malformed-pdf-structure", "destination": "/guides/malformed-pdf-structure/index.html" },
+    { "source": "/guides/legal-pdf-how-to-questions", "destination": "/guides/legal-pdf-how-to-questions/index.html" },
+    { "source": "/research/state-of-client-side-pdf-security-2026", "destination": "/research/state-of-client-side-pdf-security-2026/index.html" },
     { "source": "/tools/redact-medical-records-pdf", "destination": "/tools/redact-medical-records-pdf/index.html" },
     { "source": "/about", "destination": "/about/index.html" },
     { "source": "/privacy", "destination": "/privacy/index.html" },

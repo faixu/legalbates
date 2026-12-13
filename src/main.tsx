@@ -4,10 +4,13 @@ import { ErrorBoundary } from './components/ErrorBoundary.tsx';
 import { registerLegalBatesWebMcpTools } from './utils/webMcpTools.ts';
 import './index.css';
 
-// Register WebMCP tools immediately on page load for in-browser AI agents (navigator.modelContext)
+// Register WebMCP tools on page load for in-browser AI agents (document.modelContext & navigator.modelContext)
 if (typeof window !== 'undefined') {
   registerLegalBatesWebMcpTools();
   window.addEventListener('DOMContentLoaded', () => {
+    registerLegalBatesWebMcpTools();
+  });
+  window.addEventListener('load', () => {
     registerLegalBatesWebMcpTools();
   });
 }

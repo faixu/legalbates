@@ -635,6 +635,22 @@ export function getBreadcrumbsForRoute(route: string): BreadcrumbItem[] {
       category: { label: 'Guides', route: '/guides' },
       label: 'Malformed PDF Structure: Causes, Fixes, and Safe Repair Steps',
     },
+    '/guides/legal-pdf-how-to-questions': {
+      category: { label: 'Guides', route: '/guides' },
+      label: '31 Legal PDF How-To Questions',
+    },
+    '/research/state-of-client-side-pdf-security-2026': {
+      category: { label: 'Guides', route: '/guides' },
+      label: '2026 Client-Side PDF Security Report',
+    },
+    '/bates-numbering-guide': {
+      category: { label: 'Legal PDF Tools', route: '/bates-stamp-pdf' },
+      label: 'Bates Numbering Pillar Hub',
+    },
+    '/pdf-redaction-guide': {
+      category: { label: 'Legal PDF Tools', route: '/redact-pdf' },
+      label: 'PDF Redaction Pillar Hub',
+    },
     '/bates-numbering': {
       category: { label: 'Legal PDF Tools', route: '/bates-stamp-pdf' },
       label: 'Free Bates Numbering & Bates Stamping Tool',
@@ -682,6 +698,26 @@ export function getBreadcrumbsForRoute(route: string): BreadcrumbItem[] {
     '/compare/legalbates-vs-xodo-pdf-redaction': {
       category: { label: 'Guides', route: '/guides' },
       label: 'LegalBates vs. Xodo PDF Redaction',
+    },
+    '/compare/legalbates-vs-adobe-acrobat': {
+      category: { label: 'Guides', route: '/guides' },
+      label: 'LegalBates vs. Adobe Acrobat',
+    },
+    '/compare/legalbates-vs-foxit-pdf-editor': {
+      category: { label: 'Guides', route: '/guides' },
+      label: 'LegalBates vs. Foxit PDF Editor',
+    },
+    '/compare/legalbates-vs-ilovepdf': {
+      category: { label: 'Guides', route: '/guides' },
+      label: 'LegalBates vs. iLovePDF',
+    },
+    '/compare/legalbates-vs-logikcull-everlaw': {
+      category: { label: 'Guides', route: '/guides' },
+      label: 'LegalBates vs. Logikcull & Everlaw',
+    },
+    '/compare/all-tools': {
+      category: { label: 'Guides', route: '/guides' },
+      label: 'LegalBates vs. All Competitors Matrix',
     },
     '/court-exhibits': {
       category: { label: 'Legal PDF Tools', route: '/merge-court-exhibits' },

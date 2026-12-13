@@ -81,6 +81,13 @@ export const ALL_SITEMAP_DIRECTORY_GROUPS: DirectoryGroup[] = [
       'Technical guides on FRCP Rule 34, FRCP Rule 5.2, ABA Model Rule 1.6 confidentiality, HIPAA Safe Harbor, and legal software comparisons.',
     icon: 'book',
     links: [
+      { label: 'Bates Numbering Pillar Hub (7 Spokes)', route: '/bates-numbering-guide', title: 'Bates Numbering Pillar Hub' },
+      { label: 'PDF Redaction Pillar Hub (7 Spokes)', route: '/pdf-redaction-guide', title: 'PDF Redaction Pillar Hub' },
+      {
+        label: '2026 Client-Side PDF Security Report',
+        route: '/research/state-of-client-side-pdf-security-2026',
+        title: 'State of Client-Side PDF Security 2026 Research Report',
+      },
       { label: 'All Legal PDF Practice Guides', route: '/guides', title: 'Legal PDF Guides' },
       { label: 'Bates Numbering Best Practices', route: '/guides/bates-numbering-best-practices', title: 'Bates Numbering Guide' },
       ...GUIDE_HUB_ARTICLES.map((art) => ({
@@ -98,6 +105,31 @@ export const ALL_SITEMAP_DIRECTORY_GROUPS: DirectoryGroup[] = [
         label: 'LegalBates vs. Xodo PDF Redaction',
         route: '/compare/legalbates-vs-xodo-pdf-redaction',
         title: 'LegalBates vs Xodo PDF Redaction',
+      },
+      {
+        label: 'LegalBates vs. Adobe Acrobat Pro',
+        route: '/compare/legalbates-vs-adobe-acrobat',
+        title: 'LegalBates vs Adobe Acrobat Comparison',
+      },
+      {
+        label: 'LegalBates vs. Foxit PDF Editor',
+        route: '/compare/legalbates-vs-foxit-pdf-editor',
+        title: 'LegalBates vs Foxit PDF Editor Comparison',
+      },
+      {
+        label: 'LegalBates vs. iLovePDF',
+        route: '/compare/legalbates-vs-ilovepdf',
+        title: 'LegalBates vs iLovePDF Cloud Upload Risks',
+      },
+      {
+        label: 'LegalBates vs. Logikcull & Everlaw',
+        route: '/compare/legalbates-vs-logikcull-everlaw',
+        title: 'LegalBates vs Logikcull and Everlaw Comparison',
+      },
+      {
+        label: 'All PDF Competitors Matrix (7 Platforms)',
+        route: '/compare/all-tools',
+        title: 'Compare All PDF Competitors Matrix',
       },
     ],
   },

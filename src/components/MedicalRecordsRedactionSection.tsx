@@ -8,7 +8,7 @@
  *    scrolling directly into the live 300-DPI redaction tool workspace.
  * 2. MedicalRecordsRedactionLandingSection — "True Burn-In Redaction vs. Black Boxes"
  *    interactive forensic comparison, 4-step PHI redaction workflow (Names, DOB, SSN, MRN),
- *    cross-links, and FAQPage-synced Q&A.
+ *    cross-links, and QAPage-synced Q&A.
  */
 
 import React, { useState } from 'react';
@@ -372,7 +372,7 @@ export const MedicalRecordsRedactionLandingSection: React.FC<
       <section aria-labelledby="phi-workflow-heading" className="space-y-6">
         <div className="space-y-2">
           <p className="text-xs font-semibold text-[#1D4ED8]">
-            HIPAA Safe Harbor De-Identification Protocol
+            HIPAA Safe Harbor De-Identification Protocol (45 CFR § 164.514)
           </p>
           <h2
             id="phi-workflow-heading"
@@ -383,7 +383,36 @@ export const MedicalRecordsRedactionLandingSection: React.FC<
           <p className="text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed">
             Follow these four steps to permanently remove Patient Names, Dates of Birth (DOB),
             Social Security Numbers (SSN), and Medical Record Numbers (MRNs) before discovery
-            production, IME review, or third-party record sharing.
+            production, IME review, or third-party record sharing under{' '}
+            <a
+              href="https://www.hhs.gov/hipaa/for-professionals/privacy/special-topics/de-identification/index.html"
+              title="HHS HIPAA Safe Harbor De-Identification Guidance"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#1D4ED8] underline underline-offset-2 hover:text-blue-900"
+            >
+              HHS HIPAA Safe Harbor (45 CFR § 164.514)
+            </a>{' '}
+            and{' '}
+            <a
+              href="https://www.uscourts.gov/rules-policies/current-rules-practice-procedure/federal-rules-civil-procedure"
+              title="U.S. Courts Federal Rules of Civil Procedure (FRCP Rule 5.2)"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#1D4ED8] underline underline-offset-2 hover:text-blue-900"
+            >
+              FRCP Rule 5.2
+            </a>
+            . Need the broader redaction architecture overview? See our{' '}
+            <a
+              href="/pdf-redaction-guide"
+              title="PDF Redaction Pillar Hub"
+              onClick={(e) => handleNav(e, '/pdf-redaction-guide')}
+              className="font-semibold text-[#1D4ED8] underline underline-offset-2 hover:text-blue-900"
+            >
+              PDF Redaction Hub
+            </a>
+            .
           </p>
         </div>
 
@@ -497,7 +526,7 @@ export const MedicalRecordsRedactionLandingSection: React.FC<
         </div>
       </section>
 
-      {/* 3. Frequently Asked Questions (Synced 1:1 with FAQPage JSON-LD in <head>) */}
+      {/* 3. Frequently Asked Questions (Synced 1:1 with QAPage JSON-LD in <head>) */}
       <section
         aria-labelledby="medical-redaction-faq-heading"
         className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-5"

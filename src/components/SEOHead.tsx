@@ -4,7 +4,7 @@
  *
  * Reusable <SEOHead /> component synchronizing document <title>, meta description,
  * meta keywords, canonical link, Open Graph / Twitter cards, and JSON-LD structured
- * data (SoftwareApplication, FAQPage, HowTo, BreadcrumbList) per active route.
+ * data (SoftwareApplication, Article/TechArticle, QAPage, VideoObject, BreadcrumbList) per active route.
  */
 
 import React, { useEffect } from 'react';
@@ -40,7 +40,8 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ route }) => {
   const canonicalHref = indexability.canonicalUrl;
   const isArticle =
     Boolean(getGuideArticleByRoute(cleanRoute)) ||
-    cleanRoute === '/guides/bates-numbering-best-practices';
+    cleanRoute === '/guides/bates-numbering-best-practices' ||
+    cleanRoute.startsWith('/research/');
   const jsonLdString = JSON.stringify(buildRouteJsonLdGraph(cleanRoute));
 
   useEffect(() => {

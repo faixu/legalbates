@@ -10,6 +10,7 @@ import {
   INDEXABLE_CANONICAL_SITEMAP_ROUTES,
   renderStaticRouteHtml,
 } from './src/data/seoRoutesRegistry';
+import { notifyIndexNowAsync } from './src/utils/indexNow';
 
 export default defineConfig(() => {
   return {
@@ -29,7 +30,7 @@ export default defineConfig(() => {
           '404.html',
           '404.css',
           'assets/js/deferred-init.js',
-          'legalbates-indexnow-20261211.txt',
+          'eea65bbeb9624deda5ad030d24b70ed8.txt',
           '.well-known/mcp/server-card.json',
           '.well-known/ard.json',
           '.well-known/ai-catalog.json',
@@ -87,9 +88,10 @@ export default defineConfig(() => {
           navigateFallback: 'index.html',
           navigateFallbackAllowlist: [
             /^\/$/,
-            /^\/(bates-stamp-pdf|bates-numbering|redact-pdf|redact-text-in-pdf|strip-pdf-metadata|exhibit-sticker-pdf|sanitize-pdf-metadata|privilege-watermark-pdf|merge-court-exhibits|evidence-photo-prep|split-discovery-pdf|normalize-pdf-margins|bates-stamp-court-exhibits|redact-ssn-pii-pdf|hipaa-compliant-pdf-redaction|remove-pdf-metadata-before-filing|court-exhibits|discovery-productions|redact-ssn-pii|confidential-stamps|financial-redaction|hipaa-medical-records|guides|about|privacy|terms|contact|sitemap|tools)\/?$/i,
-            /^\/compare\/(legalbates-vs-smallpdf-sejda|adobe-acrobat-bates-stamping-alternative|legalbates-vs-xodo-pdf-redaction)\/?$/i,
-            /^\/guides\/(bates-numbering-best-practices|bates-number-examples|bates-numbering-machine-history|adobe-acrobat-redaction-bates-alternative|how-to-check-if-pdf-is-properly-redacted|how-to-add-bates-numbers-to-pdf|bates-numbering-without-adobe-acrobat|why-black-boxes-fail-pdf-redaction|client-side-bates-stamping-vs-cloud-ediscovery|how-to-bates-stamp-a-pdf-for-court-exhibits|how-to-permanently-redact-ssns-and-phi-in-a-pdf|pdf-metadata-removal-before-discovery-production|how-client-side-redaction-works|malformed-pdf-structure)\/?$/i,
+            /^\/(bates-stamp-pdf|bates-numbering|bates-numbering-guide|pdf-redaction-guide|redact-pdf|redact-text-in-pdf|strip-pdf-metadata|exhibit-sticker-pdf|sanitize-pdf-metadata|privilege-watermark-pdf|merge-court-exhibits|evidence-photo-prep|split-discovery-pdf|normalize-pdf-margins|bates-stamp-court-exhibits|redact-ssn-pii-pdf|hipaa-compliant-pdf-redaction|remove-pdf-metadata-before-filing|court-exhibits|discovery-productions|redact-ssn-pii|confidential-stamps|financial-redaction|hipaa-medical-records|guides|about|privacy|terms|contact|sitemap|tools)\/?$/i,
+            /^\/compare\/(legalbates-vs-smallpdf-sejda|adobe-acrobat-bates-stamping-alternative|legalbates-vs-xodo-pdf-redaction|legalbates-vs-adobe-acrobat|legalbates-vs-foxit-pdf-editor|legalbates-vs-ilovepdf|legalbates-vs-logikcull-everlaw|all-tools)\/?$/i,
+            /^\/guides\/(bates-numbering-best-practices|bates-number-examples|bates-numbering-machine-history|adobe-acrobat-redaction-bates-alternative|how-to-check-if-pdf-is-properly-redacted|how-to-add-bates-numbers-to-pdf|bates-numbering-without-adobe-acrobat|why-black-boxes-fail-pdf-redaction|client-side-bates-stamping-vs-cloud-ediscovery|how-to-bates-stamp-a-pdf-for-court-exhibits|how-to-permanently-redact-ssns-and-phi-in-a-pdf|pdf-metadata-removal-before-discovery-production|how-client-side-redaction-works|malformed-pdf-structure|legal-pdf-how-to-questions)\/?$/i,
+            /^\/research\/state-of-client-side-pdf-security-2026\/?$/i,
             /^\/tools\/redact-medical-records-pdf\/?$/i,
           ],
           navigateFallbackDenylist: [
@@ -105,7 +107,7 @@ export default defineConfig(() => {
             /^\/sitemap\.xml$/i,
             /^\/robots\.txt$/i,
             /^\/ads\.txt$/i,
-            /^\/legalbates-indexnow-20261211\.txt$/i,
+            /^\/eea65bbeb9624deda5ad030d24b70ed8\.txt$/i,
           ],
           runtimeCaching: [
             {
@@ -303,9 +305,19 @@ export default defineConfig(() => {
             .join('\n');
 
           const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${sitemapEntries}\n</urlset>\n`;
-          fs.writeFileSync(path.resolve(rootDir, 'public/sitemap.xml'), sitemapXml, 'utf-8');
+          const publicSitemapPath = path.resolve(rootDir, 'public/sitemap.xml');
+          const previousSitemapXml = fs.existsSync(publicSitemapPath)
+            ? fs.readFileSync(publicSitemapPath, 'utf-8')
+            : '';
+          fs.writeFileSync(publicSitemapPath, sitemapXml, 'utf-8');
           if (fs.existsSync(distDir)) {
             fs.writeFileSync(path.resolve(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
+          }
+          if (
+            previousSitemapXml !== sitemapXml &&
+            (process.env.INDEXNOW_AUTO_SUBMIT === 'true' || process.env.VERCEL === '1')
+          ) {
+            notifyIndexNowAsync(uniqueRoutes);
           }
 
           // Generate route-specific _redirects so static hosts serve each prerendered route's HTML file,

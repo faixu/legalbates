@@ -94,6 +94,7 @@ import {
 import { ToolBreadcrumbs } from './components/InternalLinkingSection';
 import { SEOHead } from './components/SEOHead';
 import { ZeroUploadProofBadge } from './components/ZeroUploadProofBadge';
+import { AuthorBylineBanner } from './components/AuthorBylineBanner';
 import {
   HighIntentPresetWorkflowSection,
   RelatedLegalWorkflowsHub,
@@ -106,6 +107,10 @@ import {
   type ComparisonRoute,
   type HighIntentPresetRoute,
 } from './data/asymmetricSeoData';
+import {
+  isTopicClusterHubRoute,
+  type TopicClusterHubRoute,
+} from './data/topicClusterHubs';
 
 const ExhibitMergerWorkspace = lazy(() =>
   import('./components/ExhibitMergerWorkspace').then((m) => ({
@@ -150,6 +155,16 @@ const MedicalRecordsRedactionLandingSection = lazy(() =>
 const HighIntentToolLandingSection = lazy(() =>
   import('./components/HighIntentToolLandingSection').then((m) => ({
     default: m.HighIntentToolLandingSection,
+  }))
+);
+const TopicClusterHubPage = lazy(() =>
+  import('./components/TopicClusterHubPage').then((m) => ({
+    default: m.TopicClusterHubPage,
+  }))
+);
+const ResearchReportPage = lazy(() =>
+  import('./components/ResearchReportPage').then((m) => ({
+    default: m.ResearchReportPage,
   }))
 );
 
@@ -263,6 +278,11 @@ export default function App() {
     currentRoutePath === '/normalize-pdf-margins'
       ? (currentRoutePath as SpecializedToolRoute)
       : null;
+  const topicClusterHubRoute: TopicClusterHubRoute | null = isTopicClusterHubRoute(
+    currentRoutePath
+  )
+    ? currentRoutePath
+    : null;
   const comparisonRoute: ComparisonRoute | null = isComparisonRoute(currentRoutePath)
     ? currentRoutePath
     : null;
@@ -1244,6 +1264,11 @@ export default function App() {
                   </section>
                 );
               })()}
+              <AuthorBylineBanner
+                variant="full"
+                onNavigateToRoute={navigateToPath}
+                className="mb-10"
+              />
               <ServiceRouteSeoSection
                 route={currentRoutePath}
                 onNavigateToRoute={navigateToPath}
@@ -1261,6 +1286,13 @@ export default function App() {
                 onNavigateToRoute={navigateToPath}
               />
             </>
+          ) : currentRoutePath === '/research/state-of-client-side-pdf-security-2026' ? (
+            <ResearchReportPage onNavigateToRoute={navigateToPath} />
+          ) : topicClusterHubRoute ? (
+            <TopicClusterHubPage
+              route={topicClusterHubRoute}
+              onNavigateToRoute={navigateToPath}
+            />
           ) : comparisonRoute ? (
             <ComparisonLandingPage
               route={comparisonRoute}
@@ -2689,17 +2721,6 @@ export default function App() {
                   </svg>
                 </a>
               </div>
-              <div className="pt-1">
-                <a
-                  href="https://postyourstartup.com/startup/legalbates?ref=badge"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title="LegalBates Featured on PostYourStartup"
-                  aria-label="LegalBates Featured on PostYourStartup"
-                >
-                  <img src="https://postyourstartup.com/api/badge/legalbates?theme=light" alt="Featured on PostYourStartup" width="212" height="55" />
-                </a>
-              </div>
             </div>
 
             {/* Column 2: Core Legal Tools */}
@@ -2747,6 +2768,11 @@ export default function App() {
                   { label: 'HIPAA PHI Redaction', route: '/hipaa-medical-records', title: 'HIPAA Medical Records Redaction' },
                   { label: 'Privilege & Confidentiality Stamps', route: '/privilege-watermark-pdf', title: 'Privilege Watermark PDF' },
                   { label: 'Legal PDF Practice Guides', route: '/guides', title: 'Legal PDF Guides' },
+                  {
+                    label: '2026 Client-Side Security Report',
+                    route: '/research/state-of-client-side-pdf-security-2026',
+                    title: 'State of Client-Side PDF Security 2026 Research Report',
+                  },
                 ].map((item) => (
                   <li key={item.route}>
                     <a

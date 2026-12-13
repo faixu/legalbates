@@ -14,7 +14,12 @@ import {
   type StampFontFamily,
 } from './src/utils/legalWorkflows';
 import { renderStaticRouteHtml } from './src/data/seoRoutesRegistry';
-import { INDEXNOW_KEY_FILENAME, submitIndexNowBatch } from './src/utils/indexNow';
+import {
+  getIndexNowKey,
+  notifyIndexNowAsync,
+  submitToIndexNow,
+  verifyIndexNowAdminAuth,
+} from './src/utils/indexNow';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -48,10 +53,18 @@ const VALID_SPA_PATHS = new Set([
   '/redact-ssn-pii-pdf',
   '/hipaa-compliant-pdf-redaction',
   '/remove-pdf-metadata-before-filing',
+  // Topic-cluster Pillar Hubs
+  '/bates-numbering-guide',
+  '/pdf-redaction-guide',
   // Competitor & privacy comparison landing pages
   '/compare/legalbates-vs-smallpdf-sejda',
   '/compare/adobe-acrobat-bates-stamping-alternative',
   '/compare/legalbates-vs-xodo-pdf-redaction',
+  '/compare/legalbates-vs-adobe-acrobat',
+  '/compare/legalbates-vs-foxit-pdf-editor',
+  '/compare/legalbates-vs-ilovepdf',
+  '/compare/legalbates-vs-logikcull-everlaw',
+  '/compare/all-tools',
   // Legal practice presets & info routes
   '/court-exhibits',
   '/discovery-productions',
@@ -74,6 +87,8 @@ const VALID_SPA_PATHS = new Set([
   '/guides/adobe-acrobat-redaction-bates-alternative',
   '/guides/how-to-check-if-pdf-is-properly-redacted',
   '/guides/malformed-pdf-structure',
+  '/guides/legal-pdf-how-to-questions',
+  '/research/state-of-client-side-pdf-security-2026',
   '/tools',
   '/tools/redact-medical-records-pdf',
   '/about',
@@ -87,7 +102,7 @@ const AGENT_LINK_HEADER =
   '</llms.txt>; rel="llms-txt"; type="text/plain", </llms-full.txt>; rel="llms-full-txt"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown", </.well-known/ard.json>; rel="ard"; type="application/json", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"';
 
 const STRICT_CSP_HEADER =
-  "default-src 'self'; script-src 'self' blob: https://www.googletagmanager.com https://www.google-analytics.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://partner.googleadservices.com https://*.googleadservices.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://www.googletagservices.com https://fundingchoicesmessages.google.com https://tpc.googlesyndication.com https://*.adtrafficquality.google https://www.google.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; worker-src 'self' blob:; connect-src 'self' blob: data: https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://*.doubleclick.net https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://www.google.com https://www.clarity.ms https://*.clarity.ms; frame-src 'self' blob: https://googleads.g.doubleclick.net https://*.doubleclick.net https://tpc.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';";
+  "default-src 'self'; script-src 'self' blob: https://www.googletagmanager.com https://www.google-analytics.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://partner.googleadservices.com https://*.googleadservices.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://www.googletagservices.com https://fundingchoicesmessages.google.com https://tpc.googlesyndication.com https://*.adtrafficquality.google https://www.google.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; worker-src 'self' blob:; connect-src 'self' blob: data: https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://*.doubleclick.net https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://www.google.com https://www.clarity.ms https://*.clarity.ms; frame-src 'self' blob: https://www.youtube-nocookie.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://tpc.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';";
 
 // In-memory sliding-window rate limiter per client IP
 const rateLimitStore = new Map<string, number[]>();
@@ -218,11 +233,17 @@ async function startServer() {
     res.sendFile(adsTxtPath);
   });
 
-  // IndexNow domain ownership verification file
-  app.get(`/${INDEXNOW_KEY_FILENAME}`, (_req: Request, res: Response) => {
-    const keyPath = path.join(__dirname, 'public', INDEXNOW_KEY_FILENAME);
+  // IndexNow domain ownership verification file (serves UTF-8 plain text key)
+  const activeIndexNowKey = getIndexNowKey();
+  const activeIndexNowFilename = `${activeIndexNowKey}.txt`;
+  app.get(`/${activeIndexNowFilename}`, (_req: Request, res: Response) => {
+    const keyPath = path.join(__dirname, 'public', activeIndexNowFilename);
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
-    res.sendFile(keyPath);
+    if (fs.existsSync(keyPath)) {
+      res.sendFile(keyPath);
+      return;
+    }
+    res.send(activeIndexNowKey);
   });
 
   // llms.txt & llms-full.txt served as plain text
@@ -261,10 +282,10 @@ async function startServer() {
     res.sendFile(ardPath);
   });
 
-  // Legacy AI Tool Catalog endpoint (/.well-known/ai-catalog.json)
+  // AI Tool Catalog endpoint (/.well-known/ai-catalog.json)
   app.get('/.well-known/ai-catalog.json', (_req: Request, res: Response) => {
     const catalogPath = path.join(__dirname, 'public', '.well-known', 'ai-catalog.json');
-    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Content-Type', 'application/ai-catalog+json; charset=utf-8');
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.sendFile(catalogPath);
   });
@@ -436,27 +457,20 @@ async function startServer() {
     }
   );
 
-  // Token-protected IndexNow ping endpoint for non-Google search engines (Bing, Yandex, Naver, Seznam, Yep)
+  // Protected IndexNow ping endpoint for Bing, Yandex, Naver, Seznam, and Yep
   app.post(
     '/api/indexnow',
     createRateLimiter(10),
     async (req: Request, res: Response) => {
-      const configuredToken = (process.env.INDEXNOW_SUBMIT_TOKEN || '').trim();
-      if (!configuredToken || configuredToken === 'MY_INDEXNOW_SUBMIT_TOKEN') {
+      const auth = verifyIndexNowAdminAuth(req.headers.authorization);
+      if (!auth.configured) {
         res.status(503).json({
-          detail: 'IndexNow submission token is not configured on the server.',
+          detail: 'INDEXNOW_ADMIN_SECRET is not configured on the server.',
         });
         return;
       }
 
-      const authHeader = req.headers.authorization || '';
-      const providedToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
-      const expectedBuf = Buffer.from(configuredToken, 'utf8');
-      const providedBuf = Buffer.from(providedToken, 'utf8');
-      if (
-        expectedBuf.length !== providedBuf.length ||
-        !crypto.timingSafeEqual(expectedBuf, providedBuf)
-      ) {
+      if (!auth.authorized) {
         res.status(401).json({ detail: 'Unauthorized IndexNow submission request.' });
         return;
       }
@@ -465,8 +479,8 @@ async function startServer() {
         const candidateUrls = Array.isArray(req.body?.urls)
           ? req.body.urls.filter((u: unknown): u is string => typeof u === 'string')
           : undefined;
-        const result = await submitIndexNowBatch(candidateUrls);
-        res.status(result.ok ? 200 : 502).json(result);
+        const result = await submitToIndexNow(candidateUrls);
+        res.status(result.ok ? 200 : result.status || 502).json(result);
       } catch (err) {
         const msg = err instanceof Error ? err.message : 'Invalid IndexNow request payload.';
         res.status(400).json({ detail: msg });
@@ -864,6 +878,9 @@ export function injectQuery(url, queryToInject) {
 
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`LegalBates full-stack server running on http://0.0.0.0:${PORT}`);
+    if (process.env.NODE_ENV === 'production' && process.env.INDEXNOW_AUTO_SUBMIT === 'true') {
+      notifyIndexNowAsync();
+    }
   });
 }
 

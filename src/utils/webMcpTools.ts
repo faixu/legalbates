@@ -19,14 +19,26 @@ export interface WebMcpToolDefinition {
   execute: (args?: Record<string, unknown>) => Promise<Record<string, unknown>> | Record<string, unknown>;
 }
 
-export interface NavigatorModelContext {
+export interface WebMcpModelContext {
   registerTool: (tool: WebMcpToolDefinition) => void;
   unregisterTool?: (name: string) => void;
 }
 
+export type NavigatorModelContext = WebMcpModelContext;
+
+export interface WebMcpDetectionResult {
+  hasNavigatorModelContext: boolean;
+  hasDocumentModelContext: boolean;
+  isSupported: boolean;
+  contexts: WebMcpModelContext[];
+}
+
 declare global {
   interface Navigator {
-    modelContext?: NavigatorModelContext;
+    modelContext?: WebMcpModelContext;
+  }
+  interface Document {
+    modelContext?: WebMcpModelContext;
   }
 }
 
@@ -319,46 +331,88 @@ export function createLegalBatesWebMcpTools(): WebMcpToolDefinition[] {
   ];
 }
 
-let webMcpRegistered = false;
+const registeredContexts = new WeakSet<object>();
 
 /**
- * Registers LegalBates WebMCP tools via navigator.modelContext.registerTool() on page load
- * whenever running in a WebMCP-enabled browser or autonomous agent context.
+ * Feature-detects WebMCP support across both `document.modelContext` and
+ * `navigator.modelContext`, deduplicating identical context references.
  */
-export function registerLegalBatesWebMcpTools(
-  modelContextOverride?: NavigatorModelContext | null
-): number {
-  const ctx =
-    modelContextOverride !== undefined
-      ? modelContextOverride
-      : typeof navigator !== 'undefined'
+export function detectWebMcpContexts(): WebMcpDetectionResult {
+  const navCtx =
+    typeof navigator !== 'undefined' &&
+    navigator.modelContext &&
+    typeof navigator.modelContext.registerTool === 'function'
       ? navigator.modelContext
       : undefined;
 
-  if (!ctx || typeof ctx.registerTool !== 'function') {
-    return 0;
-  }
+  const docCtx =
+    typeof document !== 'undefined' &&
+    document.modelContext &&
+    typeof document.modelContext.registerTool === 'function'
+      ? document.modelContext
+      : undefined;
 
-  // Prevent duplicate registration on the global navigator.modelContext while still allowing isolated test overrides
-  if (modelContextOverride === undefined && webMcpRegistered) {
-    return 0;
-  }
+  const contexts: WebMcpModelContext[] = [];
+  if (navCtx) contexts.push(navCtx);
+  if (docCtx && docCtx !== navCtx) contexts.push(docCtx);
 
-  const tools = createLegalBatesWebMcpTools();
-  let registeredCount = 0;
+  return {
+    hasNavigatorModelContext: Boolean(navCtx),
+    hasDocumentModelContext: Boolean(docCtx),
+    isSupported: contexts.length > 0,
+    contexts,
+  };
+}
 
+function registerToolsOnContext(
+  ctx: WebMcpModelContext,
+  tools: WebMcpToolDefinition[]
+): number {
+  let count = 0;
   for (const tool of tools) {
     try {
       ctx.registerTool(tool);
-      registeredCount += 1;
+      count += 1;
     } catch {
       // Ignore individual tool registration failure if already registered by host
     }
   }
+  return count;
+}
 
-  if (modelContextOverride === undefined && registeredCount > 0) {
-    webMcpRegistered = true;
+/**
+ * Registers LegalBates WebMCP tools across all detected modelContext providers
+ * (`navigator.modelContext` and `document.modelContext`) whenever running in a
+ * WebMCP-enabled browser or autonomous agent context.
+ */
+export function registerLegalBatesWebMcpTools(
+  modelContextOverride?: WebMcpModelContext | null
+): number {
+  const tools = createLegalBatesWebMcpTools();
+
+  if (modelContextOverride !== undefined) {
+    if (!modelContextOverride || typeof modelContextOverride.registerTool !== 'function') {
+      return 0;
+    }
+    return registerToolsOnContext(modelContextOverride, tools);
   }
 
-  return registeredCount;
+  const { contexts } = detectWebMcpContexts();
+  if (contexts.length === 0) {
+    return 0;
+  }
+
+  let totalRegistered = 0;
+  for (const ctx of contexts) {
+    if (registeredContexts.has(ctx)) {
+      continue;
+    }
+    const count = registerToolsOnContext(ctx, tools);
+    if (count > 0) {
+      registeredContexts.add(ctx);
+      totalRegistered += count;
+    }
+  }
+
+  return totalRegistered;
 }

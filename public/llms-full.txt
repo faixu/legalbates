@@ -81,13 +81,15 @@ Yes. LegalBates runs natively on desktop (macOS, Windows, Linux) and mobile brow
 
 ---
 
-## 5. Complete Canonical URL Directory (48 Legal Routes)
+## 5. Complete Canonical URL Directory (57 Legal Routes)
 
-### Core Legal Tools (13 Routes)
+### Core Legal Tools & Topic Pillar Hubs (15 Routes)
 - https://www.legalbates.com/
 - https://www.legalbates.com/bates-stamp-pdf
 - https://www.legalbates.com/bates-numbering
+- https://www.legalbates.com/bates-numbering-guide
 - https://www.legalbates.com/redact-pdf
+- https://www.legalbates.com/pdf-redaction-guide
 - https://www.legalbates.com/redact-text-in-pdf
 - https://www.legalbates.com/strip-pdf-metadata
 - https://www.legalbates.com/exhibit-sticker-pdf
@@ -110,13 +112,20 @@ Yes. LegalBates runs natively on desktop (macOS, Windows, Linux) and mobile brow
 - https://www.legalbates.com/financial-redaction
 - https://www.legalbates.com/hipaa-medical-records
 
-### Competitor & Privacy Comparisons (3 Routes)
+### Competitor & Privacy Comparisons (8 Routes)
 - https://www.legalbates.com/compare/legalbates-vs-smallpdf-sejda
 - https://www.legalbates.com/compare/adobe-acrobat-bates-stamping-alternative
 - https://www.legalbates.com/compare/legalbates-vs-xodo-pdf-redaction
+- https://www.legalbates.com/compare/legalbates-vs-adobe-acrobat
+- https://www.legalbates.com/compare/legalbates-vs-foxit-pdf-editor
+- https://www.legalbates.com/compare/legalbates-vs-ilovepdf
+- https://www.legalbates.com/compare/legalbates-vs-logikcull-everlaw
+- https://www.legalbates.com/compare/all-tools
 
-### Legal Practice Guides & Dedicated Tools (16 Routes)
+### Legal Practice Guides, Research & Dedicated Tools (18 Routes)
+- https://www.legalbates.com/research/state-of-client-side-pdf-security-2026
 - https://www.legalbates.com/guides
+- https://www.legalbates.com/guides/legal-pdf-how-to-questions
 - https://www.legalbates.com/guides/bates-numbering-best-practices
 - https://www.legalbates.com/guides/bates-number-examples
 - https://www.legalbates.com/guides/bates-numbering-machine-history

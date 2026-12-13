@@ -5,11 +5,10 @@
  * Reusable Schema.org JSON-LD builder generating valid rich-snippet & GEO/AEO graphs:
  * - Organization (LegalBates canonical publisher entity with verified sameAs & email)
  * - WebSite (canonical site entity)
- * - SoftwareApplication & WebApplication (BusinessApplication, price: "0", InStock Offer, featureList; no e-commerce Product node)
+ * - SoftwareApplication & WebApplication (BusinessApplication, price: "0", InStock Offer, featureList)
  * - ImageObject (for route-specific before/after comparison SVG visuals)
- * - Person author attribution (on core legal tools and practice guides)
- * - BreadcrumbList & Article (for /guides/* routes)
- * - HowTo & FAQPage structured data synchronized with visible page steps and FAQs
+ * - Person author & technical reviewer attribution (linked via author & reviewedBy)
+ * - BreadcrumbList, Article / TechArticle, VideoObject, and QAPage structured data
  */
 
 export interface SeoFaqItem {
@@ -17,9 +16,12 @@ export interface SeoFaqItem {
   answer: string;
 }
 
-export interface SeoHowToStep {
-  name: string;
-  text: string;
+export interface SeoVideoObject {
+  title: string;
+  description: string;
+  youtubeId: string;
+  uploadDate: string;
+  duration?: string;
 }
 
 export interface BuildAsymmetricJsonLdOptions {
@@ -30,16 +32,18 @@ export interface BuildAsymmetricJsonLdOptions {
   keywords: string[];
   faqs: SeoFaqItem[];
   isGuideArticle?: boolean;
+  articleType?: 'Article' | 'TechArticle';
   articleHeadline?: string;
   articleImageSrc?: string;
   articleImageAlt?: string;
   authorName?: string;
+  datePublished?: string;
+  dateModified?: string;
   schemaSubCategory?: string;
   breadcrumbItems?: Array<{ name: string; item: string }>;
-  howToName?: string;
-  howToSteps?: SeoHowToStep[];
   featureList?: string[];
   canonicalOverrideUrl?: string;
+  video?: SeoVideoObject;
 }
 
 export const LEGALBATES_AUTHOR_PERSON_SCHEMA: Record<string, unknown> = {
@@ -54,6 +58,19 @@ export const LEGALBATES_AUTHOR_PERSON_SCHEMA: Record<string, unknown> = {
     'https://github.com/faixu',
     'https://github.com/faixu/legal-pdf-tools',
   ],
+  worksFor: {
+    '@id': 'https://www.legalbates.com/#organization',
+  },
+};
+
+export const LEGALBATES_REVIEWER_PERSON_SCHEMA: Record<string, unknown> = {
+  '@type': 'Person',
+  '@id': 'https://www.legalbates.com/#editorial-review-team',
+  name: 'LegalBates Technical & Workflow Review Team',
+  jobTitle: 'Security, eDiscovery & Redaction Verification QA',
+  description:
+    'Technical review group verifying client-side raster text elimination, XMP packet deletion, and official U.S. Courts & HHS statutory citations.',
+  url: 'https://www.legalbates.com/about',
   worksFor: {
     '@id': 'https://www.legalbates.com/#organization',
   },
@@ -106,28 +123,9 @@ export const LEGALBATES_ORGANIZATION_SCHEMA: Record<string, unknown> = {
 export const DEFAULT_SOFTWARE_FEATURE_LIST: string[] = [
   '100% client-side in-browser execution using pdf-lib, pdfjs-dist, and HTML5 Canvas with zero server uploads and zero file retention',
   'Sequential PDF Bates numbering with custom prefix (e.g., EXH-, PROD-), optional suffix, custom start number, 3-8 digit zero-padding, and 6 safe margin placements',
-  'Destructive 200-300 DPI HTML5 Canvas raster-flattened permanent PDF redaction that removes underlying text streams for SSN, PII, financial, and HIPAA Safe Harbor 18 PHI compliance',
+  'Destructive 200-300 DPI HTML5 Canvas raster-flattened permanent PDF redaction that removes underlying text streams for SSN, PII, financial, and HIPAA Safe Harbor 18 PHI identifiers',
   'Forensic PDF metadata sanitizer stripping /Author, /Creator, /Producer, /Title, /Subject, /Keywords, /CreationDate, /ModDate, XMP /Metadata XML, and /PieceInfo',
   'Free forever with no signup, no daily limits, offline PWA capability, and local processing for PDF files up to 50MB',
-];
-
-export const DEFAULT_CLIENT_SIDE_HOWTO_STEPS: SeoHowToStep[] = [
-  {
-    name: 'Select PDF Locally in Your Browser',
-    text: 'Drag and drop your legal or medical PDF (up to 50MB) into the browser workspace. Files remain strictly in local browser memory with zero server uploads.',
-  },
-  {
-    name: 'Configure Bates Prefix, Padding, Redactions, or Metadata Scrubbing',
-    text: 'Set your Bates prefix (such as EXH- or PROD-), starting number, 3-8 digit zero-padding, and margin placement, run automated SSN/PII or HIPAA Safe Harbor detection, or enable Document Info and XMP metadata sanitization.',
-  },
-  {
-    name: 'Preview Live Canvas Output',
-    text: 'Inspect the live rendered PDF page preview to verify Bates stamp coordinates, safe 32pt margins, and every staged redaction box before exporting.',
-  },
-  {
-    name: 'Download Flattened & Sanitized PDF',
-    text: 'Export your court-ready Bates-stamped or permanently raster-flattened PDF instantly from browser memory with zero watermarks, zero daily limits, and zero server retention.',
-  },
 ];
 
 export const DEFAULT_FALLBACK_FAQS: SeoFaqItem[] = [
@@ -195,12 +193,19 @@ export function buildAsymmetricJsonLdGraph(
     name: breadcrumbListName,
     itemListElement: breadcrumbListItems,
   });
+
   const isInformationalRoute =
     cleanRoute === '/about' ||
     cleanRoute === '/privacy' ||
     cleanRoute === '/terms' ||
     cleanRoute === '/contact' ||
     cleanRoute === '/sitemap';
+
+  const isEditorialComparisonOrHub =
+    cleanRoute.startsWith('/compare/') ||
+    cleanRoute === '/bates-numbering-guide' ||
+    cleanRoute === '/pdf-redaction-guide' ||
+    cleanRoute.startsWith('/research/');
 
   const imageSrc = options.articleImageSrc || '/assets/seo/bates-before-after.svg';
   const absoluteImageUrl = imageSrc.startsWith('http')
@@ -252,11 +257,17 @@ export function buildAsymmetricJsonLdGraph(
   const softwareApplicationNode: Record<string, unknown> = {
     '@type': 'SoftwareApplication',
     '@id': `${canonicalUrl}#software`,
-    name: options.isGuideArticle ? 'LegalBates — Client-Side PDF Bates & Redaction Suite' : options.title,
+    name:
+      options.isGuideArticle || isEditorialComparisonOrHub
+        ? 'LegalBates — Client-Side PDF Bates & Redaction Suite'
+        : options.title,
     headline: options.h1,
-    url: options.isGuideArticle ? 'https://www.legalbates.com/' : canonicalUrl,
+    url:
+      options.isGuideArticle || isEditorialComparisonOrHub
+        ? 'https://www.legalbates.com/'
+        : canonicalUrl,
     inLanguage: 'en-US',
-    dateModified: '2026-12-10',
+    dateModified: options.dateModified || '2026-12-13',
     keywords: keywordsStr,
     applicationCategory: 'BusinessApplication',
     applicationSubCategory:
@@ -287,6 +298,7 @@ export function buildAsymmetricJsonLdGraph(
   };
 
   graph.push(LEGALBATES_AUTHOR_PERSON_SCHEMA);
+  graph.push(LEGALBATES_REVIEWER_PERSON_SCHEMA);
   graph.push({
     '@type': 'ImageObject',
     '@id': `${canonicalUrl}#primaryimage`,
@@ -306,9 +318,16 @@ export function buildAsymmetricJsonLdGraph(
     },
   });
 
-  if (options.isGuideArticle) {
+  if (options.isGuideArticle || isEditorialComparisonOrHub) {
+    const resolvedArticleType =
+      options.articleType ||
+      (cleanRoute.startsWith('/research/') ||
+      cleanRoute === '/guides/how-client-side-redaction-works' ||
+      cleanRoute === '/guides/malformed-pdf-structure'
+        ? 'TechArticle'
+        : 'Article');
     graph.push({
-      '@type': 'Article',
+      '@type': resolvedArticleType,
       '@id': `${canonicalUrl}#article`,
       headline: options.articleHeadline || options.h1,
       name: options.title,
@@ -323,10 +342,15 @@ export function buildAsymmetricJsonLdGraph(
       image: {
         '@id': `${canonicalUrl}#primaryimage`,
       },
-      datePublished: '2026-12-07T00:00:00+00:00',
-      dateModified: '2026-12-10T00:00:00+00:00',
+      datePublished: options.datePublished || '2026-12-07T00:00:00+00:00',
+      dateModified: options.dateModified
+        ? `${options.dateModified}T00:00:00+00:00`
+        : '2026-12-13T00:00:00+00:00',
       author: {
         '@id': 'https://www.legalbates.com/#lead-engineer',
+      },
+      reviewedBy: {
+        '@id': 'https://www.legalbates.com/#editorial-review-team',
       },
       publisher: {
         '@id': 'https://www.legalbates.com/#organization',
@@ -348,7 +372,14 @@ export function buildAsymmetricJsonLdGraph(
       description: options.description,
       inLanguage: 'en-US',
       url: canonicalUrl,
-      dateModified: '2026-12-10',
+      datePublished: '2026-12-07',
+      dateModified: options.dateModified || '2026-12-13',
+      author: {
+        '@id': 'https://www.legalbates.com/#lead-engineer',
+      },
+      reviewedBy: {
+        '@id': 'https://www.legalbates.com/#editorial-review-team',
+      },
       isPartOf: {
         '@id': 'https://www.legalbates.com/#website',
       },
@@ -358,68 +389,78 @@ export function buildAsymmetricJsonLdGraph(
     });
     graph.push(softwareApplicationNode);
   } else {
-    if (!cleanRoute.startsWith('/compare/')) {
-      graph.push({
-        '@type': 'WebApplication',
-        '@id': `${canonicalUrl}#webapplication`,
-        name: options.title,
-        headline: options.h1,
-        url: canonicalUrl,
-        description: options.description,
-        inLanguage: 'en-US',
-        applicationCategory: 'BusinessApplication',
-        operatingSystem: 'All',
-        browserRequirements: 'Requires JavaScript, HTML5 Canvas, and WebAssembly-capable browser',
-        isAccessibleForFree: true,
-        publisher: {
-          '@id': 'https://www.legalbates.com/#organization',
-        },
-      });
-    }
+    graph.push({
+      '@type': 'WebApplication',
+      '@id': `${canonicalUrl}#webapplication`,
+      name: options.title,
+      headline: options.h1,
+      url: canonicalUrl,
+      description: options.description,
+      inLanguage: 'en-US',
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'All',
+      browserRequirements: 'Requires JavaScript, HTML5 Canvas, and WebAssembly-capable browser',
+      isAccessibleForFree: true,
+      publisher: {
+        '@id': 'https://www.legalbates.com/#organization',
+      },
+    });
     graph.push(softwareApplicationNode);
   }
 
-  // HowTo structured workflow steps for client-side execution & verification
-  const resolvedSteps =
-    options.howToSteps && options.howToSteps.length > 0
-      ? options.howToSteps
-      : DEFAULT_CLIENT_SIDE_HOWTO_STEPS;
-  graph.push({
-    '@type': 'HowTo',
-    '@id': `${canonicalUrl}#howto`,
-    name: options.howToName || `How to use ${options.h1}`,
-    description: options.description,
-    inLanguage: 'en-US',
-    totalTime: 'PT1M',
-    tool: [
-      { '@type': 'HowToTool', name: 'LegalBates Browser Workspace (pdfjs-dist & pdf-lib)' },
-    ],
-    step: resolvedSteps.map((s, index) => ({
-      '@type': 'HowToStep',
-      position: index + 1,
-      name: s.name,
-      text: s.text,
-      url: `${canonicalUrl}#step-${index + 1}`,
-    })),
-  });
+  if (options.video) {
+    graph.push({
+      '@type': 'VideoObject',
+      '@id': `${canonicalUrl}#video`,
+      name: options.video.title,
+      description: options.video.description,
+      thumbnailUrl: [`https://i.ytimg.com/vi/${options.video.youtubeId}/hqdefault.jpg`],
+      uploadDate: options.video.uploadDate,
+      duration: options.video.duration || 'PT1M',
+      embedUrl: `https://www.youtube-nocookie.com/embed/${options.video.youtubeId}`,
+      contentUrl: `https://www.youtube.com/watch?v=${options.video.youtubeId}`,
+      inLanguage: 'en-US',
+      publisher: {
+        '@id': 'https://www.legalbates.com/#organization',
+      },
+    });
+  }
 
-  // FAQPage structured Q&A schema synchronized with visible page FAQs
+  // QAPage structured Q&A schema synchronized with visible page questions and answers
   const resolvedFaqs =
     options.faqs && options.faqs.length > 0 ? options.faqs : DEFAULT_FALLBACK_FAQS;
-  graph.push({
-    '@type': 'FAQPage',
-    '@id': `${canonicalUrl}#faq`,
+  const [primaryQuestion, ...secondaryQuestions] = resolvedFaqs;
+  const qaPageNode: Record<string, unknown> = {
+    '@type': 'QAPage',
+    '@id': `${canonicalUrl}#qa`,
     url: canonicalUrl,
     inLanguage: 'en-US',
-    mainEntity: resolvedFaqs.map((faq) => ({
+    mainEntity: {
+      '@type': 'Question',
+      name: primaryQuestion.question,
+      text: primaryQuestion.question,
+      answerCount: 1,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: primaryQuestion.answer,
+        url: `${canonicalUrl}#qa-1`,
+      },
+    },
+  };
+  if (secondaryQuestions.length > 0) {
+    qaPageNode.hasPart = secondaryQuestions.map((faq, idx) => ({
       '@type': 'Question',
       name: faq.question,
+      text: faq.question,
+      answerCount: 1,
       acceptedAnswer: {
         '@type': 'Answer',
         text: faq.answer,
+        url: `${canonicalUrl}#qa-${idx + 2}`,
       },
-    })),
-  });
+    }));
+  }
+  graph.push(qaPageNode);
 
   return {
     '@context': 'https://schema.org',

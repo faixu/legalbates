@@ -42,9 +42,16 @@
 /redact-ssn-pii-pdf /redact-ssn-pii-pdf/index.html 200
 /hipaa-compliant-pdf-redaction /hipaa-compliant-pdf-redaction/index.html 200
 /remove-pdf-metadata-before-filing /remove-pdf-metadata-before-filing/index.html 200
+/bates-numbering-guide /bates-numbering-guide/index.html 200
+/pdf-redaction-guide /pdf-redaction-guide/index.html 200
 /compare/legalbates-vs-smallpdf-sejda /compare/legalbates-vs-smallpdf-sejda/index.html 200
 /compare/adobe-acrobat-bates-stamping-alternative /compare/adobe-acrobat-bates-stamping-alternative/index.html 200
 /compare/legalbates-vs-xodo-pdf-redaction /compare/legalbates-vs-xodo-pdf-redaction/index.html 200
+/compare/legalbates-vs-adobe-acrobat /compare/legalbates-vs-adobe-acrobat/index.html 200
+/compare/legalbates-vs-foxit-pdf-editor /compare/legalbates-vs-foxit-pdf-editor/index.html 200
+/compare/legalbates-vs-ilovepdf /compare/legalbates-vs-ilovepdf/index.html 200
+/compare/legalbates-vs-logikcull-everlaw /compare/legalbates-vs-logikcull-everlaw/index.html 200
+/compare/all-tools /compare/all-tools/index.html 200
 /court-exhibits /court-exhibits/index.html 200
 /discovery-productions /discovery-productions/index.html 200
 /redact-ssn-pii /redact-ssn-pii/index.html 200
@@ -66,6 +73,8 @@
 /guides/how-to-check-if-pdf-is-properly-redacted /guides/how-to-check-if-pdf-is-properly-redacted/index.html 200
 /guides/bates-numbering-machine-history /guides/bates-numbering-machine-history/index.html 200
 /guides/malformed-pdf-structure /guides/malformed-pdf-structure/index.html 200
+/guides/legal-pdf-how-to-questions /guides/legal-pdf-how-to-questions/index.html 200
+/research/state-of-client-side-pdf-security-2026 /research/state-of-client-side-pdf-security-2026/index.html 200
 /tools/redact-medical-records-pdf /tools/redact-medical-records-pdf/index.html 200
 /tools /tools/index.html 200
 /about /about/index.html 200

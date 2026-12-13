@@ -90,6 +90,12 @@ const TECHNICAL_GUIDE_LINKS = [
     label: 'All Legal PDF Practice Guides',
     summary: 'Browse all practitioner guides on Bates stamping, redaction, and metadata.',
   },
+  {
+    route: '/research/state-of-client-side-pdf-security-2026',
+    title: 'State of Client-Side PDF Security 2026 Research Report',
+    label: '2026 Client-Side PDF Security Report',
+    summary: 'Engineering benchmarks on 300-DPI raster redaction, XMP sanitization & zero-upload custody.',
+  },
 ];
 
 export const RelatedLegalWorkflowsHub: React.FC<RelatedLegalWorkflowsHubProps> = ({
@@ -419,7 +425,7 @@ export const HighIntentPresetWorkflowSection: React.FC<
         ))}
       </div>
 
-      {/* Route-Matched Visible FAQ Section (Synced with FAQPage JSON-LD) */}
+      {/* Route-Matched Visible FAQ Section (Synced with QAPage JSON-LD) */}
       <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-4 shadow-2xs">
         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
           <HelpCircle className="w-4 h-4" aria-hidden="true" />

@@ -370,7 +370,7 @@ export const LegalGuidesAndFaqSection: React.FC<LegalGuidesAndFaqSectionProps> =
         </div>
       </div>
 
-      {/* Frequently Asked Questions (Schema.org FAQPage aligned) */}
+      {/* Frequently Asked Questions (Schema.org QAPage aligned) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-4">
         <div className="lg:col-span-4 space-y-3">
           <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#1D4ED8]">
@@ -440,27 +440,15 @@ export const LegalGuidesAndFaqSection: React.FC<LegalGuidesAndFaqSectionProps> =
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           <a
-            href="https://www.law.cornell.edu/rules/frcp/rule_34"
-            title="Cornell LII FRCP Rule 34 Reference"
+            href="https://www.uscourts.gov/rules-policies/current-rules-practice-procedure/federal-rules-civil-procedure"
+            title="U.S. Courts Federal Rules of Civil Procedure (FRCP Rule 5.2)"
             target="_blank"
             rel="noopener noreferrer"
             className="p-3 rounded-xl bg-[#F9F9F8] border border-slate-200 hover:border-[#2563EB] transition-colors block"
           >
-            <span className="font-bold text-[#0F172A] block">FRCP Rule 34 (Cornell LII) ↗</span>
+            <span className="font-bold text-[#0F172A] block">FRCP Rule 5.2 (U.S. Courts .gov) ↗</span>
             <span className="text-[11px] text-slate-600 mt-0.5 block">
-              Producing Documents, Electronically Stored Information, and Tangible Things
-            </span>
-          </a>
-          <a
-            href="https://www.law.cornell.edu/rules/frcp/rule_5.2"
-            title="Cornell LII FRCP Rule 5.2 Reference"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-3 rounded-xl bg-[#F9F9F8] border border-slate-200 hover:border-[#2563EB] transition-colors block"
-          >
-            <span className="font-bold text-[#0F172A] block">FRCP Rule 5.2 (Cornell LII) ↗</span>
-            <span className="text-[11px] text-slate-600 mt-0.5 block">
-              Privacy Protection For Filings Made with the Court (SSNs, Tin, Birthdates)
+              Privacy Protection For Filings Made with the Court (SSNs, TINs, Birthdates)
             </span>
           </a>
           <a
@@ -473,6 +461,18 @@ export const LegalGuidesAndFaqSection: React.FC<LegalGuidesAndFaqSectionProps> =
             <span className="font-bold text-[#0F172A] block">45 CFR § 164.514(b) (HHS.gov) ↗</span>
             <span className="text-[11px] text-slate-600 mt-0.5 block">
               HIPAA Privacy Rule Safe Harbor De-Identification (18 PHI Identifiers)
+            </span>
+          </a>
+          <a
+            href="https://www.uscourts.gov/rules-policies/current-rules-practice-procedure/federal-rules-evidence"
+            title="U.S. Courts Federal Rules of Evidence (FRE 901 & 902)"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-3 rounded-xl bg-[#F9F9F8] border border-slate-200 hover:border-[#2563EB] transition-colors block"
+          >
+            <span className="font-bold text-[#0F172A] block">FRE 901 &amp; 902 (U.S. Courts .gov) ↗</span>
+            <span className="text-[11px] text-slate-600 mt-0.5 block">
+              Federal Rules of Evidence Authentication &amp; Self-Authenticating Exhibits
             </span>
           </a>
           <a

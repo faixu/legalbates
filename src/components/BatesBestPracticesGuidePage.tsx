@@ -5,7 +5,7 @@
  * Dedicated SEO Guide Page: /guides/bates-numbering-best-practices
  * Nordic Editorial light-mode guide covering legal discovery Bates numbering
  * standards, an interactive visual Bates stamp layout simulator, actionable
- * checklists, direct Bates Stamper CTA, and FAQPage-synced Q&A.
+ * checklists, direct Bates Stamper CTA, and QAPage-synced Q&A.
  */
 
 import React, { useState } from 'react';
@@ -20,6 +20,8 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { ToolBreadcrumbs } from './InternalLinkingSection';
+import { AuthorBylineBanner } from './AuthorBylineBanner';
+import { OFFICIAL_STATUTORY_URLS } from '../data/authors';
 import {
   getGuideThreeLinkPath,
   getRouteSeoPageDefinition,
@@ -238,7 +240,17 @@ export const BatesBestPracticesGuidePage: React.FC<BatesBestPracticesGuidePagePr
           >
             <span>Inspect Visual Stamp Layout</span>
           </a>
+          <a
+            href="/bates-numbering-guide"
+            title={getDescriptiveLinkTitle('/bates-numbering-guide', 'Bates Numbering Pillar Hub')}
+            onClick={(e) => handleNav(e, '/bates-numbering-guide')}
+            className="inline-flex items-center gap-2 px-4 py-3 rounded-lg bg-[#F8FAFC] border border-slate-200 hover:border-[#1D4ED8] text-slate-800 hover:text-[#1D4ED8] text-sm font-semibold transition-colors whitespace-nowrap"
+          >
+            <span>Bates Numbering Pillar Hub</span>
+          </a>
         </div>
+
+        <AuthorBylineBanner onNavigateToRoute={onNavigateToRoute} />
       </header>
 
       {/* Why Standardized Bates Numbering Prevents Discovery Disputes */}
@@ -719,7 +731,7 @@ export const BatesBestPracticesGuidePage: React.FC<BatesBestPracticesGuidePagePr
         );
       })()}
 
-      {/* 5. Frequently Asked Questions (Synced 1:1 with FAQPage JSON-LD in <head>) */}
+      {/* 5. Frequently Asked Questions (Synced 1:1 with QAPage JSON-LD in <head>) */}
       <section
         aria-labelledby="bates-faq-heading"
         className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-5"
@@ -747,32 +759,48 @@ export const BatesBestPracticesGuidePage: React.FC<BatesBestPracticesGuidePagePr
         </div>
       </section>
 
-      {/* 6. Editorial Authorship & Review Attribution */}
+      {/* 6. Official Government Rules & Editorial Review Attribution */}
       <section
-        aria-label="Editorial Authorship and Review Attribution"
-        data-testid="bates-guide-editorial-authorship"
-        className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        aria-label="Official Federal Rules and Editorial Authorship"
+        className="space-y-4"
       >
-        <div className="space-y-1">
-          <div className="text-xs sm:text-sm font-bold text-[#0F172A]">
-            Written &amp; Reviewed by Faisal Hassan Dar, Lead Legal PDF Systems Engineer — LegalBates Editorial Team
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-2.5 text-xs text-slate-600">
+          <div className="font-bold text-sm text-[#0F172A]">
+            Official Federal Court &amp; Evidentiary Citations
           </div>
-          <p className="text-xs text-slate-600 font-medium">
-            Specializing in client-side <code className="font-mono text-[#0F172A]">pdf-lib</code> / <code className="font-mono text-[#0F172A]">pdfjs-dist</code> browser architecture, FRCP Rule 5.2, and HIPAA Safe Harbor formatting · <strong className="text-[#0F172A]">Last Reviewed: December 10, 2026</strong>
-          </p>
-          <p className="text-xs text-slate-600">
-            LegalBates provides local PDF processing software and technical workflow documentation—it does not constitute legal advice.
-          </p>
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
+            <a
+              href={OFFICIAL_STATUTORY_URLS.FRE_RULE_901_902}
+              title={getDescriptiveLinkTitle(OFFICIAL_STATUTORY_URLS.FRE_RULE_901_902, 'FRE 901 & 902')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#1D4ED8] hover:underline"
+            >
+              Federal Rules of Evidence 901 &amp; 902 (U.S. Courts .gov) ↗
+            </a>
+            <a
+              href={OFFICIAL_STATUTORY_URLS.FRCP_RULE_5_2}
+              title={getDescriptiveLinkTitle(OFFICIAL_STATUTORY_URLS.FRCP_RULE_5_2, 'FRCP Rule 5.2')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#1D4ED8] hover:underline"
+            >
+              Federal Rules of Civil Procedure Rule 5.2 (U.S. Courts .gov) ↗
+            </a>
+            <a
+              href={OFFICIAL_STATUTORY_URLS.HIPAA_SAFE_HARBOR}
+              title={getDescriptiveLinkTitle(OFFICIAL_STATUTORY_URLS.HIPAA_SAFE_HARBOR, 'HIPAA Safe Harbor')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#1D4ED8] hover:underline"
+            >
+              HIPAA Safe Harbor 45 CFR § 164.514 (HHS.gov) ↗
+            </a>
+          </div>
         </div>
-        <a
-          href="/about"
-          title="About LegalBates"
-          onClick={(e) => handleNav(e, '/about')}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-[#0F172A] hover:border-[#1D4ED8] hover:text-[#1D4ED8] transition-colors shrink-0 self-start sm:self-center whitespace-nowrap"
-        >
-          <span>Editorial Standards</span>
-          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-        </a>
+        <div data-testid="bates-guide-editorial-authorship">
+          <AuthorBylineBanner onNavigateToRoute={onNavigateToRoute} />
+        </div>
       </section>
     </article>
   );
