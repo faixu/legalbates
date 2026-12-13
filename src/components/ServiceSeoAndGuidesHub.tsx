@@ -40,6 +40,9 @@ import {
   ToolBreadcrumbs,
 } from './InternalLinkingSection';
 import { BatesFormatPreviewer } from './BatesFormatPreviewer';
+import { SampleDiscoveryBatchGuideWidget } from './SampleDiscoveryBatchGuideWidget';
+import { MockExhibitRedactionWalkthrough } from './MockExhibitRedactionWalkthrough';
+import type { DefSampleBatchItem } from '../utils/seoSamplePdfs';
 import { WorkflowNextStepBanner } from './WorkflowNextStepBanner';
 import { getDescriptiveLinkTitle } from '../data/linkTitles';
 
@@ -773,6 +776,8 @@ export const GuidesTopicalHubView: React.FC<GuidesTopicalHubViewProps> = ({
 interface GuideArticlePageViewProps {
   article: GuideArticleDefinition;
   onNavigateToRoute: (route: string) => void;
+  onLoadDefSampleBatchInWorkspace?: (batch: DefSampleBatchItem[]) => Promise<void> | void;
+  onLoadMockExhibitInRedactor?: (bytes: Uint8Array, fileName: string) => Promise<void> | void;
 }
 
 /**
@@ -781,6 +786,8 @@ interface GuideArticlePageViewProps {
 export const GuideArticlePageView: React.FC<GuideArticlePageViewProps> = ({
   article,
   onNavigateToRoute,
+  onLoadDefSampleBatchInWorkspace,
+  onLoadMockExhibitInRedactor,
 }) => {
   const articleRoute = `/guides/${article.slug}`;
   const seoDef = getRouteSeoPageDefinition(articleRoute);
@@ -879,6 +886,22 @@ export const GuideArticlePageView: React.FC<GuideArticlePageViewProps> = ({
       {/* Interactive Bates Format Previewer Widget on /guides/bates-number-examples */}
       {article.slug === 'bates-number-examples' && (
         <BatesFormatPreviewer onNavigateToRoute={onNavigateToRoute} />
+      )}
+
+      {/* Priority 1: Downloadable 3-PDF DEF- Sample Batch, Footer Simulator & Range Log */}
+      {article.slug === 'how-to-add-bates-numbers-to-pdf' && (
+        <SampleDiscoveryBatchGuideWidget
+          onNavigateToRoute={onNavigateToRoute}
+          onLoadSampleBatchInWorkspace={onLoadDefSampleBatchInWorkspace}
+        />
+      )}
+
+      {/* Priority 3: Downloadable Mock Court Exhibit Walkthrough & Export Inspection */}
+      {article.slug === 'why-black-boxes-fail-pdf-redaction' && (
+        <MockExhibitRedactionWalkthrough
+          onNavigateToRoute={onNavigateToRoute}
+          onLoadMockExhibitInRedactor={onLoadMockExhibitInRedactor}
+        />
       )}
 
       {/* Main Article Body */}
@@ -1504,16 +1527,27 @@ export const ServiceRouteSeoSection: React.FC<ServiceRouteSeoSectionProps> = ({
 interface GuideArticleRouteViewProps {
   route: string;
   onNavigateToRoute: (route: string) => void;
+  onLoadDefSampleBatchInWorkspace?: (batch: DefSampleBatchItem[]) => Promise<void> | void;
+  onLoadMockExhibitInRedactor?: (bytes: Uint8Array, fileName: string) => Promise<void> | void;
 }
 
 export const GuideArticleRouteView: React.FC<GuideArticleRouteViewProps> = ({
   route,
   onNavigateToRoute,
+  onLoadDefSampleBatchInWorkspace,
+  onLoadMockExhibitInRedactor,
 }) => {
   const article = getGuideArticleByRoute(route);
   if (!article) {
     return <GuidesTopicalHubView onNavigateToRoute={onNavigateToRoute} />;
   }
-  return <GuideArticlePageView article={article} onNavigateToRoute={onNavigateToRoute} />;
+  return (
+    <GuideArticlePageView
+      article={article}
+      onNavigateToRoute={onNavigateToRoute}
+      onLoadDefSampleBatchInWorkspace={onLoadDefSampleBatchInWorkspace}
+      onLoadMockExhibitInRedactor={onLoadMockExhibitInRedactor}
+    />
+  );
 };
 

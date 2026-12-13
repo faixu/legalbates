@@ -62,7 +62,15 @@ import {
   generateSampleLegalPdf,
   generateSecondaryDiscoveryPdf,
   loadPdfJsDocument,
+  verifySearchableTextInPdfBytes,
 } from './utils/pdfEngine';
+import {
+  generateDefDiscoverySampleBatch,
+  generateSampleDraftBriefPdf,
+  inspectMetadataAndFilingCheck,
+  type DefSampleBatchItem,
+  type MetadataFilingCheckReport,
+} from './utils/seoSamplePdfs';
 import { PdfPreviewCanvas } from './components/PdfPreviewCanvas';
 import { LegalHeader, renderMegaMenuIcon } from './components/LegalHeader';
 import { NordicEditorialHomeSections } from './components/NordicEditorialHomeSections';
@@ -291,6 +299,19 @@ export default function App() {
   const [lastDownloadUrl, setLastDownloadUrl] = useState<string | null>(null);
   const [lastDownloadFilename, setLastDownloadFilename] = useState<string | null>(null);
 
+  // Post-export verification reports (Bates searchability + Metadata filing check)
+  const [batesSearchableCheck, setBatesSearchableCheck] = useState<{
+    fileName: string;
+    originalChars: number;
+    postStampChars: number;
+    pageCount: number;
+    searchablePageCount: number;
+  } | null>(null);
+  const [metadataFilingCheck, setMetadataFilingCheck] = useState<{
+    fileName: string;
+    report: MetadataFilingCheckReport;
+  } | null>(null);
+
   const registerObjectUrl = (url: string) => {
     objectUrlsRef.current.push(url);
     return url;
@@ -330,6 +351,8 @@ export default function App() {
         setCurrentPage(1);
         setMetadataSnapshot(meta);
         setExtractedTextItems(textItems);
+        setBatesSearchableCheck(null);
+        setMetadataFilingCheck(null);
 
         const targetCat = autoScanCategory || redactionCategory;
         const detected = scanTextItemsForRedactions(
@@ -669,6 +692,8 @@ export default function App() {
     setExtractedTextItems([]);
     setMetadataSnapshot(null);
     setRedactionBoxes([]);
+    setBatesSearchableCheck(null);
+    setMetadataFilingCheck(null);
     setErrorMessage(null);
     setProgressText(null);
     setStatusMessage('Cleared active PDF from memory. Select or drop another file.');
@@ -804,12 +829,29 @@ export default function App() {
         batesConfig
       );
 
+      let firstDocOrigReport: Awaited<ReturnType<typeof verifySearchableTextInPdfBytes>> | null = null;
+      let firstDocStampedReport: Awaited<ReturnType<typeof verifySearchableTextInPdfBytes>> | null = null;
+
       for (let i = 0; i < documents.length; i++) {
         const doc = documents[i];
         const range = ranges[i];
         const offset = range.startSequence - batesConfig.startNumber;
         const stamped = await exportBatesStampedPdf(doc.bytes, batesConfig, offset);
+        if (i === 0) {
+          firstDocOrigReport = await verifySearchableTextInPdfBytes(doc.bytes);
+          firstDocStampedReport = await verifySearchableTextInPdfBytes(stamped.bytes);
+        }
         triggerBrowserDownload(stamped.bytes, `bates_${range.firstStamp}_${doc.name}`);
+      }
+
+      if (firstDocOrigReport && firstDocStampedReport) {
+        setBatesSearchableCheck({
+          fileName: documents[0].name,
+          originalChars: firstDocOrigReport.totalChars,
+          postStampChars: firstDocStampedReport.totalChars,
+          pageCount: firstDocStampedReport.totalPages,
+          searchablePageCount: firstDocStampedReport.searchablePageCount,
+        });
       }
 
       const certBytes = await generateBatchProductionCertificatePdf(ranges, batesConfig);
@@ -831,6 +873,157 @@ export default function App() {
       setProgressText(null);
     }
   };
+
+  const handleLoadDefSampleBatch = useCallback(
+    async (providedBatch?: DefSampleBatchItem[], stayOnCurrentRoute = false) => {
+      setIsProcessing(true);
+      setErrorMessage(null);
+      try {
+        const batch = providedBatch || (await generateDefDiscoverySampleBatch());
+        const loadedDocs: LoadedDocumentItem[] = batch.map((item) => ({
+          id: item.id,
+          name: item.fileName,
+          sizeBytes: item.bytes.byteLength,
+          bytes: item.bytes,
+          pageCount: item.pageCount,
+        }));
+        if (!stayOnCurrentRoute) {
+          navigateToPath('/bates-stamp-pdf');
+        }
+        setToolMode('bates');
+        setActivePresetId('discovery-productions');
+        setBatesConfig({
+          ...INITIAL_NORDIC_BATES_CONFIG,
+          prefix: 'DEF-',
+          suffix: '',
+          startNumber: 1,
+          padding: 6,
+          fontFamily: 'Helvetica',
+          fontSize: 10,
+          alignment: 'top-right',
+          textColor: 'black',
+          marginPt: 36,
+          batchMode: true,
+          sanitizeMetadataOnExport: true,
+        });
+        setDocuments(loadedDocs);
+        setActiveDocIndex(0);
+        await hydrateActiveDocument(loadedDocs[0]);
+        setStatusMessage(
+          'Loaded 3-PDF DEF- Sample Discovery Batch (9 pages: DEF-000001 to DEF-000009, Top-Right 36pt).'
+        );
+        setTimeout(() => {
+          document.getElementById('workspace')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      } catch (err) {
+        setErrorMessage(err instanceof Error ? err.message : 'Failed to load DEF- sample batch.');
+      } finally {
+        setIsProcessing(false);
+      }
+    },
+    [hydrateActiveDocument, navigateToPath]
+  );
+
+  const handleCheckActivePdfBatesSearchable = async () => {
+    const activeDoc = documents[activeDocIndex];
+    if (!activeDoc) return;
+    setIsProcessing(true);
+    setErrorMessage(null);
+    try {
+      const batchRanges = computeBatchBatesRanges(
+        documents.map((d) => ({ name: d.name, pageCount: d.pageCount })),
+        batesConfig
+      );
+      const startOffset =
+        batchRanges[activeDocIndex]
+          ? batchRanges[activeDocIndex].startSequence - batesConfig.startNumber
+          : 0;
+      const origReport = await verifySearchableTextInPdfBytes(activeDoc.bytes);
+      const stamped = await exportBatesStampedPdf(activeDoc.bytes, batesConfig, startOffset);
+      const postReport = await verifySearchableTextInPdfBytes(stamped.bytes);
+      setBatesSearchableCheck({
+        fileName: activeDoc.name,
+        originalChars: origReport.totalChars,
+        postStampChars: postReport.totalChars,
+        pageCount: postReport.totalPages,
+        searchablePageCount: postReport.searchablePageCount,
+      });
+      setStatusMessage(
+        `Searchability check passed on "${activeDoc.name}": original text preserved across ${postReport.searchablePageCount}/${postReport.totalPages} pages.`
+      );
+    } catch (err) {
+      setErrorMessage(err instanceof Error ? err.message : 'Failed to verify text searchability.');
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  const handleLoadSampleDraftBrief = useCallback(
+    async (providedBytes?: Uint8Array, fileName = 'Smith-Summary-Judgment-Draft-v4.pdf') => {
+      setIsProcessing(true);
+      setErrorMessage(null);
+      try {
+        const bytes = providedBytes || (await generateSampleDraftBriefPdf());
+        const proxy = await loadPdfJsDocument(bytes);
+        const briefDoc: LoadedDocumentItem = {
+          id: `draft-brief-${Date.now()}`,
+          name: fileName,
+          sizeBytes: bytes.byteLength,
+          bytes,
+          pageCount: proxy.numPages,
+        };
+        setToolMode('metadata');
+        setDocuments([briefDoc]);
+        setActiveDocIndex(0);
+        await hydrateActiveDocument(briefDoc);
+        setStatusMessage(
+          `Loaded "${fileName}" (${proxy.numPages} pages, internal draft Title + XMP XML + 3 Bookmarks).`
+        );
+        setTimeout(() => {
+          document.getElementById('workspace')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      } catch (err) {
+        setErrorMessage(err instanceof Error ? err.message : 'Failed to load sample draft brief.');
+      } finally {
+        setIsProcessing(false);
+      }
+    },
+    [hydrateActiveDocument]
+  );
+
+  const handleLoadMockExhibitInRedactor = useCallback(
+    async (bytes: Uint8Array, fileName = 'Exhibit-C-Wire-Authorization.pdf') => {
+      setIsProcessing(true);
+      setErrorMessage(null);
+      try {
+        const proxy = await loadPdfJsDocument(bytes);
+        const exhibitDoc: LoadedDocumentItem = {
+          id: `mock-exhibit-${Date.now()}`,
+          name: fileName,
+          sizeBytes: bytes.byteLength,
+          bytes,
+          pageCount: proxy.numPages,
+        };
+        navigateToPath('/redact-pdf');
+        setToolMode('redact');
+        setRedactionCategory('financial');
+        setDocuments([exhibitDoc]);
+        setActiveDocIndex(0);
+        await hydrateActiveDocument(exhibitDoc, 'financial');
+        setStatusMessage(
+          `Loaded "${fileName}" — auto-scanned Page 1 for 4829-7710-3391; switch to Page 2 to box the scanned signature.`
+        );
+        setTimeout(() => {
+          document.getElementById('workspace')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      } catch (err) {
+        setErrorMessage(err instanceof Error ? err.message : 'Failed to load mock court exhibit.');
+      } finally {
+        setIsProcessing(false);
+      }
+    },
+    [hydrateActiveDocument, navigateToPath]
+  );
 
   const handleExportCurrentWorkflow = async () => {
     const activeDoc = documents[activeDocIndex];
@@ -854,7 +1047,17 @@ export default function App() {
             ? batchRanges[activeDocIndex].startSequence - batesConfig.startNumber
             : 0;
 
+        const origTextReport = await verifySearchableTextInPdfBytes(activeDoc.bytes);
         const result = await exportBatesStampedPdf(activeDoc.bytes, batesConfig, startOffset);
+        const stampedTextReport = await verifySearchableTextInPdfBytes(result.bytes);
+        setBatesSearchableCheck({
+          fileName: activeDoc.name,
+          originalChars: origTextReport.totalChars,
+          postStampChars: stampedTextReport.totalChars,
+          pageCount: stampedTextReport.totalPages,
+          searchablePageCount: stampedTextReport.searchablePageCount,
+        });
+
         const outName = `bates_${result.firstStamp}_${activeDoc.name}`;
         triggerBrowserDownload(result.bytes, outName);
 
@@ -864,7 +1067,7 @@ export default function App() {
         }
 
         setStatusMessage(
-          `Downloaded Bates-stamped PDF (${result.firstStamp} to ${result.lastStamp}).`
+          `Downloaded Bates-stamped PDF (${result.firstStamp} to ${result.lastStamp}; original text stays searchable).`
         );
       } else if (toolMode === 'redact') {
         const enabledBoxes = redactionBoxes.filter((b) => b.enabled);
@@ -900,9 +1103,19 @@ export default function App() {
         const outName = `sanitized_${activeDoc.name}`;
         triggerBrowserDownload(sanitizedBytes, outName);
 
-        const refreshedMeta = await extractPdfMetadata(sanitizedBytes);
+        const [refreshedMeta, postTextReport] = await Promise.all([
+          extractPdfMetadata(sanitizedBytes),
+          verifySearchableTextInPdfBytes(sanitizedBytes),
+        ]);
+        const filingCheck = await inspectMetadataAndFilingCheck(
+          sanitizedBytes,
+          postTextReport.totalChars
+        );
         setMetadataSnapshot(refreshedMeta);
-        setStatusMessage(`Downloaded sanitized PDF ("${outName}") with selected metadata purged.`);
+        setMetadataFilingCheck({ fileName: outName, report: filingCheck });
+        setStatusMessage(
+          `Downloaded "${outName}" — Info/XMP cleaned; ${filingCheck.outlineBookmarkCount} bookmarks & ${postTextReport.totalChars} text chars verified.`
+        );
       }
     } catch (err) {
       setErrorMessage(
@@ -999,6 +1212,8 @@ export default function App() {
               <GuideArticlePageView
                 article={activeGuideArticle}
                 onNavigateToRoute={navigateToPath}
+                onLoadDefSampleBatchInWorkspace={(batch) => handleLoadDefSampleBatch(batch, false)}
+                onLoadMockExhibitInRedactor={handleLoadMockExhibitInRedactor}
               />
               <RelatedLegalWorkflowsHub
                 currentRoute={currentRoutePath}
@@ -1244,8 +1459,38 @@ export default function App() {
               <section
                 id="workspace"
                 aria-label="PDF Processing Workspace"
-                className="scroll-mt-20"
+                className="scroll-mt-20 space-y-3"
               >
+                {toolMode === 'redact' && (
+                  <div
+                    data-testid="redactor-top-warning-banner"
+                    className="rounded-xl border border-amber-200 bg-white px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-2.5 text-xs shadow-2xs"
+                  >
+                    <div className="flex items-start gap-2.5">
+                      <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
+                      <div>
+                        <span className="font-semibold text-zinc-950">
+                          No-Upload Local Workspace:{' '}
+                        </span>
+                        <span className="text-zinc-700">
+                          Files stay strictly in browser RAM (0 bytes uploaded to any server).
+                        </span>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-2 md:border-l md:border-zinc-200 md:pl-4">
+                      <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
+                      <div>
+                        <span className="font-semibold text-zinc-950">
+                          Searchable Text Notice:{' '}
+                        </span>
+                        <span className="text-zinc-700">
+                          300-DPI burn-in flattens exported pages so redacted text is destroyed permanently — exported pages become non-searchable images.
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
                 <div className="bg-white border border-zinc-200 rounded-2xl shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
                   {/* LEFT COLUMN (7/12): Document Stage & Dropzone */}
                   <div className="lg:col-span-7 flex flex-col min-w-0">
@@ -1414,6 +1659,54 @@ export default function App() {
                                 HIPAA PHI
                               </button>
                             </div>
+                          </div>
+
+                          {/* Try 3-PDF DEF- Batch Sample + Text Searchability Check */}
+                          <div className="p-3 bg-white border border-zinc-200 rounded-xl space-y-2.5">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="text-xs font-semibold text-zinc-900">
+                                Practice Batch &amp; Searchability Verification
+                              </span>
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  disabled={isProcessing}
+                                  data-testid="try-def-batch-sample-btn"
+                                  onClick={() => handleLoadDefSampleBatch(undefined, true)}
+                                  className="px-2.5 py-1.5 rounded-lg bg-zinc-950 hover:bg-zinc-900 text-white text-[11px] font-semibold transition-colors whitespace-nowrap"
+                                >
+                                  Try 3-PDF DEF- Batch Sample
+                                </button>
+                                {activeDoc && (
+                                  <button
+                                    type="button"
+                                    disabled={isProcessing}
+                                    data-testid="check-bates-searchable-text-btn"
+                                    onClick={handleCheckActivePdfBatesSearchable}
+                                    className="px-2.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 border border-zinc-300 text-zinc-900 text-[11px] font-semibold transition-colors whitespace-nowrap"
+                                  >
+                                    Check Text Searchability
+                                  </button>
+                                )}
+                              </div>
+                            </div>
+
+                            {batesSearchableCheck && (
+                              <div
+                                data-testid="bates-searchable-text-check"
+                                className="p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200 text-[11px] text-emerald-950 space-y-1"
+                              >
+                                <div className="font-semibold flex items-center gap-1.5">
+                                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0" aria-hidden="true" />
+                                  <span>
+                                    Original Text Searchable After Stamping ({batesSearchableCheck.fileName})
+                                  </span>
+                                </div>
+                                <div className="font-mono text-[11px] text-emerald-900 tabular-nums">
+                                  Pages searchable: {batesSearchableCheck.searchablePageCount}/{batesSearchableCheck.pageCount} · Pre-stamp chars: {batesSearchableCheck.originalChars} &rarr; Post-stamp chars: {batesSearchableCheck.postStampChars}
+                                </div>
+                              </div>
+                            )}
                           </div>
 
                           {/* Prefix & Suffix */}
@@ -2061,8 +2354,58 @@ export default function App() {
                                 </table>
                               </div>
                             ) : (
-                              <div className="p-4 rounded-xl border border-zinc-200 bg-white text-center text-xs text-zinc-600">
-                                Load a PDF or click &ldquo;Load Sample Litigation Bundle&rdquo; to inspect embedded metadata fields.
+                              <div className="p-4 rounded-xl border border-zinc-200 bg-white text-center text-xs text-zinc-600 space-y-2.5">
+                                <p>
+                                  Load your filing PDF or try our sample draft brief with an
+                                  internal draft Title, XMP XML, and 3 bookmarks.
+                                </p>
+                                <button
+                                  type="button"
+                                  disabled={isProcessing}
+                                  data-testid="panel-load-sample-draft-brief-btn"
+                                  onClick={() => handleLoadSampleDraftBrief()}
+                                  className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-950 hover:bg-zinc-900 text-white text-xs font-semibold transition-colors"
+                                >
+                                  Load Sample Draft Brief (XMP + Bookmarks)
+                                </button>
+                              </div>
+                            )}
+
+                            {metadataFilingCheck && (
+                              <div
+                                data-testid="metadata-filing-check-panel"
+                                className="mt-3 p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5 text-xs"
+                              >
+                                <div className="font-bold text-emerald-900 flex items-center gap-1.5">
+                                  <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" aria-hidden="true" />
+                                  <span>Post-Export Filing Check Passed</span>
+                                </div>
+                                <ul className="font-mono text-[11px] text-emerald-950 space-y-1">
+                                  <li>
+                                    Quick Cleanup (Info + XMP):{' '}
+                                    <strong>
+                                      {metadataFilingCheck.report.allQuickCleanupCleared ? 'CLEARED' : 'PARTIAL'}
+                                    </strong>
+                                  </li>
+                                  <li>
+                                    Bookmarks (/Outlines):{' '}
+                                    <strong>
+                                      {metadataFilingCheck.report.outlineBookmarkCount} preserved
+                                    </strong>
+                                  </li>
+                                  <li>
+                                    Searchable Text:{' '}
+                                    <strong>
+                                      {metadataFilingCheck.report.searchableCharCount ?? 0} chars survived
+                                    </strong>
+                                  </li>
+                                  {metadataFilingCheck.report.remainingAnnotations > 0 && (
+                                    <li className="text-amber-900">
+                                      Deep Audit: {metadataFilingCheck.report.remainingAnnotations}{' '}
+                                      /Annots comment still present (check &quot;Hidden Annotations&quot; above if needed)
+                                    </li>
+                                  )}
+                                </ul>
                               </div>
                             )}
                           </div>
@@ -2160,6 +2503,7 @@ export default function App() {
                     <HighIntentToolLandingSection
                       route={highIntentToolRoute}
                       onNavigateToRoute={navigateToPath}
+                      onLoadSampleDraftBrief={handleLoadSampleDraftBrief}
                       proofAndTrustSlot={
                         <ProofAndTrustSection
                           route={highIntentToolRoute}

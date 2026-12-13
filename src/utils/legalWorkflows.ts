@@ -441,7 +441,7 @@ const PATTERN_RULES: Record<Exclude<RedactionCategory, 'custom'>, PatternRule[]>
     { label: 'IBAN Identifier', regex: /\b[A-Z]{2}\d{2}[A-Z0-9]{4}\d{7}(?:[A-Z0-9]?){0,16}\b/g },
     { label: 'SWIFT / BIC Code', regex: /\b(?:(?:SWIFT|BIC)[:\s#-]*[A-Z]{6}[A-Z0-9]{2}(?:[A-Z0-9]{3})?|[A-Z]{6}[A-Z0-9]{2}XXX)\b/g },
     { label: 'ABA Routing Number', regex: /\b(?:ABA\s*Routing(?:\s*Number)?|Routing(?:\s*No|\s*Number|\s*#)?|ABA)[:\s#-]*\d{9}\b/gi },
-    { label: 'Bank Account Number', regex: /\b(?:Account(?:\s*Number|\s*No|\s*Num|\s*#)?|Acct|A\/C)[:\s#-]*[0-9-]{6,17}\b/gi },
+    { label: 'Bank Account Number', regex: /\b(?:Account(?:\s*Number|\s*No\.?|\s*Num\.?|\s*#)?|Acct|A\/C)[.:\s#-]*[0-9-]{6,17}\b/gi },
     { label: 'Financial Keyword Value', regex: /\b(?:Wire\s*Ref|Account\s*Ending|Card\s*No)[:\s#-]*[A-Z0-9-]{4,19}\b/gi },
   ],
   hipaa: [

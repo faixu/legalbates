@@ -55,6 +55,7 @@ export function isHighIntentToolRoute(route: string): route is HighIntentToolRou
 }
 
 import { WorkflowNextStepBanner } from './WorkflowNextStepBanner';
+import { MetadataFilingCheckWidget } from './MetadataFilingCheckWidget';
 export { WorkflowNextStepBanner };
 
 interface HighIntentSectionBlock {
@@ -892,12 +893,14 @@ interface HighIntentToolLandingSectionProps {
   route: HighIntentToolRoute;
   onNavigateToRoute: (route: string) => void;
   proofAndTrustSlot?: React.ReactNode;
+  onLoadSampleDraftBrief?: (bytes: Uint8Array, fileName: string) => Promise<void> | void;
 }
 
 export const HighIntentToolLandingSection: React.FC<HighIntentToolLandingSectionProps> = ({
   route,
   onNavigateToRoute,
   proofAndTrustSlot,
+  onLoadSampleDraftBrief,
 }) => {
   const content = HIGH_INTENT_CONTENT_BY_ROUTE[route];
   const seoDef = getRouteSeoPageDefinition(route);
@@ -916,6 +919,11 @@ export const HighIntentToolLandingSection: React.FC<HighIntentToolLandingSection
     >
       {/* 0. Contextual Next Step in Workflow Pipeline */}
       <WorkflowNextStepBanner currentRoute={route} onNavigateToRoute={onNavigateToRoute} />
+
+      {/* Priority 2: Sample Draft Brief + Cleanup Scope + Filing Check on /strip-pdf-metadata */}
+      {route === '/strip-pdf-metadata' && (
+        <MetadataFilingCheckWidget onLoadSampleDraftBrief={onLoadSampleDraftBrief} />
+      )}
 
       {/* 0b. "When to use this page" Callout Box & Unique Practitioner Workflow Example */}
       {(seoDef.whenToUse || seoDef.uniqueWorkflowExample) && (

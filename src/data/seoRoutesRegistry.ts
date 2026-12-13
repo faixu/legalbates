@@ -148,19 +148,19 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
       'how many digits for bates numbering',
     ],
     summary:
-      'A complete practitioner guide to what Bates numbering is in legal discovery, standard prefix and zero-padding formatting rules, and how to add sequential Bates numbers to PDFs locally in 4 steps.',
-    readingTime: '6 min read',
+      'Practice Bates stamping across a downloadable 3-PDF DEF- sample discovery batch, see how to move stamps away from scanned fax footers, and compute the next supplemental production start number (DEF-000010).',
+    readingTime: '7 min read',
     topCallout: {
-      eyebrow: 'Zero-Upload Browser Bates Stamper',
+      eyebrow: '3-PDF Sample Batch · Footer Relocation · Range Log',
       description:
-        'Need to add sequential Bates numbers or bate stamps to a court exhibit or discovery PDF right now? Run everything locally inside your browser without installing desktop software.',
+        'Follow how sequential DEF- numbering carries across three discovery PDFs, test moving a blocked bottom-right stamp to Top-Right 36pt on a scanned exhibit, or launch the zero-upload Bates stamper directly in your browser.',
       ctaLabel: 'Open Free Browser Bates Numbering Tool',
-      ctaRoute: '/',
-      trustLine: 'Up to 50MB • No server upload • Processed locally',
+      ctaRoute: '/bates-stamp-pdf',
+      trustLine: 'Downloadable 3-PDF DEF- Sample Batch · Zero Server Uploads · Original Text Stays Searchable',
     },
     primaryToolLink: {
       anchorText: 'Open Free Browser Bates Numbering Tool',
-      route: '/',
+      route: '/bates-stamp-pdf',
     },
     secondaryLinks: [
       {
@@ -172,87 +172,87 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
         route: '/discovery-productions',
       },
       {
-        anchorText: 'Adobe Bates Numbering Alternative Guide',
-        route: '/guides/bates-numbering-without-adobe-acrobat',
+        anchorText: 'Normalize Scanned PDF Margins',
+        route: '/normalize-pdf-margins',
       },
     ],
     sections: [
       {
-        heading: 'What Is Bates Numbering in Legal Discovery?',
+        heading: 'How Sequential DEF- Numbering Carries Across a 3-PDF Discovery Batch',
         paragraphs: [
-          'Bates numbering (also commonly called Bates stamping or bate stamping) is the standard legal practice of placing a unique, sequential alphanumeric identifier on every single page of a document production, court exhibit binder, or evidentiary record. Named after Edwin G. Bates’s 19th-century mechanical numbering machine, modern digital Bates numbering ensures that judges, opposing counsel, witnesses, and court reporters can reference an exact page—such as DEF-000142—with zero ambiguity during depositions, motions, and trial.',
-          'Unlike ordinary page numbers that reset to "Page 1" at the start of every new contract or email thread, Bates numbers run continuously across an entire discovery production set. Whether your production contains three PDFs or three hundred custodial files, every page receives one permanent, non-repeating identifier that anchors your privilege log, exhibit list, and chain-of-custody record.',
+          'Bates stamping (also called Bates numbering) assigns a unique, continuous identifier to every page in a legal production. Unlike page numbers that restart at "Page 1" on every file, continuous batch numbering carries straight across multiple PDFs so witnesses, clerks, and opposing counsel can cite any single page—such as DEF-000006—without confusion.',
+          'In the downloadable 3-PDF sample discovery batch above, Volume 1 starts at DEF-000001 across File 1 (DEF-01-Initial-Disclosures.pdf, 3 pages: DEF-000001 to DEF-000003), continues unbroken through File 2 (DEF-02-Custodian-Emails.pdf, 4 pages: DEF-000004 to DEF-000007), and closes on File 3 (DEF-03-Executed-Addendum.pdf, 2 pages: DEF-000008 to DEF-000009).',
         ],
       },
       {
-        heading: 'Standard Bates Numbering Format & Prefix Examples',
+        heading: 'Where to Move the Bates Stamp When a Scanned Footer Blocks Placement',
         paragraphs: [
-          'Courts and Electronically Stored Information (ESI) protocols expect consistent, machine-sortable Bates identifiers. A standard Bates number combines an uppercase party or exhibit prefix, a separator hyphen, and a fixed-width zero-padded integer. Using 5 to 8 digits of zero-padding (for example, 000001 instead of 1) prevents alphabetical sorting errors in Relativity, Concordance, macOS Finder, and Windows Explorer—ensuring page 000002 always appears before page 000010.',
-          'Choose your prefix and digit width before producing Volume 1 so supplemental productions can continue seamlessly without renumbering earlier exhibits:',
+          'Many litigation productions combine clean word-processed PDFs with older faxed or scanned contracts that already carry dark timestamps, barcode stickers, or printer footers in the bottom-right corner—just like Page 2 of DEF-03-Executed-Addendum.pdf in the sample kit.',
+          'Never shrink your font or stamp dark numbers over a dark footer. Instead, keep the exact same continuous sequence (DEF-000009) and relocate placement across the whole volume or affected exhibit:',
         ],
         table: {
-          caption: 'Common Legal Bates Numbering Prefix & Zero-Padding Conventions',
-          headers: ['Workflow / Party', 'Example Bates Stamp', 'Recommended Padding', 'Typical Placement'],
+          caption: 'Where to Move Bates Stamps When Existing Footers Block Margins',
+          headers: ['Obstruction Scenario', 'Recommended Placement', 'Bates Formatting Example', 'Why Paralegals Choose It'],
           rows: [
-            ['Defendant Discovery Production', 'DEF-000001 .. DEF-004850', '6 to 7 digits', 'Bottom-right margin (Helvetica 10pt)'],
-            ['Plaintiff Production Set', 'PLF-00001 .. PLF-01240', '5 to 6 digits', 'Bottom-right margin (Helvetica 10pt)'],
-            ['Motion or Trial Exhibit', 'EXH-A-001 .. EXH-A-048', '3 to 4 digits', 'Top-right or bottom-right (Times-Roman 11pt)'],
-            ['Multi-Volume Annual Production', 'PROD-2026-00001 .. PROD-2026-09500', '5 to 8 digits', 'Bottom-right + protective legend bottom-left'],
+            ['Clean Digital Pleadings / Emails', 'Bottom-right (36pt safe margin)', 'DEF-000001 .. DEF-000007', 'Universal civil discovery standard corner'],
+            ['Dark Scanned Fax Footer on Bottom-Right', 'Move to Top-Right (36pt margin)', 'DEF-000008 .. DEF-000009', 'Clears bottom fax bar while staying consistent'],
+            ['CM/ECF Banner Top-Right + Bottom Footer', 'Move to Top-Left (36pt margin)', 'DEF-000009 (Top-Left)', 'Avoids both court filing stamps and fax footers'],
+            ['Zero Margin Space on Any Corner', 'Normalize Margins First + Bottom-Right', 'DEF-000009 (+36pt padded)', 'Adds clean US Letter border without clipping text'],
           ],
         },
         checklist: [
-          'Use 5–6 digits for standard civil discovery (up to 999,999 pages) and 7–8 digits for multi-volume class action or MDL productions.',
-          'Avoid spaces or slashes inside prefixes—stick to uppercase letters and hyphens (e.g., DEF-000001) for clean file naming.',
-          'Keep font size between 9pt and 11pt in high-contrast dark slate or black so stamps remain legible on scanned pages.',
+          'Use 6 digits of zero-padding (DEF-000001) so files sort numerically in Windows Explorer, macOS Finder, Relativity, and Everlaw.',
+          'Verify Page 2 of scanned exhibits in the live preview canvas before clicking Export.',
+          'Keep metadata scrubbing checked and confirm original text stays searchable after stamping.',
         ],
       },
       {
-        heading: 'How to Bates Number a PDF in 4 Steps (Zero-Upload Method)',
+        heading: 'How to Read Your Discovery Range Log & Set Supplemental Start Numbers',
         paragraphs: [
-          'You can add sequential Bates numbers to single or multi-file PDF sets directly in your browser with zero server uploads using LegalBates’ WebAssembly PDF engine:',
+          'Before producing Volume 1, record each file’s opening and closing Bates label in a Chain-of-Custody range log. Because the 3-PDF sample batch ends on Page 9 (DEF-000009), your Volume 2 supplemental production must begin at Start Number = 10 (DEF-000010) to avoid duplicate or skipped citations:',
         ],
         checklist: [
-          'Step 1 — Check Margin Safety & Load Your PDFs: Drop one or multiple PDFs (up to 50MB per session) into the browser workspace. If your packet mixes scanned receipts with US Letter pleadings, run the Page Size & Margin Normalizer first so every page has a clean 32pt safe margin zone.',
-          'Step 2 — Configure Prefix, Suffix & Zero-Padding: Enter your party or exhibit prefix (such as DEF-, PLF-, EXH-A-, or PROD-2026-), optional confidentiality suffix, starting sequence number, and 5 to 8 zero-padding digits.',
-          'Step 3 — Maintain Start-Number Continuity Across Batches: When numbering multiple PDFs in one session, queue files in production order so LegalBates automatically carries the sequence forward without gaps or duplicates. For supplemental productions, set Start Number to the previous production’s last page + 1.',
-          'Step 4 — Inspect Live Placement, Strip Metadata & Export: Verify on the live preview canvas that the Bates stamp clears existing headers, footers, and signature blocks, keep Document Info & XMP metadata stripping enabled, and download your stamped PDF.',
+          'Step 1 — Load or Download the 3-PDF DEF- Batch: Open DEF-01-Initial-Disclosures.pdf (3pp), DEF-02-Custodian-Emails.pdf (4pp), and DEF-03-Executed-Addendum.pdf (2pp) in batch mode inside LegalBates.',
+          'Step 2 — Pick Prefix & Top-Right 36pt Clearance: Set Prefix to DEF-, 6-digit padding, Start Number = 1, and move placement to Top-Right 36pt so File 3 Page 2 clears the dark fax footer.',
+          'Step 3 — Export PDFs & Production Index CSV: LegalBates stamps all 3 PDFs continuously (DEF-000001..DEF-000009), preserves searchable vector text, and emits your range log.',
+          'Step 4 — Record Supplemental Start DEF-000010: Enter Start Number 10 when client Volume 2 arrives so supplemental files begin immediately at DEF-000010.',
         ],
         inlineLinks: [
           {
-            label: 'Normalize Mixed Scan Margins to US Letter',
-            route: '/normalize-pdf-margins',
-            context: 'Create uniform 32pt safe margins before stamping dense scans.',
+            label: 'Try Batch Stamping & Searchability Check',
+            route: '/bates-stamp-pdf',
+            context: 'Load the 3-PDF DEF- batch right inside the Bates stamper and verify searchable text stays intact.',
           },
           {
-            label: 'Permanently Redact SSNs & PII at 300 DPI',
-            route: '/redact-pdf',
-            context: 'Burn permanent redactions and remove hidden text layers before applying Bates stamps.',
+            label: 'Normalize Mixed Scan Margins First',
+            route: '/normalize-pdf-margins',
+            context: 'Expand crowded scan margins onto clean US Letter padding before applying Bates numbers.',
           },
         ],
       },
     ],
     keyTakeaway:
-      'Pick a clear party or exhibit prefix, use 5–8 zero-padded digits so files sort accurately across eDiscovery platforms, verify stamp clearance on page 1, and strip hidden author metadata before serving your production.',
+      'Practice carrying DEF-000001 through DEF-000009 across all three sample files, relocate your stamp to Top-Right 36pt whenever a scanned fax footer blocks bottom-right, and log DEF-000010 as your supplemental production starting number.',
     faqs: [
       {
-        question: 'How many digits should a Bates number have?',
+        question: 'How does continuous Bates numbering work across multiple PDFs?',
         answer:
-          'Most civil litigation productions use 6 digits (e.g., DEF-000001) to accommodate up to 999,999 pages cleanly. Smaller motion exhibit sets often use 3 to 4 digits (EXH-A-001), while large multi-volume discovery productions use 7 to 8 zero-padded digits so files sort chronologically across eDiscovery platforms.',
+          'When batch mode is enabled, LegalBates adds each PDF’s page count to a running counter—so if File 1 (3 pages) ends at DEF-000003, File 2 automatically starts at DEF-000004 and File 3 continues through DEF-000009 with zero gaps.',
       },
       {
-        question: 'Where should Bates stamps be placed on a page?',
+        question: 'Where should I move a Bates stamp if a scanned fax footer blocks the bottom-right?',
         answer:
-          'Bottom-right margin is the universal convention for discovery productions (e.g., DEF-000001), leaving the bottom-left margin available for confidentiality designations such as CONFIDENTIAL. Top-right placement is also common for standalone court exhibits when existing footers occupy the bottom edge.',
+          'Move the stamp to Top-Right at a 36pt margin (or Top-Left if a clerk stamp occupies the top-right). If all margins are crowded, run the PDF Margin Normalizer (/normalize-pdf-margins) first to add clean white margin room.',
       },
       {
-        question: 'Can I Bates number scanned PDFs without losing text?',
+        question: 'What starting number do I use for a supplemental production after DEF-000009?',
         answer:
-          'Yes. LegalBates stamps vector Bates text directly into the page margin without rasterizing or re-compressing your existing pages, preserving selectable OCR text layers, bookmarks, and original image crispness.',
+          'Always take the previous production’s highest Bates number and add 1. Because our 9-page Volume 1 sample ends at DEF-000009, enter 10 as your Start Number so supplemental Volume 2 begins at DEF-000010.',
       },
       {
-        question: 'Does browser-based Bates stamping upload client files?',
+        question: 'Does Bates stamping preserve searchable text on PDFs?',
         answer:
-          'No. LegalBates parses PDFs, embeds fonts, writes sequential Bates stamps, and strips XMP metadata 100% locally inside your browser’s WebAssembly memory. Zero bytes of your client documents are uploaded to or retained on any server.',
+          'Yes. LegalBates embeds crisp Type 1 vector Bates labels via pdf-lib without rasterizing unredacted documents, so original selectable text and Ctrl+F searchability remain 100% intact.',
       },
     ],
   },
@@ -392,20 +392,22 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
       'Learn why black boxes fail in PDF redaction, FRCP 5.2 and HIPAA Safe Harbor rules, and how to permanently burn in redactions so text cannot be copied.',
     primaryKeyword: 'why black box redaction fails in pdf',
     secondaryKeywords: [
+      'how to redact a pdf',
+      'how to redact a pdf without adobe pro',
       'frcp rule 5.2 redaction requirements',
       'how to permanently redact a pdf so text cannot be copied',
       'hipaa safe harbor 18 identifiers pdf',
     ],
     summary:
-      'A forensic litigation guide explaining why cosmetic black rectangles leave underlying PDF text copy-pasteable, what FRCP Rule 5.2 and HIPAA Safe Harbor require, and how 300-DPI raster flattening destroys sensitive text permanently.',
-    readingTime: '6 min read',
+      'Learn how to redact a PDF safely without Adobe Pro using our 2-page mock court exhibit: auto-scan repeated account numbers on Page 1, box the scanned signature on Page 2, inspect the export, and see which pages lose searchable text.',
+    readingTime: '7 min read',
     topCallout: {
-      eyebrow: '300-DPI Raster Flattening Engine',
+      eyebrow: 'Mock Court Exhibit · Pattern Scan + Manual Box · Searchability Guide',
       description:
-        'Need to permanently redact Social Security Numbers, bank account numbers, or HIPAA PHI so zero underlying text can be copied or searched? Flatten redacted PDFs locally in your browser at 300 DPI.',
+        'Test finding repeated financial account numbers (4829-7710-3391) and boxing an embedded scanned signature on our 2-page mock court exhibit before exporting with permanent 300-DPI burn-in.',
       ctaLabel: 'Open Permanent PDF Redaction Tool (300 DPI)',
       ctaRoute: '/redact-pdf',
-      trustLine: 'Up to 50MB • No server upload • 300-DPI text-layer destruction',
+      trustLine: 'No Adobe Pro Needed · 0 Bytes Uploaded · 300-DPI Text Destruction',
     },
     primaryToolLink: {
       anchorText: 'Open Permanent PDF Redaction Tool (300 DPI)',
@@ -429,85 +431,78 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
       {
         heading: 'Why Cosmetic Black Boxes Fail Forensic Inspection in PDFs',
         paragraphs: [
-          'Every year, high-profile court filings leak sealed witness names, trade secrets, and Social Security Numbers because an attorney or staff member "redacted" a PDF by drawing black annotation rectangles or applying black text highlighting in Microsoft Word, Preview, or a basic PDF editor. Under the ISO 32000 PDF specification, visual annotations and vector shape overlays sit on a separate layer above the document’s underlying text content stream.',
-          'Because the original character glyphs remain stored verbatim inside the PDF page object, opposing counsel, reporters, or automated PACER scrapers can simply press Ctrl+A, copy-paste into a text editor, run Ctrl+F, or delete the black shape object to reveal every concealed character in seconds.',
+          'Drawing a dark rectangle or black highlighter over sensitive text in Preview, Chrome, or basic editors only paints an annotation layer above intact PDF character streams. Anyone inspecting the document can run Ctrl+A, copy-paste into a plain-text file, run Ctrl+F, or delete the rectangle object to read every concealed digit.',
+          'To learn how to redact a PDF permanently without Adobe Pro, practice on the downloadable 2-page mock court exhibit above (Exhibit-C-Wire-Authorization.pdf): Page 1 tests automated pattern matching on repeated account numbers (4829-7710-3391), while Page 2 requires drawing a manual box over a scanned PNG handwritten signature.',
         ],
         table: {
           caption: 'Cosmetic Black Rectangle Overlay vs. 300-DPI Raster Flattened Redaction',
           headers: ['Security Check', 'Black Shape / Highlight Overlay', 'LegalBates 300-DPI Raster Redaction'],
           rows: [
             ['Ctrl+A Copy & Paste Test', 'FAIL — Hidden text copies cleanly into Notepad', 'PASS — Zero selectable text exists beneath box'],
-            ['Ctrl+F Keyword Search', 'FAIL — Search jumps straight to concealed SSN', 'PASS — Returns 0 matches for redacted strings'],
-            ['Vector Object Deletion', 'FAIL — Black box can be moved or deleted', 'PASS — Pixels burned permanently into 300-DPI bitmap'],
+            ['Ctrl+F Keyword Search', 'FAIL — Search jumps straight to concealed account #', 'PASS — Returns 0 matches for 4829-7710-3391'],
+            ['Scanned Signature Removal', 'FAIL — Signature graphic remains untouched underneath', 'PASS — Solid #000000 pixels burned over raster image'],
             ['Hidden XMP & Revision History', 'FAIL — Prior text and author metadata remain', 'PASS — Document Info & XMP XML purged on export'],
           ],
         },
       },
       {
-        heading: 'FRCP Rule 5.2 & HIPAA Safe Harbor 18 Identifier Requirements',
+        heading: 'Step-by-Step: Mock Exhibit Walkthrough (Account Scan + Scanned Signature)',
         paragraphs: [
-          'Federal Rule of Civil Procedure 5.2 requires filers to permanently redact Social Security Numbers, taxpayer-identification numbers, birth dates (leaving only the year), names of minor children (leaving only initials), and financial account numbers (leaving only the last four digits) from public electronic filings. State court rules impose parallel mandates.',
-          'For medical records and personal injury exhibits governed by HIPAA (45 CFR § 164.514(b)), Safe Harbor de-identification requires removing all 18 Protected Health Information (PHI) identifiers—including patient names, Medical Record Numbers (MRNs), health plan beneficiary IDs, exact dates of treatment, telephone/fax numbers, email addresses, and device serial numbers—without uploading clinical charts to unapproved cloud servers.',
+          'Load Exhibit-C-Wire-Authorization.pdf directly into /redact-pdf and follow these three verification checkpoints:',
         ],
         checklist: [
-          'FRCP Rule 5.2(a): Redact SSNs, TINs, birth dates, minor names, and bank/financial account numbers before CM/ECF e-filing.',
-          'HIPAA Safe Harbor (45 CFR § 164.514(b)): Scrub all 18 PHI identifiers including MRNs, dates, phone numbers, and beneficiary IDs.',
-          'Zero-Upload Browser Processing: Keep sensitive discovery and PHI inside local browser memory during preparation rather than uploading raw files to external web servers.',
+          'Step 1 — Auto-Scan Repeated Account Numbers (Page 1): Select Financial (Account, ABA, SWIFT, IBAN) and click Scan to catch all 3 occurrences of 4829-7710-3391 on Page 1 automatically under FRCP Rule 5.2.',
+          'Step 2 — Draw Manual Box Over Scanned Signature (Page 2): Navigate to Page 2 where the executive signature is an embedded raster PNG graphic with zero Unicode characters, and drag a manual redaction box completely over the ink strokes.',
+          'Step 3 — Burn In at 300 DPI & Inspect Export: Click Burn-In Redactions & Download PDF, then open the exported file and test Ctrl+A copy-paste, Ctrl+F "4829-7710-3391", and File → Properties to confirm zero hidden text or metadata remains.',
         ],
       },
       {
-        heading: 'How to Permanently Redact a PDF So Text Cannot Be Copied',
+        heading: 'Which Pages Lose Searchable Text During Burn-In Export?',
         paragraphs: [
-          'To help teams comply with redaction requirements under FRCP Rule 5.2, GDPR, and HIPAA, burn opaque black boxes directly into a high-resolution rasterized page image, discard the vector text stream, and purge hidden XMP metadata before exporting—and always verify redacted files before filing:',
-          'Important Raster Trade-Off: Because pages are flattened into high-DPI images to permanently destroy underlying text streams, redacted PDFs intentionally become non-searchable—ensuring zero hidden text characters remain underneath redacted coordinates.',
-        ],
-        checklist: [
-          'Step 1 — Load Your PDF Locally in /redact-pdf: Drop your court filing, financial ledger, or medical chart (up to 50MB) into browser memory with zero network uploads.',
-          'Step 2 — Run Automated PII / HIPAA Scans & Manual Boxes: Stage automated regex matches for SSNs, bank accounts, and HIPAA 18 identifiers, then drag manual boxes over signatures, marginalia, or headers.',
-          'Step 3 — Export with 300-DPI Raster Flattening & XMP Purge: LegalBates renders each redacted page onto an offscreen 300-DPI canvas, burns solid black pixels over every zone, removes the text layer, and strips Document Info and XMP XML metadata.',
-          'Step 4 — Run the 3-Point Verification Test: Open the exported PDF, test Ctrl+A copy-paste into Notepad, search (Ctrl+F) for the redacted SSN or name, and check File → Properties to confirm zero text or metadata leakage.',
+          'Because LegalBates flattens every exported page inside the redactor onto an offscreen 300-DPI canvas and rebuilds a clean PDF from those raster bitmaps, every page in the redacted export—both Page 1 and Page 2 of Exhibit-C-Wire-Authorization.pdf—intentionally becomes non-searchable so zero text operators can survive underneath.',
+          'If your filing mixes unredacted motion pages that must remain text-searchable for CM/ECF judges with sensitive exhibits that need permanent burn-in redaction, separate the sensitive exhibit pages first in /split-discovery-pdf, redact only those pages in /redact-pdf, and recombine them via /merge-court-exhibits.',
         ],
         inlineLinks: [
           {
             label: 'Permanent PDF Redaction Tool (300 DPI)',
             route: '/redact-pdf',
-            context: 'Auto-scan PII & HIPAA PHI and flatten pages at 300 DPI locally.',
+            context: 'Auto-scan account numbers & draw manual signature boxes locally at 300 DPI.',
           },
           {
-            label: 'How to Verify a PDF Is Permanently Redacted',
-            route: '/guides/how-to-check-if-pdf-is-properly-redacted',
-            context: 'Follow the 4-step Ctrl+A/Ctrl+F, metadata, and annotation verification checklist.',
+            label: 'Split Discovery PDF Before Redacting',
+            route: '/split-discovery-pdf',
+            context: 'Isolate sensitive pages before flattening so unredacted exhibits stay searchable.',
           },
           {
-            label: 'Remove PDF Metadata & Hidden XMP Data',
-            route: '/sanitize-pdf-metadata',
-            context: 'Purge Author, Creator, Producer, and XMP XML revision streams.',
+            label: 'Merge Court Exhibits & Re-Combine Packet',
+            route: '/merge-court-exhibits',
+            context: 'Reassemble searchable motion pages and permanently redacted exhibits.',
           },
         ],
       },
     ],
     keyTakeaway:
-      'Never rely on black shapes or highlight overlays for legal redaction. Always flatten redacted pages at 300 DPI to destroy the underlying text layer, purge hidden XMP metadata, and verify with Ctrl+A and Ctrl+F before filing.',
+      'Automated pattern scans catch repeated typed account numbers like 4829-7710-3391, while embedded raster signatures require manual blackout boxes before 300-DPI export. Every page processed by the redactor becomes a clean, non-searchable bitmap so hidden text can never leak.',
     faqs: [
       {
         question: 'Why do black boxes fail to redact text in a PDF?',
         answer:
-          'Black boxes drawn with annotation or highlight tools are stored as separate vector layers on top of the original text stream. Anyone can highlight, copy-paste, search, or strip the black rectangle to read the concealed text underneath.',
+          'Black boxes drawn with annotation or highlight tools sit on a visual overlay layer above intact text operators. Pressing Ctrl+A, running Ctrl+F, or deleting the black rectangle reveals the original words underneath.',
       },
       {
-        question: 'How do I permanently redact a PDF so text cannot be copied?',
+        question: 'Which pages lose searchable text when I redact a PDF in LegalBates?',
         answer:
-          'Use a tool that burns opaque black boxes into a 300-DPI rasterized image of the page and discards the underlying text layer—such as LegalBates’ Permanent PDF Redaction tool (/redact-pdf)—then verify with Ctrl+A and Ctrl+F.',
+          'Every page exported through the 300-DPI permanent redactor—both pages containing text redactions and raster signature redactions—becomes a non-searchable bitmap image so zero hidden text survives. To keep unredacted pages searchable, isolate sensitive pages with Split Discovery PDF before redacting and recombine afterward.',
       },
       {
-        question: 'What must be redacted under FRCP Rule 5.2?',
+        question: 'How do I redact a PDF without Adobe Pro?',
         answer:
-          'Under FRCP Rule 5.2(a), electronic court filings may include only the last four digits of an SSN or taxpayer ID, the year of an individual’s birth, a minor’s initials, and the last four digits of a financial account number.',
+          'Open /redact-pdf in your browser, run automated PII/financial scans alongside manual blackout rectangles over scanned signatures, export the 300-DPI flattened PDF with stripped metadata, and verify the output with Ctrl+A and Ctrl+F—all locally with zero cost or software install.',
       },
       {
         question: 'Does 300-DPI raster redaction also remove hidden PDF metadata?',
         answer:
-          'Yes. LegalBates automatically clears the Document Info dictionary (/Author, /Creator, /Producer, /Title, dates) and deletes embedded XMP XML catalog streams and PieceInfo editing state during export.',
+          'Yes. LegalBates automatically clears Document Info keys (/Author, /Creator, /Producer, /Title, dates) and deletes catalog XMP XML streams and PieceInfo dictionaries during export.',
       },
     ],
   },
@@ -1920,8 +1915,8 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
     primaryKeyword: 'free bates stamp pdf online',
     secondaryKeywords: ['sequential bates numbering tool', 'custom prefix zero padded bates stamp'],
     introParagraphs: [
-      'Our free online Bates Stamp PDF tool enables litigation teams to apply sequential page identifiers across single court exhibits or multi-volume discovery productions without uploading confidential client files to third-party servers.',
-      'Customize your prefix and suffix, choose 3 to 8 digits of zero-padding, select Times-Roman, Helvetica, or Courier typography, position stamps in any of 6 margin zones, and strip hidden XMP metadata on export.',
+      'Our free online Bates Stamp PDF tool enables litigation teams to try single-file stamping or continuous 3-PDF DEF- sample batch numbering directly in browser RAM without uploading confidential client files to third-party servers.',
+      'Customize your prefix and suffix, choose 3 to 8 digits of zero-padding, select Times-Roman, Helvetica, or Courier typography, position stamps in any of 6 margin zones, strip hidden XMP metadata, and verify in-workspace that original PDF text stays searchable after stamping.',
     ],
     primaryActionLabel: 'Apply Bates Stamp & Download PDF',
     primaryActionRoute: '/bates-stamp-pdf',
@@ -2313,24 +2308,25 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       'Fast one-click removal of the 8 standard PDF Document Info keys (/Author, /Title, /Subject, /Keywords, /Creator, /Producer, /CreationDate, /ModDate) locally. No watermarks, no daily limits, free forever.',
     primaryKeyword: 'strip pdf metadata',
     secondaryKeywords: [
+      'pdf metadata remover',
+      'how to remove metadata from pdf',
       'strip metadata from pdf',
       'clean pdf xmp metadata locally',
       'remove hidden pdf properties before court filing',
-      'pdf metadata scrubber browser',
       'purge pdf author creator producer',
     ],
     whenToUse:
-      'Use /strip-pdf-metadata when you want fast, one-click removal of standard Document Info dictionary keys (Author, Title, Subject, Keywords, Creator, Producer, CreationDate, and ModDate) exposed in File → Properties before emailing or e-filing a brief. If you need deep forensic catalog sanitization—inspecting and purging embedded Adobe XMP XML packets, /PieceInfo application state, and incremental revision history—use /sanitize-pdf-metadata instead.',
+      'Use /strip-pdf-metadata as your fast browser PDF metadata remover before emailing briefs or filing on CM/ECF: inspect our sample draft brief with an internal draft title and embedded XMP packet, see what clears in quick cleanup vs. deeper inspection, and run a post-export filing check confirming bookmarks and searchable text survive intact.',
     uniqueWorkflowExample: {
-      title: 'Fast Pre-Email Document Properties Cleanup on an Appellate Brief',
+      title: 'Pre-Filing Check on an Appellate Draft Brief (Internal Title + XMP + Bookmarks)',
       scenario:
-        'A senior associate exports a motion brief from Microsoft Word and notices File → Properties (Ctrl+D) still shows the summer associate’s username in /Author and an internal draft filename in /Title.',
+        'A litigation team prepares a Motion for Summary Judgment PDF that still exposes an internal draft title ("INTERNAL DRAFT v4 - Smith Summary Judgment"), associate username in /Author, and an embedded XMP packet—while also relying on 3 clickable CM/ECF bookmarks.',
       steps:
-        'Drop the brief into /strip-pdf-metadata → review the 8 populated Document Info fields (/Author, /Title, /Creator, /Producer, timestamps) → click "Strip Metadata & Download Clean PDF" to blank all header properties in under 2 seconds.',
+        'Load the Sample Draft Brief below or drop your filing PDF → run quick cleanup to wipe the 8 Document Info keys + XMP XML → check /Annots comments or attachments separately → confirm via the Post-Export Filing Check that all 3 bookmarks (/Outlines) and 100% of searchable text survived export.',
     },
     introParagraphs: [
-      'Whenever you export a brief, contract, or declaration from Microsoft Word, Google Docs, or LibreOffice, the PDF generator populates the legacy Document Info dictionary (/Info) with eight standard header keys: /Author, /Title, /Subject, /Keywords, /Creator, /Producer, /CreationDate, and /ModDate. Anyone who opens your file and presses Ctrl+D (Document Properties) immediately sees who wrote the draft, which software template generated it, and when work began.',
-      'This /strip-pdf-metadata utility focuses on fast, frictionless Document Info key removal in local browser RAM via pdf-lib—blanking all eight header properties and resetting creation/modification dates in a single click while keeping vector typography, hyperlinks, and bookmarks intact.',
+      'Whenever you export a brief or motion from Microsoft Word, Google Docs, or Acrobat, the PDF writes internal draft titles, author emails, software strings, timestamps, and an Adobe XMP XML /Metadata stream into the file header. Removing metadata from a PDF before filing protects work-product confidentiality while preserving court formatting.',
+      'Our local PDF metadata remover clears Document Info keys and XMP catalog streams automatically in quick cleanup, flags sticky-note annotations (/Annots) or attachments that need deeper inspection, and verifies after export that clickable bookmarks (/Outlines) and searchable vector text stay intact.',
     ],
     primaryActionLabel: 'Strip Metadata & Download Clean PDF',
     primaryActionRoute: '/strip-pdf-metadata',
@@ -4079,7 +4075,7 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
     ],
     introParagraphs: [
       'Standard PDF viewers that draw black rectangles leave underlying Protected Health Information (PHI) selectable, searchable, and extractable with Ctrl+A or Ctrl+F. LegalBates flattens redacted pages into 300-DPI raster images so Patient Names, Dates of Birth (DOB), Social Security Numbers (SSN), and Medical Record Numbers (MRNs) are permanently destroyed.',
-      'Because every byte executes locally inside your browser with zero file uploads, healthcare compliance teams, personal injury paralegals, and IME reviewers can redact clinical PDFs without exposing patient data to external cloud servers.',
+      'Because automated HIPAA scans only match machine-readable text, paralegals must visually review handwritten intake DOBs, margin physician notes, signatures, bedside barcode stickers, and skewed fax headers and draw manual blackout boxes before running 300-DPI export. Every step runs locally in your browser with zero file uploads.',
     ],
     primaryActionLabel: 'Start Redacting Medical PDF Locally',
     primaryActionRoute: '/tools/redact-medical-records-pdf#workspace',
@@ -4095,9 +4091,9 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
         useCase: 'Draw manual burn-in boxes over intake headers, barcodes, and scanned labels.',
       },
       {
-        label: 'Forensic Metadata & Text Layer Scrubbing',
-        codeSample: '300-DPI Flattened Output · Blank /Author, /Title & XMP XML',
-        useCase: 'Prevents copy-paste recovery and removes hidden EHR export usernames.',
+        label: 'Handwritten Chart Notes & Signatures',
+        codeSample: 'Intake Ink DOB · Margin Note · Bedside Barcode Sticker',
+        useCase: 'Paralegals draw manual boxes over handwritten PHI missed by automated text scans.',
       },
     ],
     contextualLinks: [
@@ -4128,6 +4124,11 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
         question: 'Do my medical records get uploaded to a server when redacting on LegalBates?',
         answer:
           'No. LegalBates runs 100% client-side inside your browser memory using pdfjs-dist and pdf-lib. Your clinical charts and patient data never leave your device, require no cloud storage, and even work offline in Airplane Mode.',
+      },
+      {
+        question: 'How do paralegals catch handwritten PHI missed by an automatic scan?',
+        answer:
+          'Automated scans only read embedded PDF text layers, so they miss handwritten intake DOBs, cursive patient names, clinician margin notes, wet signatures, bedside wrist-band stickers, and crooked fax headers. Page through each preview and drag manual blackout boxes over handwritten entries before 300-DPI burn-in.',
       },
       {
         question: 'Why is drawing a black box in a PDF viewer unsafe for medical records?',

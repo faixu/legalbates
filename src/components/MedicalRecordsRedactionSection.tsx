@@ -407,6 +407,62 @@ export const MedicalRecordsRedactionLandingSection: React.FC<
           ))}
         </div>
 
+        {/* How Paralegals Review Handwritten Identifiers Missed by Automatic Scans */}
+        <div
+          data-testid="medical-handwritten-review-section"
+          className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-5"
+        >
+          <div className="space-y-1.5">
+            <p className="text-xs font-semibold text-[#1D4ED8]">
+              Manual Quality Control · Scanned &amp; Handwritten Chart Review
+            </p>
+            <h3 className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
+              How Paralegals Review Handwritten Identifiers Missed by an Automatic Scan
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">
+              Automated HIPAA pattern scanners inspect machine-readable text layers—which means
+              handwritten emergency room intake sheets, clinician margin notes, patient signatures,
+              and crooked thermal fax stamps contain zero text characters for regex to match. Page
+              through every chart preview above and draw manual boxes over these common misses before
+              running your 300-DPI burn-in export:
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {[
+              {
+                zone: '1. Intake Clipboards & Forms',
+                missedByAuto: 'Handwritten DOBs, cursive patient names, emergency contact phone numbers, and guardian signatures.',
+                paralegalCheck: 'Zoom to 100% on Page 1–3 intake packets and drag a solid box across each handwritten answer line.',
+              },
+              {
+                zone: '2. Clinical Progress & Margin Notes',
+                missedByAuto: 'Physician ink annotations referencing employer names, home towns, or treating facility stamps.',
+                paralegalCheck: 'Sweep left and right chart margins on nursing flow sheets for ink notes and rubber facility stamps.',
+              },
+              {
+                zone: '3. Bedside Stickers & Skewed Fax Headers',
+                missedByAuto: 'Curved specimen wrist-band labels, photo-copied insurance cards, and clipped top fax cover lines.',
+                paralegalCheck: 'Cover entire rectangular bedside sticker labels and top 0.5-inch fax header bands with manual boxes.',
+              },
+            ].map((item) => (
+              <div
+                key={item.zone}
+                className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-2"
+              >
+                <div className="text-xs font-bold text-[#0F172A]">{item.zone}</div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  <strong className="text-[#0F172A]">Missed by auto-scan:</strong>{' '}
+                  {item.missedByAuto}
+                </p>
+                <p className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-slate-200/70">
+                  <strong className="text-[#1D4ED8]">Manual fix:</strong> {item.paralegalCheck}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* Direct Action Strip */}
         <div className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1">

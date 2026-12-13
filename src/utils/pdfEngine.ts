@@ -261,6 +261,45 @@ export async function extractPdfTextItems(
   return extracted;
 }
 
+export interface SearchableTextVerificationReport {
+  totalChars: number;
+  searchablePageCount: number;
+  totalPages: number;
+  pages: Array<{
+    page: number;
+    charCount: number;
+    hasSearchableText: boolean;
+  }>;
+}
+
+export async function verifySearchableTextInPdfBytes(
+  pdfBytes: Uint8Array
+): Promise<SearchableTextVerificationReport> {
+  const proxy = await loadPdfJsDocument(pdfBytes);
+  const items = await extractPdfTextItems(proxy);
+  const charByPage = new Map<number, number>();
+  for (let p = 1; p <= proxy.numPages; p++) {
+    charByPage.set(p, 0);
+  }
+  for (const item of items) {
+    const cleanLen = item.text.replace(/\s+/g, '').length;
+    charByPage.set(item.page, (charByPage.get(item.page) || 0) + cleanLen);
+  }
+  const pages = Array.from(charByPage.entries()).map(([page, charCount]) => ({
+    page,
+    charCount,
+    hasSearchableText: charCount > 0,
+  }));
+  const totalChars = pages.reduce((acc, p) => acc + p.charCount, 0);
+  const searchablePageCount = pages.filter((p) => p.hasSearchableText).length;
+  return {
+    totalChars,
+    searchablePageCount,
+    totalPages: proxy.numPages,
+    pages,
+  };
+}
+
 async function resolveStandardFont(
   pdfDoc: PdfLibNamespace.PDFDocument,
   family: StampFontFamily,
