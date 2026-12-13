@@ -196,4 +196,40 @@ test('stamp color helpers and DPI render scale resolution support Nordic Editori
   assert.ok(scale600 <= 4096 / 792 + 0.01 && scale600 > scale300);
 });
 
+test('buildBatesCtaSummary summarizes batch continuity, verification, and certificate readiness', async () => {
+  const { buildBatesCtaSummary } = await import('./legalWorkflows');
 
+  const emptyPending = buildBatesCtaSummary({
+    batchRanges: [],
+    sanitizeMetadataOnExport: true,
+    searchableCheck: null,
+  });
+  assert.equal(emptyPending.hasBatch, false);
+  assert.equal(emptyPending.verificationState, 'pending');
+  assert.equal(emptyPending.sequenceSpanLabel, 'DEF-000001 -> DEF-000009');
+  assert.match(emptyPending.metadataGuardLabel, /XMP scrubbed/i);
+
+  const verifiedBatch = buildBatesCtaSummary({
+    batchRanges: [
+      { fileName: '01.pdf', pageCount: 3, firstStamp: 'DEF-000001', lastStamp: 'DEF-000003' },
+      { fileName: '02.pdf', pageCount: 4, firstStamp: 'DEF-000004', lastStamp: 'DEF-000007' },
+      { fileName: '03.pdf', pageCount: 2, firstStamp: 'DEF-000008', lastStamp: 'DEF-000009' },
+    ],
+    sanitizeMetadataOnExport: false,
+    searchableCheck: {
+      fileName: '01.pdf',
+      originalChars: 420,
+      postStampChars: 432,
+      pageCount: 3,
+      searchablePageCount: 3,
+    },
+  });
+  assert.equal(verifiedBatch.hasBatch, true);
+  assert.equal(verifiedBatch.fileCount, 3);
+  assert.equal(verifiedBatch.totalPages, 9);
+  assert.equal(verifiedBatch.sequenceSpanLabel, 'DEF-000001 -> DEF-000009');
+  assert.equal(verifiedBatch.verificationState, 'verified');
+  assert.match(verifiedBatch.verificationSummary, /3\/3 pages searchable/);
+  assert.match(verifiedBatch.certificateLabel, /3 files · 9 pages/);
+  assert.equal(verifiedBatch.metadataGuardLabel, 'Metadata preserved');
+});

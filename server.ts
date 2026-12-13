@@ -102,7 +102,7 @@ const AGENT_LINK_HEADER =
   '</llms.txt>; rel="llms-txt"; type="text/plain", </llms-full.txt>; rel="llms-full-txt"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown", </.well-known/ard.json>; rel="ard"; type="application/json", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"';
 
 const STRICT_CSP_HEADER =
-  "default-src 'self'; script-src 'self' blob: https://www.googletagmanager.com https://www.google-analytics.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://partner.googleadservices.com https://*.googleadservices.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://www.googletagservices.com https://fundingchoicesmessages.google.com https://tpc.googlesyndication.com https://*.adtrafficquality.google https://www.google.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; worker-src 'self' blob:; connect-src 'self' blob: data: https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://*.doubleclick.net https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://www.google.com https://www.clarity.ms https://*.clarity.ms; frame-src 'self' blob: https://www.youtube-nocookie.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://tpc.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';";
+  "default-src 'self'; script-src 'self' blob: https://www.googletagmanager.com https://www.google-analytics.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://partner.googleadservices.com https://*.googleadservices.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://www.googletagservices.com https://fundingchoicesmessages.google.com https://tpc.googlesyndication.com https://*.adtrafficquality.google https://www.google.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; worker-src 'self' blob:; connect-src 'self' blob: data: https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://*.doubleclick.net https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://www.google.com https://www.clarity.ms https://*.clarity.ms; frame-src 'self' blob: https://www.youtube-nocookie.com https://www.youtube.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://tpc.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';";
 
 // In-memory sliding-window rate limiter per client IP
 const rateLimitStore = new Map<string, number[]>();
@@ -162,7 +162,7 @@ async function startServer() {
     res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), hid=()');
     res.setHeader('Link', AGENT_LINK_HEADER);
 
     const origin = req.headers.origin;
@@ -288,6 +288,13 @@ async function startServer() {
     res.setHeader('Content-Type', 'application/ai-catalog+json; charset=utf-8');
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.sendFile(catalogPath);
+  });
+
+  // RFC 9116 security.txt endpoint (/.well-known/security.txt)
+  app.get('/.well-known/security.txt', (_req: Request, res: Response) => {
+    const securityTxtPath = path.join(__dirname, 'public', '.well-known', 'security.txt');
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.sendFile(securityTxtPath);
   });
 
   // Health Check endpoint (/health and /api/health)
@@ -673,7 +680,7 @@ async function startServer() {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('ETag', etag);
     res.setHeader('Last-Modified', lastModifiedHttp);
-    res.setHeader('Cache-Control', 'public, max-age=0, stale-while-revalidate=86400, must-revalidate');
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=86400, stale-while-revalidate=86400, must-revalidate');
 
     const ifNoneMatch = req.headers['if-none-match'];
     if (typeof ifNoneMatch === 'string') {

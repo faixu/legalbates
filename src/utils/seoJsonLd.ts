@@ -3,13 +3,20 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Reusable Schema.org JSON-LD builder generating valid rich-snippet & GEO/AEO graphs:
- * - Organization (LegalBates canonical publisher entity with verified sameAs & email)
+ * - Organization (LegalBates canonical publisher entity with postalCode, verified sameAs & email)
  * - WebSite (canonical site entity)
- * - SoftwareApplication & WebApplication (BusinessApplication, price: "0", InStock Offer, featureList)
- * - ImageObject (for route-specific before/after comparison SVG visuals)
+ * - WebApplication & SoftwareApplication (BusinessApplication, price: "0", InStock Offer, featureList)
+ * - ImageObject (for route-specific visual comparison diagrams)
  * - Person author & technical reviewer attribution (linked via author & reviewedBy)
- * - BreadcrumbList, Article / TechArticle, VideoObject, and QAPage structured data
+ * - BreadcrumbList, Article / TechArticle (with speakable & lastReviewed), ItemList/Product (/compare/*),
+ *   VideoObject (only with verified youtubeId), and FAQPage structured data
  */
+
+import {
+  ALL_COMPETITOR_MATRIX_ROWS,
+  COMPARISON_PAGES,
+  isComparisonRoute,
+} from '../data/asymmetricSeoData';
 
 export interface SeoFaqItem {
   question: string;
@@ -39,6 +46,7 @@ export interface BuildAsymmetricJsonLdOptions {
   authorName?: string;
   datePublished?: string;
   dateModified?: string;
+  reviewedDate?: string;
   schemaSubCategory?: string;
   breadcrumbItems?: Array<{ name: string; item: string }>;
   featureList?: string[];
@@ -53,7 +61,7 @@ export const LEGALBATES_AUTHOR_PERSON_SCHEMA: Record<string, unknown> = {
   jobTitle: 'Lead Legal PDF Systems Engineer — LegalBates Editorial Team',
   description:
     'Specializing in client-side pdf-lib / pdfjs-dist browser architecture, FRCP Rule 5.2, and HIPAA Safe Harbor formatting.',
-  url: 'https://www.legalbates.com/about',
+  url: 'https://www.legalbates.com/about#lead-engineer',
   sameAs: [
     'https://github.com/faixu',
     'https://github.com/faixu/legal-pdf-tools',
@@ -70,7 +78,7 @@ export const LEGALBATES_REVIEWER_PERSON_SCHEMA: Record<string, unknown> = {
   jobTitle: 'Security, eDiscovery & Redaction Verification QA',
   description:
     'Technical review group verifying client-side raster text elimination, XMP packet deletion, and official U.S. Courts & HHS statutory citations.',
-  url: 'https://www.legalbates.com/about',
+  url: 'https://www.legalbates.com/about#editorial-review-team',
   worksFor: {
     '@id': 'https://www.legalbates.com/#organization',
   },
@@ -104,6 +112,7 @@ export const LEGALBATES_ORGANIZATION_SCHEMA: Record<string, unknown> = {
     '@type': 'PostalAddress',
     addressLocality: 'Srinagar',
     addressRegion: 'Jammu and Kashmir',
+    postalCode: '190001',
     addressCountry: 'IN',
   },
   contactPoint: {
@@ -157,6 +166,9 @@ export function buildAsymmetricJsonLdGraph(
   ];
 
   const cleanRoute = (options.route || '/').replace(/\/+$/, '').toLowerCase() || '/';
+  const reviewedIso = options.reviewedDate || '2026-12-10';
+  const modifiedIso = options.dateModified || '2026-12-13';
+  const publishedIso = options.datePublished || '2026-12-07';
 
   const resolvedBreadcrumbItems =
     options.breadcrumbItems && options.breadcrumbItems.length > 0
@@ -199,10 +211,12 @@ export function buildAsymmetricJsonLdGraph(
     cleanRoute === '/privacy' ||
     cleanRoute === '/terms' ||
     cleanRoute === '/contact' ||
-    cleanRoute === '/sitemap';
+    cleanRoute === '/sitemap' ||
+    cleanRoute === '/tools';
 
+  const isComparisonPage = isComparisonRoute(cleanRoute);
   const isEditorialComparisonOrHub =
-    cleanRoute.startsWith('/compare/') ||
+    isComparisonPage ||
     cleanRoute === '/bates-numbering-guide' ||
     cleanRoute === '/pdf-redaction-guide' ||
     cleanRoute.startsWith('/research/');
@@ -211,6 +225,11 @@ export function buildAsymmetricJsonLdGraph(
   const absoluteImageUrl = imageSrc.startsWith('http')
     ? imageSrc
     : `https://www.legalbates.com${imageSrc}`;
+
+  const resolvedFeatures =
+    options.featureList && options.featureList.length > 0
+      ? options.featureList
+      : DEFAULT_SOFTWARE_FEATURE_LIST;
 
   const freeOffer = {
     '@type': 'Offer',
@@ -267,7 +286,7 @@ export function buildAsymmetricJsonLdGraph(
         ? 'https://www.legalbates.com/'
         : canonicalUrl,
     inLanguage: 'en-US',
-    dateModified: options.dateModified || '2026-12-13',
+    dateModified: modifiedIso,
     keywords: keywordsStr,
     applicationCategory: 'BusinessApplication',
     applicationSubCategory:
@@ -284,10 +303,7 @@ export function buildAsymmetricJsonLdGraph(
     image: {
       '@id': `${canonicalUrl}#primaryimage`,
     },
-    featureList:
-      options.featureList && options.featureList.length > 0
-        ? options.featureList
-        : DEFAULT_SOFTWARE_FEATURE_LIST,
+    featureList: resolvedFeatures,
     offers: freeOffer,
     author: {
       '@id': 'https://www.legalbates.com/#lead-engineer',
@@ -342,10 +358,13 @@ export function buildAsymmetricJsonLdGraph(
       image: {
         '@id': `${canonicalUrl}#primaryimage`,
       },
-      datePublished: options.datePublished || '2026-12-07T00:00:00+00:00',
-      dateModified: options.dateModified
-        ? `${options.dateModified}T00:00:00+00:00`
-        : '2026-12-13T00:00:00+00:00',
+      datePublished: `${publishedIso}T00:00:00+00:00`,
+      dateModified: `${modifiedIso}T00:00:00+00:00`,
+      lastReviewed: reviewedIso,
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['.guide-section-h2', '.key-takeaway'],
+      },
       author: {
         '@id': 'https://www.legalbates.com/#lead-engineer',
       },
@@ -356,6 +375,80 @@ export function buildAsymmetricJsonLdGraph(
         '@id': 'https://www.legalbates.com/#organization',
       },
     });
+
+    if (isComparisonPage) {
+      const comparison = COMPARISON_PAGES[cleanRoute];
+      const listItems: Array<Record<string, unknown>> = [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          item: {
+            '@type': 'Product',
+            '@id': `${canonicalUrl}#product-legalbates`,
+            name: 'LegalBates (Client-Side Browser PDF Suite)',
+            description:
+              '100% client-side legal PDF platform for zero-upload Bates numbering, 300-DPI raster redaction, and metadata sanitization.',
+            brand: {
+              '@type': 'Brand',
+              name: 'LegalBates',
+            },
+            url: 'https://www.legalbates.com/',
+            offers: freeOffer,
+            additionalProperty: comparison.whenToChooseLegalBates.map((reason) => ({
+              '@type': 'PropertyValue',
+              name: 'whenToChooseLegalBates',
+              value: reason,
+            })),
+          },
+        },
+      ];
+
+      if (cleanRoute === '/compare/all-tools') {
+        ALL_COMPETITOR_MATRIX_ROWS.slice(1).forEach((row, idx) => {
+          listItems.push({
+            '@type': 'ListItem',
+            position: idx + 2,
+            item: {
+              '@type': 'Product',
+              name: row.tool,
+              description: `${row.uploadRisk}; ${row.pricing}; ${row.redactionMethod}.`,
+              additionalProperty: [
+                { '@type': 'PropertyValue', name: 'Upload Risk', value: row.uploadRisk },
+                { '@type': 'PropertyValue', name: 'Pricing', value: row.pricing },
+                { '@type': 'PropertyValue', name: 'Redaction Method', value: row.redactionMethod },
+                { '@type': 'PropertyValue', name: 'Bates Sequencing', value: row.batesSequencing },
+                { '@type': 'PropertyValue', name: 'Metadata Purge', value: row.metadataPurge },
+              ],
+            },
+          });
+        });
+      } else {
+        listItems.push({
+          '@type': 'ListItem',
+          position: 2,
+          item: {
+            '@type': 'Product',
+            name: comparison.competitorName,
+            description: comparison.executiveSummary,
+            additionalProperty: comparison.whenToChooseCompetitor.map((reason) => ({
+              '@type': 'PropertyValue',
+              name: 'whenToChooseCompetitor',
+              value: reason,
+            })),
+          },
+        });
+      }
+
+      graph.push({
+        '@type': 'ItemList',
+        '@id': `${canonicalUrl}#comparison-list`,
+        name: options.h1,
+        url: canonicalUrl,
+        numberOfItems: listItems.length,
+        itemListElement: listItems,
+      });
+    }
+
     graph.push(softwareApplicationNode);
   } else if (isInformationalRoute) {
     const pageType =
@@ -363,8 +456,10 @@ export function buildAsymmetricJsonLdGraph(
         ? 'AboutPage'
         : cleanRoute === '/contact'
         ? 'ContactPage'
+        : cleanRoute === '/tools' || cleanRoute === '/sitemap'
+        ? 'CollectionPage'
         : 'WebPage';
-    graph.push({
+    const infoPageNode: Record<string, unknown> = {
       '@type': pageType,
       '@id': `${canonicalUrl}#webpage`,
       name: options.title,
@@ -372,8 +467,9 @@ export function buildAsymmetricJsonLdGraph(
       description: options.description,
       inLanguage: 'en-US',
       url: canonicalUrl,
-      datePublished: '2026-12-07',
-      dateModified: options.dateModified || '2026-12-13',
+      datePublished: publishedIso,
+      dateModified: modifiedIso,
+      lastReviewed: reviewedIso,
       author: {
         '@id': 'https://www.legalbates.com/#lead-engineer',
       },
@@ -386,12 +482,21 @@ export function buildAsymmetricJsonLdGraph(
       publisher: {
         '@id': 'https://www.legalbates.com/#organization',
       },
-    });
+    };
+    if (cleanRoute === '/about' || cleanRoute === '/contact') {
+      infoPageNode.mainEntity = {
+        '@id': 'https://www.legalbates.com/#organization',
+      };
+    }
+    graph.push(infoPageNode);
     graph.push(softwareApplicationNode);
   } else {
-    graph.push({
+    const safeScreenshotUrl = /\.svg(?:[?#].*)?$/i.test(absoluteImageUrl)
+      ? 'https://www.legalbates.com/assets/aistudio/bates_494dd382.png'
+      : absoluteImageUrl;
+    const webAppNode: Record<string, unknown> = {
       '@type': 'WebApplication',
-      '@id': `${canonicalUrl}#webapplication`,
+      '@id': cleanRoute === '/' ? 'https://www.legalbates.com/#webapp' : `${canonicalUrl}#webapplication`,
       name: options.title,
       headline: options.h1,
       url: canonicalUrl,
@@ -401,24 +506,34 @@ export function buildAsymmetricJsonLdGraph(
       operatingSystem: 'All',
       browserRequirements: 'Requires JavaScript, HTML5 Canvas, and WebAssembly-capable browser',
       isAccessibleForFree: true,
+      screenshot: safeScreenshotUrl,
+      featureList: resolvedFeatures,
+      offers: freeOffer,
       publisher: {
         '@id': 'https://www.legalbates.com/#organization',
       },
-    });
+    };
+    graph.push(webAppNode);
     graph.push(softwareApplicationNode);
   }
 
-  if (options.video) {
+  if (
+    options.video &&
+    typeof options.video.youtubeId === 'string' &&
+    options.video.youtubeId.trim().length > 0 &&
+    !/placeholder/i.test(options.video.youtubeId)
+  ) {
+    const vid = options.video.youtubeId.trim();
     graph.push({
       '@type': 'VideoObject',
       '@id': `${canonicalUrl}#video`,
       name: options.video.title,
       description: options.video.description,
-      thumbnailUrl: [`https://i.ytimg.com/vi/${options.video.youtubeId}/hqdefault.jpg`],
+      thumbnailUrl: [`https://i.ytimg.com/vi/${vid}/hqdefault.jpg`],
       uploadDate: options.video.uploadDate,
       duration: options.video.duration || 'PT1M',
-      embedUrl: `https://www.youtube-nocookie.com/embed/${options.video.youtubeId}`,
-      contentUrl: `https://www.youtube.com/watch?v=${options.video.youtubeId}`,
+      embedUrl: `https://www.youtube-nocookie.com/embed/${vid}`,
+      contentUrl: `https://www.youtube.com/watch?v=${vid}`,
       inLanguage: 'en-US',
       publisher: {
         '@id': 'https://www.legalbates.com/#organization',
@@ -426,41 +541,25 @@ export function buildAsymmetricJsonLdGraph(
     });
   }
 
-  // QAPage structured Q&A schema synchronized with visible page questions and answers
+  // Synchronized FAQPage structured data matching visible page FAQs
   const resolvedFaqs =
     options.faqs && options.faqs.length > 0 ? options.faqs : DEFAULT_FALLBACK_FAQS;
-  const [primaryQuestion, ...secondaryQuestions] = resolvedFaqs;
-  const qaPageNode: Record<string, unknown> = {
-    '@type': 'QAPage',
-    '@id': `${canonicalUrl}#qa`,
-    url: canonicalUrl,
-    inLanguage: 'en-US',
-    mainEntity: {
-      '@type': 'Question',
-      name: primaryQuestion.question,
-      text: primaryQuestion.question,
-      answerCount: 1,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: primaryQuestion.answer,
-        url: `${canonicalUrl}#qa-1`,
-      },
-    },
-  };
-  if (secondaryQuestions.length > 0) {
-    qaPageNode.hasPart = secondaryQuestions.map((faq, idx) => ({
-      '@type': 'Question',
-      name: faq.question,
-      text: faq.question,
-      answerCount: 1,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-        url: `${canonicalUrl}#qa-${idx + 2}`,
-      },
-    }));
+  if (resolvedFaqs.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      url: canonicalUrl,
+      inLanguage: 'en-US',
+      mainEntity: resolvedFaqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    });
   }
-  graph.push(qaPageNode);
 
   return {
     '@context': 'https://schema.org',

@@ -638,3 +638,67 @@ export function evaluateForensicCompliance(
   };
 }
 
+export interface BatesCtaSummaryInput {
+  batchRanges: Array<{
+    fileName: string;
+    pageCount: number;
+    firstStamp: string;
+    lastStamp: string;
+  }>;
+  sanitizeMetadataOnExport: boolean;
+  searchableCheck: {
+    fileName: string;
+    originalChars: number;
+    postStampChars: number;
+    pageCount: number;
+    searchablePageCount: number;
+  } | null;
+}
+
+export interface BatesCtaSummary {
+  hasBatch: boolean;
+  fileCount: number;
+  totalPages: number;
+  sequenceSpanLabel: string;
+  verificationState: 'verified' | 'pending';
+  verificationSummary: string;
+  metadataGuardLabel: string;
+  certificateLabel: string;
+}
+
+export function buildBatesCtaSummary(input: BatesCtaSummaryInput): BatesCtaSummary {
+  const fileCount = input.batchRanges.length;
+  const totalPages = input.batchRanges.reduce((sum, r) => sum + r.pageCount, 0);
+  const hasBatch = fileCount > 1;
+  const sequenceSpanLabel =
+    fileCount > 0
+      ? `${input.batchRanges[0].firstStamp} -> ${input.batchRanges[fileCount - 1].lastStamp}`
+      : 'DEF-000001 -> DEF-000009';
+
+  const verificationState: 'verified' | 'pending' = input.searchableCheck
+    ? 'verified'
+    : 'pending';
+
+  const verificationSummary = input.searchableCheck
+    ? `${input.searchableCheck.searchablePageCount}/${input.searchableCheck.pageCount} pages searchable · ${input.searchableCheck.postStampChars.toLocaleString('en-US')} chars preserved`
+    : input.sanitizeMetadataOnExport
+      ? 'Checks searchable text + XMP scrub on export'
+      : 'Checks searchable text on export';
+
+  return {
+    hasBatch,
+    fileCount,
+    totalPages,
+    sequenceSpanLabel,
+    verificationState,
+    verificationSummary,
+    metadataGuardLabel: input.sanitizeMetadataOnExport
+      ? '/Author & XMP scrubbed on export'
+      : 'Metadata preserved',
+    certificateLabel: hasBatch
+      ? `Chain-of-Custody PDF ready (${fileCount} files · ${totalPages} pages)`
+      : 'Chain-of-Custody PDF generated for multi-file batches',
+  };
+}
+
+

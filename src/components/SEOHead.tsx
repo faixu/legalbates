@@ -3,20 +3,40 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Reusable <SEOHead /> component synchronizing document <title>, meta description,
- * meta keywords, canonical link, Open Graph / Twitter cards, and JSON-LD structured
- * data (SoftwareApplication, Article/TechArticle, QAPage, VideoObject, BreadcrumbList) per active route.
+ * canonical link, dynamic hreflang alternates, raster-safe Open Graph / Twitter cards,
+ * and JSON-LD structured data per active route.
  */
 
 import React, { useEffect } from 'react';
 import {
   buildRouteJsonLdGraph,
   getGuideArticleByRoute,
+  getProofAndTrustForRoute,
   getRouteIndexability,
   getRouteSeoPageDefinition,
 } from '../data/seoRoutesRegistry';
 
 interface SEOHeadProps {
   route: string;
+}
+
+export const DEFAULT_RASTER_SOCIAL_IMAGE =
+  'https://www.legalbates.com/assets/aistudio/bates_494dd382.png';
+
+export function resolveSafeRasterSocialImage(candidate?: string): string {
+  if (!candidate || typeof candidate !== 'string') {
+    return DEFAULT_RASTER_SOCIAL_IMAGE;
+  }
+  const trimmed = candidate.trim();
+  if (!trimmed || /\.svg(?:[?#].*)?$/i.test(trimmed)) {
+    return DEFAULT_RASTER_SOCIAL_IMAGE;
+  }
+  if (/^https?:\/\//i.test(trimmed)) {
+    return trimmed;
+  }
+  return trimmed.startsWith('/')
+    ? `https://www.legalbates.com${trimmed}`
+    : DEFAULT_RASTER_SOCIAL_IMAGE;
 }
 
 function upsertMetaTag(
@@ -33,11 +53,30 @@ function upsertMetaTag(
   el.content = content;
 }
 
+function upsertAlternateHreflangLink(hreflang: string, href: string): void {
+  let el = document.querySelector<HTMLLinkElement>(
+    `link[rel="alternate"][hreflang="${hreflang}"]`
+  );
+  if (!el) {
+    el = document.createElement('link');
+    el.rel = 'alternate';
+    el.hreflang = hreflang;
+    el.id = `hreflang-${hreflang}`;
+    document.head.appendChild(el);
+  }
+  el.href = href;
+}
+
 export const SEOHead: React.FC<SEOHeadProps> = ({ route }) => {
   const cleanRoute = route.replace(/\/+$/, '').toLowerCase() || '/';
   const seoDef = getRouteSeoPageDefinition(cleanRoute);
   const indexability = getRouteIndexability(cleanRoute);
+  const proof = getProofAndTrustForRoute(cleanRoute);
   const canonicalHref = indexability.canonicalUrl;
+  const socialImageUrl = resolveSafeRasterSocialImage(proof.comparisonImage?.src);
+  const socialImageAlt =
+    proof.comparisonImage?.alt ||
+    `${seoDef.h1} — Client-side zero-upload legal PDF workflow`;
   const isArticle =
     Boolean(getGuideArticleByRoute(cleanRoute)) ||
     cleanRoute === '/guides/bates-numbering-best-practices' ||
@@ -55,9 +94,13 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ route }) => {
     upsertMetaTag('property', 'og:description', seoDef.description);
     upsertMetaTag('property', 'og:url', canonicalHref);
     upsertMetaTag('property', 'og:site_name', 'LegalBates');
+    upsertMetaTag('property', 'og:image', socialImageUrl);
+    upsertMetaTag('property', 'og:image:alt', socialImageAlt);
     upsertMetaTag('name', 'twitter:card', 'summary_large_image');
     upsertMetaTag('name', 'twitter:title', seoDef.title);
     upsertMetaTag('name', 'twitter:description', seoDef.description);
+    upsertMetaTag('name', 'twitter:image', socialImageUrl);
+    upsertMetaTag('name', 'twitter:image:alt', socialImageAlt);
 
     let canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonicalEl) {
@@ -67,6 +110,9 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ route }) => {
       document.head.appendChild(canonicalEl);
     }
     canonicalEl.href = canonicalHref;
+
+    upsertAlternateHreflangLink('x-default', canonicalHref);
+    upsertAlternateHreflangLink('en', canonicalHref);
 
     // Synchronize route-specific JSON-LD structured data without duplicating fallback script tags
     const allJsonLdScripts = Array.from(
@@ -95,10 +141,11 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ route }) => {
     jsonLdString,
     seoDef.description,
     seoDef.title,
+    socialImageAlt,
+    socialImageUrl,
   ]);
 
   return null;
 };
 
 export const SchemaMarkup = SEOHead;
-

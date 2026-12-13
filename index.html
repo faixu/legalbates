@@ -23,11 +23,14 @@
     <link rel="ard" href="/.well-known/ard.json" type="application/json" />
     <link rel="service-desc" type="application/json" href="/.well-known/mcp/server-card.json" />
     <link rel="preload" id="hero-lcp-preload" as="image" href="/assets/seo/bates-before-after.svg" fetchpriority="high" />
+    <link rel="manifest" href="/manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://www.googletagmanager.com" />
+    <link rel="preconnect" href="https://www.youtube-nocookie.com" />
     <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
     <link rel="dns-prefetch" href="https://www.clarity.ms" />
+    <link rel="dns-prefetch" href="https://www.youtube-nocookie.com" />
     <link
       id="google-fonts-preload"
       rel="preload"
@@ -90,6 +93,7 @@
               "@type": "PostalAddress",
               "addressLocality": "Srinagar",
               "addressRegion": "Jammu and Kashmir",
+              "postalCode": "190001",
               "addressCountry": "IN"
             },
             "sameAs": [
@@ -133,7 +137,7 @@
             "@id": "https://www.legalbates.com/#lead-engineer",
             "name": "Faisal Hassan Dar",
             "jobTitle": "Lead Legal PDF Systems Engineer — LegalBates Editorial Team",
-            "url": "https://www.legalbates.com/about",
+            "url": "https://www.legalbates.com/about#lead-engineer",
             "sameAs": [
               "https://github.com/faixu",
               "https://github.com/faixu/legal-pdf-tools"
@@ -236,52 +240,69 @@
             }
           },
           {
+            "@type": "WebApplication",
+            "@id": "https://www.legalbates.com/#webapp",
+            "name": "Free Online PDF Redactor & Bates Stamping Tool | LegalBates",
+            "url": "https://www.legalbates.com/",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Requires JavaScript, HTML5 Canvas, and WebAssembly-capable browser",
+            "isAccessibleForFree": true,
+            "screenshot": "https://www.legalbates.com/assets/aistudio/bates_494dd382.png",
+            "featureList": [
+              "Zero-upload browser-native PDF Bates numbering and bate stamping with custom prefix, suffix, and 3-8 digit zero padding",
+              "Continuous multi-file eDiscovery batch sequencing and Chain-of-Custody Certificate PDF export",
+              "300-DPI raster-flattened permanent PDF redaction with complete underlying text layer removal",
+              "Forensic PDF Document Info dictionary and XMP XML metadata stream sanitization"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock"
+            },
+            "publisher": {
+              "@id": "https://www.legalbates.com/#organization"
+            }
+          },
+          {
             "@type": "Person",
             "@id": "https://www.legalbates.com/#editorial-review-team",
             "name": "LegalBates Technical & Workflow Review Team",
             "jobTitle": "Security, eDiscovery & Redaction Verification QA",
-            "url": "https://www.legalbates.com/about",
+            "url": "https://www.legalbates.com/about#editorial-review-team",
             "worksFor": {
               "@id": "https://www.legalbates.com/#organization"
             }
           },
           {
-            "@type": "QAPage",
-            "@id": "https://www.legalbates.com/#qa",
+            "@type": "FAQPage",
+            "@id": "https://www.legalbates.com/#faq",
             "url": "https://www.legalbates.com/",
             "inLanguage": "en-US",
-            "mainEntity": {
-              "@type": "Question",
-              "name": "What is Bates stamping and how do I Bates stamp a PDF online?",
-              "text": "What is Bates stamping and how do I Bates stamp a PDF online?",
-              "answerCount": 1,
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Bates stamping (sometimes spelled 'Bate stamp') adds a unique sequential alphanumeric identifier—such as PLTF-000001 or EXH-A-0001—to every page of a legal PDF so attorneys and courts can cite exact pages during discovery or trial. LegalBates is a free browser-based Bates stamp PDF tool (not a paid vendor stamping service) that stamps single or multi-file PDFs locally inside your browser with zero uploads.",
-                "url": "https://www.legalbates.com/#qa-1"
-              }
-            },
-            "hasPart": [
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is Bates stamping and how do I Bates stamp a PDF online?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Bates stamping (sometimes spelled 'Bate stamp') adds a unique sequential alphanumeric identifier—such as PLTF-000001 or EXH-A-0001—to every page of a legal PDF so attorneys and courts can cite exact pages during discovery or trial. LegalBates is a free browser-based Bates stamp PDF tool (not a paid vendor stamping service) that stamps single or multi-file PDFs locally inside your browser with zero uploads."
+                }
+              },
               {
                 "@type": "Question",
                 "name": "How does zero-upload browser Bates stamping protect client confidentiality?",
-                "text": "How does zero-upload browser Bates stamping protect client confidentiality?",
-                "answerCount": 1,
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "LegalBates executes PDF parsing, Bates numbering, and permanent burn-in redaction 100% locally inside your browser using pdfjs-dist and pdf-lib with zero server uploads and zero file retention.",
-                  "url": "https://www.legalbates.com/#qa-2"
+                  "text": "LegalBates executes PDF parsing, Bates numbering, and permanent burn-in redaction 100% locally inside your browser using pdfjs-dist and pdf-lib with zero server uploads and zero file retention."
                 }
               },
               {
                 "@type": "Question",
                 "name": "Why is permanent burn-in raster redaction required instead of a black box overlay?",
-                "text": "Why is permanent burn-in raster redaction required instead of a black box overlay?",
-                "answerCount": 1,
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Drawing a black box overlay leaves underlying text selectable via Ctrl+A and searchable via Ctrl+F. LegalBates flattens redacted pages onto an HTML5 Canvas and rebuilds a text-free PDF via pdf-lib with XMP metadata stripped.",
-                  "url": "https://www.legalbates.com/#qa-3"
+                  "text": "Drawing a black box overlay leaves underlying text selectable via Ctrl+A and searchable via Ctrl+F. LegalBates flattens redacted pages onto an HTML5 Canvas and rebuilds a text-free PDF via pdf-lib with XMP metadata stripped."
                 }
               }
             ]

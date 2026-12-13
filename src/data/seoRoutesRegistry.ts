@@ -94,6 +94,7 @@ export interface GuideArticleDefinition {
   secondaryKeywords: string[];
   summary: string;
   readingTime: string;
+  dateModified?: string;
   topCallout?: {
     eyebrow?: string;
     description: string;
@@ -170,6 +171,7 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
     summary:
       'Practice Bates stamping across a downloadable 3-PDF DEF- sample discovery batch, see how to move stamps away from scanned fax footers, and compute the next supplemental production start number (DEF-000010).',
     readingTime: '7 min read',
+    dateModified: '2026-12-13',
     topCallout: {
       eyebrow: '3-PDF Sample Batch · Footer Relocation · Range Log',
       description:
@@ -1829,6 +1831,7 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
     summary:
       'Complete searchable index of 31 practical legal PDF how-to questions covering continuous sequential Bates numbering, permanent 300-DPI FRCP 5.2 and HIPAA redaction, Document Info and XMP metadata scrubbing, EXIF photo cleaning, and CM/ECF court exhibit assembly.',
     readingTime: '14 min read',
+    dateModified: '2026-12-11',
     topCallout: {
       eyebrow: '31 Verified Client-Side Workflows',
       description:
@@ -2018,8 +2021,17 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       'Add custom prefixes (EXH-, PROD-, DEF-), 3 to 8 digit zero-padding, and download clean court-ready PDFs directly in your browser. No watermarks, no daily limits, free forever.',
     primaryKeyword: 'free bates stamp pdf online',
     secondaryKeywords: ['sequential bates numbering tool', 'custom prefix zero padded bates stamp'],
+    whenToUse:
+      'Use /bates-stamp-pdf when you want fast, custom-styled Bates stamping on individual filings, contracts, or up to 3 sample PDFs—controlling exact font family (Helvetica, Times-Roman, Courier), 3-to-8 digit zero-padding, white-backing readability, 6 safe-margin anchors, and post-stamp searchable text verification. For multi-volume Rule 34 productions exporting formal CSV/PDF audit logs, jump to /bates-numbering or /discovery-productions.',
+    uniqueWorkflowExample: {
+      title: 'Corner Alignment & Searchable-Text Check on a Single Summary Judgment Exhibit',
+      scenario:
+        'A paralegal needs to stamp EXH-A-0001 through EXH-A-0014 onto an executed vendor contract whose bottom footer already contains a law-firm page number.',
+      steps:
+        'Load the contract into /bates-stamp-pdf → toggle placement to Top-Right 32pt safe margin (Times-Roman 11pt) → inspect the live canvas preview → stamp & run the built-in post-stamp check confirming 100% of original contract text remains selectable.',
+    },
     introParagraphs: [
-      'Our free online Bates Stamp PDF tool enables litigation teams to try single-file stamping or continuous 3-PDF DEF- sample batch numbering directly in browser RAM without uploading confidential client files to third-party servers.',
+      'Our free online Bates Stamp PDF tool enables litigation teams to stamp individual filings or test continuous 3-PDF DEF- sample batch numbering directly in browser RAM without uploading confidential client files to third-party servers.',
       'Customize your prefix and suffix, choose 3 to 8 digits of zero-padding, select Times-Roman, Helvetica, or Courier typography, position stamps in any of 6 margin zones, strip hidden XMP metadata, and verify in-workspace that original PDF text stays searchable after stamping.',
     ],
     primaryActionLabel: 'Apply Bates Stamp & Download PDF',
@@ -2328,9 +2340,18 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       'free bates stamping',
       'sequential bates numbering',
     ],
+    whenToUse:
+      'Use /bates-numbering when managing multi-file litigation discovery sets that demand continuous gap-free numbering across PDFs (PLTF-000001 -> PLTF-000450), rolling supplemental start-index tracking, and a Chain-of-Custody Production Certificate PDF or CSV/JSON range log. If you only need quick corner typography styling on a single exhibit, use /bates-stamp-pdf.',
+    uniqueWorkflowExample: {
+      title: 'Continuous Rolling Discovery Sequence Across Three Plaintiff Custodial PDFs',
+      scenario:
+        'Plaintiff counsel must produce three separate PDFs—Initial Disclosures (4 pages), Employment Agreement (3 pages), and Executed Addendum (2 pages)—with zero sequence gaps and a formal range certificate.',
+      steps:
+        'Queue all three PDFs in /bates-numbering (PLTF-000001, 6-digit padding) → verify continuous spans (PLTF-000001–000004, 000005–000007, 000008–000009) → export the stamped PDFs alongside the signed Chain-of-Custody Production Certificate and next supplemental start integer (10).',
+    },
     introParagraphs: [
-      'LegalBates provides a free, zero-upload Bates numbering and Bates stamping workspace designed to support standard litigation production workflows under FRCP Rule 34 (while Rule 34 governs document production requests without mandating a single specific Bates format, teams rely on consistent sequential numbering across discovery sets). Pre-loaded with the PLTF-000001 discovery preset, you can customize prefixes (PLTF-, DEF-, EXH-A-), confidentiality suffixes (-CONFIDENTIAL, -AEO), starting integers, and 3 to 8 digits of zero-padding with an instant live preview.',
-      'Running 100% locally in your browser through pdf-lib and pdfjs-dist, LegalBates maintains continuous page numbering across multi-PDF batches, positions stamps safely inside 32pt margins with optional white-backing contrast for scanned exhibits, strips hidden drafting metadata, and exports a Chain-of-Custody Production Certificate PDF.',
+      'LegalBates provides a free, zero-upload Bates numbering workspace engineered for continuous sequential litigation productions under FRCP Rule 34 (while Rule 34 governs document production requests without mandating a single specific Bates format, litigation teams rely on gap-free sequential numbering across discovery sets). Pre-loaded with the PLTF-000001 discovery preset, you can lock party prefixes, confidentiality suffixes (-CONFIDENTIAL, -AEO), rolling start integers, and continuous cross-file counters.',
+      'Running 100% locally in your browser through pdf-lib and pdfjs-dist, LegalBates calculates continuous ranges across queued PDFs, positions stamps safely inside 32pt margins with optional white-backing contrast for scanned exhibits, strips hidden drafting metadata, and exports a Chain-of-Custody Production Certificate PDF.',
     ],
     primaryActionLabel: 'Stamp Sequential Bates Numbers & Download PDF',
     primaryActionRoute: '/bates-numbering',
@@ -4874,9 +4895,26 @@ export function getProofAndTrustForRoute(rawRoute: string): ProofAndTrustProfile
     cleanRoute.includes('malformed-pdf');
 
   const isExhibitMergerRoute =
-    cleanRoute.includes('merge-court-exhibits') ||
-    cleanRoute.includes('exhibit-sticker') ||
-    cleanRoute.includes('court-exhibits');
+    cleanRoute === '/merge-court-exhibits';
+
+  const isExhibitStickerRoute =
+    cleanRoute === '/exhibit-sticker-pdf' ||
+    cleanRoute === '/court-exhibits' ||
+    cleanRoute === '/bates-stamp-court-exhibits';
+
+  const isPrivilegeWatermarkRoute =
+    cleanRoute === '/privilege-watermark-pdf' ||
+    cleanRoute === '/confidential-stamps';
+
+  const isSplitDiscoveryRoute =
+    cleanRoute === '/split-discovery-pdf';
+
+  const isNormalizeMarginsRoute =
+    cleanRoute === '/normalize-pdf-margins';
+
+  const isDiscoveryBatchRoute =
+    cleanRoute === '/discovery-productions' ||
+    cleanRoute === '/bates-numbering';
 
   const isPhotoPrepRoute =
     cleanRoute.includes('evidence-photo-prep') ||
@@ -4915,6 +4953,177 @@ export function getProofAndTrustForRoute(rawRoute: string): ProofAndTrustProfile
   ];
 
   if (isRedactionRoute) {
+    if (cleanRoute === '/redact-text-in-pdf' || cleanRoute.includes('black-boxes')) {
+      return {
+        firstSupportingHeading: 'UTF-8 Text-Stream Destruction vs. Cosmetic Black Boxes',
+        checklistTitle: 'Text-Layer Erasure & Cosmetic Overlay Audit Checklist',
+        checklistItems: [
+          'Replace cosmetic /Square rectangle annotations and highlighter strokes that merely paint over underlying PDF font glyphs.',
+          'Eliminate reversible Gaussian blurs or pixelation masks susceptible to deterministic reconstruction tools such as Depix.',
+          'Verify exported bitmaps return zero hits under pdftotext, Ctrl+A copy-paste, and Ctrl+F keyword searches.',
+        ],
+        comparisonImage: {
+          src: '/assets/seo/redaction-before-after.svg',
+          alt: 'Comparison of exposed underlying text under cosmetic black boxes versus solid 300-DPI pixel burn-in eliminating selectable UTF-8 streams.',
+          caption:
+            'Solid #000000 canvas burn-in destroys the /Contents text operator stream underneath every masked span.',
+          width: 920,
+          height: 360,
+        },
+        specsHeading: 'Text-Stream Replacement & Pixel Burn-In Specs',
+        supportedFormats: [
+          'Strips vector BT...Tj...ET text operators completely from redacted pages',
+          'Replaces matched strings and manual boxes with uniform zero-entropy RGB(0,0,0) bitmaps',
+          'Purges /Annots popup comments and authoring /Info keys alongside bitmap export',
+        ],
+        sizeLimitSummary:
+          'Destroys selectable text layers across PDFs up to 50 MB inside local browser RAM with zero server round-trips.',
+        redactionVerificationTitle: 'How to Verify Selectable Text Was Permanently Destroyed',
+        redactionVerificationSteps: sharedRedactionVerificationSteps,
+        ...sharedAuthor,
+        sourcesHeading: 'Text-Layer Redaction & Judicial Leak Prevention Standards',
+        sourcesIntro:
+          'Review technical and federal court guidance on eliminating copyable text underneath visual blackouts:',
+        primarySources: [
+          {
+            label: 'Federal Rule of Civil Procedure 5.2 — Privacy Protection for Filings Made with the Court',
+            publisher: 'Administrative Office of the U.S. Courts (uscourts.gov)',
+            url: OFFICIAL_STATUTORY_URLS.FRCP_RULE_5_2,
+            summary:
+              'Mandates effective permanent redaction—not cosmetic overlays—of protected identifiers in public court filings.',
+          },
+          {
+            label: 'ISO 32000-1 PDF Content Streams & Graphics Operators',
+            publisher: 'PDF Association / Adobe ISO Reference',
+            url: 'https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf',
+            summary:
+              'Explains why visual /Annot layers remain separate from page /Contents character streams unless flattened.',
+          },
+        ],
+        testingHeading: 'How We Test Zero Text-Extraction Leaks',
+        testingMethodology:
+          'Text-layer test suites inspect raw /Contents operators and pdftotext output to confirm 0 surviving ASCII/UTF-8 bytes remain under staged blackout spans.',
+        honestLimitations: [
+          'Flattening replaces the page with a 300-DPI image, so non-redacted surrounding text on that page also becomes non-selectable.',
+          sharedLegalDisclaimerLimitation,
+        ],
+      };
+    }
+
+    if (cleanRoute.includes('hipaa') || cleanRoute.includes('medical')) {
+      return {
+        firstSupportingHeading: 'HIPAA Safe Harbor 18-Identifier De-Identification Engine',
+        checklistTitle: 'HIPAA Safe Harbor Clinical Chart Redaction Checklist',
+        checklistItems: [
+          'Scan clinical discharge summaries, labs, and EOBs across all 18 HIPAA Safe Harbor identifiers including patient names, MRNs, DOBs, and beneficiary numbers.',
+          'Manually box faxed provider headers, margin barcodes, and handwritten physician signatures that lack embedded OCR text.',
+          'Sanitize hidden EHR print-driver Author/Creator strings and run Ctrl+F against patient last name and MRN before disclosure.',
+        ],
+        comparisonImage: {
+          src: '/assets/seo/redaction-before-after.svg',
+          alt: 'Clinical chart comparison showing patient identifiers and MRN masked with opaque 300-DPI burn-in redactions.',
+          caption:
+            'Local HIPAA redaction scans 18 PHI identifier patterns offline without requiring a cloud Business Associate Agreement (BAA).',
+          width: 920,
+          height: 360,
+        },
+        specsHeading: 'Clinical PDF De-Identification & EHR Metadata Specs',
+        supportedFormats: [
+          'Detects MRNs, DOB/admission dates, phone/fax digits, emails, and health plan beneficiary codes',
+          'Supports drag-to-redact manual blackout boxes for scanned clinical faxes and lab printouts',
+          'Wipes Epic/Cerner PDF printer metadata headers automatically during local 300-DPI rebuild',
+        ],
+        sizeLimitSummary:
+          'Processes clinical charts up to 50 MB strictly in workstation RAM—zero Protected Health Information leaves your browser.',
+        redactionVerificationTitle: 'How to Verify Clinical PHI Is Unrecoverable',
+        redactionVerificationSteps: sharedRedactionVerificationSteps,
+        ...sharedAuthor,
+        sourcesHeading: 'HIPAA Safe Harbor & Clinical Privacy Authorities',
+        sourcesIntro:
+          'Cross-check your de-identified chart production against HHS Safe Harbor rules:',
+        primarySources: [
+          {
+            label: 'HIPAA Safe Harbor De-Identification Standard (45 CFR § 164.514(b))',
+            publisher: 'U.S. Department of Health & Human Services (HHS)',
+            url: 'https://www.hhs.gov/hipaa/for-professionals/privacy/special-topics/de-identification/index.html',
+            summary:
+              'Enumerates all 18 clinical, demographic, and device identifier categories required for Safe Harbor de-identification.',
+          },
+          {
+            label: 'ABA Model Rule 1.6 — Confidentiality of Client Medical Records',
+            publisher: 'American Bar Association',
+            url: 'https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/rule_1_6_confidentiality_of_information/',
+            summary:
+              'Establishes reasonable technical safeguard duties when counsel handles sensitive medical evidence.',
+          },
+        ],
+        testingHeading: 'Clinical Pattern Accuracy & Visual Review Boundaries',
+        testingMethodology:
+          'Fixture clinical charts verify regex matching across MRN/DOB/Beneficiary patterns plus full text-layer erasure after 300-DPI canvas output.',
+        honestLimitations: [
+          'Handwritten physician marginalia, pathology stamps, and un-OCRed fax headers must be verified and boxed visually by the reviewer.',
+          sharedLegalDisclaimerLimitation,
+        ],
+      };
+    }
+
+    if (cleanRoute.includes('ssn') || cleanRoute.includes('financial')) {
+      return {
+        firstSupportingHeading: 'FRCP Rule 5.2 & Financial Account Burn-In Workflow',
+        checklistTitle: 'Pre-Filing Court Docket PII & Financial Redaction Checklist',
+        checklistItems: [
+          'Auto-scan pleadings, W-2s, and wire exhibits for 9-digit SSNs, EINs, ABA routing numbers, IBANs, and SWIFT codes.',
+          'Review every staged bounding box in the queue to leave authorized last-four digits visible only where permitted by local court rule.',
+          'Flatten pages at 300 DPI and verify zero numeric matches remain via Ctrl+F prior to PACER or CM/ECF upload.',
+        ],
+        comparisonImage: {
+          src: '/assets/seo/redaction-before-after.svg',
+          alt: 'Federal filing exhibit showing exposed SSN and bank routing digits flattened at 300 DPI.',
+          caption:
+            'FRCP Rule 5.2 presets pre-target SSNs, EINs, financial account numbers, and contact PII inside browser RAM.',
+          width: 920,
+          height: 360,
+        },
+        specsHeading: 'FRCP 5.2 Pattern Coverage & PACER Output Specs',
+        supportedFormats: [
+          'Pattern matching for US SSNs, EINs, 12-digit Aadhaar IDs, emails, phone numbers, and bank routing/IBANs',
+          '300-DPI bitmap flattening prevents copy-paste leaks of masked account tables',
+          'Automatic scrubbing of /Author and XMP history prior to court docket submission',
+        ],
+        sizeLimitSummary:
+          'Scans and redacts tax returns, ledgers, and pleadings up to 50 MB locally without transmitting SSNs online.',
+        redactionVerificationTitle: 'Pre-Docket SSN & Account Redaction Audit',
+        redactionVerificationSteps: sharedRedactionVerificationSteps,
+        ...sharedAuthor,
+        sourcesHeading: 'Federal Court Privacy & Financial Redaction Rules',
+        sourcesIntro:
+          'Confirm mandatory filing redactions under federal and state privacy mandates:',
+        primarySources: [
+          {
+            label: 'Federal Rule of Civil Procedure 5.2 — Privacy Protection for Filings Made with the Court',
+            publisher: 'Administrative Office of the U.S. Courts (uscourts.gov)',
+            url: OFFICIAL_STATUTORY_URLS.FRCP_RULE_5_2,
+            summary:
+              'Requires truncation or redaction of SSNs, taxpayer IDs, birth dates, minor names, and financial account numbers before public filing.',
+          },
+          {
+            label: 'PACER / CM/ECF Electronic Filing Redaction Notice',
+            publisher: 'Administrative Office of the U.S. Courts',
+            url: 'https://pacer.uscourts.gov/file-case',
+            summary:
+              'Reminds filers that permanent redaction is the sole responsibility of the filing party.',
+          },
+        ],
+        testingHeading: 'How We Test SSN & Bank Account Removal',
+        testingMethodology:
+          'Regression fixtures confirm regex capture of formatted/unformatted SSNs, ABA codes, and SWIFT strings plus zero post-export character extraction.',
+        honestLimitations: [
+          'Non-text scanned bank statements without embedded OCR require dragging manual blackout boxes over printed digits.',
+          sharedLegalDisclaimerLimitation,
+        ],
+      };
+    }
+
     return {
       firstSupportingHeading: '300-DPI Raster Burn-In Redaction Architecture',
       checklistTitle: 'Redaction Burn-In Verification Checklist',
@@ -4980,6 +5189,63 @@ export function getProofAndTrustForRoute(rawRoute: string): ProofAndTrustProfile
   }
 
   if (isMetadataRoute) {
+    if (cleanRoute === '/strip-pdf-metadata') {
+      return {
+        firstSupportingHeading: 'Fast 8-Key Document Info Strip & Filing Integrity Check',
+        checklistTitle: 'Brief & Filing Property Cleanup Verification Checklist',
+        checklistItems: [
+          'Clear visible File → Properties fields (/Author, /Title, /Subject, /Keywords, /Creator, /Producer, timestamps) before emailing opposing counsel or filing.',
+          'Inspect separately for reviewer sticky-note annotations (/Annots) or embedded attachments if a brief circulated among partners.',
+          'Run the post-export filing check to verify clickable CM/ECF bookmarks (/Outlines) and searchable vector text remain intact.',
+        ],
+        comparisonImage: {
+          src: '/assets/seo/metadata-before-after.svg',
+          alt: 'Sample draft brief showing exposed internal draft title and author removed cleanly while preserving bookmarks.',
+          caption:
+            'Quick Document Info cleanup strips Word draft titles, associate usernames, and XMP headers while leaving brief bookmarks intact.',
+          width: 920,
+          height: 360,
+        },
+        specsHeading: 'Document Info Keys Stripped & Preserved Structures',
+        supportedFormats: [
+          'Removes all 8 Document Info properties plus embedded XMP /Metadata packet in one click',
+          'Flags /Annots reviewer comments and embedded file attachments for separate inspection',
+          'Keeps vector Type 1/TrueType fonts, hyperlinks, and PDF Outline bookmarks intact for CM/ECF',
+        ],
+        sizeLimitSummary:
+          'Cleans appellate briefs and court motions up to 50 MB inside local browser memory with zero network uploads.',
+        redactionVerificationTitle: 'How to Confirm Properties Cleared & Bookmarks Survived',
+        redactionVerificationSteps: sharedRedactionVerificationSteps,
+        ...sharedAuthor,
+        sourcesHeading: 'Appellate Filing & Metadata Ethics References',
+        sourcesIntro:
+          'Check professional ethics and CM/ECF searchable-PDF filing requirements before submitting:',
+        primarySources: [
+          {
+            label: 'ABA Model Rule 1.6 — Confidentiality of Electronic Filings',
+            publisher: 'American Bar Association',
+            url: 'https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/rule_1_6_confidentiality_of_information/',
+            summary:
+              'Requires attorneys to wipe inadvertent author usernames and internal draft titles from outgoing court PDFs.',
+          },
+          {
+            label: 'PACER / CM/ECF Searchable PDF Filing Standards',
+            publisher: 'Administrative Office of the U.S. Courts',
+            url: 'https://pacer.uscourts.gov/file-case',
+            summary:
+              'Explains federal requirements for keeping brief bookmarks and selectable text intact after property cleanup.',
+          },
+        ],
+        testingHeading: 'How We Test Document Info Removal & Bookmark Retention',
+        testingMethodology:
+          'Fixture tests load briefs with populated draft titles and /Outlines bookmark trees, asserting all /Info keys read blank while every bookmark target survives export.',
+        honestLimitations: [
+          'Quick property cleanup targets non-visual container headers; visible text headers inside page margins must be redacted via /redact-pdf.',
+          sharedLegalDisclaimerLimitation,
+        ],
+      };
+    }
+
     return {
       firstSupportingHeading: 'Document Info, XMP & Structural Metadata Purge Workflow',
       checklistTitle: 'Metadata-Field & XMP Sanitization Checklist',
@@ -5039,6 +5305,63 @@ export function getProofAndTrustForRoute(rawRoute: string): ProofAndTrustProfile
       honestLimitations: [
         'Metadata sanitization strips file-level container properties without altering visible page content—any confidential text printed visibly on the page must still be permanently burned out in /redact-pdf.',
         'Do not strip metadata from native discovery files if a court-ordered ESI protocol specifically requires preserving original creation dates or custodian metadata fields.',
+        sharedLegalDisclaimerLimitation,
+      ],
+    };
+  }
+
+  if (isExhibitStickerRoute) {
+    return {
+      firstSupportingHeading: 'Individual Exhibit Sticker Placement & Deposition Labeling',
+      checklistTitle: 'Exhibit Sticker Placement & Header Clearance Checklist',
+      checklistItems: [
+        'Match exhibit designations (EXHIBIT A-0001, DEP-EXH-01, PLTF EXH 1) exactly to declaration or deposition transcript citations.',
+        'Choose bottom-right 32pt placement when e-filing on federal CM/ECF so court docketing stamps along the top edge never collide.',
+        'Enable white-backing contrast behind exhibit labels when stamping scanned contracts or edge-to-edge invoices.',
+      ],
+      comparisonImage: {
+        src: '/assets/seo/bates-before-after.svg',
+        alt: 'Deposition and motion exhibit stamped cleanly with EXHIBIT-A-0001 in a safe corner margin.',
+        caption:
+          'Vector exhibit labels embed directly onto individual motion or witness exhibits without rasterizing searchable OCR layers.',
+        width: 920,
+        height: 360,
+      },
+      specsHeading: 'Exhibit Label Typography, Margins & Witness Output Specs',
+      supportedFormats: [
+        'Pre-configured Times-Roman 11pt top-right or bottom-right exhibit stamps with zero-padded sub-pages',
+        'Supports custom witness exhibit prefixes (DEP-EXH-, PLTF EXH, DEF EXH) for remote Zoom depositions',
+        'Preserves crisp selectable text and clears hidden /Info and XMP metadata prior to filing',
+      ],
+      sizeLimitSummary:
+        'Applies digital exhibit stickers locally to individual exhibits up to 50 MB in browser memory—ideal before binding multi-exhibit packets.',
+      redactionVerificationTitle: 'Exhibit Sticker Readiness Verification',
+      redactionVerificationSteps: sharedRedactionVerificationSteps,
+      ...sharedAuthor,
+      sourcesHeading: 'Deposition & Trial Exhibit Marking Rules',
+      sourcesIntro:
+        'Confirm pretrial marking and e-filing margin standards before labeling individual exhibits:',
+      primarySources: [
+        {
+          label: 'Federal Rule of Civil Procedure 26(a)(3) — Pretrial Exhibit Identification',
+          publisher: 'Administrative Office of the U.S. Courts (uscourts.gov)',
+          url: OFFICIAL_STATUTORY_URLS.FRCP_RULE_5_2,
+          summary:
+            'Requires parties to separately designate each trial and hearing exhibit with unambiguous sequential labels.',
+        },
+        {
+          label: 'PACER / CM/ECF Margin & Header Clearance Guidance',
+          publisher: 'Administrative Office of the U.S. Courts',
+          url: 'https://pacer.uscourts.gov/file-case',
+          summary:
+            'Explains top-edge court stamping zones that digital exhibit stickers should avoid when filed electronically.',
+        },
+      ],
+      testingHeading: 'How We Verify Exhibit Sticker Alignment & OCR Retention',
+      testingMethodology:
+        'Geometry assertions test corner safe-margin offsets and confirm source page text layers survive Type 1 exhibit stamping.',
+      honestLimitations: [
+        'Use this page to sticker individual exhibits; if you need to bind multiple exhibits into one PDF with divider slip-sheets and a Table of Contents, switch to /merge-court-exhibits.',
         sharedLegalDisclaimerLimitation,
       ],
     };
@@ -5109,6 +5432,170 @@ export function getProofAndTrustForRoute(rawRoute: string): ProofAndTrustProfile
     };
   }
 
+  if (isPrivilegeWatermarkRoute) {
+    return {
+      firstSupportingHeading: 'Protective-Order Privilege Banner & Diagonal Watermark Engine',
+      checklistTitle: 'Confidentiality & Privilege Watermarking Checklist',
+      checklistItems: [
+        'Confirm banner phrasing matches your governing stipulated protective order (CONFIDENTIAL, HIGHLY CONFIDENTIAL — ATTORNEYS’ EYES ONLY).',
+        'Position privilege headers/footers on bottom-left or top-center so sequential bottom-right Bates stamps remain unobstructed.',
+        'Adjust diagonal watermark opacity between 12% and 25% so scanned tables, signatures, and numbers stay legible.',
+      ],
+      comparisonImage: {
+        src: '/assets/seo/bates-before-after.svg',
+        alt: 'Protective-order designation stamped cleanly alongside sequential corner Bates identifiers.',
+        caption:
+          'Vector protective-order headers and translucent diagonal legends embed cleanly without flattening OCR searchability.',
+        width: 920,
+        height: 360,
+      },
+      specsHeading: 'Watermark Geometry, Opacity & Combined Bates Specs',
+      supportedFormats: [
+        'Header, footer, dual-banner, or 45-degree diagonal center protective-order legends',
+        'Adjustable alpha opacity and crimson/navy/charcoal ink tones for scanned and digital pages',
+        'Runs simultaneously with sequential Bates numbering and XMP metadata scrubbing in one pass',
+      ],
+      sizeLimitSummary:
+        'Watermarks privileged production sets up to 50 MB inside local browser RAM—privileged client files never touch external servers.',
+      redactionVerificationTitle: 'Privilege Watermark Legibility & Metadata Check',
+      redactionVerificationSteps: sharedRedactionVerificationSteps,
+      ...sharedAuthor,
+      sourcesHeading: 'Protective Order & Privilege Non-Waiver Authorities',
+      sourcesIntro:
+        'Review federal privilege protection and inadvertent disclosure rules when marking discovery sets:',
+      primarySources: [
+        {
+          label: 'Federal Rule of Evidence 502 — Attorney-Client Privilege & Work Product',
+          publisher: 'Administrative Office of the U.S. Courts (uscourts.gov)',
+          url: OFFICIAL_STATUTORY_URLS.FRE_RULE_901_902,
+          summary:
+            'Governs clawback agreements and reasonable precautions to preserve attorney-client privilege during discovery.',
+        },
+        {
+          label: 'ABA Model Rule 1.6 — Confidentiality Safeguards',
+          publisher: 'American Bar Association',
+          url: 'https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/rule_1_6_confidentiality_of_information/',
+          summary:
+            'Obligates counsel to clearly designate protected client materials and scrub internal authoring telemetry.',
+        },
+      ],
+      testingHeading: 'How We Verify Watermark Legibility & Searchable Text',
+      testingMethodology:
+        'Canvas and pdf-lib tests confirm diagonal transformation centering, color contrast, and intact post-watermark vector text extraction.',
+      honestLimitations: [
+        'Privilege watermarks designate confidentiality visually—sensitive numbers that must be withheld entirely should first be burned out in /redact-pdf.',
+        sharedLegalDisclaimerLimitation,
+      ],
+    };
+  }
+
+  if (isSplitDiscoveryRoute) {
+    return {
+      firstSupportingHeading: 'Lossless Omnibus Discovery PDF Splitter & Bates File Naming',
+      checklistTitle: 'Discovery Production Splitting & Bates Naming Checklist',
+      checklistItems: [
+        'Verify page start and end boundaries against opposing counsel’s slip-sheets or production index log.',
+        'Configure output filenames to inherit exact starting and ending Bates tokens (e.g., PROD-0001_to_PROD-0005.pdf).',
+        'Confirm zero OCR text loss or image re-compression occurs when extracting discrete document ranges.',
+      ],
+      comparisonImage: {
+        src: '/assets/seo/bates-before-after.svg',
+        alt: 'Omnibus discovery PDF split into discrete Bates-named document files.',
+        caption:
+          'Direct pdf-lib page-tree copying splits large concatenated discovery productions cleanly without re-encoding scans.',
+        width: 920,
+        height: 360,
+      },
+      specsHeading: 'Page Extraction, Bates Naming & Size-Cap Splitting Specs',
+      supportedFormats: [
+        'Multi-range interval splitting (e.g., 1-4, 5-19, 20-35) and fixed page-chunk division',
+        'Automatic Bates-interval output naming matching standard litigation folder schemas',
+        '100% lossless vector object copying that preserves existing searchable OCR text and annotations',
+      ],
+      sizeLimitSummary:
+        'Splits omnibus discovery files up to 50 MB inside browser memory—useful for dividing oversized CM/ECF filings under 35 MB caps.',
+      redactionVerificationTitle: 'Split Boundary & Page Count Integrity Audit',
+      redactionVerificationSteps: sharedRedactionVerificationSteps,
+      ...sharedAuthor,
+      sourcesHeading: 'Discovery Unitization & CM/ECF Attachment Size Rules',
+      sourcesIntro:
+        'Align document splitting and unitization with federal discovery and electronic filing size caps:',
+      primarySources: [
+        {
+          label: 'The Sedona Principles, Third Edition — Document Unitization Guidance',
+          publisher: 'The Sedona Conference',
+          url: 'https://thesedonaconference.org/publication/The_Sedona_Principles',
+          summary:
+            'Recommends separating concatenated productions along logical parent-attachment document boundaries.',
+        },
+        {
+          label: 'PACER / CM/ECF Maximum Attachment Size Rules',
+          publisher: 'Administrative Office of the U.S. Courts',
+          url: 'https://pacer.uscourts.gov/file-case',
+          summary:
+            'Details district file-size thresholds requiring counsel to split large multi-part PDFs before upload.',
+        },
+      ],
+      testingHeading: 'How We Verify Lossless Page Extraction',
+      testingMethodology:
+        'Binary pdf-lib copyPages unit checks verify exact extracted page counts, intact fonts, and accurate Bates filename ranges.',
+      honestLimitations: [
+        'Extremely large raw files exceeding 50 MB browser RAM should be divided locally before loading.',
+        sharedLegalDisclaimerLimitation,
+      ],
+    };
+  }
+
+  if (isNormalizeMarginsRoute) {
+    return {
+      firstSupportingHeading: 'Vector US Letter Page Normalization & 36pt Margin Clearance',
+      checklistTitle: 'Mixed Scan Resizing & Bottom Stamp Clearance Checklist',
+      checklistItems: [
+        'Inspect mixed international A4, US Legal (8.5x14), and narrow receipt scans before batch Bates stamping.',
+        'Preserve proportional aspect ratio inside a centered US Letter (612x792 pt) frame rather than cropping edge text.',
+        'Reserve 32pt–36pt clear bottom padding so sequential Bates numbers never overlap signatures or footers.',
+      ],
+      comparisonImage: {
+        src: '/assets/seo/bates-before-after.svg',
+        alt: 'Mixed page sizes scaled proportionally onto uniform 612x792 US Letter sheets with clear Bates bottom padding.',
+        caption:
+          'Vector Form XObject embedding scales source pages cleanly onto US Letter while keeping original OCR text sharp.',
+        width: 920,
+        height: 360,
+      },
+      specsHeading: 'Vector Page Scaling & US Letter Geometry Specs',
+      supportedFormats: [
+        'Proportional embedPage scaling from A4, Legal, Tabloid, or receipt dimensions onto 612x792 pt US Letter',
+        'Configurable top/bottom/left/right safe zones reserving clean white space for headers or Bates IDs',
+        'Pure vector transformation—zero raster blurring and 100% preserved selectable text layers',
+      ],
+      sizeLimitSummary:
+        'Normalizes mixed-dimension exhibits up to 50 MB offline via pdf-lib without shrinking legibility or transmitting pages.',
+      redactionVerificationTitle: 'US Letter Geometry & Margin Clearance Check',
+      redactionVerificationSteps: sharedRedactionVerificationSteps,
+      ...sharedAuthor,
+      sourcesHeading: 'Federal Paper-Size & Electronic Margin Conventions',
+      sourcesIntro:
+        'Verify court formatting and 8.5x11 inch filing rules below:',
+      primarySources: [
+        {
+          label: 'Federal Rule of Appellate Procedure 32 — Form of Briefs & 8.5x11 Standard',
+          publisher: 'Administrative Office of the U.S. Courts (uscourts.gov)',
+          url: OFFICIAL_STATUTORY_URLS.FRCP_RULE_5_2,
+          summary:
+            'Establishes uniform US Letter page dimensions and margin conventions across federal filings.',
+        },
+      ],
+      testingHeading: 'How We Verify Aspect-Ratio Scaling & Text Preservation',
+      testingMethodology:
+        'Coordinate unit checks assert zero non-uniform stretching across A4/Legal inputs and clean reserved margin coordinates.',
+      honestLimitations: [
+        'Scaling down dense multi-column spreadsheets onto 8.5x11 portrait sheets reduces visual font size proportionally.',
+        sharedLegalDisclaimerLimitation,
+      ],
+    };
+  }
+
   if (isPhotoPrepRoute) {
     return {
       firstSupportingHeading: 'EXIF / GPS Stripping & Court-Ready Evidence Photo Packaging',
@@ -5174,7 +5661,128 @@ export function getProofAndTrustForRoute(rawRoute: string): ProofAndTrustProfile
     };
   }
 
-  // Default: Bates Stamping & Discovery Numbering profile (/bates-stamp-pdf, /bates-numbering, /, etc.)
+  if (isDiscoveryBatchRoute) {
+    return {
+      firstSupportingHeading: 'Continuous Multi-File Discovery Batching & Chain-of-Custody Ledger',
+      checklistTitle: 'Multi-PDF Batch Continuity & Production Certificate Checklist',
+      checklistItems: [
+        'Arrange queued custodial PDFs in exact production order before computing sequential start-to-end Bates ranges.',
+        'Record the Chain-of-Custody Production Certificate PDF and next-starting-integer handoff log for supplemental productions.',
+        'Keep XMP metadata scrub enabled across every exported discovery volume while preserving vector OCR text.',
+      ],
+      comparisonImage: {
+        src: '/assets/seo/bates-before-after.svg',
+        alt: 'Multi-PDF sequential discovery queue producing continuous Bates numbering and a Chain-of-Custody certificate.',
+        caption:
+          'Batch queuing tracks page counts per PDF to eliminate overlapping numbers and generates a signed Chain-of-Custody Production Certificate PDF.',
+        width: 920,
+        height: 360,
+      },
+      specsHeading: 'Batch Sequence Continuity & Audit Log Specifications',
+      supportedFormats: [
+        'Continuous multi-PDF counters (PLTF-000001 or 7-digit PROD-0000001) across queued production files',
+        'Downloadable Chain-of-Custody Production Certificate PDF plus CSV/JSON range logs for Relativity',
+        'Post-stamp searchable-text verification and lossless pdf-lib vector embedding across every volume',
+      ],
+      sizeLimitSummary:
+        'Numbers multi-file discovery batches up to 50 MB locally in browser RAM with zero server storage.',
+      redactionVerificationTitle: 'Batch Sequence & Searchability Verification',
+      redactionVerificationSteps: sharedRedactionVerificationSteps,
+      ...sharedAuthor,
+      sourcesHeading: 'Federal Discovery & ESI Production Standards',
+      sourcesIntro:
+        'Verify Rule 34 production protocols and sequential Bates log conventions below:',
+      primarySources: [
+        {
+          label: 'Federal Rule of Civil Procedure 34(b)(2)(E) — Producing Documents & ESI',
+          publisher: 'Administrative Office of the U.S. Courts (uscourts.gov)',
+          url: OFFICIAL_STATUTORY_URLS.FRCP_RULE_5_2,
+          summary:
+            'Governs organized document production formats where continuous Bates indexing anchors discovery references.',
+        },
+        {
+          label: 'The Sedona Principles, Third Edition — Electronic Document Production',
+          publisher: 'The Sedona Conference',
+          url: 'https://thesedonaconference.org/publication/The_Sedona_Principles',
+          summary:
+            'Best practices on deterministic page numbering, supplemental range logs, and defensible production tracking.',
+        },
+      ],
+      testingHeading: 'How We Test Multi-File Range Continuity & Certificates',
+      testingMethodology:
+        'Unit tests assert zero off-by-one gaps across stacked multi-PDF batches and verify generated Chain-of-Custody certificate ranges.',
+      honestLimitations: [
+        'If source files contain confidential SSNs or PHI, run permanent burn-in redaction first before applying batch Bates numbers.',
+        sharedLegalDisclaimerLimitation,
+      ],
+    };
+  }
+
+  if (cleanRoute === '/') {
+    return {
+      firstSupportingHeading: 'All-In-One Client-Side eDiscovery Workspace',
+      checklistTitle: 'End-to-End Litigation PDF Production Readiness',
+      checklistItems: [
+        'Run the 3-PDF DEF- batch demo or load up to 50 MB of confidential exhibits directly into browser RAM with zero server traffic.',
+        'Verify post-stamp searchable text integrity, confirm XMP and /Author metadata erasure, and export a Chain-of-Custody Production Certificate PDF.',
+        'Switch seamlessly across Bates Stamping, 300-DPI Permanent Redaction, Privilege Watermarking, and Court Exhibit Slip-Sheet Assembly.',
+      ],
+      comparisonImage: {
+        src: '/assets/seo/bates-before-after.svg',
+        alt: 'LegalBates browser suite comparing raw client records with sequentially stamped, metadata-scrubbed, court-ready PDF exhibits.',
+        caption:
+          'Local WebAssembly and HTML5 Canvas execution combines sequential Bates numbering, post-stamp verification, Chain-of-Custody certificates, and permanent redaction.',
+        width: 920,
+        height: 360,
+      },
+      specsHeading: 'Browser-Native Legal PDF Suite Capabilities',
+      supportedFormats: [
+        'Vector Bates numbering, continuous multi-PDF discovery batches, and Chain-of-Custody Production Certificates',
+        'Irreversible 300-DPI bitmap redaction for FRCP Rule 5.2 court PII and HIPAA Safe Harbor 18 identifiers',
+        'Forensic Document Info (/Author, /Title, /Creator) and XMP catalog sanitization plus Exhibit Slip-Sheet merging',
+      ],
+      sizeLimitSummary:
+        'Processes confidential filings up to 50 MB completely inside browser memory—open DevTools Network tab to confirm 0 document uploads.',
+      redactionVerificationTitle: 'How to Verify Your Redaction Permanently Removed Underlying Text',
+      redactionVerificationSteps: sharedRedactionVerificationSteps,
+      ...sharedAuthor,
+      sourcesHeading: 'Primary Federal Court & Privacy Frameworks',
+      sourcesIntro:
+        'LegalBates aligns local browser processing defaults with federal e-discovery, court privacy, and confidentiality benchmarks:',
+      primarySources: [
+        {
+          label: 'Federal Rule of Civil Procedure 34 — Discovery & ESI Productions',
+          publisher: 'Administrative Office of the U.S. Courts (uscourts.gov)',
+          url: OFFICIAL_STATUTORY_URLS.FRCP_RULE_5_2,
+          summary:
+            'Framework governing organized civil discovery productions anchored by sequential page identification.',
+        },
+        {
+          label: 'Federal Rule of Civil Procedure 5.2 — Electronic Filing Privacy Redactions',
+          publisher: 'Administrative Office of the U.S. Courts (uscourts.gov)',
+          url: OFFICIAL_STATUTORY_URLS.FRCP_RULE_5_2,
+          summary:
+            'Requires permanent removal of SSNs, TINs, birth dates, and account numbers prior to court docket uploads.',
+        },
+        {
+          label: 'ABA Model Rule 1.6 — Client Data Confidentiality',
+          publisher: 'American Bar Association',
+          url: 'https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/rule_1_6_confidentiality_of_information/',
+          summary:
+            'Mandates reasonable technical safeguards so client files never transit third-party cloud servers unnecessarily.',
+        },
+      ],
+      testingHeading: 'Suite-Wide Engineering & Output Verification',
+      testingMethodology:
+        'Continuous Node and browser integration tests verify batch Bates continuity, zero text recovery beneath 300-DPI redactions, and blank metadata headers across all core tools.',
+      honestLimitations: [
+        'Client-side browser memory caps active sessions at 50 MB; multi-gigabyte enterprise archives belong in dedicated review platforms.',
+        sharedLegalDisclaimerLimitation,
+      ],
+    };
+  }
+
+  // Primary Bates Stamp PDF profile (/bates-stamp-pdf, etc.)
   return {
     firstSupportingHeading: 'Sequential Bates Numbering, Prefix & Safe-Margin Workflow',
     checklistTitle: 'Bates Continuity, Prefix & Safe-Margin Checklist',
@@ -5519,7 +6127,58 @@ export const ALL_PUBLISHED_SITEMAP_ROUTES: string[] = [
  * practice-area presets (/bates-stamp-court-exhibits, /financial-redaction, /hipaa-medical-records,
  * /confidential-stamps, etc.) remain self-canonical and indexable.
  */
-export const CONSOLIDATED_CANONICAL_MAP: Record<string, string> = {};
+export const CONSOLIDATED_CANONICAL_MAP: Record<string, string> = {
+  '/remove-pdf-metadata': '/sanitize-pdf-metadata',
+  '/hipaa-pdf-redaction': '/hipaa-compliant-pdf-redaction',
+  '/repair-pdf': '/guides/malformed-pdf-structure',
+  '/merge-pdf': '/merge-court-exhibits',
+  '/add-page-numbers-pdf': '/bates-stamp-pdf',
+  '/watermark-pdf': '/privilege-watermark-pdf',
+  '/split-pdf': '/split-discovery-pdf',
+  '/remove-pdf-pages': '/split-discovery-pdf',
+  '/extract-pdf-pages': '/split-discovery-pdf',
+  '/organize-pdf': '/split-discovery-pdf',
+  '/rotate-pdf': '/normalize-pdf-margins',
+  '/crop-pdf': '/normalize-pdf-margins',
+  '/resize-pdf': '/normalize-pdf-margins',
+  '/jpg-to-pdf': '/evidence-photo-prep',
+  '/images-to-pdf': '/evidence-photo-prep',
+  '/image-resizer': '/evidence-photo-prep',
+  '/png-to-jpg': '/evidence-photo-prep',
+  '/compress-image': '/evidence-photo-prep',
+  '/resize-image': '/evidence-photo-prep',
+  '/crop-image': '/evidence-photo-prep',
+  '/rotate-image': '/evidence-photo-prep',
+  '/convert-to-jpg': '/evidence-photo-prep',
+  '/convert-from-jpg': '/evidence-photo-prep',
+  '/watermark-image': '/evidence-photo-prep',
+  '/blur-face': '/evidence-photo-prep',
+  '/photo-editor': '/evidence-photo-prep',
+  '/scan-to-pdf': '/',
+  '/compress-pdf': '/',
+  '/ocr-pdf': '/',
+  '/word-to-pdf': '/',
+  '/powerpoint-to-pdf': '/',
+  '/excel-to-pdf': '/',
+  '/html-to-pdf': '/',
+  '/pdf-to-jpg': '/',
+  '/pdf-to-word': '/',
+  '/pdf-to-powerpoint': '/',
+  '/pdf-to-excel': '/',
+  '/pdf-to-pdfa': '/',
+  '/pdf-to-markdown': '/',
+  '/edit-pdf': '/',
+  '/pdf-forms': '/',
+  '/sign-pdf': '/',
+  '/unlock-pdf': '/',
+  '/protect-pdf': '/',
+  '/compare-pdf': '/',
+  '/translate-pdf': '/',
+  '/upscale-image': '/',
+  '/remove-background': '/',
+  '/meme-generator': '/',
+  '/html-to-image': '/',
+};
 
 /**
  * Focused, non-cannibalizing canonical legal & guide routes included in sitemap.xml (index, follow).
@@ -5611,13 +6270,14 @@ export function buildRouteJsonLdGraph(rawRoute: string): Record<string, unknown>
         description: article.metaDescription || article.summary,
         url: `https://www.legalbates.com/guides/${article.slug}`,
         datePublished: EDITORIAL_DATES.publishedIso,
-        dateModified: EDITORIAL_DATES.updatedIso,
+        dateModified: article.dateModified || EDITORIAL_DATES.updatedIso,
+        lastReviewed: EDITORIAL_DATES.reviewedIso,
         author: {
           '@type': 'Person',
           '@id': 'https://www.legalbates.com/#lead-engineer',
           name: PRIMARY_AUTHOR.name,
           jobTitle: PRIMARY_AUTHOR.role,
-          url: 'https://www.legalbates.com/about',
+          url: 'https://www.legalbates.com/about#lead-engineer',
         },
         reviewedBy: LEGALBATES_REVIEWER_PERSON_SCHEMA,
         publisher: {
@@ -5626,38 +6286,20 @@ export function buildRouteJsonLdGraph(rawRoute: string): Record<string, unknown>
       })),
     ];
     if (synchronizedFaqs.length > 0) {
-      const [primaryFaq, ...otherFaqs] = synchronizedFaqs;
-      const guidesQaNode: Record<string, unknown> = {
-        '@type': 'QAPage',
-        '@id': `${canonicalUrl}#qa`,
+      graph.push({
+        '@type': 'FAQPage',
+        '@id': `${canonicalUrl}#faq`,
         url: canonicalUrl,
         inLanguage: 'en-US',
-        mainEntity: {
-          '@type': 'Question',
-          name: primaryFaq.question,
-          text: primaryFaq.question,
-          answerCount: 1,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: primaryFaq.answer,
-            url: `${canonicalUrl}#qa-1`,
-          },
-        },
-      };
-      if (otherFaqs.length > 0) {
-        guidesQaNode.hasPart = otherFaqs.map((faq, idx) => ({
+        mainEntity: synchronizedFaqs.map((faq) => ({
           '@type': 'Question',
           name: faq.question,
-          text: faq.question,
-          answerCount: 1,
           acceptedAnswer: {
             '@type': 'Answer',
             text: faq.answer,
-            url: `${canonicalUrl}#qa-${idx + 2}`,
           },
-        }));
-      }
-      graph.push(guidesQaNode);
+        })),
+      });
     }
     return {
       '@context': 'https://schema.org',
@@ -5693,7 +6335,8 @@ export function buildRouteJsonLdGraph(rawRoute: string): Record<string, unknown>
     articleImageAlt: proofProfile.comparisonImage.alt,
     authorName: proofProfile.authorName,
     datePublished: EDITORIAL_DATES.publishedIso,
-    dateModified: EDITORIAL_DATES.updatedIso,
+    dateModified: matchedGuide?.dateModified || EDITORIAL_DATES.updatedIso,
+    reviewedDate: EDITORIAL_DATES.reviewedIso,
     schemaSubCategory: def.schemaCategory,
     breadcrumbItems: crumbs,
     video: guideVideo,
@@ -5716,9 +6359,10 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
 
   const renderArticleMarkup = (art: GuideArticleDefinition, isStandalone: boolean) => {
     const guideVideo = isStandalone ? getGuideVideoBySlug(art.slug) : null;
+    const guideUpdatedIso = art.dateModified || EDITORIAL_DATES.updatedIso;
     return `
     <article id="${escapeHtml(art.id)}" class="p-6 bg-white rounded-2xl border border-slate-200">
-      <div class="text-xs font-semibold uppercase tracking-wider text-blue-600">${escapeHtml(art.categoryBadge)} • ${escapeHtml(art.readingTime)} • <time datetime="${EDITORIAL_DATES.updatedIso}">Updated ${escapeHtml(EDITORIAL_DATES.updatedLabel)}</time></div>
+      <div class="text-xs font-semibold uppercase tracking-wider text-blue-600">${escapeHtml(art.categoryBadge)} • ${escapeHtml(art.readingTime)} • <time datetime="${escapeHtml(guideUpdatedIso)}">Updated ${escapeHtml(EDITORIAL_DATES.updatedLabel)}</time></div>
       ${
         isStandalone
           ? ''
@@ -5741,7 +6385,7 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
           (sec) => `<div class="mt-6">
             ${
               isStandalone
-                ? `<h2 class="text-xl font-bold text-slate-900">${escapeHtml(sec.heading)}</h2>`
+                ? `<h2 class="guide-section-h2 text-xl font-bold text-slate-900">${escapeHtml(sec.heading)}</h2>`
                 : `<h3 class="text-lg font-bold text-slate-900">${escapeHtml(sec.heading)}</h3>`
             }
             ${sec.paragraphs.map((p) => `<p class="text-sm text-slate-700 mt-2">${escapeHtml(p)}</p>`).join('')}
@@ -5791,7 +6435,7 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
           </div>`
         )
         .join('')}
-      <p class="mt-5 text-sm font-semibold text-slate-900">Key Takeaway: ${escapeHtml(art.keyTakeaway)}</p>
+      <p class="key-takeaway mt-5 text-sm font-semibold text-slate-900">Key Takeaway: ${escapeHtml(art.keyTakeaway)}</p>
       ${(() => {
         const path3 = getGuideThreeLinkPath(art.slug);
         return `<div class="mt-5 pt-4 border-t border-slate-200">
@@ -6016,8 +6660,22 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
             <p class="text-sm text-slate-700 mt-2 leading-relaxed">Bates-stamped documents are legal records, discovery productions, or court exhibits that carry a unique sequential alphanumeric identifier (such as PLTF-000001 or EXH-A-0001) on every page. Unlike ordinary page numbers that restart at Page 1 on each new contract or email, Bates identifiers run continuously across a production so attorneys, witnesses, and judges can reference an exact page with zero ambiguity. Ready to prepare a filing? You can <a href="/bates-stamp-pdf" title="Bates Stamp PDF Tool" class="font-semibold text-blue-700 underline">stamp Bates numbers on a PDF</a> or apply <a href="/redact-pdf" title="Redact PDF Client-Side" class="font-semibold text-blue-700 underline">permanent PDF redaction</a> locally in your browser with zero file uploads.</p>
           </div>
         </section>
-        <section aria-label="Featured Legal PDF Practice Guides" class="mt-10 space-y-8">
-          ${GUIDE_HUB_ARTICLES.map((art) => renderArticleMarkup(art, false)).join('\n')}
+        <section aria-label="Featured Legal PDF Practice Guides Directory" class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${GUIDE_HUB_ARTICLES.map(
+            (art) => `<article class="p-5 bg-white rounded-2xl border border-slate-200 flex flex-col justify-between space-y-3">
+              <div class="space-y-2">
+                <div class="text-xs font-semibold uppercase tracking-wider text-blue-700">${escapeHtml(art.categoryBadge)} · ${escapeHtml(art.readingTime)}</div>
+                <h2 class="text-lg font-bold text-slate-900">
+                  <a href="/guides/${escapeHtml(art.slug)}" title="${escapeHtml(getDescriptiveLinkTitle(`/guides/${art.slug}`, art.title))}" class="hover:text-blue-700 underline decoration-slate-300 underline-offset-2">${escapeHtml(art.title)}</a>
+                </h2>
+                <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(art.metaDescription || art.summary)}</p>
+              </div>
+              <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-4 text-xs font-semibold">
+                <a href="/guides/${escapeHtml(art.slug)}" title="${escapeHtml(getDescriptiveLinkTitle(`/guides/${art.slug}`, art.title))}" class="text-blue-700 underline">Read Full Guide</a>
+                <a href="${escapeHtml(art.primaryToolLink.route)}" title="${escapeHtml(getDescriptiveLinkTitle(art.primaryToolLink.route, art.primaryToolLink.anchorText))}" class="text-slate-700 underline">${escapeHtml(art.primaryToolLink.anchorText)}</a>
+              </div>
+            </article>`
+          ).join('\n')}
         </section>`
       : matchedGuide
       ? `<section aria-label="${escapeHtml(matchedGuide.title)}" class="mt-10 space-y-6">
@@ -6105,12 +6763,12 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
     ? `<aside data-testid="editorial-author-byline" aria-label="Editorial Authorship and Technical Review" class="max-w-4xl mx-auto mb-8 p-4 rounded-xl bg-white border border-slate-200 text-xs text-slate-700 space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="font-semibold text-slate-900">By <a href="/about" title="About LegalBates" class="text-blue-700 underline">${escapeHtml(PRIMARY_AUTHOR.name)}</a></span>
+            <span id="lead-engineer" class="font-semibold text-slate-900">By <a href="/about#lead-engineer" title="About LegalBates" class="text-blue-700 underline">${escapeHtml(PRIMARY_AUTHOR.name)}</a></span>
             <span class="text-slate-600"> — ${escapeHtml(PRIMARY_AUTHOR.role)}</span>
           </div>
           <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-600">
             <span>Last Updated: <time datetime="${EDITORIAL_DATES.updatedIso}">${escapeHtml(EDITORIAL_DATES.updatedLabel)}</time></span>
-            <span>Reviewed for Technical &amp; Workflow Accuracy: <time datetime="${EDITORIAL_DATES.reviewedIso}">${escapeHtml(EDITORIAL_DATES.reviewedLabel)}</time> (${escapeHtml(TECHNICAL_REVIEWER.name)})</span>
+            <span id="editorial-review-team">Reviewed for Technical &amp; Workflow Accuracy: <time datetime="${EDITORIAL_DATES.reviewedIso}">${escapeHtml(EDITORIAL_DATES.reviewedLabel)}</time> (${escapeHtml(TECHNICAL_REVIEWER.name)})</span>
           </div>
         </div>
         ${
@@ -6247,17 +6905,10 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
             <p class="mt-1">${escapeHtml(proof.authorBio)} (<time datetime="${EDITORIAL_DATES.reviewedIso}">${escapeHtml(proof.authorReviewedDate)}</time>). <a href="/about" title="About LegalBates" class="text-blue-600 font-semibold underline">About LegalBates</a></p>
           </div>
         </section>`
-    : `<section aria-label="Local Browser Architecture, Supported Limits, and Verification" class="mt-10 p-6 bg-white rounded-2xl border border-slate-200 space-y-4">
-          <h2 class="text-xl font-bold text-slate-900">Client-Side Security Architecture &amp; Supported Limits (${escapeHtml(def.h1)})</h2>
-          <p class="text-sm text-slate-700">${escapeHtml(proof.sizeLimitSummary)}</p>
-          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1">
-            ${proof.supportedFormats.map((fmt) => `<li>${escapeHtml(fmt)}</li>`).join('')}
-          </ul>
-          <div class="pt-3 border-t border-slate-100 text-xs text-slate-600">
-            <p class="font-bold text-slate-900">${escapeHtml(proof.authorName)} — ${escapeHtml(proof.authorRole)}</p>
-            <p class="mt-1">${escapeHtml(proof.authorBio)} (${escapeHtml(proof.authorReviewedDate)}). <a href="/about" title="About LegalBates" class="text-blue-600 font-semibold underline">About LegalBates &amp; Engineering Standards</a></p>
-          </div>
-        </section>`;
+    : `<aside aria-label="Local Browser Architecture Note" class="mt-8 p-5 bg-white rounded-xl border border-slate-200 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-3">
+          <span><strong class="text-slate-900">${escapeHtml(def.h1)}</strong> — executes 100% locally in browser memory via pdf-lib &amp; pdfjs-dist (up to 50 MB per session, zero uploads).</span>
+          <span>Reviewed ${escapeHtml(EDITORIAL_DATES.reviewedLabel)} · <a href="/about" title="About LegalBates" class="text-blue-700 font-semibold underline">About LegalBates</a></span>
+        </aside>`;
 
   const examplesHtml =
     def.examples.length > 0 && !matchedGuide
@@ -6631,70 +7282,96 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
   }
 
   // Strip obsolete <meta name="keywords" ... /> tag completely
-  html = html.replace(/\s*<meta\s+name="keywords"[\s\S]*?content="[^"]*"\s*\/?>/i, '');
+  html = html.replace(/\s*<meta\s+[^>]*name="keywords"[^>]*\/?>/i, '');
 
   // Replace or inject <meta name="robots" ... /> with route-specific indexability policy
   const robotsTag = `<meta name="robots" content="${escapeHtml(indexability.robotsContent)}" />`;
-  if (/<meta\s+name="robots"[^>]*>/i.test(html)) {
-    html = html.replace(/<meta\s+name="robots"[\s\S]*?content="[^"]*"\s*\/?>/i, robotsTag);
+  if (/<meta\s+[^>]*name="robots"[^>]*\/?>/i.test(html)) {
+    html = html.replace(/<meta\s+[^>]*name="robots"[^>]*\/?>/i, robotsTag);
   } else {
     html = html.replace(/<\/head>/i, `    ${robotsTag}\n  </head>`);
   }
 
-  // Upsert canonical link (self-referencing on canonical pages)
+  // Upsert canonical link (self-referencing on canonical pages) + dynamic hreflang alternates
   const canonicalTag = `<link rel="canonical" id="canonical-url-link" href="${escapeHtml(canonicalUrl)}" />`;
-  if (/<link\s+rel="canonical"[^>]*href="[^"]*"\s*\/>/i.test(html)) {
-    html = html.replace(/<link\s+rel="canonical"[^>]*href="[^"]*"\s*\/>/i, canonicalTag);
+  if (/<link\s+[^>]*rel="canonical"[^>]*\/?>/i.test(html)) {
+    html = html.replace(/<link\s+[^>]*rel="canonical"[^>]*\/?>/i, canonicalTag);
   } else {
     html = html.replace(/(<meta\s+name="description"[^>]*\/>)/i, `$1\n    ${canonicalTag}`);
   }
 
+  html = html.replace(/\s*<link\s+[^>]*rel="alternate"[^>]*hreflang="(?:x-default|en)"[^>]*\/?>/gi, '');
+  const hreflangTags = `<link rel="alternate" hreflang="x-default" href="${escapeHtml(canonicalUrl)}" />\n    <link rel="alternate" hreflang="en" href="${escapeHtml(canonicalUrl)}" />`;
+  html = html.replace(canonicalTag, `${canonicalTag}\n    ${hreflangTags}`);
+
   // Sync hero LCP preload link to match this route's primary comparison SVG
   const heroPreloadTag = `<link rel="preload" id="hero-lcp-preload" as="image" href="${escapeHtml(proof.comparisonImage.src)}" fetchpriority="high" />`;
-  if (/<link\s+rel="preload"\s+id="hero-lcp-preload"[^>]*>/i.test(html)) {
-    html = html.replace(/<link\s+rel="preload"\s+id="hero-lcp-preload"[^>]*>/i, heroPreloadTag);
+  if (/<link\s+[^>]*id="hero-lcp-preload"[^>]*\/?>/i.test(html)) {
+    html = html.replace(/<link\s+[^>]*id="hero-lcp-preload"[^>]*\/?>/i, heroPreloadTag);
   } else {
     html = html.replace(/<\/head>/i, `    ${heroPreloadTag}\n  </head>`);
   }
 
-  // Upsert og:title, og:description, og:url
+  // Upsert og:title, og:description, og:url, and raster-safe og:image (never .svg)
+  const rawSocialCandidate = proof.comparisonImage?.src || '';
+  const safeSocialImageUrl =
+    rawSocialCandidate && !/\.svg(?:[?#].*)?$/i.test(rawSocialCandidate)
+      ? rawSocialCandidate.startsWith('http')
+        ? rawSocialCandidate
+        : `https://www.legalbates.com${rawSocialCandidate}`
+      : 'https://www.legalbates.com/assets/aistudio/bates_494dd382.png';
+
   const ogTitleTag = `<meta property="og:title" content="${escapeHtml(def.title)}" />`;
-  if (/<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/i.test(html)) {
-    html = html.replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/i, ogTitleTag);
+  if (/<meta\s+[^>]*property="og:title"[^>]*\/?>/i.test(html)) {
+    html = html.replace(/<meta\s+[^>]*property="og:title"[^>]*\/?>/i, ogTitleTag);
   } else {
     html = html.replace(/(<meta\s+property="og:locale"[^>]*\/>)/i, `$1\n    ${ogTitleTag}`);
   }
 
   const ogDescTag = `<meta property="og:description" content="${escapeHtml(def.description)}" />`;
-  if (/<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/i.test(html)) {
-    html = html.replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/i, ogDescTag);
+  if (/<meta\s+[^>]*property="og:description"[^>]*\/?>/i.test(html)) {
+    html = html.replace(/<meta\s+[^>]*property="og:description"[^>]*\/?>/i, ogDescTag);
   } else {
     html = html.replace(/(<meta\s+property="og:title"[^>]*\/>)/i, `$1\n    ${ogDescTag}`);
   }
 
   const ogUrlTag = `<meta property="og:url" id="og-url-meta" content="${escapeHtml(canonicalUrl)}" />`;
-  if (/<meta\s+property="og:url"[^>]*content="[^"]*"\s*\/>/i.test(html)) {
-    html = html.replace(/<meta\s+property="og:url"[^>]*content="[^"]*"\s*\/>/i, ogUrlTag);
+  if (/<meta\s+[^>]*property="og:url"[^>]*\/?>/i.test(html)) {
+    html = html.replace(/<meta\s+[^>]*property="og:url"[^>]*\/?>/i, ogUrlTag);
   } else {
     html = html.replace(/(<meta\s+property="og:description"[^>]*\/>)/i, `$1\n    ${ogUrlTag}`);
   }
 
-  // Upsert twitter:title, twitter:description
+  const ogImageTag = `<meta property="og:image" content="${escapeHtml(safeSocialImageUrl)}" />`;
+  if (/<meta\s+[^>]*property="og:image"[^>]*\/?>/i.test(html)) {
+    html = html.replace(/<meta\s+[^>]*property="og:image"[^>]*\/?>/i, ogImageTag);
+  } else {
+    html = html.replace(/(<meta\s+property="og:url"[^>]*\/>)/i, `$1\n    ${ogImageTag}`);
+  }
+
+  // Upsert twitter:title, twitter:description, and raster-safe twitter:image (never .svg)
   const twitterTitleTag = `<meta name="twitter:title" content="${escapeHtml(def.title)}" />`;
-  if (/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/i.test(html)) {
-    html = html.replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/i, twitterTitleTag);
+  if (/<meta\s+[^>]*name="twitter:title"[^>]*\/?>/i.test(html)) {
+    html = html.replace(/<meta\s+[^>]*name="twitter:title"[^>]*\/?>/i, twitterTitleTag);
   } else {
     html = html.replace(/(<meta\s+name="twitter:card"[^>]*\/>)/i, `$1\n    ${twitterTitleTag}`);
   }
 
   const twitterDescTag = `<meta name="twitter:description" content="${escapeHtml(def.description)}" />`;
-  if (/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/i.test(html)) {
-    html = html.replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/i, twitterDescTag);
+  if (/<meta\s+[^>]*name="twitter:description"[^>]*\/?>/i.test(html)) {
+    html = html.replace(/<meta\s+[^>]*name="twitter:description"[^>]*\/?>/i, twitterDescTag);
   } else {
     html = html.replace(/(<meta\s+name="twitter:title"[^>]*\/>)/i, `$1\n    ${twitterDescTag}`);
   }
 
-  // Inject complete route-specific JSON-LD @graph (Organization, WebApplication/SoftwareApplication/Article/TechArticle, VideoObject, QAPage, BreadcrumbList) on every route including '/'
+  const twitterImageTag = `<meta name="twitter:image" content="${escapeHtml(safeSocialImageUrl)}" />`;
+  if (/<meta\s+[^>]*name="twitter:image"[^>]*\/?>/i.test(html)) {
+    html = html.replace(/<meta\s+[^>]*name="twitter:image"[^>]*\/?>/i, twitterImageTag);
+  } else {
+    html = html.replace(/(<meta\s+name="twitter:description"[^>]*\/>)/i, `$1\n    ${twitterImageTag}`);
+  }
+
+  // Inject complete route-specific JSON-LD @graph (Organization, WebApplication/SoftwareApplication/Article/TechArticle/ItemList, VideoObject, FAQPage, BreadcrumbList) on every route including '/'
   const jsonLdString = JSON.stringify(buildRouteJsonLdGraph(def.route), null, 2);
   html = html.replace(
     /<script(?:\s+id="dynamic-route-jsonld")?\s+type="application\/ld\+json">[\s\S]*?<\/script>/i,

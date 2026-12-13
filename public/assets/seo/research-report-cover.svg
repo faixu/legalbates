@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" width="920" height="360" role="img" aria-label="2026 Client-Side PDF Security Architecture Benchmark Overview">
+  <rect width="920" height="360" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <!-- Header Banner -->
+  <rect x="28" y="24" width="864" height="58" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="44" y="40" width="174" height="24" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="56" y="56" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#1D4ED8">2026 SECURITY BENCHMARK</text>
+  <text x="234" y="57" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0F172A">State of Client-Side PDF Security &amp; Legal Redaction Architecture</text>
+  <text x="876" y="56" text-anchor="end" font-family="monospace" font-size="11" fill="#64748B">ISO 32000-1 • FRCP 5.2</text>
+
+  <!-- Card 1: Zero Egress -->
+  <rect x="28" y="100" width="272" height="232" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <rect x="44" y="116" width="128" height="22" rx="5" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="54" y="131" font-family="monospace" font-size="10.5" font-weight="700" fill="#065F46">0 BYTES EGRESS</text>
+  <text x="44" y="164" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Browser RAM Custody</text>
+  <text x="44" y="186" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#475569">PDF bytes remain inside volatile</text>
+  <text x="44" y="203" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#475569">ArrayBuffers via pdf-lib &amp; pdfjs-dist.</text>
+  <line x1="44" y1="224" x2="284" y2="224" stroke="#E2E8F0"/>
+  <text x="44" y="248" font-family="monospace" font-size="10.5" fill="#0F172A">• Offline PWA: Verified</text>
+  <text x="44" y="268" font-family="monospace" font-size="10.5" fill="#0F172A">• Remote Upload: 0 KB</text>
+  <text x="44" y="288" font-family="monospace" font-size="10.5" fill="#0F172A">• Server Retention: None</text>
+  <text x="44" y="314" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#1D4ED8">ABA Model Rule 1.6 Aligned</text>
+
+  <!-- Card 2: 300-DPI Raster Burn-In -->
+  <rect x="324" y="100" width="272" height="232" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="340" y="116" width="150" height="22" rx="5" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="350" y="131" font-family="monospace" font-size="10.5" font-weight="700" fill="#1D4ED8">0 LEAKED STRINGS</text>
+  <text x="340" y="164" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0F172A">300-DPI Raster Burn-In</text>
+  <text x="340" y="186" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#475569">Canvas flattening destroys vector text</text>
+  <text x="340" y="203" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#475569">operators beneath redacted SSNs/PHI.</text>
+  <line x1="340" y1="224" x2="580" y2="224" stroke="#E2E8F0"/>
+  <text x="340" y="248" font-family="monospace" font-size="10.5" fill="#B91C1C">Overlay Boxes: Ctrl+A Leaks</text>
+  <text x="340" y="268" font-family="monospace" font-size="10.5" fill="#065F46">LegalBates: #000000 Bitmap</text>
+  <text x="340" y="288" font-family="monospace" font-size="10.5" fill="#0F172A">Ctrl+F / pdftotext: 0 Hits</text>
+  <text x="340" y="314" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#1D4ED8">FRCP 5.2 &amp; HIPAA Verified</text>
+
+  <!-- Card 3: Dual-Layer Sanitization -->
+  <rect x="620" y="100" width="272" height="232" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="636" y="116" width="142" height="22" rx="5" fill="#FFF7ED" stroke="#FED7AA"/>
+  <text x="646" y="131" font-family="monospace" font-size="10.5" font-weight="700" fill="#9A3412">DUAL-LAYER PURGE</text>
+  <text x="636" y="164" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Info + XMP Scrubbing</text>
+  <text x="636" y="186" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#475569">Strips legacy Document Info keys</text>
+  <text x="636" y="203" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#475569">alongside catalog XMP XML streams.</text>
+  <line x1="636" y1="224" x2="876" y2="224" stroke="#E2E8F0"/>
+  <text x="636" y="248" font-family="monospace" font-size="10.5" fill="#0F172A">• /Author, /Creator: Purged</text>
+  <text x="636" y="268" font-family="monospace" font-size="10.5" fill="#0F172A">• /Metadata XMP: Deleted</text>
+  <text x="636" y="288" font-family="monospace" font-size="10.5" fill="#0F172A">• /PieceInfo Dict: Deleted</text>
+  <text x="636" y="314" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#1D4ED8">LegalBates Engineering Study</text>
+</svg>

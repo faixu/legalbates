@@ -294,7 +294,7 @@ export const BatesBestPracticesGuidePage: React.FC<BatesBestPracticesGuidePagePr
           </p>
           <h2
             id="bates-checklist-heading"
-            className="text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight"
+            className="guide-section-h2 text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight"
           >
             Five Core Standards for Court-Ready Bates Numbering
           </h2>
@@ -353,7 +353,7 @@ export const BatesBestPracticesGuidePage: React.FC<BatesBestPracticesGuidePagePr
             </p>
             <h2
               id="bates-layout-heading"
-              className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight"
+              className="guide-section-h2 text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight"
             >
               Visual Example: Properly Formatted Bates Stamp Layout
             </h2>
@@ -741,7 +741,7 @@ export const BatesBestPracticesGuidePage: React.FC<BatesBestPracticesGuidePagePr
             <HelpCircle className="w-4 h-4" aria-hidden="true" />
             <span>Frequently Asked Questions</span>
           </div>
-          <h2 id="bates-faq-heading" className="text-xl sm:text-2xl font-bold text-[#0F172A]">
+          <h2 id="bates-faq-heading" className="guide-section-h2 text-xl sm:text-2xl font-bold text-[#0F172A]">
             Common Questions on Bates Numbering Best Practices
           </h2>
         </div>

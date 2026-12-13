@@ -642,23 +642,31 @@ export const GuidesTopicalHubView: React.FC<GuidesTopicalHubViewProps> = ({
         </div>
       </section>
 
-      {/* Three Full-Length Practice Articles */}
-      <section aria-label="Published Legal PDF Guide Articles" className="space-y-8">
-        {GUIDE_HUB_ARTICLES.map((article) => {
-          const articleRoute = `/guides/${article.slug}`;
-          return (
-            <article
-              key={article.id}
-              id={article.id}
-              data-testid={`guide-article-${article.id}`}
-              className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-2xs"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-100">
-                <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
-                    {article.categoryBadge} • {article.readingTime}
+      {/* Compact Practice Track Takeaways (avoids duplicating full /guides/* bodies) */}
+      <section aria-label="Published Legal PDF Guide Highlights" className="space-y-4">
+        <div className="max-w-3xl">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
+            Practitioner Takeaways by Workflow
+          </h2>
+          <p className="text-xs sm:text-sm text-[#475569] mt-1">
+            Each guide covers one distinct production step—from Bates sequencing and footer clearance to metadata inspection and 300-DPI burn-in verification.
+          </p>
+        </div>
+        <div className="divide-y divide-slate-200 border border-slate-200 rounded-2xl bg-white">
+          {GUIDE_HUB_ARTICLES.map((article) => {
+            const articleRoute = `/guides/${article.slug}`;
+            return (
+              <div
+                key={article.id}
+                id={article.id}
+                data-testid={`guide-article-${article.id}`}
+                className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              >
+                <div className="space-y-1 min-w-0">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">
+                    {article.categoryBadge} · {article.readingTime}
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-[#0F172A] mt-1 tracking-tight">
+                  <h3 className="text-base font-bold text-[#0F172A]">
                     <a
                       href={articleRoute}
                       title={getDescriptiveLinkTitle(articleRoute, article.title)}
@@ -667,109 +675,34 @@ export const GuidesTopicalHubView: React.FC<GuidesTopicalHubViewProps> = ({
                     >
                       {article.title}
                     </a>
-                  </h2>
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                    {article.keyTakeaway}
+                  </p>
                 </div>
-                <div className="flex items-center gap-2.5 shrink-0">
-                  <a
-                    href={articleRoute}
-                    title={getDescriptiveLinkTitle(articleRoute, article.title)}
-                    onClick={(e) => navigateInternalLink(e, articleRoute, onNavigateToRoute)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-[#0F172A] text-xs font-semibold hover:border-[#2563EB] hover:text-[#2563EB] transition-colors"
-                  >
-                    <span>Standalone Guide</span>
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </a>
+                <div className="flex items-center gap-2 shrink-0">
                   <a
                     href={article.primaryToolLink.route}
                     title={getDescriptiveLinkTitle(article.primaryToolLink.route, article.primaryToolLink.anchorText)}
                     onClick={(e) => navigateInternalLink(e, article.primaryToolLink.route, onNavigateToRoute)}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] text-white text-xs font-semibold hover:bg-blue-700 transition-colors shadow-2xs"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs font-semibold text-[#0F172A] hover:border-[#2563EB] hover:text-[#2563EB] transition-colors whitespace-nowrap"
                   >
                     <span>{article.primaryToolLink.anchorText}</span>
+                  </a>
+                  <a
+                    href={articleRoute}
+                    title={getDescriptiveLinkTitle(articleRoute, article.title)}
+                    onClick={(e) => navigateInternalLink(e, articleRoute, onNavigateToRoute)}
+                    className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#2563EB] text-white text-xs font-semibold hover:bg-blue-700 transition-colors whitespace-nowrap"
+                  >
+                    <span>Read Guide</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </a>
                 </div>
               </div>
-
-              <p className="text-sm sm:text-base text-[#334155] mt-5 leading-relaxed font-medium">
-                {article.summary}
-              </p>
-
-              <div className="mt-6 space-y-6">
-                {article.sections.map((sec) => (
-                  <div key={sec.heading} className="p-5 rounded-xl bg-[#F8FAFC] border border-slate-200/80">
-                    <h3 className="text-base sm:text-lg font-bold text-[#0F172A]">
-                      {sec.heading}
-                    </h3>
-                    <div className="mt-2 space-y-2.5 text-sm text-[#334155] leading-relaxed">
-                      {sec.paragraphs.map((p, pIdx) => (
-                        <p key={pIdx}>{p}</p>
-                      ))}
-                    </div>
-                    {sec.checklist && sec.checklist.length > 0 && (
-                      <ul className="mt-3.5 space-y-1.5 border-t border-slate-200/70 pt-3">
-                        {sec.checklist.map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-start gap-2 text-xs sm:text-sm text-[#0F172A] font-medium"
-                          >
-                            <CheckCircle2
-                              className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5"
-                              aria-hidden="true"
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                ))}
-              </div>
-
-              {/* Key Takeaway & Descriptive Internal Tool Anchors */}
-              <div className="mt-6 p-4 rounded-xl bg-blue-50/70 border border-blue-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-start gap-2.5">
-                  <ShieldCheck className="w-5 h-5 text-[#2563EB] shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#1E40AF]">
-                      Practitioner Takeaway
-                    </span>
-                    <p className="text-xs sm:text-sm text-[#0F172A] mt-0.5 leading-relaxed">
-                      {article.keyTakeaway}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3 text-xs">
-                <span className="font-semibold uppercase tracking-wider text-slate-600">
-                  Matching Tools &amp; Workflows:
-                </span>
-                <a
-                  href={article.primaryToolLink.route}
-                  title={getDescriptiveLinkTitle(article.primaryToolLink.route, article.primaryToolLink.anchorText)}
-                  onClick={(e) => navigateInternalLink(e, article.primaryToolLink.route, onNavigateToRoute)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-[#2563EB] font-semibold border border-blue-200 hover:bg-blue-100 transition-colors"
-                >
-                  <span>{article.primaryToolLink.anchorText}</span>
-                  <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                </a>
-                {article.secondaryLinks.map((secLink) => (
-                  <a
-                    key={secLink.route + secLink.anchorText}
-                    href={secLink.route}
-                    title={getDescriptiveLinkTitle(secLink.route, secLink.anchorText)}
-                    onClick={(e) => navigateInternalLink(e, secLink.route, onNavigateToRoute)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F8FAFC] text-[#0F172A] font-semibold border border-slate-200 hover:border-[#2563EB] hover:text-[#2563EB] transition-colors"
-                  >
-                    <span>{secLink.anchorText}</span>
-                    <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                  </a>
-                ))}
-              </div>
-            </article>
-          );
-        })}
+            );
+          })}
+        </div>
       </section>
 
       {/* Guides Hub Proof/Trust, FAQ & Related Tools */}
@@ -821,8 +754,8 @@ export const GuideArticlePageView: React.FC<GuideArticlePageViewProps> = ({
           <span aria-hidden="true" className="text-slate-400">•</span>
           <span className="text-slate-600">{article.readingTime}</span>
           <span aria-hidden="true" className="text-slate-400">•</span>
-          <time dateTime="2026-12-10" className="text-slate-600 normal-case font-medium">
-            Updated December 10, 2026
+          <time dateTime={article.dateModified || '2026-12-13'} className="text-slate-600 normal-case font-medium">
+            Updated {article.dateModified || '2026-12-13'}
           </time>
         </div>
 
@@ -959,7 +892,7 @@ export const GuideArticlePageView: React.FC<GuideArticlePageViewProps> = ({
       <article className="max-w-4xl mx-auto bg-white rounded-2xl border border-[#E2E8F0] p-6 sm:p-8 shadow-2xs space-y-6">
         {article.sections.map((sec) => (
           <div key={sec.heading} className="p-5 sm:p-6 rounded-xl bg-[#F8FAFC] border border-slate-200/80">
-            <h2 className="text-lg sm:text-xl font-bold text-[#0F172A]">{sec.heading}</h2>
+            <h2 className="guide-section-h2 text-lg sm:text-xl font-bold text-[#0F172A]">{sec.heading}</h2>
             <div className="mt-2.5 space-y-3 text-sm sm:text-base text-[#334155] leading-relaxed">
               {sec.paragraphs.map((p, idx) => (
                 <p key={idx}>{p}</p>
@@ -1052,7 +985,7 @@ export const GuideArticlePageView: React.FC<GuideArticlePageViewProps> = ({
             <span className="text-xs font-bold uppercase tracking-wider text-[#1E40AF]">
               Practitioner Takeaway
             </span>
-            <p className="text-sm text-[#0F172A] mt-0.5 leading-relaxed">{article.keyTakeaway}</p>
+            <p className="key-takeaway text-sm text-[#0F172A] mt-0.5 leading-relaxed">{article.keyTakeaway}</p>
           </div>
         </div>
 

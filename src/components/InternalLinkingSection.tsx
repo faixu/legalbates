@@ -14,11 +14,16 @@ import {
 interface ToolBreadcrumbsProps {
   route: string;
   onNavigate?: (route: string) => void;
+  hideRelatedLinks?: boolean;
 }
 
-export const ToolBreadcrumbs: React.FC<ToolBreadcrumbsProps> = ({ route, onNavigate }) => {
+export const ToolBreadcrumbs: React.FC<ToolBreadcrumbsProps> = ({
+  route,
+  onNavigate,
+  hideRelatedLinks = false,
+}) => {
   const crumbs = getBreadcrumbsForRoute(route);
-  const relatedQuickLinks = getContextualRelatedToolsForRoute(route).slice(0, 3);
+  const relatedQuickLinks = hideRelatedLinks ? [] : getContextualRelatedToolsForRoute(route).slice(0, 3);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, targetRoute: string) => {
     if (onNavigate) {
@@ -33,7 +38,7 @@ export const ToolBreadcrumbs: React.FC<ToolBreadcrumbsProps> = ({ route, onNavig
       data-testid="internal-breadcrumb-bar"
       className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs"
     >
-      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-slate-600">
+      <nav id="breadcrumb" aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-slate-600">
         {crumbs.map((crumb, idx) => {
           const isLast = idx === crumbs.length - 1;
           return (
@@ -63,22 +68,24 @@ export const ToolBreadcrumbs: React.FC<ToolBreadcrumbsProps> = ({ route, onNavig
       </nav>
 
       {/* Contextual Quick Internal Links in Breadcrumb Bar */}
-      <div className="hidden md:flex items-center gap-2 text-[11px]">
-        <span className="text-slate-600 font-semibold uppercase tracking-wider">Related:</span>
-        {relatedQuickLinks.map((item, i) => (
-          <React.Fragment key={item.route}>
-            {i > 0 && <span aria-hidden="true" className="text-slate-400">·</span>}
-            <a
-              href={item.route}
-              title={item.title}
-              onClick={(e) => handleLinkClick(e, item.route)}
-              className="font-semibold text-[#2563EB] hover:underline whitespace-nowrap"
-            >
-              {item.label}
-            </a>
-          </React.Fragment>
-        ))}
-      </div>
+      {!hideRelatedLinks && relatedQuickLinks.length > 0 && (
+        <div className="hidden md:flex items-center gap-2 text-[11px]">
+          <span className="text-slate-600 font-semibold uppercase tracking-wider">Related:</span>
+          {relatedQuickLinks.map((item, i) => (
+            <React.Fragment key={item.route}>
+              {i > 0 && <span aria-hidden="true" className="text-slate-400">·</span>}
+              <a
+                href={item.route}
+                title={item.title}
+                onClick={(e) => handleLinkClick(e, item.route)}
+                className="font-semibold text-[#2563EB] hover:underline whitespace-nowrap"
+              >
+                {item.label}
+              </a>
+            </React.Fragment>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

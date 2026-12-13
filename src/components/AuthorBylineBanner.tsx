@@ -86,7 +86,7 @@ export const AuthorBylineBanner: React.FC<AuthorBylineBannerProps> = ({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <article className="p-5 rounded-xl bg-[#F8FAFC] border border-slate-200/80 space-y-2">
+            <article id="lead-engineer" className="p-5 rounded-xl bg-[#F8FAFC] border border-slate-200/80 space-y-2 scroll-mt-20">
               <div className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
                 Primary Author
               </div>
@@ -105,7 +105,7 @@ export const AuthorBylineBanner: React.FC<AuthorBylineBannerProps> = ({
               </p>
             </article>
 
-            <article className="p-5 rounded-xl bg-[#F8FAFC] border border-slate-200/80 space-y-2">
+            <article id="editorial-review-team" className="p-5 rounded-xl bg-[#F8FAFC] border border-slate-200/80 space-y-2 scroll-mt-20">
               <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
                 Technical &amp; Workflow Review
               </div>

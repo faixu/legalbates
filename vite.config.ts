@@ -11,6 +11,10 @@ import {
   renderStaticRouteHtml,
 } from './src/data/seoRoutesRegistry';
 import { notifyIndexNowAsync } from './src/utils/indexNow';
+import {
+  buildSitemapXml,
+  getSortedCanonicalSitemapRoutes,
+} from './src/utils/sitemapGenerator';
 
 export default defineConfig(() => {
   return {
@@ -34,6 +38,8 @@ export default defineConfig(() => {
           '.well-known/mcp/server-card.json',
           '.well-known/ard.json',
           '.well-known/ai-catalog.json',
+          '.well-known/security.txt',
+          'manifest.json',
           'favicon.svg',
           'icon.svg',
           'apple-touch-icon.png',
@@ -46,6 +52,7 @@ export default defineConfig(() => {
           'assets/seo/bates-before-after.svg',
           'assets/seo/redaction-before-after.svg',
           'assets/seo/metadata-before-after.svg',
+          'assets/seo/research-report-cover.svg',
         ],
         manifest: {
           id: '/',
@@ -204,107 +211,9 @@ export default defineConfig(() => {
             }
           }
 
-          // Regenerate Google-compliant UTF-8 XML sitemap (public/sitemap.xml & dist/sitemap.xml)
-          // Includes ONLY canonical, indexable routes (INDEXABLE_CANONICAL_SITEMAP_ROUTES)
-          // so overlapping noindex presets and secondary utility pages do not bloat the index.
-          const escapeXml = (str: string): string =>
-            str
-              .replace(/&/g, '&amp;')
-              .replace(/</g, '&lt;')
-              .replace(/>/g, '&gt;')
-              .replace(/"/g, '&quot;')
-              .replace(/'/g, '&apos;');
-
-          const uniqueRoutes = Array.from(new Set(INDEXABLE_CANONICAL_SITEMAP_ROUTES));
-          const lastmodForRoute = (_route: string): string => '2026-12-11';
-          const changefreqForRoute = (route: string): string => {
-            if (
-              route === '/' ||
-              route === '/bates-numbering' ||
-              route === '/bates-stamp-pdf' ||
-              route === '/redact-pdf' ||
-              route === '/redact-text-in-pdf' ||
-              route === '/strip-pdf-metadata' ||
-              route === '/exhibit-sticker-pdf'
-            ) {
-              return 'weekly';
-            }
-            return 'monthly';
-          };
-          const priorityForRoute = (route: string): string => {
-            if (route === '/') return '1.0';
-            if (
-              route === '/bates-numbering' ||
-              route === '/bates-stamp-pdf' ||
-              route === '/redact-pdf' ||
-              route === '/redact-text-in-pdf' ||
-              route === '/strip-pdf-metadata' ||
-              route === '/exhibit-sticker-pdf' ||
-              route === '/sanitize-pdf-metadata' ||
-              route === '/merge-court-exhibits' ||
-              route === '/privilege-watermark-pdf'
-            ) {
-              return '0.9';
-            }
-            if (
-              route === '/about' ||
-              route === '/privacy' ||
-              route === '/terms' ||
-              route === '/contact' ||
-              route === '/sitemap' ||
-              route === '/tools'
-            ) {
-              return '0.6';
-            }
-            return '0.8';
-          };
-
-          const imageForRoute = (route: string): string | null => {
-            if (route === '/') return 'https://www.legalbates.com/assets/seo/bates-before-after.svg';
-            if (
-              route.includes('redact') ||
-              route.includes('hipaa') ||
-              route.includes('financial') ||
-              route.includes('black-boxes')
-            ) {
-              return 'https://www.legalbates.com/assets/seo/redaction-before-after.svg';
-            }
-            if (route.includes('metadata') || route.includes('sanitize')) {
-              return 'https://www.legalbates.com/assets/seo/metadata-before-after.svg';
-            }
-            if (route.includes('bates') || route.includes('exhibit') || route.includes('discovery')) {
-              return 'https://www.legalbates.com/assets/seo/bates-before-after.svg';
-            }
-            return null;
-          };
-
-          const sitemapEntries = uniqueRoutes
-            .map((route) => {
-              const loc =
-                route === '/'
-                  ? 'https://www.legalbates.com/'
-                  : `https://www.legalbates.com${route}`;
-              const imageLoc = imageForRoute(route);
-              const lines = [
-                '  <url>',
-                `    <loc>${escapeXml(loc)}</loc>`,
-                `    <lastmod>${lastmodForRoute(route)}</lastmod>`,
-                `    <changefreq>${changefreqForRoute(route)}</changefreq>`,
-                `    <priority>${priorityForRoute(route)}</priority>`,
-              ];
-              if (imageLoc) {
-                lines.push(
-                  '    <image:image>',
-                  `      <image:loc>${escapeXml(imageLoc)}</image:loc>`,
-                  '    </image:image>'
-                );
-              }
-              lines.push('  </url>');
-              return lines.join('\n');
-            })
-            .join('\n');
-
-          const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${sitemapEntries}\n</urlset>\n`;
+          // Regenerate Google-compliant UTF-8 XML sitemap via shared sitemapGenerator
+          const uniqueRoutes = getSortedCanonicalSitemapRoutes(INDEXABLE_CANONICAL_SITEMAP_ROUTES);
+          const sitemapXml = buildSitemapXml(uniqueRoutes);
           const publicSitemapPath = path.resolve(rootDir, 'public/sitemap.xml');
           const previousSitemapXml = fs.existsSync(publicSitemapPath)
             ? fs.readFileSync(publicSitemapPath, 'utf-8')

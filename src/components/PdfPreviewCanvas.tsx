@@ -7,6 +7,7 @@ import {
   EyeOff,
   FileText,
   FileUp,
+  Layers,
   RotateCcw,
   ShieldCheck,
   Trash2,
@@ -50,6 +51,7 @@ interface PdfPreviewCanvasProps {
   onResetFile: () => void;
   onTriggerFileUpload: () => void;
   onLoadSamplePdf: () => void;
+  onLoadBatchDemo?: () => void;
 }
 
 function getCssFontFamily(fontFamily: BatesConfig['fontFamily']): string {
@@ -110,6 +112,7 @@ export const PdfPreviewCanvas: React.FC<PdfPreviewCanvasProps> = ({
   onResetFile,
   onTriggerFileUpload,
   onLoadSamplePdf,
+  onLoadBatchDemo,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const overlayRef = useRef<HTMLDivElement | null>(null);
@@ -338,8 +341,27 @@ export const PdfPreviewCanvas: React.FC<PdfPreviewCanvasProps> = ({
               </button>
             </div>
 
+            {toolMode === 'bates' && onLoadBatchDemo && (
+              <div
+                className="mt-4 pt-3.5 border-t border-zinc-100 flex flex-wrap items-center justify-center gap-2 text-xs text-zinc-700"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <Layers className="w-3.5 h-3.5 text-blue-700 shrink-0" aria-hidden="true" />
+                <span>Want to see multi-file Bates numbering, text check &amp; certificate?</span>
+                <button
+                  type="button"
+                  disabled={isProcessing}
+                  data-testid="empty-stage-batch-demo-btn"
+                  onClick={onLoadBatchDemo}
+                  className="font-semibold text-blue-700 hover:text-blue-900 underline underline-offset-2 whitespace-nowrap disabled:opacity-60"
+                >
+                  Run 3-PDF Batch Demo (DEF-000001&ndash;000009)
+                </button>
+              </div>
+            )}
+
             {/* Compact Live Format Preview Strip */}
-            <div className="mt-7 pt-5 border-t border-zinc-100 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-zinc-600">
+            <div className="mt-5 pt-4 border-t border-zinc-100 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-zinc-600">
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
                 <span>Zero Server Uploads</span>

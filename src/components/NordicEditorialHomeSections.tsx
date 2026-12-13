@@ -10,9 +10,9 @@ interface NordicEditorialHomeSectionsProps {
 const PROCESSING_STEPS = [
   {
     number: '01',
-    title: 'Local Browser Memory Execution',
+    title: 'Continuous Batch & Local RAM Execution',
     icon: Cpu,
-    body: 'Every PDF opens directly in your browser tab via ArrayBuffer RAM using pdf-lib and pdfjs-dist. Documents stay on your device from load through export.',
+    body: 'Queue single exhibits or multi-PDF discovery batches directly in browser RAM via pdf-lib. Continuous cross-file Bates sequencing and Chain-of-Custody Production Certificates run 100% locally.',
   },
   {
     number: '02',
@@ -22,9 +22,9 @@ const PROCESSING_STEPS = [
   },
   {
     number: '03',
-    title: 'Zero Server Uploads',
+    title: 'Post-Export Verification & Zero Uploads',
     icon: ShieldCheck,
-    body: 'No files are transmitted to remote servers, cloud storage buckets, or third-party AI queues. Vector Bates stamps and XMP metadata scrubbing complete strictly offline-capable.',
+    body: 'Built-in checks verify searchable text preservation after Bates stamping and confirm /Author and XMP metadata scrubbing—all strictly offline with zero server uploads.',
   },
 ] as const;
 

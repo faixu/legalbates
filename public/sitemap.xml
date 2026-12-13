@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.legalbates.com/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/" />
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -12,460 +14,519 @@
   </url>
   <url>
     <loc>https://www.legalbates.com/bates-stamp-pdf</loc>
-    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/bates-stamp-pdf" />
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://www.legalbates.com/bates-numbering</loc>
-    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/bates-numbering" />
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/redact-pdf</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <image:image>
-      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/redact-text-in-pdf</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <image:image>
-      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/strip-pdf-metadata</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <image:image>
-      <image:loc>https://www.legalbates.com/assets/seo/metadata-before-after.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/exhibit-sticker-pdf</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <image:image>
-      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/sanitize-pdf-metadata</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <image:image>
-      <image:loc>https://www.legalbates.com/assets/seo/metadata-before-after.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/privilege-watermark-pdf</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/merge-court-exhibits</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <image:image>
-      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/evidence-photo-prep</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/split-discovery-pdf</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/normalize-pdf-margins</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/bates-stamp-court-exhibits</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/redact-ssn-pii-pdf</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/hipaa-compliant-pdf-redaction</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/remove-pdf-metadata-before-filing</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://www.legalbates.com/assets/seo/metadata-before-after.svg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://www.legalbates.com/bates-numbering-guide</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/pdf-redaction-guide</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/compare/legalbates-vs-smallpdf-sejda</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/compare/adobe-acrobat-bates-stamping-alternative</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/compare/legalbates-vs-xodo-pdf-redaction</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/compare/legalbates-vs-adobe-acrobat</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/compare/legalbates-vs-foxit-pdf-editor</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/compare/legalbates-vs-ilovepdf</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/compare/legalbates-vs-logikcull-everlaw</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/compare/all-tools</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/court-exhibits</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/bates-numbering-guide" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://www.legalbates.com/discovery-productions</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/discovery-productions" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://www.legalbates.com/redact-ssn-pii</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.legalbates.com/exhibit-sticker-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/exhibit-sticker-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
+      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://www.legalbates.com/confidential-stamps</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/financial-redaction</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.legalbates.com/merge-court-exhibits</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/merge-court-exhibits" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
+      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://www.legalbates.com/hipaa-medical-records</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.legalbates.com/split-discovery-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/split-discovery-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
+      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://www.legalbates.com/guides</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.legalbates.com/normalize-pdf-margins</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/normalize-pdf-margins" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/bates-stamp-court-exhibits</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/bates-stamp-court-exhibits" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/court-exhibits</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/court-exhibits" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.legalbates.com/guides/bates-numbering-best-practices</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/bates-numbering-best-practices" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
     <image:image>
       <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://www.legalbates.com/guides/how-to-add-bates-numbers-to-pdf</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/guides/bates-numbering-without-adobe-acrobat</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/guides/why-black-boxes-fail-pdf-redaction</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/guides/client-side-bates-stamping-vs-cloud-ediscovery</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/how-to-add-bates-numbers-to-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
     <image:image>
       <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://www.legalbates.com/guides/how-to-bates-stamp-a-pdf-for-court-exhibits</loc>
-    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/how-to-bates-stamp-a-pdf-for-court-exhibits" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/guides/bates-number-examples</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/bates-number-examples" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/research/state-of-client-side-pdf-security-2026</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/research/state-of-client-side-pdf-security-2026" />
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/research-report-cover.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/redact-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/redact-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/redact-text-in-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/redact-text-in-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/strip-pdf-metadata</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/strip-pdf-metadata" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/metadata-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/sanitize-pdf-metadata</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/sanitize-pdf-metadata" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/metadata-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/privilege-watermark-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/privilege-watermark-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/evidence-photo-prep</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/evidence-photo-prep" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/redact-ssn-pii-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/redact-ssn-pii-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/hipaa-compliant-pdf-redaction</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/hipaa-compliant-pdf-redaction" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/remove-pdf-metadata-before-filing</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/remove-pdf-metadata-before-filing" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/metadata-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/pdf-redaction-guide</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/pdf-redaction-guide" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/compare/legalbates-vs-smallpdf-sejda</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/compare/legalbates-vs-smallpdf-sejda" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/compare/adobe-acrobat-bates-stamping-alternative</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/compare/adobe-acrobat-bates-stamping-alternative" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/compare/legalbates-vs-xodo-pdf-redaction</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/compare/legalbates-vs-xodo-pdf-redaction" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/compare/legalbates-vs-adobe-acrobat</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/compare/legalbates-vs-adobe-acrobat" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/compare/legalbates-vs-foxit-pdf-editor</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/compare/legalbates-vs-foxit-pdf-editor" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/compare/legalbates-vs-ilovepdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/compare/legalbates-vs-ilovepdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/compare/legalbates-vs-logikcull-everlaw</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/compare/legalbates-vs-logikcull-everlaw" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/compare/all-tools</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/compare/all-tools" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/redact-ssn-pii</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/redact-ssn-pii" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/confidential-stamps</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/confidential-stamps" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/financial-redaction</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/financial-redaction" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/hipaa-medical-records</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/hipaa-medical-records" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/guides</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/guides/bates-numbering-without-adobe-acrobat</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/bates-numbering-without-adobe-acrobat" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/guides/why-black-boxes-fail-pdf-redaction</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/why-black-boxes-fail-pdf-redaction" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/guides/client-side-bates-stamping-vs-cloud-ediscovery</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/client-side-bates-stamping-vs-cloud-ediscovery" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
     <image:image>
       <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://www.legalbates.com/guides/how-to-permanently-redact-ssns-and-phi-in-a-pdf</loc>
-    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/how-to-permanently-redact-ssns-and-phi-in-a-pdf" />
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
     <image:image>
       <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://www.legalbates.com/guides/pdf-metadata-removal-before-discovery-production</loc>
-    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/pdf-metadata-removal-before-discovery-production" />
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
     <image:image>
       <image:loc>https://www.legalbates.com/assets/seo/metadata-before-after.svg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://www.legalbates.com/guides/how-client-side-redaction-works</loc>
-    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/how-client-side-redaction-works" />
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
     <image:image>
       <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://www.legalbates.com/guides/bates-number-examples</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
     <loc>https://www.legalbates.com/guides/adobe-acrobat-redaction-bates-alternative</loc>
-    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/adobe-acrobat-redaction-bates-alternative" />
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
     <image:image>
       <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://www.legalbates.com/guides/how-to-check-if-pdf-is-properly-redacted</loc>
-    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/how-to-check-if-pdf-is-properly-redacted" />
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
     <image:image>
       <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://www.legalbates.com/guides/bates-numbering-machine-history</loc>
-    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/bates-numbering-machine-history" />
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
     <image:image>
       <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://www.legalbates.com/guides/malformed-pdf-structure</loc>
-    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/malformed-pdf-structure" />
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.legalbates.com/guides/legal-pdf-how-to-questions</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/legal-pdf-how-to-questions" />
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.legalbates.com/research/state-of-client-side-pdf-security-2026</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.legalbates.com/tools/redact-medical-records-pdf</loc>
-    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/tools/redact-medical-records-pdf" />
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
     <image:image>
       <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://www.legalbates.com/tools</loc>
-    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/tools" />
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.legalbates.com/about</loc>
-    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/about" />
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.legalbates.com/privacy</loc>
-    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/privacy" />
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.legalbates.com/terms</loc>
-    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/terms" />
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.legalbates.com/contact</loc>
-    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/contact" />
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.legalbates.com/sitemap</loc>
-    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/sitemap" />
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

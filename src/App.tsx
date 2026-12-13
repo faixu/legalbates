@@ -28,6 +28,7 @@ import {
   DEFAULT_METADATA_STRIP_OPTIONS,
   DEFAULT_REDACTION_EXPORT_OPTIONS,
   applyWorkflowPreset,
+  buildBatesCtaSummary,
   clampPaddingDigits,
   computeBatchBatesRanges,
   evaluateForensicCompliance,
@@ -72,6 +73,7 @@ import {
   type MetadataFilingCheckReport,
 } from './utils/seoSamplePdfs';
 import { PdfPreviewCanvas } from './components/PdfPreviewCanvas';
+import { BatesCtaDifferentiatorBar } from './components/BatesCtaDifferentiatorBar';
 import { LegalHeader, renderMegaMenuIcon } from './components/LegalHeader';
 import { NordicEditorialHomeSections } from './components/NordicEditorialHomeSections';
 import { CommonWorkflowsSection } from './components/CommonWorkflowsSection';
@@ -331,6 +333,7 @@ export default function App() {
     fileName: string;
     report: MetadataFilingCheckReport;
   } | null>(null);
+  const [isBatchDemoActive, setIsBatchDemoActive] = useState<boolean>(false);
 
   const registerObjectUrl = (url: string) => {
     objectUrlsRef.current.push(url);
@@ -978,6 +981,90 @@ export default function App() {
     }
   };
 
+  const handleDownloadCertificateOnly = async () => {
+    if (documents.length === 0) return;
+    setIsProcessing(true);
+    setErrorMessage(null);
+    try {
+      const ranges = computeBatchBatesRanges(
+        documents.map((d) => ({ name: d.name, pageCount: d.pageCount })),
+        batesConfig
+      );
+      const certBytes = await generateBatchProductionCertificatePdf(ranges, batesConfig);
+      const certFileName = `LegalBates_Production_Certificate_${ranges[0].firstStamp}_to_${
+        ranges[ranges.length - 1].lastStamp
+      }.pdf`;
+      triggerBrowserDownload(certBytes, certFileName);
+      setStatusMessage(
+        `Downloaded Chain-of-Custody Production Certificate (${ranges[0].firstStamp} to ${
+          ranges[ranges.length - 1].lastStamp
+        }).`
+      );
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error ? err.message : 'Failed to generate Chain-of-Custody certificate.'
+      );
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  const handleRunBatesBatchDemo = async () => {
+    setIsProcessing(true);
+    setErrorMessage(null);
+    try {
+      const batch = await generateDefDiscoverySampleBatch();
+      const loadedDocs: LoadedDocumentItem[] = batch.map((item) => ({
+        id: item.id,
+        name: item.fileName,
+        sizeBytes: item.bytes.byteLength,
+        bytes: item.bytes,
+        pageCount: item.pageCount,
+      }));
+      const demoConfig: BatesConfig = {
+        ...INITIAL_NORDIC_BATES_CONFIG,
+        prefix: 'DEF-',
+        suffix: '',
+        startNumber: 1,
+        padding: 6,
+        fontFamily: 'Helvetica',
+        fontSize: 10,
+        alignment: 'top-right',
+        textColor: 'black',
+        marginPt: 36,
+        batchMode: true,
+        sanitizeMetadataOnExport: true,
+      };
+      setToolMode('bates');
+      setActivePresetId('discovery-productions');
+      setBatesConfig(demoConfig);
+      setDocuments(loadedDocs);
+      setActiveDocIndex(0);
+      await hydrateActiveDocument(loadedDocs[0]);
+
+      const [origReport, stamped] = await Promise.all([
+        verifySearchableTextInPdfBytes(loadedDocs[0].bytes),
+        exportBatesStampedPdf(loadedDocs[0].bytes, demoConfig, 0),
+      ]);
+      const postReport = await verifySearchableTextInPdfBytes(stamped.bytes);
+      setBatesSearchableCheck({
+        fileName: loadedDocs[0].name,
+        originalChars: origReport.totalChars,
+        postStampChars: postReport.totalChars,
+        pageCount: postReport.totalPages,
+        searchablePageCount: postReport.searchablePageCount,
+      });
+      setIsBatchDemoActive(true);
+      setStatusMessage(
+        `Batch Demo active: 3 PDFs queued (DEF-000001 to DEF-000009), ${postReport.searchablePageCount}/${postReport.totalPages} pages verified searchable, certificate ready.`
+      );
+    } catch (err) {
+      setErrorMessage(err instanceof Error ? err.message : 'Failed to start Bates batch demo.');
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
   const handleLoadSampleDraftBrief = useCallback(
     async (providedBytes?: Uint8Array, fileName = 'Smith-Summary-Judgment-Draft-v4.pdf') => {
       setIsProcessing(true);
@@ -1158,6 +1245,11 @@ export default function App() {
       : 0;
   const enabledRedactionCount = redactionBoxes.filter((b) => b.enabled).length;
   const forensicReport = metadataSnapshot ? evaluateForensicCompliance(metadataSnapshot) : null;
+  const batesCtaSummary = buildBatesCtaSummary({
+    batchRanges,
+    sanitizeMetadataOnExport: batesConfig.sanitizeMetadataOnExport,
+    searchableCheck: batesSearchableCheck,
+  });
   const liveFormattedBates = formatBatesLabel(
     batesConfig,
     currentDocBatchOffset + (currentPage - 1)
@@ -1165,6 +1257,7 @@ export default function App() {
   const liveStampColorHex = getStampColorHex(batesConfig.textColor);
 
   const isHomepage = currentRoutePath === '/';
+  const isRedactPdfRoute = currentRoutePath === '/redact-pdf';
 
   return (
     <div
@@ -1376,7 +1469,11 @@ export default function App() {
           ) : (
             <>
               {!isHomepage && (
-                <ToolBreadcrumbs route={currentRoutePath} onNavigate={navigateToPath} />
+                <ToolBreadcrumbs
+                  route={currentRoutePath}
+                  onNavigate={navigateToPath}
+                  hideRelatedLinks={isRedactPdfRoute}
+                />
               )}
 
               {/* Compact Editorial Header */}
@@ -1390,7 +1487,11 @@ export default function App() {
                   onNavigateToRoute={navigateToPath}
                 />
               ) : (
-                <section className="max-w-4xl mx-auto text-center mb-7">
+                <section
+                  className={`max-w-4xl mx-auto text-center ${
+                    isRedactPdfRoute ? 'mt-6 mb-7 sm:mt-7 sm:mb-8' : 'mb-7'
+                  }`}
+                >
                   {isHomepage ? (
                     <>
                       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-medium mb-4">
@@ -1493,7 +1594,7 @@ export default function App() {
                 aria-label="PDF Processing Workspace"
                 className="scroll-mt-20 space-y-3"
               >
-                {toolMode === 'redact' && (
+                {toolMode === 'redact' && !isRedactPdfRoute && (
                   <div
                     data-testid="redactor-top-warning-banner"
                     className="rounded-xl border border-amber-200 bg-white px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-2.5 text-xs shadow-2xs"
@@ -1563,6 +1664,7 @@ export default function App() {
                       onResetFile={handleTryAnotherFile}
                       onTriggerFileUpload={() => fileInputRef.current?.click()}
                       onLoadSamplePdf={() => handleLoadSamplePdf('ssn_pii')}
+                      onLoadBatchDemo={handleRunBatesBatchDemo}
                     />
                   </div>
 
@@ -2445,70 +2547,95 @@ export default function App() {
                       )}
 
                       {/* Quick Links to Dedicated Legal Tool Routes */}
-                      <div className="pt-4 border-t border-zinc-200">
-                        <span className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-600 mb-2.5">
-                          Dedicated Legal Tool Workspaces
-                        </span>
-                        <div className="grid grid-cols-2 gap-1.5">
-                          {WORKSPACE_DEDICATED_TOOL_LINKS.map((link) => (
-                            <a
-                              key={link.route}
-                              href={link.route}
-                              title={link.title}
-                              onClick={(e) => {
-                                e.preventDefault();
-                                navigateToPath(link.route);
-                                window.scrollTo({ top: 0, behavior: 'smooth' });
-                              }}
-                              className="group flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-medium text-zinc-800 hover:border-blue-300 hover:bg-blue-50/40 hover:text-blue-700 transition-colors"
-                            >
-                              <span className="inline-flex items-center gap-1.5 min-w-0">
-                                <span className="text-blue-700 shrink-0">
-                                  {renderMegaMenuIcon(link.icon, 'w-3.5 h-3.5')}
+                      {!isRedactPdfRoute && (
+                        <div className="pt-4 border-t border-zinc-200">
+                          <span className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-600 mb-2.5">
+                            Dedicated Legal Tool Workspaces
+                          </span>
+                          <div className="grid grid-cols-2 gap-1.5">
+                            {WORKSPACE_DEDICATED_TOOL_LINKS.map((link) => (
+                              <a
+                                key={link.route}
+                                href={link.route}
+                                title={link.title}
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  navigateToPath(link.route);
+                                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                                }}
+                                className="group flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-medium text-zinc-800 hover:border-blue-300 hover:bg-blue-50/40 hover:text-blue-700 transition-colors"
+                              >
+                                <span className="inline-flex items-center gap-1.5 min-w-0">
+                                  <span className="text-blue-700 shrink-0">
+                                    {renderMegaMenuIcon(link.icon, 'w-3.5 h-3.5')}
+                                  </span>
+                                  <span className="truncate">{link.label}</span>
                                 </span>
-                                <span className="truncate">{link.label}</span>
-                              </span>
-                              <ArrowUpRight
-                                className="w-3 h-3 text-zinc-500 group-hover:text-blue-700 shrink-0"
-                                aria-hidden="true"
-                              />
-                            </a>
-                          ))}
+                                <ArrowUpRight
+                                  className="w-3 h-3 text-zinc-500 group-hover:text-blue-700 shrink-0"
+                                  aria-hidden="true"
+                                />
+                              </a>
+                            ))}
+                          </div>
                         </div>
-                      </div>
+                      )}
                     </div>
 
                     {/* Sticky Bottom Action Area inside Right Panel */}
-                    <div className="sticky bottom-0 bg-white/95 backdrop-blur border-t border-zinc-200 p-5 space-y-2.5">
-                      <button
-                        type="button"
-                        onClick={handleExportCurrentWorkflow}
-                        disabled={!activeDoc || isProcessing}
-                        className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-zinc-950 hover:bg-zinc-900 disabled:bg-zinc-200 disabled:text-zinc-600 disabled:cursor-not-allowed rounded-xl transition-colors whitespace-nowrap"
-                      >
-                        {isProcessing ? (
-                          <span>Processing locally…</span>
-                        ) : toolMode === 'metadata' ? (
-                          <>
-                            <FileCheck2 className="w-4 h-4" />
-                            <span>Sanitize Metadata &amp; Download PDF</span>
-                          </>
-                        ) : toolMode === 'redact' ? (
-                          <>
-                            <Download className="w-4 h-4" />
-                            <span>Burn-In Redactions &amp; Download PDF</span>
-                          </>
-                        ) : (
-                          <>
-                            <Download className="w-4 h-4" />
-                            <span>Apply Bates Stamp &amp; Download PDF</span>
-                          </>
-                        )}
-                      </button>
+                    <div className="sticky bottom-0 bg-white/95 backdrop-blur">
+                      {toolMode === 'bates' && (
+                        <BatesCtaDifferentiatorBar
+                          summary={batesCtaSummary}
+                          batchRanges={batchRanges}
+                          activeDocIndex={activeDocIndex}
+                          hasActiveDoc={Boolean(activeDoc)}
+                          isProcessing={isProcessing}
+                          isDemoActive={isBatchDemoActive}
+                          onRunBatchDemo={handleRunBatesBatchDemo}
+                          onSelectBatchDoc={(idx) => {
+                            if (documents[idx]) {
+                              setActiveDocIndex(idx);
+                              hydrateActiveDocument(documents[idx]);
+                            }
+                          }}
+                          onRunSearchabilityCheck={handleCheckActivePdfBatesSearchable}
+                          onExportBatchWithCertificate={handleExportBatchProductionWithCertificate}
+                          onDownloadCertificateOnly={handleDownloadCertificateOnly}
+                        />
+                      )}
 
-                      <div className="flex items-center justify-center gap-1.5 text-[11px] text-zinc-600">
-                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
-                        <span>Processed 100% in browser RAM · Zero watermarks</span>
+                      <div className="border-t border-zinc-200 p-5 space-y-2.5">
+                        <button
+                          type="button"
+                          onClick={handleExportCurrentWorkflow}
+                          disabled={!activeDoc || isProcessing}
+                          className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-zinc-950 hover:bg-zinc-900 disabled:bg-zinc-200 disabled:text-zinc-600 disabled:cursor-not-allowed rounded-xl transition-colors whitespace-nowrap"
+                        >
+                          {isProcessing ? (
+                            <span>Processing locally…</span>
+                          ) : toolMode === 'metadata' ? (
+                            <>
+                              <FileCheck2 className="w-4 h-4" />
+                              <span>Sanitize Metadata &amp; Download PDF</span>
+                            </>
+                          ) : toolMode === 'redact' ? (
+                            <>
+                              <Download className="w-4 h-4" />
+                              <span>Burn-In Redactions &amp; Download PDF</span>
+                            </>
+                          ) : (
+                            <>
+                              <Download className="w-4 h-4" />
+                              <span>Apply Bates Stamp &amp; Download PDF</span>
+                            </>
+                          )}
+                        </button>
+
+                        <div className="flex items-center justify-center gap-1.5 text-[11px] text-zinc-600">
+                          <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                          <span>Processed 100% in browser RAM · Zero watermarks</span>
+                        </div>
                       </div>
                     </div>
                   </div>
