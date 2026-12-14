@@ -2,7 +2,7 @@
 title: Free Online PDF Redactor & Bates Stamping Tool — LegalBates
 description: Client-side Bates numbering, permanent 300-DPI PDF redaction, and metadata sanitization in your browser with zero server uploads.
 canonical: https://www.legalbates.com/
-dateModified: 2026-12-13
+dateModified: 2026-12-14
 author: Faisal Hassan Dar
 ---
 

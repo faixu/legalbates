@@ -8,6 +8,7 @@
  */
 
 import { EDITORIAL_DATES } from '../data/authors';
+import { isGenericPdfToolRoute } from '../data/genericPdfToolsCatalog';
 import { RESEARCH_REPORT_CONTENT, RESEARCH_REPORT_ROUTE } from '../data/researchReport';
 import {
   getGuideArticleByRoute,
@@ -68,8 +69,9 @@ export function getSitemapRouteRank(route: string): number {
   if (BATES_DISCOVERY_TOP_PRIORITY_ROUTES.has(route)) return 1;
   if (BATES_DISCOVERY_HIGH_PRIORITY_ROUTES.has(route)) return 2;
   if (CORE_PRIVACY_TOOL_ROUTES.has(route)) return 3;
-  if (UTILITY_AND_TRUST_ROUTES.has(route)) return 5;
-  return 4;
+  if (isGenericPdfToolRoute(route)) return 4;
+  if (UTILITY_AND_TRUST_ROUTES.has(route)) return 6;
+  return 5;
 }
 
 export function getSitemapLastmod(route: string): string {
@@ -92,7 +94,8 @@ export function getSitemapChangefreq(route: string): 'weekly' | 'monthly' {
     BATES_DISCOVERY_TOP_PRIORITY_ROUTES.has(route) ||
     BATES_DISCOVERY_HIGH_PRIORITY_ROUTES.has(route) ||
     route === '/redact-pdf' ||
-    route === '/strip-pdf-metadata'
+    route === '/strip-pdf-metadata' ||
+    isGenericPdfToolRoute(route)
   ) {
     return 'weekly';
   }
@@ -104,6 +107,7 @@ export function getSitemapPriority(route: string): string {
   if (BATES_DISCOVERY_TOP_PRIORITY_ROUTES.has(route)) return '0.95';
   if (BATES_DISCOVERY_HIGH_PRIORITY_ROUTES.has(route)) return '0.9';
   if (CORE_PRIVACY_TOOL_ROUTES.has(route)) return '0.85';
+  if (isGenericPdfToolRoute(route)) return '0.8';
   if (UTILITY_AND_TRUST_ROUTES.has(route)) return '0.6';
   return '0.7';
 }

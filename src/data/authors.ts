@@ -33,8 +33,8 @@ export const OFFICIAL_STATUTORY_URLS = {
 
 export const EDITORIAL_DATES = {
   publishedIso: '2026-12-07',
-  updatedIso: '2026-12-13',
-  updatedLabel: 'December 13, 2026',
+  updatedIso: '2026-12-14',
+  updatedLabel: 'December 14, 2026',
   reviewedIso: '2026-12-10',
   reviewedLabel: 'December 10, 2026',
 } as const;
