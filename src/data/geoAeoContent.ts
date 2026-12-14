@@ -67,6 +67,21 @@ export const QUICK_ANSWER_CAPSULES: Record<string, QuickAnswerCapsule> = {
     answer:
       'To Bates stamp court exhibits safely, assign an alpha-numeric prefix like EXHIBIT-A-0001 with 4-to-6 digit zero-padding, place vector stamps inside a 32pt safe margin using pdf-lib with zero server uploads, and strip hidden XMP metadata. For sensitive exhibits under FRCP Rule 5.2 or HIPAA Safe Harbor, apply 300-DPI canvas rasterization first.',
   },
+  '/court-exhibits': {
+    label: 'Quick Answer',
+    answer:
+      'LegalBates stamps Plaintiff and Defendant exhibit stickers, sequential EXH-A-001 Bates labels, and separator slip-sheets directly in browser RAM via pdf-lib stream reconstruction with zero server uploads. Enforce 32pt court filing margins, scrub hidden XMP metadata, and pair exhibits with 300-DPI raster burn-in redaction to satisfy FRCP Rule 5.2 privacy mandates before filing.',
+  },
+  '/financial-redaction': {
+    label: 'Quick Answer',
+    answer:
+      'LegalBates permanently redacts bank statements, ABA routing codes, IBANs, and SSNs locally in browser RAM using 300-DPI raster burn-in and clean pdf-lib stream reconstruction with zero server uploads. Every redacted page is flattened into opaque bitmap pixels so underlying account digits cannot be copied or searched, satisfying FRCP Rule 5.2 discovery privacy rules.',
+  },
+  '/repair-pdf': {
+    label: 'Quick Answer',
+    answer:
+      'LegalBates repairs malformed PDF structure errors, broken cross-reference (xref) tables, and missing %%EOF trailers locally in browser RAM via lenient pdf-lib stream reconstruction with zero server uploads. Recoverable pages are re-serialized into a clean ISO-compliant PDF container ready for court e-filing, 300-DPI raster burn-in redaction, and FRCP Rule 5.2 metadata sanitization workflows.',
+  },
 };
 
 export function getQuickAnswerCapsuleForRoute(rawRoute: string): QuickAnswerCapsule | null {

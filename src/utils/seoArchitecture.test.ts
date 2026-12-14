@@ -704,6 +704,8 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
     '/bates-numbering',
     '/redact-pdf',
     '/sanitize-pdf-metadata',
+    '/financial-redaction',
+    '/repair-pdf',
     '/guides/how-to-bates-stamp-a-pdf-for-court-exhibits',
   ]);
   for (const route of INDEXABLE_CANONICAL_SITEMAP_ROUTES) {
@@ -2136,9 +2138,9 @@ test('GSC CTR Optimization Audit: exact sharpened metadata, duplicate-intent can
         'Add sequential Bates numbers, custom prefixes, and exhibit stamps to PDFs locally in your browser. Zero file uploads, free forever, no signup required.',
     },
     '/court-exhibits': {
-      title: 'Court Exhibit Stamping & PDF Preparation Tool — Free & Local | LegalBates',
+      title: 'Court Exhibit Stamp & Defendant Sticker PDF Tool — Free & Local | LegalBates',
       description:
-        'Stamp Plaintiff/Defendant exhibit labels, merge court exhibits, and paginate discovery PDFs in browser RAM without uploading privileged files.',
+        'Add Plaintiff and Defendant exhibit stickers, sequential exhibit numbers, and cover slip-sheets to PDFs in browser RAM with zero server uploads.',
     },
     '/bates-numbering': {
       title: 'Automatic Bates Numbering Online — Free Client-Side PDF Tool | LegalBates',
@@ -2388,7 +2390,7 @@ test('AEO & GEO Audit: deduplicated llms.txt with Entity & Verification, Softwar
     '/guides/how-to-permanently-redact-ssns-and-phi-in-a-pdf',
     '/guides/how-to-bates-stamp-a-pdf-for-court-exhibits',
   ];
-  assert.equal(Object.keys(QUICK_ANSWER_CAPSULES).length, 6);
+  assert.equal(Object.keys(QUICK_ANSWER_CAPSULES).length, 9);
   const requiredTechSpecs = [
     '300-DPI canvas rasterization',
     'pdf-lib',
@@ -2420,6 +2422,110 @@ test('AEO & GEO Audit: deduplicated llms.txt with Entity & Verification, Softwar
     );
   }
 });
+
+test('Striking-Distance GSC CTR & AEO Optimization (/court-exhibits, /financial-redaction, /repair-pdf)', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const {
+    buildRouteJsonLdGraph,
+    getRouteSeoPageDefinition,
+    renderStaticRouteHtml,
+  } = await import('../data/seoRoutesRegistry');
+  const { getQuickAnswerCapsuleForRoute } = await import('../data/geoAeoContent');
+
+  const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
+
+  const targets: Record<
+    string,
+    { title: string; description: string; requiredFaqTokens: string[] }
+  > = {
+    '/court-exhibits': {
+      title: 'Court Exhibit Stamp & Defendant Sticker PDF Tool — Free & Local | LegalBates',
+      description:
+        'Add Plaintiff and Defendant exhibit stickers, sequential exhibit numbers, and cover slip-sheets to PDFs in browser RAM with zero server uploads.',
+      requiredFaqTokens: ['Plaintiff', 'Defendant', 'EXH-A-001', 'margin'],
+    },
+    '/financial-redaction': {
+      title: 'Redact Bank Statements & Financial PDFs — 300-DPI Permanent | LegalBates',
+      description:
+        'Permanently black out account numbers, routing codes, and SSNs in bank statements using 300-DPI canvas burn-in. Runs locally in your browser.',
+      requiredFaqTokens: ['routing', 'account', 'subpoena', 'selectable'],
+    },
+    '/repair-pdf': {
+      title: 'Repair Corrupted & Malformed PDF Structure Online — Free Local Tool | LegalBates',
+      description:
+        'Fix broken xref tables, missing %%EOF markers, and malformed PDF streams locally in your browser using pdf-lib re-serialization with zero uploads.',
+      requiredFaqTokens: ['malformed PDF structure', 'xref', 're-serialization', '%%EOF'],
+    },
+  };
+
+  const requiredCapsuleSpecs = [
+    '300-DPI raster burn-in',
+    'pdf-lib stream reconstruction',
+    'FRCP Rule 5.2',
+    'zero server uploads',
+  ];
+
+  for (const [route, expected] of Object.entries(targets)) {
+    const def = getRouteSeoPageDefinition(route);
+    assert.equal(def.title, expected.title, `Exact CTR title mismatch on ${route}`);
+    assert.equal(def.description, expected.description, `Exact CTR description mismatch on ${route}`);
+
+    // Quick Answer capsule: 45-55 words + required legal/technical specs + rendered directly below H1
+    const capsule = getQuickAnswerCapsuleForRoute(route);
+    assert.ok(capsule, `Expected Quick Answer capsule on ${route}`);
+    const words = capsule!.answer.trim().split(/\s+/).filter(Boolean);
+    assert.ok(
+      words.length >= 45 && words.length <= 55,
+      `Quick Answer capsule on ${route} must be 45-55 words, got ${words.length}`
+    );
+    for (const spec of requiredCapsuleSpecs) {
+      assert.ok(
+        capsule!.answer.toLowerCase().includes(spec.toLowerCase()),
+        `Quick Answer capsule on ${route} missing spec "${spec}"`
+      );
+    }
+
+    const rendered = renderStaticRouteHtml(route, indexHtml);
+    const escapedExpectedTitle = expected.title.replace(/&/g, '&amp;');
+    assert.ok(
+      rendered.includes(`<title>${escapedExpectedTitle}</title>`),
+      `Static HTML <title> mismatch on ${route}`
+    );
+    const h1CloseIdx = rendered.indexOf('</h1>');
+    const capsuleIdx = rendered.indexOf('data-testid="aeo-quick-answer-capsule"');
+    assert.ok(
+      h1CloseIdx > -1 && capsuleIdx > h1CloseIdx && capsuleIdx - h1CloseIdx < 350,
+      `Quick Answer capsule must appear directly beneath <h1> in static HTML on ${route}`
+    );
+
+    // 3-4 practitioner FAQs + matching FAQPage JSON-LD
+    assert.ok(
+      def.faqs.length >= 3 && def.faqs.length <= 4,
+      `Expected 3-4 practitioner FAQs on ${route}, got ${def.faqs.length}`
+    );
+    const faqCorpus = def.faqs.map((f) => `${f.question} ${f.answer}`).join(' ').toLowerCase();
+    for (const token of expected.requiredFaqTokens) {
+      assert.ok(
+        faqCorpus.includes(token.toLowerCase()),
+        `Expected practitioner FAQ token "${token}" on ${route}`
+      );
+    }
+
+    const graph = buildRouteJsonLdGraph(route)['@graph'] as Array<Record<string, unknown>>;
+    const faqNode = graph.find((n) => n['@type'] === 'FAQPage');
+    assert.ok(faqNode, `Expected FAQPage JSON-LD on ${route}`);
+    const mainEntity = faqNode!['mainEntity'] as Array<Record<string, unknown>>;
+    assert.ok(mainEntity.length >= def.faqs.length, `Expected FAQPage mainEntity to include all route FAQs on ${route}`);
+    for (const faq of def.faqs) {
+      assert.ok(
+        mainEntity.some((entry) => entry['name'] === faq.question),
+        `FAQPage JSON-LD on ${route} missing visible FAQ question "${faq.question}"`
+      );
+    }
+  }
+});
+
 
 
 

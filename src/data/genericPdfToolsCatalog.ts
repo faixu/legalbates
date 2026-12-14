@@ -389,15 +389,15 @@ export const GENERIC_PDF_TOOLS_CATALOG: readonly GenericPdfToolDefinition[] = [
     label: 'Repair PDF',
     shortLabel: 'Repair PDF',
     category: 'Optimize & Repair',
-    title: 'Repair PDF Online Free — Fix Corrupt Files | LegalBates',
+    title: 'Repair Corrupted & Malformed PDF Structure Online — Free Local Tool | LegalBates',
     description:
-      'Recover and rebuild corrupted or malformed PDFs with broken xref tables, missing EOF markers, or damaged streams locally inside your browser.',
+      'Fix broken xref tables, missing %%EOF markers, and malformed PDF streams locally in your browser using pdf-lib re-serialization with zero uploads.',
     h1: 'Repair Corrupted & Malformed PDF Files Locally',
     heroBadge: 'Local PDF Recovery · Clean Xref Rebuild',
     subtitle:
       'Attempt resilient client-side recovery on damaged PDFs by tolerating broken objects, reconstructing a fresh cross-reference table, and saving a clean PDF.',
     primaryKeyword: 'repair pdf',
-    secondaryKeywords: ['fix corrupted pdf online free', 'recover damaged pdf', 'rebuild pdf xref table'],
+    secondaryKeywords: ['malformed pdf structure', 'repair corrupted pdf online', 'rebuild pdf xref table'],
     ctaLabel: 'Repair & Rebuild Clean PDF',
     acceptedFiles: 'application/pdf,.pdf',
     acceptLabel: 'Damaged or malformed PDF file',
@@ -411,10 +411,26 @@ export const GENERIC_PDF_TOOLS_CATALOG: readonly GenericPdfToolDefinition[] = [
     ],
     relatedRoutes: ['/compress-pdf', '/pdf-to-pdfa', '/unlock-pdf', '/guides/malformed-pdf-structure'],
     faqs: [
-      { question: 'What kinds of PDF corruption can browser-based repair fix?', answer: 'It fixes broken cross-reference tables, duplicate revisions, corrupt XMP metadata streams, and minor trailer/EOF issues by rebuilding a fresh PDF from all recoverable pages.' },
-      { question: 'Can Repair PDF recover a completely truncated zero-byte file?', answer: 'No tool can reconstruct missing binary data if page streams were never written to disk, so the tool reports an honest error when a file lacks valid PDF page objects.' },
-      { question: 'Does repairing a PDF alter my visible page layout?', answer: 'No. Valid page content streams and fonts are copied directly into the rebuilt container.' },
-      { question: 'Where can I learn more about malformed PDF structure errors?', answer: 'Read our engineering guide at /guides/malformed-pdf-structure for detailed causes and safe verification steps.' },
+      {
+        question: 'What causes a "malformed PDF structure" or broken cross-reference (xref) error?',
+        answer:
+          'Malformed PDF structure errors happen when interrupted downloads, scanner firmware bugs, legacy print drivers, or corrupt XMP packets break byte offsets in the PDF cross-reference (xref) table or truncate the trailing %%EOF marker, causing Adobe Acrobat and court CM/ECF portals to reject the file.',
+      },
+      {
+        question: 'How does client-side pdf-lib re-serialization repair a corrupted PDF safely?',
+        answer:
+          'LegalBates parses the damaged file leniently inside browser RAM with zero server uploads, extracts every intact page object, and re-serializes them into a brand-new ISO-compliant PDF container with a freshly indexed xref table, clean Document Info, and valid %%EOF trailer.',
+      },
+      {
+        question: 'Does repairing a malformed PDF alter my visible page layout or embedded fonts?',
+        answer:
+          'No. Valid page content streams, vector graphics, and embedded fonts are copied cleanly into the reconstructed PDF container without adding watermarks or altering page dimensions.',
+      },
+      {
+        question: 'Can Repair PDF recover a completely truncated zero-byte file?',
+        answer:
+          'No recovery tool can recreate binary page streams that were never written to disk, so LegalBates reports an honest diagnostic error when valid page objects are absent. Read /guides/malformed-pdf-structure for deeper forensic troubleshooting.',
+      },
     ],
   },
   {

@@ -2705,9 +2705,9 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
 
   '/court-exhibits': {
     route: '/court-exhibits',
-    title: 'Court Exhibit Stamping & PDF Preparation Tool — Free & Local | LegalBates',
+    title: 'Court Exhibit Stamp & Defendant Sticker PDF Tool — Free & Local | LegalBates',
     description:
-      'Stamp Plaintiff/Defendant exhibit labels, merge court exhibits, and paginate discovery PDFs in browser RAM without uploading privileged files.',
+      'Add Plaintiff and Defendant exhibit stickers, sequential exhibit numbers, and cover slip-sheets to PDFs in browser RAM with zero server uploads.',
     h1: 'Court Exhibit PDF Preparation — Bates Stamps and Slip Sheets',
     heroBadge: 'Court Filing & Motion Practice • Zero-Upload Browser Engine',
     subtitle:
@@ -2759,24 +2759,24 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
     ],
     faqs: [
       {
-        question: 'What is the standard Bates stamp format for court exhibits?',
+        question: 'Where should Plaintiff vs. Defendant exhibit stickers be placed on a court PDF?',
         answer:
-          'Court exhibits typically use an EXHIBIT-A- or EXH-01- prefix with 4 zero-padded digits (e.g., EXHIBIT-A-0001) rendered in 11pt Times-Roman or Helvetica in the top-right or bottom-right page margin.',
+          'Place Plaintiff and Defendant exhibit stickers in the bottom-right or top-right safe margin so they never obscure captions, clerk filing stamps, or document text. Use clear party prefixes (e.g., Plaintiff Exhibit A or Defendant Exhibit 1) consistently across every page of the exhibit packet.',
       },
       {
-        question: 'Can I insert separator slip-sheets and an Exhibit Index cover page?',
+        question: 'What exhibit numbering conventions (EXH-A-001) work best for motions and trial binders?',
         answer:
-          'Yes. Use the linked Exhibit Merger & Slip-Sheets tool (/merge-court-exhibits) to insert Classic Centered or Bottom-Right Tab slip-sheets before each exhibit and prepend an automated Table of Contents.',
+          'Standard court exhibit numbering pairs a party or letter prefix with 3-to-4 zero-padded digits—such as EXH-A-001, PLF-EXH-0001, or DEF-EXH-0001—so pages sort sequentially in federal CM/ECF portals, e-discovery load files, and opposing-counsel review sets.',
       },
       {
-        question: 'Does this workflow strip hidden PDF metadata before court e-filing?',
+        question: 'What court filing margin rules apply when stamping exhibit stickers and Bates numbers?',
         answer:
-          'Yes. Exporting your stamped court exhibit automatically strips the Document Info dictionary and XMP XML metadata stream unless unchecked.',
+          'Keep exhibit stickers and Bates stamps inside a 32pt–36pt safe margin on standard US Letter (612 × 792 pt) pages so court headers, footers, and seals remain clear. For mixed scans or oversized receipts, run Normalize PDF Margins (/normalize-pdf-margins) before stamping.',
       },
       {
-        question: 'How do I prevent exhibit Bates stamps from overlapping existing footers on scanned contracts?',
+        question: 'Can I add exhibit cover slip-sheets and strip hidden PDF metadata before e-filing?',
         answer:
-          'Inspect page 1 in the live canvas preview and toggle between top-right and bottom-right placement, or run mixed-size scans through Normalize PDF Margins (/normalize-pdf-margins) before stamping.',
+          'Yes. Pair this workflow with Exhibit Merger & Slip-Sheets (/merge-court-exhibits) to insert US Letter divider pages and clickable bookmarks, while LegalBates automatically strips Document Info and XMP metadata locally in browser RAM with zero server uploads.',
       },
     ],
     schemaCategory: 'Court Exhibit PDF Preparation & Stamping Software',
@@ -3129,9 +3129,9 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
 
   '/financial-redaction': {
     route: '/financial-redaction',
-    title: 'Financial PDF Redaction — Bank, ABA & IBAN | LegalBates',
+    title: 'Redact Bank Statements & Financial PDFs — 300-DPI Permanent | LegalBates',
     description:
-      'Automatically detect and permanently redact bank account numbers, ABA routing numbers, SWIFT codes, IBANs, and card numbers from PDFs at 300 DPI.',
+      'Permanently black out account numbers, routing codes, and SSNs in bank statements using 300-DPI canvas burn-in. Runs locally in your browser.',
     h1: 'Financial PDF Redaction — Bank Accounts, ABA Routing & Wire Ledgers',
     heroBadge: 'Financial Discovery Privacy • 300-DPI Flattened Redaction',
     subtitle:
@@ -3178,24 +3178,24 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
     ],
     faqs: [
       {
-        question: 'Which financial identifiers are detected automatically?',
+        question: 'How do I permanently redact bank routing and account numbers for discovery or subpoena responses?',
         answer:
-          'The scanner detects 9-digit ABA routing numbers, international IBAN strings, SWIFT/BIC identifiers, 13–19 digit credit/debit card numbers, and labeled bank account numbers.',
+          'Drop your bank statement into LegalBates, run the automated Financial scanner to flag ABA routing codes, IBANs, SWIFT codes, SSNs, and account numbers, add any manual boxes on the canvas, and export. LegalBates flattens each redacted page at 300 DPI and rebuilds a clean PDF via pdf-lib so zero underlying text remains selectable.',
       },
       {
-        question: 'How does 300-DPI flattening protect redacted bank account numbers under FRCP Rule 5.2?',
+        question: 'Why do black boxes fail when redacting bank statements under FRCP Rule 5.2?',
         answer:
-          'Instead of leaving removable black boxes above intact account digits, LegalBates rasterizes each redacted page via pdfjs-dist, burns solid #000000 pixels into the image, and rebuilds a text-free PDF via pdf-lib.',
+          'Drawing a black rectangle or highlighter overlay in standard PDF viewers leaves the underlying vector text operators intact, allowing opposing counsel to recover concealed account digits with Ctrl+A or Ctrl+F. True 300-DPI raster burn-in destroys the text layer completely to protect financial identifiers under FRCP Rule 5.2.',
       },
       {
         question: 'Can I manually redact custom balance figures, account headers, or check signatures?',
         answer:
-          'Yes. After reviewing automated financial pattern matches, click and drag directly on the live page canvas to draw additional opaque blackout boxes over any visual area.',
+          'Yes. After reviewing automated financial pattern matches for routing numbers and account digits, click and drag directly on the live page canvas to draw additional opaque blackout boxes over scanned check signatures, addresses, or ledger totals.',
       },
       {
-        question: 'Do my bank statements or wire ledgers ever get uploaded to a cloud server?',
+        question: 'Do confidential bank statements or subpoena packets ever get uploaded to a server?',
         answer:
-          'No. All financial pattern scanning, canvas rasterization, and metadata scrubbing execute 100% locally inside your browser tab with zero remote transmissions.',
+          'Never. All financial pattern detection, 300-DPI canvas burn-in, pdf-lib stream reconstruction, and Document Info/XMP metadata scrubbing execute 100% inside local browser RAM with zero server uploads.',
       },
     ],
     schemaCategory: 'Financial PDF Redaction & Account Number Removal Tool',

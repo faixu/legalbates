@@ -26,6 +26,7 @@ import {
   Upload,
 } from 'lucide-react';
 import type { GenericPdfToolDefinition } from '../data/genericPdfToolsCatalog';
+import { getQuickAnswerCapsuleForRoute } from '../data/geoAeoContent';
 import {
   addPageNumbersToPdf,
   applyEditAnnotationsToPdf,
@@ -1032,6 +1033,7 @@ export const GenericPdfToolWorkspace: React.FC<GenericPdfToolWorkspaceProps> = (
 
   const isHtmlOnlyMode = tool.route === '/html-to-pdf';
   const isCompareMode = tool.route === '/compare-pdf';
+  const quickAnswer = getQuickAnswerCapsuleForRoute(tool.route);
 
   return (
     <section
@@ -1048,6 +1050,20 @@ export const GenericPdfToolWorkspace: React.FC<GenericPdfToolWorkspaceProps> = (
         <h1 className="text-3xl sm:text-4xl font-semibold text-zinc-950 tracking-tight leading-[1.14]">
           {tool.h1}
         </h1>
+        {quickAnswer && (
+          <aside
+            data-testid="aeo-quick-answer-capsule"
+            aria-label={quickAnswer.label}
+            className="quick-answer-capsule mt-4 max-w-3xl mx-auto text-left px-4 py-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 border-l-4 border-l-[#2563EB]"
+          >
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB] mb-1">
+              {quickAnswer.label}
+            </div>
+            <p className="text-xs sm:text-sm text-[#334155] leading-relaxed">
+              {quickAnswer.answer}
+            </p>
+          </aside>
+        )}
         <p className="text-sm sm:text-base text-zinc-600 mt-3 max-w-3xl mx-auto leading-relaxed">
           {tool.subtitle}
         </p>
