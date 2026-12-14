@@ -552,7 +552,7 @@ async function startServer() {
       '/remove-pdf-metadata': '/sanitize-pdf-metadata',
       '/hipaa-pdf-redaction': '/hipaa-compliant-pdf-redaction',
     };
-    const retiredGenericRedirectMap: Record<string, string> = {
+    const retiredClosestRedirectMap: Record<string, string> = {
       '/repair-pdf': '/guides/malformed-pdf-structure',
       '/merge-pdf': '/merge-court-exhibits',
       '/split-pdf': '/split-discovery-pdf',
@@ -566,49 +566,66 @@ async function startServer() {
       '/resize-pdf': '/normalize-pdf-margins',
       '/jpg-to-pdf': '/evidence-photo-prep',
       '/images-to-pdf': '/evidence-photo-prep',
-      '/image-resizer': '/evidence-photo-prep',
-      '/png-to-jpg': '/evidence-photo-prep',
-      '/compress-image': '/evidence-photo-prep',
-      '/resize-image': '/evidence-photo-prep',
-      '/crop-image': '/evidence-photo-prep',
-      '/rotate-image': '/evidence-photo-prep',
-      '/convert-to-jpg': '/evidence-photo-prep',
-      '/convert-from-jpg': '/evidence-photo-prep',
-      '/watermark-image': '/evidence-photo-prep',
-      '/blur-face': '/evidence-photo-prep',
-      '/photo-editor': '/evidence-photo-prep',
-      '/scan-to-pdf': '/',
-      '/compress-pdf': '/',
-      '/ocr': '/',
-      '/ocr-pdf': '/',
-      '/word-to-pdf': '/',
-      '/powerpoint-to-pdf': '/',
-      '/excel-to-pdf': '/',
-      '/html-to-pdf': '/',
-      '/pdf-to-jpg': '/',
-      '/pdf-to-word': '/',
-      '/pdf-to-powerpoint': '/',
-      '/pdf-to-excel': '/',
-      '/pdf-to-pdfa': '/',
-      '/pdf-to-markdown': '/',
-      '/edit-pdf': '/',
-      '/pdf-forms': '/',
-      '/sign-pdf': '/',
-      '/unlock-pdf': '/',
-      '/protect-pdf': '/',
-      '/compare-pdf': '/',
-      '/translate-pdf': '/',
-      '/upscale-image': '/',
-      '/remove-background': '/',
-      '/meme-generator': '/',
-      '/html-to-image': '/',
     };
+    const permanentlyRemovedGoneRoutes = new Set<string>([
+      '/scan-to-pdf',
+      '/compress-pdf',
+      '/ocr',
+      '/ocr-pdf',
+      '/word-to-pdf',
+      '/powerpoint-to-pdf',
+      '/excel-to-pdf',
+      '/html-to-pdf',
+      '/pdf-to-jpg',
+      '/pdf-to-word',
+      '/pdf-to-powerpoint',
+      '/pdf-to-excel',
+      '/pdf-to-pdfa',
+      '/pdf-to-markdown',
+      '/edit-pdf',
+      '/pdf-forms',
+      '/sign-pdf',
+      '/unlock-pdf',
+      '/protect-pdf',
+      '/compare-pdf',
+      '/translate-pdf',
+      '/image-resizer',
+      '/png-to-jpg',
+      '/compress-image',
+      '/resize-image',
+      '/crop-image',
+      '/rotate-image',
+      '/convert-to-jpg',
+      '/convert-from-jpg',
+      '/watermark-image',
+      '/blur-face',
+      '/photo-editor',
+      '/upscale-image',
+      '/remove-background',
+      '/meme-generator',
+      '/html-to-image',
+    ]);
     if (aliasTargets[normalizedPath]) {
       res.redirect(301, aliasTargets[normalizedPath]);
       return;
     }
-    if (retiredGenericRedirectMap[normalizedPath]) {
-      res.redirect(301, retiredGenericRedirectMap[normalizedPath]);
+    if (retiredClosestRedirectMap[normalizedPath]) {
+      res.redirect(301, retiredClosestRedirectMap[normalizedPath]);
+      return;
+    }
+    if (permanentlyRemovedGoneRoutes.has(normalizedPath)) {
+      res.status(410);
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+      res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400');
+      const goneHtmlPath = path.join(__dirname, 'public', '410.html');
+      if (fs.existsSync(goneHtmlPath)) {
+        res.sendFile(goneHtmlPath);
+      } else {
+        res.send(
+          '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>410 Gone — LegalBates</title></head><body><h1>410 Gone</h1><p>This page has been permanently removed.</p></body></html>'
+        );
+      }
       return;
     }
 

@@ -149,6 +149,7 @@ export function buildSitemapXml(
       const lines = [
         '  <url>',
         `    <loc>${escapeXml(loc)}</loc>`,
+        `    <xhtml:link rel="alternate" hreflang="en" href="${escapeXml(loc)}" />`,
         `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(loc)}" />`,
         `    <lastmod>${getSitemapLastmod(route)}</lastmod>`,
         `    <changefreq>${getSitemapChangefreq(route)}</changefreq>`,

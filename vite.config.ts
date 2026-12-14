@@ -9,6 +9,7 @@ import {
   CONSOLIDATED_CANONICAL_MAP,
   getRouteSeoPageDefinition,
   INDEXABLE_CANONICAL_SITEMAP_ROUTES,
+  PERMANENTLY_REMOVED_GONE_ROUTES,
   renderStaticRouteHtml,
 } from './src/data/seoRoutesRegistry';
 import { notifyIndexNowAsync } from './src/utils/indexNow';
@@ -33,6 +34,7 @@ export default defineConfig(() => {
           'llms-full.txt',
           'index.md',
           '404.html',
+          '410.html',
           '404.css',
           'assets/js/deferred-init.js',
           'eea65bbeb9624deda5ad030d24b70ed8.txt',
@@ -233,9 +235,12 @@ export default defineConfig(() => {
           // Generate route-specific _redirects so static hosts serve each prerendered route's HTML file,
           // permanently redirect retired generic utility URLs to their closest relevant canonical page,
           // and return a real HTTP 404 (never a 200 SPA fallback) for missing pages.
-          const retiredStaticRedirects = Object.entries(CONSOLIDATED_CANONICAL_MAP).map(
-            ([source, destination]) => `${source} ${destination} 301`
-          );
+          const retiredStaticRedirects = [
+            ...Object.entries(CONSOLIDATED_CANONICAL_MAP).map(
+              ([source, destination]) => `${source} ${destination} 301`
+            ),
+            ...PERMANENTLY_REMOVED_GONE_ROUTES.map((source) => `${source} /410.html 410`),
+          ];
           const redirectsLines =
             [
               ...retiredStaticRedirects,

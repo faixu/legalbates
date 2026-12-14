@@ -427,26 +427,44 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
   assert.equal(courtPreset.batesOverrides.padding, 4);
   assert.equal(courtPreset.batesOverrides.alignment, 'bottom-right');
 
+  const { PERMANENTLY_REMOVED_GONE_ROUTES } = await import(
+    '../data/seoRoutesRegistry'
+  );
+  const goneSet = new Set<string>(PERMANENTLY_REMOVED_GONE_ROUTES);
+  const vercelJsonObj = JSON.parse(vercelJsonContent) as {
+    redirects?: Array<{ source?: string; destination?: string; permanent?: boolean }>;
+    rewrites?: Array<{ source?: string; destination?: string }>;
+  };
+  assert.ok(
+    vercelJsonContent.indexOf('"redirects"') < vercelJsonContent.indexOf('"rewrites"'),
+    'vercel.json must define "redirects" above "rewrites"'
+  );
+
   for (const retiredRoute of RETIRED_GENERIC_ROUTES) {
     assert.ok(
       serverTsContent.includes(`'${retiredRoute}'`),
-      `Expected retired generic route ${retiredRoute} in server.ts 301 redirect set`
+      `Expected retired generic route ${retiredRoute} in server.ts redirect/410 set`
     );
-    const vercelJsonObj = JSON.parse(vercelJsonContent) as {
-      redirects?: Array<{ source?: string; destination?: string; permanent?: boolean }>;
-      rewrites?: Array<{ source?: string; destination?: string }>;
-    };
-    assert.ok(
-      vercelJsonContent.indexOf('"redirects"') < vercelJsonContent.indexOf('"rewrites"'),
-      'vercel.json must define "redirects" above "rewrites"'
-    );
-    assert.ok(
-      Array.isArray(vercelJsonObj.redirects) &&
-        vercelJsonObj.redirects.some(
-          (rule) => rule.source === retiredRoute && rule.permanent === true && Boolean(rule.destination)
-        ),
-      `Expected explicit permanent: true redirect rule for ${retiredRoute} in vercel.json`
-    );
+    if (goneSet.has(retiredRoute)) {
+      assert.ok(
+        Array.isArray(vercelJsonObj.rewrites) &&
+          vercelJsonObj.rewrites.some(
+            (rule) => rule.source === retiredRoute && rule.destination === '/api/gone'
+          ),
+        `Expected HTTP 410 rewrite (${retiredRoute} -> /api/gone) in vercel.json`
+      );
+      const idx = getRouteIndexability(retiredRoute);
+      assert.equal(idx.indexable, false, `${retiredRoute} must not be indexable`);
+      assert.equal(idx.robotsContent, 'noindex, nofollow', `${retiredRoute} must emit noindex, nofollow`);
+    } else {
+      assert.ok(
+        Array.isArray(vercelJsonObj.redirects) &&
+          vercelJsonObj.redirects.some(
+            (rule) => rule.source === retiredRoute && rule.permanent === true && Boolean(rule.destination)
+          ),
+        `Expected explicit permanent: true redirect rule for ${retiredRoute} in vercel.json`
+      );
+    }
   }
 
   const asymmetricRoutes = [

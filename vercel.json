@@ -117,186 +117,6 @@
       "source": "/images-to-pdf",
       "destination": "/evidence-photo-prep",
       "permanent": true
-    },
-    {
-      "source": "/image-resizer",
-      "destination": "/evidence-photo-prep",
-      "permanent": true
-    },
-    {
-      "source": "/png-to-jpg",
-      "destination": "/evidence-photo-prep",
-      "permanent": true
-    },
-    {
-      "source": "/compress-image",
-      "destination": "/evidence-photo-prep",
-      "permanent": true
-    },
-    {
-      "source": "/resize-image",
-      "destination": "/evidence-photo-prep",
-      "permanent": true
-    },
-    {
-      "source": "/crop-image",
-      "destination": "/evidence-photo-prep",
-      "permanent": true
-    },
-    {
-      "source": "/rotate-image",
-      "destination": "/evidence-photo-prep",
-      "permanent": true
-    },
-    {
-      "source": "/convert-to-jpg",
-      "destination": "/evidence-photo-prep",
-      "permanent": true
-    },
-    {
-      "source": "/convert-from-jpg",
-      "destination": "/evidence-photo-prep",
-      "permanent": true
-    },
-    {
-      "source": "/watermark-image",
-      "destination": "/evidence-photo-prep",
-      "permanent": true
-    },
-    {
-      "source": "/blur-face",
-      "destination": "/evidence-photo-prep",
-      "permanent": true
-    },
-    {
-      "source": "/photo-editor",
-      "destination": "/evidence-photo-prep",
-      "permanent": true
-    },
-    {
-      "source": "/scan-to-pdf",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/compress-pdf",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/ocr",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/ocr-pdf",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/word-to-pdf",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/powerpoint-to-pdf",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/excel-to-pdf",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/html-to-pdf",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/pdf-to-jpg",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/pdf-to-word",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/pdf-to-powerpoint",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/pdf-to-excel",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/pdf-to-pdfa",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/pdf-to-markdown",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/edit-pdf",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/pdf-forms",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/sign-pdf",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/unlock-pdf",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/protect-pdf",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/compare-pdf",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/translate-pdf",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/upscale-image",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/remove-background",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/meme-generator",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/html-to-image",
-      "destination": "/",
-      "permanent": true
     }
   ],
   "headers": [
@@ -345,6 +165,20 @@
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
         { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/410.html",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400" }
+      ]
+    },
+    {
+      "source": "/api/gone",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400" }
       ]
     },
     {
@@ -453,6 +287,42 @@
       ],
       "destination": "/index.md"
     },
+    { "source": "/scan-to-pdf", "destination": "/api/gone" },
+    { "source": "/compress-pdf", "destination": "/api/gone" },
+    { "source": "/ocr", "destination": "/api/gone" },
+    { "source": "/ocr-pdf", "destination": "/api/gone" },
+    { "source": "/word-to-pdf", "destination": "/api/gone" },
+    { "source": "/powerpoint-to-pdf", "destination": "/api/gone" },
+    { "source": "/excel-to-pdf", "destination": "/api/gone" },
+    { "source": "/html-to-pdf", "destination": "/api/gone" },
+    { "source": "/pdf-to-jpg", "destination": "/api/gone" },
+    { "source": "/pdf-to-word", "destination": "/api/gone" },
+    { "source": "/pdf-to-powerpoint", "destination": "/api/gone" },
+    { "source": "/pdf-to-excel", "destination": "/api/gone" },
+    { "source": "/pdf-to-pdfa", "destination": "/api/gone" },
+    { "source": "/pdf-to-markdown", "destination": "/api/gone" },
+    { "source": "/edit-pdf", "destination": "/api/gone" },
+    { "source": "/pdf-forms", "destination": "/api/gone" },
+    { "source": "/sign-pdf", "destination": "/api/gone" },
+    { "source": "/unlock-pdf", "destination": "/api/gone" },
+    { "source": "/protect-pdf", "destination": "/api/gone" },
+    { "source": "/compare-pdf", "destination": "/api/gone" },
+    { "source": "/translate-pdf", "destination": "/api/gone" },
+    { "source": "/image-resizer", "destination": "/api/gone" },
+    { "source": "/png-to-jpg", "destination": "/api/gone" },
+    { "source": "/compress-image", "destination": "/api/gone" },
+    { "source": "/resize-image", "destination": "/api/gone" },
+    { "source": "/crop-image", "destination": "/api/gone" },
+    { "source": "/rotate-image", "destination": "/api/gone" },
+    { "source": "/convert-to-jpg", "destination": "/api/gone" },
+    { "source": "/convert-from-jpg", "destination": "/api/gone" },
+    { "source": "/watermark-image", "destination": "/api/gone" },
+    { "source": "/blur-face", "destination": "/api/gone" },
+    { "source": "/photo-editor", "destination": "/api/gone" },
+    { "source": "/upscale-image", "destination": "/api/gone" },
+    { "source": "/remove-background", "destination": "/api/gone" },
+    { "source": "/meme-generator", "destination": "/api/gone" },
+    { "source": "/html-to-image", "destination": "/api/gone" },
     { "source": "/bates-stamp-pdf", "destination": "/bates-stamp-pdf/index.html" },
     { "source": "/bates-numbering", "destination": "/bates-numbering/index.html" },
     { "source": "/redact-pdf", "destination": "/redact-pdf/index.html" },

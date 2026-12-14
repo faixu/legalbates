@@ -6123,9 +6123,7 @@ export const ALL_PUBLISHED_SITEMAP_ROUTES: string[] = [
 ];
 
 /**
- * Maps near-duplicate alias routes to their primary canonical URL while ensuring distinct
- * practice-area presets (/bates-stamp-court-exhibits, /financial-redaction, /hipaa-medical-records,
- * /confidential-stamps, etc.) remain self-canonical and indexable.
+ * Maps closely matched legacy alias URLs to their exact canonical legal replacement (HTTP 308/301).
  */
 export const CONSOLIDATED_CANONICAL_MAP: Record<string, string> = {
   '/remove-pdf-metadata': '/sanitize-pdf-metadata',
@@ -6143,43 +6141,53 @@ export const CONSOLIDATED_CANONICAL_MAP: Record<string, string> = {
   '/resize-pdf': '/normalize-pdf-margins',
   '/jpg-to-pdf': '/evidence-photo-prep',
   '/images-to-pdf': '/evidence-photo-prep',
-  '/image-resizer': '/evidence-photo-prep',
-  '/png-to-jpg': '/evidence-photo-prep',
-  '/compress-image': '/evidence-photo-prep',
-  '/resize-image': '/evidence-photo-prep',
-  '/crop-image': '/evidence-photo-prep',
-  '/rotate-image': '/evidence-photo-prep',
-  '/convert-to-jpg': '/evidence-photo-prep',
-  '/convert-from-jpg': '/evidence-photo-prep',
-  '/watermark-image': '/evidence-photo-prep',
-  '/blur-face': '/evidence-photo-prep',
-  '/photo-editor': '/evidence-photo-prep',
-  '/scan-to-pdf': '/',
-  '/compress-pdf': '/',
-  '/ocr': '/',
-  '/ocr-pdf': '/',
-  '/word-to-pdf': '/',
-  '/powerpoint-to-pdf': '/',
-  '/excel-to-pdf': '/',
-  '/html-to-pdf': '/',
-  '/pdf-to-jpg': '/',
-  '/pdf-to-word': '/',
-  '/pdf-to-powerpoint': '/',
-  '/pdf-to-excel': '/',
-  '/pdf-to-pdfa': '/',
-  '/pdf-to-markdown': '/',
-  '/edit-pdf': '/',
-  '/pdf-forms': '/',
-  '/sign-pdf': '/',
-  '/unlock-pdf': '/',
-  '/protect-pdf': '/',
-  '/compare-pdf': '/',
-  '/translate-pdf': '/',
-  '/upscale-image': '/',
-  '/remove-background': '/',
-  '/meme-generator': '/',
-  '/html-to-image': '/',
 };
+
+/**
+ * Unrelated generic PDF & image utility slugs permanently retired from LegalBates.
+ * Served with HTTP 410 Gone + X-Robots-Tag: noindex, nofollow so Google de-indexes them quickly
+ * rather than treating unrelated homepage redirects as soft 404s.
+ */
+export const PERMANENTLY_REMOVED_GONE_ROUTES: readonly string[] = [
+  '/scan-to-pdf',
+  '/compress-pdf',
+  '/ocr',
+  '/ocr-pdf',
+  '/word-to-pdf',
+  '/powerpoint-to-pdf',
+  '/excel-to-pdf',
+  '/html-to-pdf',
+  '/pdf-to-jpg',
+  '/pdf-to-word',
+  '/pdf-to-powerpoint',
+  '/pdf-to-excel',
+  '/pdf-to-pdfa',
+  '/pdf-to-markdown',
+  '/edit-pdf',
+  '/pdf-forms',
+  '/sign-pdf',
+  '/unlock-pdf',
+  '/protect-pdf',
+  '/compare-pdf',
+  '/translate-pdf',
+  '/image-resizer',
+  '/png-to-jpg',
+  '/compress-image',
+  '/resize-image',
+  '/crop-image',
+  '/rotate-image',
+  '/convert-to-jpg',
+  '/convert-from-jpg',
+  '/watermark-image',
+  '/blur-face',
+  '/photo-editor',
+  '/upscale-image',
+  '/remove-background',
+  '/meme-generator',
+  '/html-to-image',
+] as const;
+
+const PERMANENTLY_REMOVED_GONE_SET = new Set<string>(PERMANENTLY_REMOVED_GONE_ROUTES);
 
 /**
  * Focused, non-cannibalizing canonical legal & guide routes included in sitemap.xml (index, follow).
@@ -6199,17 +6207,20 @@ export interface RouteIndexabilityInfo {
 
 export function getRouteIndexability(rawRoute: string): RouteIndexabilityInfo {
   const cleanRoute = (rawRoute || '/').replace(/\/+$/, '').toLowerCase() || '/';
+  const isGone = PERMANENTLY_REMOVED_GONE_SET.has(cleanRoute);
   const canonicalRoute = CONSOLIDATED_CANONICAL_MAP[cleanRoute] || cleanRoute;
   const canonicalUrl =
     canonicalRoute === '/'
       ? 'https://www.legalbates.com/'
       : `https://www.legalbates.com${canonicalRoute}`;
-  const indexable = INDEXABLE_CANONICAL_SET.has(cleanRoute);
+  const indexable = !isGone && INDEXABLE_CANONICAL_SET.has(cleanRoute);
   return {
     indexable,
     robotsContent: indexable
       ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
-      : 'noindex, follow',
+      : isGone
+        ? 'noindex, nofollow'
+        : 'noindex, follow',
     canonicalRoute,
     canonicalUrl,
   };
