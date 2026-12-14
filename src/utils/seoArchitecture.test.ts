@@ -802,11 +802,12 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
   assert.ok(
     deferredInitJs.includes("getElementById('google-fonts-preload')") &&
       deferredInitJs.includes("setAttribute('rel', 'stylesheet')") &&
-      deferredInitJs.includes('adsbygoogle.js?client=ca-pub-1411723901337472') &&
       deferredInitJs.includes('GTM-WKK282MZ') &&
-      deferredInitJs.includes('clarity.ms/tag/') &&
-      deferredInitJs.includes('zprbeldhrt'),
-    'deferred-init.js must activate Google Fonts and lazy-load GTM, Clarity, and AdSense after paint/interaction'
+      deferredInitJs.includes('legalbates_cookie_consent_v1') &&
+      deferredInitJs.includes("analytics_storage: 'denied'") &&
+      deferredInitJs.includes("ad_storage: 'denied'") &&
+      !deferredInitJs.includes('adsbygoogle.js'),
+    'deferred-init.js must activate Google Fonts, gate GTM analytics strictly behind user consent, and omit advertising trackers'
   );
   const notFoundHtml = fs.readFileSync(path.resolve(process.cwd(), 'public/404.html'), 'utf-8');
   assert.ok(

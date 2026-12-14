@@ -4,85 +4,70 @@
     fontPreload.setAttribute('rel', 'stylesheet');
   }
 
-  var thirdPartyLoaded = false;
-  var interactionEvents = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+  var CONSENT_STORAGE_KEY = 'legalbates_cookie_consent_v1';
+  var GTM_ID = 'GTM-WKK282MZ';
+  var analyticsLoaded = false;
 
-  function cleanupInteractionListeners() {
-    for (var i = 0; i < interactionEvents.length; i++) {
-      window.removeEventListener(interactionEvents[i], triggerDeferredScripts);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag =
+    window.gtag ||
+    function () {
+      window.dataLayer.push(arguments);
+    };
+
+  // Default Google Consent Mode v2: block analytics and permanently deny advertising/remarketing
+  window.gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+  });
+
+  function hasAcceptedAnalyticsConsent() {
+    try {
+      var raw = window.localStorage.getItem(CONSENT_STORAGE_KEY);
+      if (!raw) return false;
+      var parsed = JSON.parse(raw);
+      return Boolean(parsed && parsed.version === 1 && parsed.status === 'accepted' && parsed.analytics === true);
+    } catch (_err) {
+      return false;
     }
   }
 
-  function loadThirdPartyScripts() {
-    if (thirdPartyLoaded) return;
-    thirdPartyLoaded = true;
-    cleanupInteractionListeners();
+  function loadAnalyticsIfConsented() {
+    if (analyticsLoaded) return;
+    if (!hasAcceptedAnalyticsConsent()) return;
 
-    window.dataLayer = window.dataLayer || [];
-    window.gtag =
-      window.gtag ||
-      function () {
-        window.dataLayer.push(arguments);
-      };
+    analyticsLoaded = true;
+    window['ga-disable-' + GTM_ID] = false;
+    window.gtag('consent', 'update', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    });
     window.gtag('js', new Date());
 
-    var gtm = document.createElement('script');
-    gtm.async = true;
-    gtm.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WKK282MZ';
-    document.body.appendChild(gtm);
-
-    (function (c, l, a, r, i, t, y) {
-      c[a] =
-        c[a] ||
-        function () {
-          (c[a].q = c[a].q || []).push(arguments);
-        };
-      t = l.createElement(r);
-      t.async = true;
-      t.src = 'https://www.clarity.ms/tag/' + i;
-      y = l.getElementsByTagName(r)[0];
-      if (y && y.parentNode) {
-        y.parentNode.insertBefore(t, y);
-      } else {
-        document.body.appendChild(t);
-      }
-    })(window, document, 'clarity', 'script', 'zprbeldhrt');
-
-    if (!document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) {
-      var adsense = document.createElement('script');
-      adsense.async = true;
-      adsense.src =
-        'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1411723901337472';
-      adsense.crossOrigin = 'anonymous';
-      document.body.appendChild(adsense);
+    if (!document.querySelector('script[src*="googletagmanager.com/gtm.js?id=' + GTM_ID + '"]')) {
+      var gtm = document.createElement('script');
+      gtm.async = true;
+      gtm.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+      document.body.appendChild(gtm);
     }
   }
 
-  function triggerDeferredScripts() {
-    if (thirdPartyLoaded) return;
-    if ('requestAnimationFrame' in window) {
-      window.requestAnimationFrame(function () {
-        window.setTimeout(loadThirdPartyScripts, 0);
-      });
-    } else {
-      window.setTimeout(loadThirdPartyScripts, 0);
-    }
-  }
+  window.__legalbatesLoadAnalytics = loadAnalyticsIfConsented;
 
-  for (var i = 0; i < interactionEvents.length; i++) {
-    window.addEventListener(interactionEvents[i], triggerDeferredScripts, {
-      passive: true,
-      once: true,
+  // If the visitor already accepted analytics on an earlier visit, defer loading until after paint/idle
+  if (hasAcceptedAnalyticsConsent()) {
+    window.addEventListener('load', function () {
+      window.setTimeout(function () {
+        if ('requestIdleCallback' in window) {
+          window.requestIdleCallback(loadAnalyticsIfConsented, { timeout: 2500 });
+        } else {
+          loadAnalyticsIfConsented();
+        }
+      }, 1500);
     });
   }
-
-  window.addEventListener('load', function () {
-    window.setTimeout(function () {
-      if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(loadThirdPartyScripts, { timeout: 2500 });
-      } else {
-        loadThirdPartyScripts();
-      }
-    }, 3500);
-  });
 })();

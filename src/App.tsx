@@ -79,6 +79,7 @@ import { NordicEditorialHomeSections } from './components/NordicEditorialHomeSec
 import { CommonWorkflowsSection } from './components/CommonWorkflowsSection';
 import { LegalGuidesAndFaqSection } from './components/LegalGuidesAndFaqSection';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { WORKSPACE_DEDICATED_TOOL_LINKS } from './data/legalToolsMenu';
 import { getDescriptiveLinkTitle } from './data/linkTitles';
 import type { SpecializedToolRoute } from './components/CourtFilingToolWorkspace';
@@ -259,6 +260,7 @@ export default function App() {
   );
   const [isDragOver, setIsDragOver] = useState<boolean>(false);
   const [infoModal, setInfoModal] = useState<'privacy' | 'terms' | 'about' | 'contact' | null>(null);
+  const [cookieDetailsSignal, setCookieDetailsSignal] = useState(0);
 
   const [currentRoutePath, setCurrentRoutePath] = useState<string>(() => {
     if (typeof window === 'undefined') return '/';
@@ -2770,6 +2772,15 @@ export default function App() {
       {/* Workbox Offline Status Banner */}
       <OfflineIndicator />
 
+      {/* Opt-In Cookie Consent Banner & Cookie Details Modal */}
+      <CookieConsentBanner
+        openDetailsSignal={cookieDetailsSignal}
+        onNavigate={(route) => {
+          navigateToPath(route);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+      />
+
       {/* Focused 4-Column Minimalist Legal Footer */}
       <footer className="border-t border-zinc-200 bg-white pt-12 pb-8 px-4 sm:px-6">
         <div className="max-w-[1360px] mx-auto text-xs text-zinc-600">
@@ -2948,6 +2959,15 @@ export default function App() {
                     </a>
                   </li>
                 ))}
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setCookieDetailsSignal((count) => count + 1)}
+                    className="text-zinc-600 hover:text-zinc-950 transition-colors cursor-pointer"
+                  >
+                    Cookie settings
+                  </button>
+                </li>
               </ul>
             </div>
           </div>
