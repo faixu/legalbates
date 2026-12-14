@@ -80,6 +80,7 @@ import { CommonWorkflowsSection } from './components/CommonWorkflowsSection';
 import { LegalGuidesAndFaqSection } from './components/LegalGuidesAndFaqSection';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { WORKSPACE_DEDICATED_TOOL_LINKS } from './data/legalToolsMenu';
 import { getDescriptiveLinkTitle } from './data/linkTitles';
 import type { SpecializedToolRoute } from './components/CourtFilingToolWorkspace';
@@ -3022,6 +3023,7 @@ export default function App() {
           </div>
         </div>
       </footer>
+      <SpeedInsights />
     </div>
   );
 }
