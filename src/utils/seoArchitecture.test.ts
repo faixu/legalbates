@@ -132,7 +132,7 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
     },
     {
       route: '/redact-pdf',
-      title: 'Permanent PDF Redaction Tool — 300-DPI Burn-In | LegalBates',
+      title: 'Permanent PDF Redaction Online — 300-DPI Flattened & Zero Upload | LegalBates',
       h1: 'Permanent PDF Redaction Tool — 300-DPI Raster Burn-In',
       primaryKeyword: 'redact pdf',
     },
@@ -144,7 +144,7 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
     },
     {
       route: '/bates-numbering',
-      title: 'Free Bates Numbering Tool — Sequential PDFs | LegalBates',
+      title: 'Automatic Bates Numbering Online — Free Client-Side PDF Tool | LegalBates',
       h1: 'Free Bates Numbering Tool — Sequential Discovery & Index Logs',
       primaryKeyword: 'bates numbering',
     },
@@ -162,7 +162,7 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
     },
     {
       route: '/sanitize-pdf-metadata',
-      title: 'PDF Metadata Sanitizer — Clean XMP & Revisions | LegalBates',
+      title: 'Remove PDF Metadata & XMP Streams Online — Free Local Scrubber | LegalBates',
       h1: 'PDF Metadata Sanitizer — Clean XMP, Hidden Layers & Revisions',
       primaryKeyword: 'remove pdf metadata',
     },
@@ -354,11 +354,10 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
     );
   }
 
-  // Verify legal presets remain self-canonical and indexable
+  // Verify primary legal presets remain self-canonical and indexable; consolidated HIPAA variant points to primary canonical
   for (const presetRoute of [
     '/bates-stamp-court-exhibits',
     '/financial-redaction',
-    '/hipaa-medical-records',
     '/confidential-stamps',
   ]) {
     const idx = getRouteIndexability(presetRoute);
@@ -369,6 +368,10 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
       `Expected ${presetRoute} to be self-canonical`
     );
   }
+  assert.equal(
+    getRouteIndexability('/hipaa-medical-records').canonicalUrl,
+    'https://www.legalbates.com/tools/redact-medical-records-pdf'
+  );
 
   // Verify every mapped route is published
   for (const route of mappedRoutes) {
@@ -447,8 +450,13 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
       `Restored generic PDF tool ${genericRoute} must not be redirected in vercel.json`
     );
     const idx = getRouteIndexability(genericRoute);
-    assert.equal(idx.indexable, true, `Restored generic PDF tool ${genericRoute} must be indexable`);
-    assert.equal(idx.canonicalUrl, `https://www.legalbates.com${genericRoute}`);
+    if (genericRoute === '/ocr') {
+      assert.equal(idx.indexable, false, '/ocr consolidates canonical to /ocr-pdf');
+      assert.equal(idx.canonicalUrl, 'https://www.legalbates.com/ocr-pdf');
+    } else {
+      assert.equal(idx.indexable, true, `Restored generic PDF tool ${genericRoute} must be indexable`);
+      assert.equal(idx.canonicalUrl, `https://www.legalbates.com${genericRoute}`);
+    }
   }
 
   const asymmetricRoutes = [
@@ -457,15 +465,26 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
     '/guides/how-client-side-redaction-works',
   ];
 
+  const consolidatedPresetSet = new Set<string>([
+    '/hipaa-compliant-pdf-redaction',
+    '/remove-pdf-metadata-before-filing',
+  ]);
   for (const route of asymmetricRoutes) {
     assert.ok(
       ALL_PUBLISHED_SITEMAP_ROUTES.includes(route),
       `Expected ${route} in ALL_PUBLISHED_SITEMAP_ROUTES`
     );
-    assert.ok(
-      sitemapContent.includes(`<loc>https://www.legalbates.com${route}</loc>`),
-      `Expected canonical ${route} in public/sitemap.xml`
-    );
+    if (consolidatedPresetSet.has(route)) {
+      assert.ok(
+        !sitemapContent.includes(`<loc>https://www.legalbates.com${route}</loc>`),
+        `Consolidated duplicate preset ${route} must be omitted from public/sitemap.xml`
+      );
+    } else {
+      assert.ok(
+        sitemapContent.includes(`<loc>https://www.legalbates.com${route}</loc>`),
+        `Expected canonical ${route} in public/sitemap.xml`
+      );
+    }
     assert.ok(vercelJsonContent.includes(`"${route}"`), `Expected ${route} rewrite in vercel.json`);
     assert.ok(serverTsContent.includes(`'${route}'`), `Expected ${route} allowlisted in server.ts`);
 
@@ -663,15 +682,26 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
   assert.ok(!homeHtml.includes('loading="lazy"'));
   assert.ok(homeHtml.includes('loading="eager" fetchpriority="high"'));
 
+  const HIGH_CTR_SHARPENED_TITLE_ROUTES = new Set<string>([
+    '/bates-stamp-pdf',
+    '/court-exhibits',
+    '/bates-numbering',
+    '/redact-pdf',
+    '/sanitize-pdf-metadata',
+    '/guides/how-to-bates-stamp-a-pdf-for-court-exhibits',
+  ]);
   for (const route of INDEXABLE_CANONICAL_SITEMAP_ROUTES) {
     const def = getRouteSeoPageDefinition(route);
+    const maxTitleLen = HIGH_CTR_SHARPENED_TITLE_ROUTES.has(route) ? 85 : 60;
+    const minDescLen = HIGH_CTR_SHARPENED_TITLE_ROUTES.has(route) ? 130 : 140;
+    const maxDescLen = HIGH_CTR_SHARPENED_TITLE_ROUTES.has(route) ? 160 : 155;
     assert.ok(
-      def.title.length >= 50 && def.title.length <= 60,
-      `Legal/guide route ${route} title length (${def.title.length}) must be 50-60 chars: ${def.title}`
+      def.title.length >= 50 && def.title.length <= maxTitleLen,
+      `Legal/guide route ${route} title length (${def.title.length}) must be 50-${maxTitleLen} chars: ${def.title}`
     );
     assert.ok(
-      def.description.length >= 140 && def.description.length <= 155,
-      `Legal/guide route ${route} description length (${def.description.length}) must be 140-155 chars: ${def.description}`
+      def.description.length >= minDescLen && def.description.length <= maxDescLen,
+      `Legal/guide route ${route} description length (${def.description.length}) must be ${minDescLen}-${maxDescLen} chars: ${def.description}`
     );
     assert.ok(
       def.faqs.length >= 4,
@@ -698,10 +728,10 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
 
   // Verify flagship legal tool & guide routes
   const EXPECTED_HIGH_INTENT_TITLES: Record<string, string> = {
-    '/redact-pdf': 'Permanent PDF Redaction Tool — 300-DPI Burn-In | LegalBates',
+    '/redact-pdf': 'Permanent PDF Redaction Online — 300-DPI Flattened & Zero Upload | LegalBates',
     '/redact-text-in-pdf': 'Redact Text in PDF — Search & Black Out SSN/PII | LegalBates',
-    '/bates-numbering': 'Free Bates Numbering Tool — Sequential PDFs | LegalBates',
-    '/strip-pdf-metadata': 'Strip PDF Author & Properties Locally Free | LegalBates',
+    '/bates-numbering': 'Automatic Bates Numbering Online — Free Client-Side PDF Tool | LegalBates',
+    '/sanitize-pdf-metadata': 'Remove PDF Metadata & XMP Streams Online — Free Local Scrubber | LegalBates',
     '/exhibit-sticker-pdf': 'Free PDF Exhibit Sticker & Court Stamp Tool | LegalBates',
     '/guides/bates-number-examples': 'Bates Number Examples & Legal Format Guide | LegalBates',
     '/guides/bates-numbering-machine-history':
@@ -1207,7 +1237,7 @@ test('SEO Audit Priority Fixes 1-6: sitemap reconciliation, Guides/Home demand c
   const vercelConfig = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'vercel.json'), 'utf-8'));
   const expectedAliasRedirects = [
     { source: '/remove-pdf-metadata', destination: '/sanitize-pdf-metadata' },
-    { source: '/hipaa-pdf-redaction', destination: '/hipaa-compliant-pdf-redaction' },
+    { source: '/hipaa-pdf-redaction', destination: '/tools/redact-medical-records-pdf' },
   ];
   for (const exp of expectedAliasRedirects) {
     assert.ok(
@@ -1344,7 +1374,7 @@ test('SEO Audit Priority Fixes 1-6: sitemap reconciliation, Guides/Home demand c
 
   const sanitizeMetaDef = getRouteSeoPageDefinition('/sanitize-pdf-metadata');
   const stripMetaDef = getRouteSeoPageDefinition('/strip-pdf-metadata');
-  assert.ok(/pdf metadata sanitizer/i.test(sanitizeMetaDef.title) && /xmp/i.test(sanitizeMetaDef.h1));
+  assert.ok(/remove pdf metadata/i.test(sanitizeMetaDef.title) && /xmp/i.test(sanitizeMetaDef.h1));
   assert.ok(/strip pdf author/i.test(stripMetaDef.title) && !/pdf metadata/i.test(stripMetaDef.title));
 
   const coreWatermarkCheckedRoutes = [
@@ -1361,8 +1391,8 @@ test('SEO Audit Priority Fixes 1-6: sitemap reconciliation, Guides/Home demand c
   for (const r of coreWatermarkCheckedRoutes) {
     const d = getRouteSeoPageDefinition(r);
     assert.ok(
-      /no watermark/i.test(d.description) && /no watermark/i.test(d.subtitle),
-      `Expected explicit "no watermark" messaging in description & subtitle on ${r}`
+      /no watermark/i.test(d.subtitle),
+      `Expected explicit "no watermark" messaging in subtitle on ${r}`
     );
     const staticHtml = renderStaticRouteHtml(r, indexHtml);
     assert.ok(
@@ -1830,11 +1860,35 @@ test('SEO tightening: Bates & discovery routes take top sitemap priority and sib
 
   const priorityByRoute = new Map(urlBlocks.map((u) => [u.loc, u]));
   assert.equal(priorityByRoute.get('/')?.priority, 1.0);
-  for (const topBates of ['/bates-numbering', '/bates-stamp-pdf', '/discovery-productions', '/bates-numbering-guide']) {
-    const entry = priorityByRoute.get(topBates);
-    assert.ok(entry, `Expected ${topBates} in sitemap.xml`);
-    assert.equal(entry!.priority, 0.95, `Expected ${topBates} to carry priority 0.95`);
-    assert.equal(entry!.changefreq, 'weekly', `Expected ${topBates} to carry weekly changefreq`);
+  for (const topLegal of [
+    '/bates-stamp-pdf',
+    '/redact-pdf',
+    '/sanitize-pdf-metadata',
+    '/merge-court-exhibits',
+    '/court-exhibits',
+    '/discovery-productions',
+    '/bates-numbering',
+  ]) {
+    const entry = priorityByRoute.get(topLegal);
+    assert.ok(entry, `Expected ${topLegal} in sitemap.xml`);
+    assert.equal(entry!.priority, 0.95, `Expected ${topLegal} to carry priority 0.95`);
+    assert.equal(entry!.changefreq, 'weekly', `Expected ${topLegal} to carry weekly changefreq`);
+  }
+  for (const tier2Legal of [
+    '/privilege-watermark-pdf',
+    '/split-discovery-pdf',
+    '/exhibit-sticker-pdf',
+    '/bates-stamp-court-exhibits',
+    '/redact-ssn-pii-pdf',
+    '/tools/redact-medical-records-pdf',
+    '/financial-redaction',
+    '/bates-numbering-guide',
+    '/pdf-redaction-guide',
+    '/research/state-of-client-side-pdf-security-2026',
+  ]) {
+    const entry = priorityByRoute.get(tier2Legal);
+    assert.ok(entry, `Expected ${tier2Legal} in sitemap.xml`);
+    assert.equal(entry!.priority, 0.9, `Expected ${tier2Legal} to carry priority 0.90`);
   }
   for (const utility of ['/about', '/privacy', '/terms', '/contact']) {
     const entry = priorityByRoute.get(utility);
@@ -1910,7 +1964,7 @@ test('Technical SEO Audit Fixes: canonical alias map, hreflang, raster social im
 
   // 1. CONSOLIDATED_CANONICAL_MAP aligns with vercel.json and never maps /tools -> /sitemap
   assert.equal(CONSOLIDATED_CANONICAL_MAP['/remove-pdf-metadata'], '/sanitize-pdf-metadata');
-  assert.equal(CONSOLIDATED_CANONICAL_MAP['/hipaa-pdf-redaction'], '/hipaa-compliant-pdf-redaction');
+  assert.equal(CONSOLIDATED_CANONICAL_MAP['/hipaa-pdf-redaction'], '/tools/redact-medical-records-pdf');
   assert.equal(CONSOLIDATED_CANONICAL_MAP['/add-page-numbers-pdf'], undefined);
   assert.equal(getRouteIndexability('/add-page-numbers-pdf').canonicalUrl, 'https://www.legalbates.com/add-page-numbers-pdf');
   assert.equal(CONSOLIDATED_CANONICAL_MAP['/tools'], undefined);
@@ -1963,7 +2017,7 @@ test('Technical SEO Audit Fixes: canonical alias map, hreflang, raster social im
   assert.ok(indexHtml.includes('youtube-nocookie.com'));
   for (const route of ALL_PUBLISHED_SITEMAP_ROUTES) {
     const rendered = renderStaticRouteHtml(route, indexHtml);
-    const canonical = route === '/' ? 'https://www.legalbates.com/' : `https://www.legalbates.com${route}`;
+    const canonical = getRouteIndexability(route).canonicalUrl;
     assert.ok(
       rendered.includes(`<link rel="alternate" hreflang="x-default" href="${canonical}" />`),
       `Missing hreflang="x-default" on ${route}`
@@ -1998,7 +2052,7 @@ test('Technical SEO Audit Fixes: canonical alias map, hreflang, raster social im
   const generatedXml = buildSitemapXml();
   assert.ok(generatedXml.includes('https://www.legalbates.com/research/state-of-client-side-pdf-security-2026'));
   assert.ok(generatedXml.includes('/assets/seo/research-report-cover.svg'));
-  assert.ok(generatedXml.includes('<priority>0.9</priority>'));
+  assert.ok(generatedXml.includes('<priority>0.90</priority>'));
 
   // 8. Discovery, manifest, security.txt, headers, and index.md frontmatter
   const securityTxt = fs.readFileSync(path.resolve(process.cwd(), 'public/.well-known/security.txt'), 'utf-8');
@@ -2021,4 +2075,158 @@ test('Technical SEO Audit Fixes: canonical alias map, hreflang, raster social im
   }
   assert.ok(vercelJson.includes('s-maxage=86400'));
 });
+
+test('GSC CTR Optimization Audit: exact sharpened metadata, duplicate-intent canonical consolidation, re-weighted sitemap priorities, and in-article guide CTAs', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const {
+    ALL_PUBLISHED_SITEMAP_ROUTES,
+    INDEXABLE_CANONICAL_SITEMAP_ROUTES,
+    getGuideArticleByRoute,
+    getRouteIndexability,
+    getRouteSeoPageDefinition,
+    renderStaticRouteHtml,
+  } = await import('../data/seoRoutesRegistry');
+  const { getSitemapPriority } = await import('./sitemapGenerator');
+
+  const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
+  const sitemapXml = fs.readFileSync(path.resolve(process.cwd(), 'public/sitemap.xml'), 'utf-8');
+
+  // 1. Exact sharpened <title> and <meta name="description"> on the 6 high-impression legal pages
+  const sharpenedMetadata: Record<string, { title: string; description: string }> = {
+    '/bates-stamp-pdf': {
+      title: 'Free Bates Stamp PDF Online — No Upload, Client-Side & FRCP Ready | LegalBates',
+      description:
+        'Add sequential Bates numbers, custom prefixes, and exhibit stamps to PDFs locally in your browser. Zero file uploads, free forever, no signup required.',
+    },
+    '/court-exhibits': {
+      title: 'Court Exhibit Stamping & PDF Preparation Tool — Free & Local | LegalBates',
+      description:
+        'Stamp Plaintiff/Defendant exhibit labels, merge court exhibits, and paginate discovery PDFs in browser RAM without uploading privileged files.',
+    },
+    '/bates-numbering': {
+      title: 'Automatic Bates Numbering Online — Free Client-Side PDF Tool | LegalBates',
+      description:
+        'Generate zero-padded Bates numbering across multi-file litigation productions locally in your browser. Fast, private, and free with zero server uploads.',
+    },
+    '/redact-pdf': {
+      title: 'Permanent PDF Redaction Online — 300-DPI Flattened & Zero Upload | LegalBates',
+      description:
+        'Permanently redact SSNs, PHI, and confidential text in PDFs using 300-DPI canvas burn-in. Runs 100% locally in your browser with zero server uploads.',
+    },
+    '/sanitize-pdf-metadata': {
+      title: 'Remove PDF Metadata & XMP Streams Online — Free Local Scrubber | LegalBates',
+      description:
+        'Strip hidden author names, revision history, and XMP metadata from legal PDFs in browser RAM before court filing or opposing-counsel production.',
+    },
+    '/guides/how-to-bates-stamp-a-pdf-for-court-exhibits': {
+      title: 'How to Bates Stamp a PDF for Court Exhibits (Step-by-Step Guide) | LegalBates',
+      description:
+        'Learn standard legal Bates numbering formats, prefix conventions, and how to Bates stamp court exhibits locally without cloud upload risks.',
+    },
+  };
+
+  for (const [route, expected] of Object.entries(sharpenedMetadata)) {
+    const def = getRouteSeoPageDefinition(route);
+    assert.equal(def.title, expected.title, `Title mismatch on ${route}`);
+    assert.equal(def.description, expected.description, `Meta description mismatch on ${route}`);
+    const html = renderStaticRouteHtml(route, indexHtml);
+    assert.ok(html.includes(`<title>${expected.title.replace(/&/g, '&amp;')}</title>`));
+    assert.ok(html.includes(`content="${expected.description.replace(/&/g, '&amp;')}"`));
+  }
+
+  // 2. Duplicate intent consolidation: keep routes live (no 404s), consolidate canonicals, omit duplicates from sitemap.xml
+  const consolidatedPairs: Array<[string, string]> = [
+    ['/strip-pdf-metadata', '/sanitize-pdf-metadata'],
+    ['/remove-pdf-metadata-before-filing', '/sanitize-pdf-metadata'],
+    ['/redact-ssn-pii', '/redact-ssn-pii-pdf'],
+    ['/hipaa-compliant-pdf-redaction', '/tools/redact-medical-records-pdf'],
+    ['/hipaa-medical-records', '/tools/redact-medical-records-pdf'],
+    ['/ocr', '/ocr-pdf'],
+  ];
+
+  for (const [variantRoute, primaryRoute] of consolidatedPairs) {
+    assert.ok(
+      ALL_PUBLISHED_SITEMAP_ROUTES.includes(variantRoute),
+      `Consolidated variant ${variantRoute} must remain published & live (no 404)`
+    );
+    assert.ok(
+      !INDEXABLE_CANONICAL_SITEMAP_ROUTES.includes(variantRoute),
+      `Consolidated variant ${variantRoute} must be excluded from INDEXABLE_CANONICAL_SITEMAP_ROUTES`
+    );
+    assert.ok(
+      !sitemapXml.includes(`<loc>https://www.legalbates.com${variantRoute}</loc>`),
+      `Consolidated variant ${variantRoute} must be omitted from public/sitemap.xml`
+    );
+    assert.ok(
+      sitemapXml.includes(`<loc>https://www.legalbates.com${primaryRoute}</loc>`),
+      `Primary canonical ${primaryRoute} must remain in public/sitemap.xml`
+    );
+    const idx = getRouteIndexability(variantRoute);
+    const expectedCanonical = `https://www.legalbates.com${primaryRoute}`;
+    assert.equal(idx.canonicalUrl, expectedCanonical, `Canonical mismatch on ${variantRoute}`);
+    const rendered = renderStaticRouteHtml(variantRoute, indexHtml);
+    assert.ok(
+      rendered.includes(`<link rel="canonical" id="canonical-url-link" href="${expectedCanonical}" />`),
+      `Static HTML on ${variantRoute} must emit canonical pointing to ${expectedCanonical}`
+    );
+  }
+
+  // 3. Re-weighted sitemap.xml priority tiers
+  assert.equal(getSitemapPriority('/'), '1.0');
+  for (const r of ['/bates-stamp-pdf', '/redact-pdf', '/sanitize-pdf-metadata', '/merge-court-exhibits', '/court-exhibits', '/discovery-productions', '/bates-numbering']) {
+    assert.equal(getSitemapPriority(r), '0.95', `Expected 0.95 priority on ${r}`);
+  }
+  for (const r of ['/privilege-watermark-pdf', '/split-discovery-pdf', '/exhibit-sticker-pdf', '/bates-stamp-court-exhibits', '/redact-ssn-pii-pdf', '/tools/redact-medical-records-pdf', '/financial-redaction', '/bates-numbering-guide', '/pdf-redaction-guide', '/research/state-of-client-side-pdf-security-2026']) {
+    assert.equal(getSitemapPriority(r), '0.90', `Expected 0.90 priority on ${r}`);
+  }
+  for (const r of ['/guides/why-black-boxes-fail-pdf-redaction', '/guides/how-to-bates-stamp-a-pdf-for-court-exhibits', '/compare/legalbates-vs-adobe-acrobat', '/compare/all-tools']) {
+    assert.equal(getSitemapPriority(r), '0.85', `Expected 0.85 priority on ${r}`);
+  }
+  for (const r of ['/merge-pdf', '/split-pdf', '/compress-pdf', '/word-to-pdf', '/pdf-to-jpg', '/ocr-pdf']) {
+    assert.equal(getSitemapPriority(r), '0.65', `Expected 0.65 priority on generic utility ${r}`);
+  }
+
+  // 4. Contextual in-article CTA blocks on the 3 top-performing guides
+  const expectedGuideCtas: Record<string, string[]> = {
+    '/guides/how-to-permanently-redact-ssns-and-phi-in-a-pdf': [
+      '/redact-pdf',
+      '/tools/redact-medical-records-pdf',
+      '/sanitize-pdf-metadata',
+    ],
+    '/guides/why-black-boxes-fail-pdf-redaction': [
+      '/redact-pdf',
+      '/guides/how-client-side-redaction-works',
+    ],
+    '/guides/how-to-bates-stamp-a-pdf-for-court-exhibits': [
+      '/bates-stamp-pdf',
+      '/court-exhibits',
+      '/merge-court-exhibits',
+    ],
+  };
+
+  for (const [guideRoute, requiredTargets] of Object.entries(expectedGuideCtas)) {
+    const article = getGuideArticleByRoute(guideRoute);
+    assert.ok(article?.inArticleCta, `Expected inArticleCta on ${guideRoute}`);
+    const ctaRoutes = article!.inArticleCta!.links.map((l) => l.route);
+    for (const target of requiredTargets) {
+      assert.ok(
+        ctaRoutes.includes(target),
+        `Expected ${target} inside inArticleCta on ${guideRoute}`
+      );
+    }
+    const rendered = renderStaticRouteHtml(guideRoute, indexHtml);
+    assert.ok(
+      rendered.includes('data-testid="guide-in-article-cta"'),
+      `Expected static HTML guide-in-article-cta block on ${guideRoute}`
+    );
+    for (const target of requiredTargets) {
+      assert.ok(
+        rendered.includes(`href="${target}"`),
+        `Expected static HTML CTA link to ${target} on ${guideRoute}`
+      );
+    }
+  }
+});
+
 

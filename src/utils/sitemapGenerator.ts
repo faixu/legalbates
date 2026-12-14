@@ -17,33 +17,27 @@ import {
 
 const CANONICAL_ORIGIN = 'https://www.legalbates.com';
 
-const BATES_DISCOVERY_TOP_PRIORITY_ROUTES = new Set<string>([
-  '/bates-numbering',
+const CORE_LEGAL_TIER_1_ROUTES = new Set<string>([
   '/bates-stamp-pdf',
-  '/discovery-productions',
-  '/bates-numbering-guide',
-]);
-
-const BATES_DISCOVERY_HIGH_PRIORITY_ROUTES = new Set<string>([
-  '/bates-stamp-court-exhibits',
-  '/split-discovery-pdf',
-  '/merge-court-exhibits',
-  '/exhibit-sticker-pdf',
-  '/court-exhibits',
-  '/normalize-pdf-margins',
-  '/guides/how-to-add-bates-numbers-to-pdf',
-  '/guides/bates-number-examples',
-  '/guides/bates-numbering-best-practices',
-  '/guides/how-to-bates-stamp-a-pdf-for-court-exhibits',
-  RESEARCH_REPORT_ROUTE,
-]);
-
-const CORE_PRIVACY_TOOL_ROUTES = new Set<string>([
   '/redact-pdf',
-  '/redact-text-in-pdf',
-  '/strip-pdf-metadata',
   '/sanitize-pdf-metadata',
+  '/merge-court-exhibits',
+  '/court-exhibits',
+  '/discovery-productions',
+  '/bates-numbering',
+]);
+
+const CORE_LEGAL_TIER_2_ROUTES = new Set<string>([
   '/privilege-watermark-pdf',
+  '/split-discovery-pdf',
+  '/exhibit-sticker-pdf',
+  '/bates-stamp-court-exhibits',
+  '/redact-ssn-pii-pdf',
+  '/tools/redact-medical-records-pdf',
+  '/financial-redaction',
+  '/bates-numbering-guide',
+  '/pdf-redaction-guide',
+  RESEARCH_REPORT_ROUTE,
 ]);
 
 const UTILITY_AND_TRUST_ROUTES = new Set<string>([
@@ -54,6 +48,10 @@ const UTILITY_AND_TRUST_ROUTES = new Set<string>([
   '/sitemap',
   '/tools',
 ]);
+
+function isGuideOrCompareRoute(route: string): boolean {
+  return route === '/guides' || route.startsWith('/guides/') || route.startsWith('/compare/');
+}
 
 export function escapeXml(str: string): string {
   return str
@@ -66,12 +64,12 @@ export function escapeXml(str: string): string {
 
 export function getSitemapRouteRank(route: string): number {
   if (route === '/') return 0;
-  if (BATES_DISCOVERY_TOP_PRIORITY_ROUTES.has(route)) return 1;
-  if (BATES_DISCOVERY_HIGH_PRIORITY_ROUTES.has(route)) return 2;
-  if (CORE_PRIVACY_TOOL_ROUTES.has(route)) return 3;
-  if (isGenericPdfToolRoute(route)) return 4;
+  if (CORE_LEGAL_TIER_1_ROUTES.has(route)) return 1;
+  if (CORE_LEGAL_TIER_2_ROUTES.has(route)) return 2;
+  if (isGuideOrCompareRoute(route)) return 3;
+  if (isGenericPdfToolRoute(route)) return 5;
   if (UTILITY_AND_TRUST_ROUTES.has(route)) return 6;
-  return 5;
+  return 4;
 }
 
 export function getSitemapLastmod(route: string): string {
@@ -91,11 +89,8 @@ export function getSitemapChangefreq(route: string): 'weekly' | 'monthly' {
   }
   if (
     route === '/' ||
-    BATES_DISCOVERY_TOP_PRIORITY_ROUTES.has(route) ||
-    BATES_DISCOVERY_HIGH_PRIORITY_ROUTES.has(route) ||
-    route === '/redact-pdf' ||
-    route === '/strip-pdf-metadata' ||
-    isGenericPdfToolRoute(route)
+    CORE_LEGAL_TIER_1_ROUTES.has(route) ||
+    CORE_LEGAL_TIER_2_ROUTES.has(route)
   ) {
     return 'weekly';
   }
@@ -104,12 +99,12 @@ export function getSitemapChangefreq(route: string): 'weekly' | 'monthly' {
 
 export function getSitemapPriority(route: string): string {
   if (route === '/') return '1.0';
-  if (BATES_DISCOVERY_TOP_PRIORITY_ROUTES.has(route)) return '0.95';
-  if (BATES_DISCOVERY_HIGH_PRIORITY_ROUTES.has(route)) return '0.9';
-  if (CORE_PRIVACY_TOOL_ROUTES.has(route)) return '0.85';
-  if (isGenericPdfToolRoute(route)) return '0.8';
+  if (CORE_LEGAL_TIER_1_ROUTES.has(route)) return '0.95';
+  if (CORE_LEGAL_TIER_2_ROUTES.has(route)) return '0.90';
+  if (isGuideOrCompareRoute(route)) return '0.85';
+  if (isGenericPdfToolRoute(route)) return '0.65';
   if (UTILITY_AND_TRUST_ROUTES.has(route)) return '0.6';
-  return '0.7';
+  return '0.75';
 }
 
 export function getSitemapImageUrl(route: string): string | null {

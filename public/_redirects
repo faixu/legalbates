@@ -1,5 +1,11 @@
 /remove-pdf-metadata /sanitize-pdf-metadata 301
-/hipaa-pdf-redaction /hipaa-compliant-pdf-redaction 301
+/strip-pdf-metadata /sanitize-pdf-metadata 301
+/remove-pdf-metadata-before-filing /sanitize-pdf-metadata 301
+/redact-ssn-pii /redact-ssn-pii-pdf 301
+/hipaa-pdf-redaction /tools/redact-medical-records-pdf 301
+/hipaa-compliant-pdf-redaction /tools/redact-medical-records-pdf 301
+/hipaa-medical-records /tools/redact-medical-records-pdf 301
+/ocr /ocr-pdf 301
 /image-resizer /410.html 410
 /png-to-jpg /410.html 410
 /compress-image /410.html 410

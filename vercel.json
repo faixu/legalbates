@@ -50,7 +50,7 @@
     },
     {
       "source": "/hipaa-pdf-redaction",
-      "destination": "/hipaa-compliant-pdf-redaction",
+      "destination": "/tools/redact-medical-records-pdf",
       "permanent": true
     }
   ],

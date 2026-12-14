@@ -118,6 +118,16 @@ export interface GuideArticleDefinition {
     route: string;
   }>;
   sections: GuideArticleSection[];
+  inArticleCta?: {
+    eyebrow: string;
+    heading: string;
+    description: string;
+    links: Array<{
+      label: string;
+      route: string;
+      primary?: boolean;
+    }>;
+  };
   keyTakeaway: string;
   faqs?: RouteFaqItem[];
 }
@@ -510,6 +520,23 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
         ],
       },
     ],
+    inArticleCta: {
+      eyebrow: 'Permanent 300-DPI Local Redaction',
+      heading: 'Destroy Underlying PDF Text — Never Rely on Black Overlays',
+      description:
+        'Open the 300-DPI raster redaction workspace in browser RAM with zero server uploads, or inspect the exact canvas burn-in pipeline behind permanent redaction.',
+      links: [
+        {
+          label: 'Open Permanent PDF Redaction Tool',
+          route: '/redact-pdf',
+          primary: true,
+        },
+        {
+          label: 'How Client-Side Redaction Works',
+          route: '/guides/how-client-side-redaction-works',
+        },
+      ],
+    },
     keyTakeaway:
       'Automated pattern scans catch repeated typed account numbers like 4829-7710-3391, while embedded raster signatures require manual blackout boxes before 300-DPI export. Every page processed by the redactor becomes a clean, non-searchable bitmap so hidden text can never leak.',
     faqs: [
@@ -732,8 +759,9 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
     slug: 'how-to-bates-stamp-a-pdf-for-court-exhibits',
     categoryBadge: 'Court Exhibits & E-Filing',
     title: 'How to Bates Stamp a PDF for Court Exhibits',
+    seoTitle: 'How to Bates Stamp a PDF for Court Exhibits (Step-by-Step Guide) | LegalBates',
     metaDescription:
-      'Learn how legal teams format exhibit prefixes (EXHIBIT-A-0001), reserve safe margins, insert US Letter slip-sheets, and stamp PDFs locally offline.',
+      'Learn standard legal Bates numbering formats, prefix conventions, and how to Bates stamp court exhibits locally without cloud upload risks.',
     primaryKeyword: 'how to bates stamp a pdf for court exhibits',
     secondaryKeywords: ['court exhibit bates prefix rules', 'exhibit slip sheets and bookmarks guide'],
     summary:
@@ -785,6 +813,27 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
         ],
       },
     ],
+    inArticleCta: {
+      eyebrow: 'Ready to Stamp Your Court Exhibits Locally?',
+      heading: 'Bates Stamp, Label & Merge Exhibits in Browser RAM',
+      description:
+        'Apply sequential EXHIBIT-A-0001 prefixes, insert US Letter divider slip-sheets, and assemble court-ready PDF packets with zero file uploads or watermarks.',
+      links: [
+        {
+          label: 'Bates Stamp PDF Online',
+          route: '/bates-stamp-pdf',
+          primary: true,
+        },
+        {
+          label: 'Court Exhibit Stamping Tool',
+          route: '/court-exhibits',
+        },
+        {
+          label: 'Merge Court Exhibits & Slip-Sheets',
+          route: '/merge-court-exhibits',
+        },
+      ],
+    },
     keyTakeaway:
       'Always verify your Bates stamp alignment on page 1 before exporting, keep zero-padding consistent across all exhibits, and strip hidden author metadata prior to e-filing.',
   },
@@ -845,6 +894,27 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
         ],
       },
     ],
+    inArticleCta: {
+      eyebrow: 'Zero-Upload FRCP 5.2 & HIPAA Redaction Tools',
+      heading: 'Redact SSNs, Medical PHI & Hidden Metadata Locally',
+      description:
+        'Burn permanent 300-DPI redactions over Social Security Numbers and HIPAA Safe Harbor identifiers, then purge hidden XMP metadata before filing — 100% in browser RAM.',
+      links: [
+        {
+          label: 'Open Permanent PDF Redactor',
+          route: '/redact-pdf',
+          primary: true,
+        },
+        {
+          label: 'HIPAA Medical Records Redaction',
+          route: '/tools/redact-medical-records-pdf',
+        },
+        {
+          label: 'Remove PDF Metadata & XMP',
+          route: '/sanitize-pdf-metadata',
+        },
+      ],
+    },
     keyTakeaway:
       'Never rely on vector overlay boxes for court redaction. Always flatten redacted pages at 300 DPI, remove the underlying text stream, and test copy-pasting over redacted regions before filing.',
   },
@@ -2019,9 +2089,9 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
 
   '/bates-stamp-pdf': {
     route: '/bates-stamp-pdf',
-    title: 'Bates Stamp PDF Online — Add Numbers & Download Free',
+    title: 'Free Bates Stamp PDF Online — No Upload, Client-Side & FRCP Ready | LegalBates',
     description:
-      'Bates stamp PDF files online free with no watermarks or uploads. Add custom prefixes, 3-8 digit padding, and download clean court exhibits fast.',
+      'Add sequential Bates numbers, custom prefixes, and exhibit stamps to PDFs locally in your browser. Zero file uploads, free forever, no signup required.',
     h1: 'Bates Stamp PDF Online — Add Numbers & Download Instantly',
     heroBadge: 'Instant PDF Bates Stamper • No Watermarks · 100% Client-Side',
     subtitle:
@@ -2107,9 +2177,9 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
 
   '/redact-pdf': {
     route: '/redact-pdf',
-    title: 'Permanent PDF Redaction Tool — 300-DPI Burn-In | LegalBates',
+    title: 'Permanent PDF Redaction Online — 300-DPI Flattened & Zero Upload | LegalBates',
     description:
-      'Permanent 300-DPI burn-in PDF redaction locally in your browser with no watermarks. Flatten pages into text-free bitmaps with zero file uploads.',
+      'Permanently redact SSNs, PHI, and confidential text in PDFs using 300-DPI canvas burn-in. Runs 100% locally in your browser with zero server uploads.',
     h1: 'Permanent PDF Redaction Tool — 300-DPI Raster Burn-In',
     heroBadge: 'Permanent 300-DPI Raster PDF Redaction · No Watermarks · Local Engine',
     subtitle:
@@ -2332,9 +2402,9 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
 
   '/bates-numbering': {
     route: '/bates-numbering',
-    title: 'Free Bates Numbering Tool — Sequential PDFs | LegalBates',
+    title: 'Automatic Bates Numbering Online — Free Client-Side PDF Tool | LegalBates',
     description:
-      'Free browser Bates numbering tool for discovery batches with no watermarks. Set PLTF-000001 prefixes, 32pt safe margins, and zero file uploads.',
+      'Generate zero-padded Bates numbering across multi-file litigation productions locally in your browser. Fast, private, and free with zero server uploads.',
     h1: 'Free Bates Numbering Tool — Sequential Discovery & Index Logs',
     heroBadge: 'Sequential Discovery Numbering · No Watermarks · PLTF-000001 Preset',
     subtitle:
@@ -2634,9 +2704,9 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
 
   '/court-exhibits': {
     route: '/court-exhibits',
-    title: 'Court Exhibit PDF Preparation | Bates Stamps and Slip Sheets',
+    title: 'Court Exhibit Stamping & PDF Preparation Tool — Free & Local | LegalBates',
     description:
-      'Prepare court exhibit PDFs locally with EXHIBIT-A- Bates stamps, US Letter slip-sheets, Table of Contents cover pages, and clickable PDF bookmarks.',
+      'Stamp Plaintiff/Defendant exhibit labels, merge court exhibits, and paginate discovery PDFs in browser RAM without uploading privileged files.',
     h1: 'Court Exhibit PDF Preparation — Bates Stamps and Slip Sheets',
     heroBadge: 'Court Filing & Motion Practice • Zero-Upload Browser Engine',
     subtitle:
@@ -2792,9 +2862,9 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
 
   '/sanitize-pdf-metadata': {
     route: '/sanitize-pdf-metadata',
-    title: 'PDF Metadata Sanitizer — Clean XMP & Revisions | LegalBates',
+    title: 'Remove PDF Metadata & XMP Streams Online — Free Local Scrubber | LegalBates',
     description:
-      'Sanitize hidden PDF metadata locally with no watermarks. Purge XMP XML packets, PieceInfo data, and revision history for discovery compliance.',
+      'Strip hidden author names, revision history, and XMP metadata from legal PDFs in browser RAM before court filing or opposing-counsel production.',
     h1: 'PDF Metadata Sanitizer — Clean XMP, Hidden Layers & Revisions',
     heroBadge: 'Deep Forensic Catalog Sanitization • No Watermarks · XMP & /PieceInfo',
     subtitle:
@@ -6005,7 +6075,7 @@ export function getRouteSeoPageDefinition(rawRoute: string): RouteSeoPageDefinit
       'bates-numbering-without-adobe-acrobat':
         'Adobe Bates Numbering Alternative (Free) | LegalBates',
       'how-to-bates-stamp-a-pdf-for-court-exhibits':
-        'How to Bates Stamp Court Exhibit PDFs | LegalBates',
+        'How to Bates Stamp a PDF for Court Exhibits (Step-by-Step Guide) | LegalBates',
       'how-to-permanently-redact-ssns-and-phi-in-a-pdf':
         'How to Permanently Redact SSNs & PHI PDF | LegalBates',
       'pdf-metadata-removal-before-discovery-production':
@@ -6172,11 +6242,18 @@ export const ALL_PUBLISHED_SITEMAP_ROUTES: string[] = [
 ];
 
 /**
- * Maps closely matched legacy alias URLs to their exact canonical legal replacement (HTTP 308/301).
+ * Maps duplicate-intent variant routes and legacy aliases to their primary canonical URL
+ * to consolidate ranking signals and prevent keyword cannibalization while keeping live routes accessible.
  */
 export const CONSOLIDATED_CANONICAL_MAP: Record<string, string> = {
   '/remove-pdf-metadata': '/sanitize-pdf-metadata',
-  '/hipaa-pdf-redaction': '/hipaa-compliant-pdf-redaction',
+  '/strip-pdf-metadata': '/sanitize-pdf-metadata',
+  '/remove-pdf-metadata-before-filing': '/sanitize-pdf-metadata',
+  '/redact-ssn-pii': '/redact-ssn-pii-pdf',
+  '/hipaa-pdf-redaction': '/tools/redact-medical-records-pdf',
+  '/hipaa-compliant-pdf-redaction': '/tools/redact-medical-records-pdf',
+  '/hipaa-medical-records': '/tools/redact-medical-records-pdf',
+  '/ocr': '/ocr-pdf',
 };
 
 /**
@@ -6203,13 +6280,15 @@ export const PERMANENTLY_REMOVED_GONE_ROUTES: readonly string[] = [
 ] as const;
 
 const PERMANENTLY_REMOVED_GONE_SET = new Set<string>(PERMANENTLY_REMOVED_GONE_ROUTES);
+const ALL_PUBLISHED_ROUTE_SET = new Set<string>(ALL_PUBLISHED_SITEMAP_ROUTES);
 
 /**
- * Focused, non-cannibalizing canonical legal & guide routes included in sitemap.xml (index, follow).
+ * Focused, non-cannibalizing primary canonical routes included in sitemap.xml (index, follow).
+ * Duplicate-intent variant routes remain live (HTTP 200) with rel="canonical" pointing to their primary URL.
  */
 export const INDEXABLE_CANONICAL_SITEMAP_ROUTES: string[] = Array.from(
   new Set(ALL_PUBLISHED_SITEMAP_ROUTES)
-);
+).filter((route) => !CONSOLIDATED_CANONICAL_MAP[route]);
 
 const INDEXABLE_CANONICAL_SET = new Set<string>(INDEXABLE_CANONICAL_SITEMAP_ROUTES);
 
@@ -6228,14 +6307,19 @@ export function getRouteIndexability(rawRoute: string): RouteIndexabilityInfo {
     canonicalRoute === '/'
       ? 'https://www.legalbates.com/'
       : `https://www.legalbates.com${canonicalRoute}`;
+  const isConsolidatedLiveRoute =
+    !isGone &&
+    Boolean(CONSOLIDATED_CANONICAL_MAP[cleanRoute]) &&
+    ALL_PUBLISHED_ROUTE_SET.has(cleanRoute);
   const indexable = !isGone && INDEXABLE_CANONICAL_SET.has(cleanRoute);
   return {
     indexable,
-    robotsContent: indexable
-      ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
-      : isGone
-        ? 'noindex, nofollow'
-        : 'noindex, follow',
+    robotsContent:
+      indexable || isConsolidatedLiveRoute
+        ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        : isGone
+          ? 'noindex, nofollow'
+          : 'noindex, follow',
     canonicalRoute,
     canonicalUrl,
   };
@@ -6334,9 +6418,15 @@ export function buildRouteJsonLdGraph(rawRoute: string): Record<string, unknown>
     };
   }
 
-  const crumbs = getBreadcrumbsForRoute(def.route).map((c) => ({
+  const rawCrumbs = getBreadcrumbsForRoute(def.route);
+  const crumbs = rawCrumbs.map((c, idx) => ({
     name: c.label,
-    item: c.route === '/' ? 'https://www.legalbates.com/' : `https://www.legalbates.com${c.route}`,
+    item:
+      idx === rawCrumbs.length - 1
+        ? canonicalUrl
+        : c.route === '/'
+          ? 'https://www.legalbates.com/'
+          : `https://www.legalbates.com${c.route}`,
   }));
 
   const guideVideo = matchedGuide ? getGuideVideoBySlug(matchedGuide.slug) || undefined : undefined;
@@ -6462,6 +6552,27 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
           </div>`
         )
         .join('')}
+      ${
+        art.inArticleCta
+          ? `<aside data-testid="guide-in-article-cta" class="mt-6 p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-blue-600">${escapeHtml(art.inArticleCta.eyebrow)}</div>
+              <h3 class="text-lg font-bold text-slate-900">${escapeHtml(art.inArticleCta.heading)}</h3>
+              <p class="text-sm text-slate-600">${escapeHtml(art.inArticleCta.description)}</p>
+              <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                ${art.inArticleCta.links
+                  .map(
+                    (link) =>
+                      `<a href="${escapeHtml(link.route)}" title="${escapeHtml(getDescriptiveLinkTitle(link.route, link.label))}" class="${
+                        link.primary
+                          ? 'inline-flex items-center px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-semibold'
+                          : 'inline-flex items-center px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-slate-800 text-sm font-semibold'
+                      }">${escapeHtml(link.label)}</a>`
+                  )
+                  .join('')}
+              </div>
+            </aside>`
+          : ''
+      }
       <p class="key-takeaway mt-5 text-sm font-semibold text-slate-900">Key Takeaway: ${escapeHtml(art.keyTakeaway)}</p>
       ${(() => {
         const path3 = getGuideThreeLinkPath(art.slug);

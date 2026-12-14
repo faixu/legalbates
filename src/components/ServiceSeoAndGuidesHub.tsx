@@ -979,6 +979,44 @@ export const GuideArticlePageView: React.FC<GuideArticlePageViewProps> = ({
           </div>
         ))}
 
+        {article.inArticleCta && (
+          <aside
+            data-testid="guide-in-article-cta"
+            aria-label={article.inArticleCta.heading}
+            className="p-5 sm:p-6 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-3.5"
+          >
+            <div className="space-y-1">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
+                {article.inArticleCta.eyebrow}
+              </div>
+              <h3 className="text-base sm:text-lg font-bold text-[#0F172A] leading-snug">
+                {article.inArticleCta.heading}
+              </h3>
+              <p className="text-xs sm:text-sm text-[#475569] leading-relaxed max-w-3xl">
+                {article.inArticleCta.description}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
+              {article.inArticleCta.links.map((ctaLink) => (
+                <a
+                  key={ctaLink.route}
+                  href={ctaLink.route}
+                  title={getDescriptiveLinkTitle(ctaLink.route, ctaLink.label)}
+                  onClick={(e) => navigateInternalLink(e, ctaLink.route, onNavigateToRoute)}
+                  className={
+                    ctaLink.primary
+                      ? 'inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs sm:text-sm font-semibold transition-colors shadow-xs'
+                      : 'inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 hover:border-[#2563EB] text-[#0F172A] hover:text-[#2563EB] text-xs sm:text-sm font-semibold transition-colors'
+                  }
+                >
+                  <span>{ctaLink.label}</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </aside>
+        )}
+
         <div className="p-4 rounded-xl bg-blue-50/70 border border-blue-200 flex items-start gap-3">
           <ShieldCheck className="w-5 h-5 text-[#2563EB] shrink-0 mt-0.5" aria-hidden="true" />
           <div>

@@ -63,7 +63,7 @@ export const ROUTE_SEO_KEYWORD_MAP: Record<string, RouteSeoKeywordEntry> = {
   },
   '/redact-pdf': {
     route: '/redact-pdf',
-    title: 'Permanent PDF Redaction Tool — 300-DPI Burn-In | LegalBates',
+    title: 'Permanent PDF Redaction Online — 300-DPI Flattened & Zero Upload | LegalBates',
     h1: 'Permanent PDF Redaction Tool — 300-DPI Raster Burn-In',
     primaryKeyword: 'redact pdf',
     secondaryKeywords: [
@@ -89,7 +89,7 @@ export const ROUTE_SEO_KEYWORD_MAP: Record<string, RouteSeoKeywordEntry> = {
   },
   '/bates-numbering': {
     route: '/bates-numbering',
-    title: 'Free Bates Numbering Tool — Sequential PDFs | LegalBates',
+    title: 'Automatic Bates Numbering Online — Free Client-Side PDF Tool | LegalBates',
     h1: 'Free Bates Numbering Tool — Sequential Discovery & Index Logs',
     primaryKeyword: 'bates numbering',
     secondaryKeywords: [
@@ -125,7 +125,7 @@ export const ROUTE_SEO_KEYWORD_MAP: Record<string, RouteSeoKeywordEntry> = {
   },
   '/sanitize-pdf-metadata': {
     route: '/sanitize-pdf-metadata',
-    title: 'PDF Metadata Sanitizer — Clean XMP & Revisions | LegalBates',
+    title: 'Remove PDF Metadata & XMP Streams Online — Free Local Scrubber | LegalBates',
     h1: 'PDF Metadata Sanitizer — Clean XMP, Hidden Layers & Revisions',
     primaryKeyword: 'remove pdf metadata',
     secondaryKeywords: [
