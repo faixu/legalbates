@@ -14,41 +14,9 @@ import {
   getWorkflowHandoffForRoute,
 } from '../data/toolsRegistry';
 
+import { GENERIC_PDF_TOOL_ROUTES } from '../data/genericPdfToolsCatalog';
+
 const RETIRED_GENERIC_ROUTES = [
-  '/merge-pdf',
-  '/split-pdf',
-  '/remove-pdf-pages',
-  '/extract-pdf-pages',
-  '/organize-pdf',
-  '/scan-to-pdf',
-  '/compress-pdf',
-  '/repair-pdf',
-  '/ocr',
-  '/ocr-pdf',
-  '/jpg-to-pdf',
-  '/word-to-pdf',
-  '/powerpoint-to-pdf',
-  '/excel-to-pdf',
-  '/html-to-pdf',
-  '/pdf-to-jpg',
-  '/pdf-to-word',
-  '/pdf-to-powerpoint',
-  '/pdf-to-excel',
-  '/pdf-to-pdfa',
-  '/pdf-to-markdown',
-  '/rotate-pdf',
-  '/add-page-numbers-pdf',
-  '/watermark-pdf',
-  '/crop-pdf',
-  '/edit-pdf',
-  '/pdf-forms',
-  '/sign-pdf',
-  '/unlock-pdf',
-  '/protect-pdf',
-  '/compare-pdf',
-  '/translate-pdf',
-  '/resize-pdf',
-  '/images-to-pdf',
   '/image-resizer',
   '/png-to-jpg',
   '/compress-image',
@@ -443,28 +411,44 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
   for (const retiredRoute of RETIRED_GENERIC_ROUTES) {
     assert.ok(
       serverTsContent.includes(`'${retiredRoute}'`),
-      `Expected retired generic route ${retiredRoute} in server.ts redirect/410 set`
+      `Expected retired image route ${retiredRoute} in server.ts 410 set`
     );
-    if (goneSet.has(retiredRoute)) {
-      assert.ok(
-        Array.isArray(vercelJsonObj.rewrites) &&
-          vercelJsonObj.rewrites.some(
-            (rule) => rule.source === retiredRoute && rule.destination === '/api/gone'
-          ),
-        `Expected HTTP 410 rewrite (${retiredRoute} -> /api/gone) in vercel.json`
-      );
-      const idx = getRouteIndexability(retiredRoute);
-      assert.equal(idx.indexable, false, `${retiredRoute} must not be indexable`);
-      assert.equal(idx.robotsContent, 'noindex, nofollow', `${retiredRoute} must emit noindex, nofollow`);
-    } else {
-      assert.ok(
-        Array.isArray(vercelJsonObj.redirects) &&
-          vercelJsonObj.redirects.some(
-            (rule) => rule.source === retiredRoute && rule.permanent === true && Boolean(rule.destination)
-          ),
-        `Expected explicit permanent: true redirect rule for ${retiredRoute} in vercel.json`
-      );
-    }
+    assert.ok(
+      goneSet.has(retiredRoute),
+      `Expected retired image route ${retiredRoute} in PERMANENTLY_REMOVED_GONE_ROUTES`
+    );
+    assert.ok(
+      Array.isArray(vercelJsonObj.rewrites) &&
+        vercelJsonObj.rewrites.some(
+          (rule) => rule.source === retiredRoute && rule.destination === '/api/gone'
+        ),
+      `Expected HTTP 410 rewrite (${retiredRoute} -> /api/gone) in vercel.json`
+    );
+    const idx = getRouteIndexability(retiredRoute);
+    assert.equal(idx.indexable, false, `${retiredRoute} must not be indexable`);
+    assert.equal(idx.robotsContent, 'noindex, nofollow', `${retiredRoute} must emit noindex, nofollow`);
+  }
+
+  assert.equal(GENERIC_PDF_TOOL_ROUTES.length, 34, 'Expected all 34 generic PDF tool routes restored');
+  for (const genericRoute of GENERIC_PDF_TOOL_ROUTES) {
+    assert.ok(
+      ALL_PUBLISHED_SITEMAP_ROUTES.includes(genericRoute),
+      `Restored generic PDF tool ${genericRoute} must be in ALL_PUBLISHED_SITEMAP_ROUTES`
+    );
+    assert.ok(
+      Array.isArray(vercelJsonObj.rewrites) &&
+        vercelJsonObj.rewrites.some(
+          (rule) => rule.source === genericRoute && rule.destination === `${genericRoute}/index.html`
+        ),
+      `Restored generic PDF tool ${genericRoute} must rewrite to ${genericRoute}/index.html in vercel.json`
+    );
+    assert.ok(
+      !(vercelJsonObj.redirects || []).some((rule) => rule.source === genericRoute),
+      `Restored generic PDF tool ${genericRoute} must not be redirected in vercel.json`
+    );
+    const idx = getRouteIndexability(genericRoute);
+    assert.equal(idx.indexable, true, `Restored generic PDF tool ${genericRoute} must be indexable`);
+    assert.equal(idx.canonicalUrl, `https://www.legalbates.com${genericRoute}`);
   }
 
   const asymmetricRoutes = [
@@ -1221,13 +1205,11 @@ test('SEO Audit Priority Fixes 1-6: sitemap reconciliation, Guides/Home demand c
   assert.equal(redactMatches.length, 1, 'Expected /redact-pdf to appear exactly once in sitemap.xml');
 
   const vercelConfig = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'vercel.json'), 'utf-8'));
-  const expectedClosestRedirects = [
-    { source: '/repair-pdf', destination: '/guides/malformed-pdf-structure' },
-    { source: '/merge-pdf', destination: '/merge-court-exhibits' },
-    { source: '/add-page-numbers-pdf', destination: '/bates-stamp-pdf' },
-    { source: '/watermark-pdf', destination: '/privilege-watermark-pdf' },
+  const expectedAliasRedirects = [
+    { source: '/remove-pdf-metadata', destination: '/sanitize-pdf-metadata' },
+    { source: '/hipaa-pdf-redaction', destination: '/hipaa-compliant-pdf-redaction' },
   ];
-  for (const exp of expectedClosestRedirects) {
+  for (const exp of expectedAliasRedirects) {
     assert.ok(
       vercelConfig.redirects.some(
         (r: { source?: string; destination?: string; permanent?: boolean; statusCode?: number }) =>
@@ -1236,6 +1218,15 @@ test('SEO Audit Priority Fixes 1-6: sitemap reconciliation, Guides/Home demand c
           (r.permanent === true || r.statusCode === 308)
       ),
       `Expected permanent (308) redirect ${exp.source} -> ${exp.destination} in vercel.json`
+    );
+  }
+  for (const restoredGenericRoute of ['/repair-pdf', '/merge-pdf', '/add-page-numbers-pdf', '/watermark-pdf', '/word-to-pdf']) {
+    assert.ok(
+      vercelConfig.rewrites.some(
+        (r: { source?: string; destination?: string }) =>
+          r.source === restoredGenericRoute && r.destination === `${restoredGenericRoute}/index.html`
+      ),
+      `Expected live prerendered rewrite for restored generic PDF tool ${restoredGenericRoute}`
     );
   }
   for (const removedRoute of ['/redaction-qc', '/efiling-validate', '/ocr-verify', '/privilege-log']) {
@@ -1920,7 +1911,8 @@ test('Technical SEO Audit Fixes: canonical alias map, hreflang, raster social im
   // 1. CONSOLIDATED_CANONICAL_MAP aligns with vercel.json and never maps /tools -> /sitemap
   assert.equal(CONSOLIDATED_CANONICAL_MAP['/remove-pdf-metadata'], '/sanitize-pdf-metadata');
   assert.equal(CONSOLIDATED_CANONICAL_MAP['/hipaa-pdf-redaction'], '/hipaa-compliant-pdf-redaction');
-  assert.equal(CONSOLIDATED_CANONICAL_MAP['/add-page-numbers-pdf'], '/bates-stamp-pdf');
+  assert.equal(CONSOLIDATED_CANONICAL_MAP['/add-page-numbers-pdf'], undefined);
+  assert.equal(getRouteIndexability('/add-page-numbers-pdf').canonicalUrl, 'https://www.legalbates.com/add-page-numbers-pdf');
   assert.equal(CONSOLIDATED_CANONICAL_MAP['/tools'], undefined);
   assert.equal(getRouteIndexability('/tools').canonicalUrl, 'https://www.legalbates.com/tools');
   assert.equal(getRouteIndexability('/remove-pdf-metadata').canonicalUrl, 'https://www.legalbates.com/sanitize-pdf-metadata');

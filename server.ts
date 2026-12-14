@@ -14,6 +14,7 @@ import {
   type StampFontFamily,
 } from './src/utils/legalWorkflows';
 import { renderStaticRouteHtml } from './src/data/seoRoutesRegistry';
+import { GENERIC_PDF_TOOL_ROUTES } from './src/data/genericPdfToolsCatalog';
 import {
   getIndexNowKey,
   notifyIndexNowAsync,
@@ -48,6 +49,8 @@ const VALID_SPA_PATHS = new Set([
   '/evidence-photo-prep',
   '/split-discovery-pdf',
   '/normalize-pdf-margins',
+  // All 34 client-side Generic PDF Tools
+  ...GENERIC_PDF_TOOL_ROUTES,
   // High-intent workflow preset routes
   '/bates-stamp-court-exhibits',
   '/redact-ssn-pii-pdf',
@@ -552,43 +555,7 @@ async function startServer() {
       '/remove-pdf-metadata': '/sanitize-pdf-metadata',
       '/hipaa-pdf-redaction': '/hipaa-compliant-pdf-redaction',
     };
-    const retiredClosestRedirectMap: Record<string, string> = {
-      '/repair-pdf': '/guides/malformed-pdf-structure',
-      '/merge-pdf': '/merge-court-exhibits',
-      '/split-pdf': '/split-discovery-pdf',
-      '/remove-pdf-pages': '/split-discovery-pdf',
-      '/extract-pdf-pages': '/split-discovery-pdf',
-      '/organize-pdf': '/split-discovery-pdf',
-      '/add-page-numbers-pdf': '/bates-stamp-pdf',
-      '/watermark-pdf': '/privilege-watermark-pdf',
-      '/rotate-pdf': '/normalize-pdf-margins',
-      '/crop-pdf': '/normalize-pdf-margins',
-      '/resize-pdf': '/normalize-pdf-margins',
-      '/jpg-to-pdf': '/evidence-photo-prep',
-      '/images-to-pdf': '/evidence-photo-prep',
-    };
     const permanentlyRemovedGoneRoutes = new Set<string>([
-      '/scan-to-pdf',
-      '/compress-pdf',
-      '/ocr',
-      '/ocr-pdf',
-      '/word-to-pdf',
-      '/powerpoint-to-pdf',
-      '/excel-to-pdf',
-      '/html-to-pdf',
-      '/pdf-to-jpg',
-      '/pdf-to-word',
-      '/pdf-to-powerpoint',
-      '/pdf-to-excel',
-      '/pdf-to-pdfa',
-      '/pdf-to-markdown',
-      '/edit-pdf',
-      '/pdf-forms',
-      '/sign-pdf',
-      '/unlock-pdf',
-      '/protect-pdf',
-      '/compare-pdf',
-      '/translate-pdf',
       '/image-resizer',
       '/png-to-jpg',
       '/compress-image',
@@ -607,10 +574,6 @@ async function startServer() {
     ]);
     if (aliasTargets[normalizedPath]) {
       res.redirect(301, aliasTargets[normalizedPath]);
-      return;
-    }
-    if (retiredClosestRedirectMap[normalizedPath]) {
-      res.redirect(301, retiredClosestRedirectMap[normalizedPath]);
       return;
     }
     if (permanentlyRemovedGoneRoutes.has(normalizedPath)) {

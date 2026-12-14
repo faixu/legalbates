@@ -81,7 +81,7 @@ Yes. LegalBates runs natively on desktop (macOS, Windows, Linux) and mobile brow
 
 ---
 
-## 5. Complete Canonical URL Directory (57 Legal Routes)
+## 5. Complete Canonical URL Directory (91 Published Routes)
 
 ### Core Legal Tools & Topic Pillar Hubs (15 Routes)
 - https://www.legalbates.com/
@@ -99,6 +99,42 @@ Yes. LegalBates runs natively on desktop (macOS, Windows, Linux) and mobile brow
 - https://www.legalbates.com/evidence-photo-prep
 - https://www.legalbates.com/split-discovery-pdf
 - https://www.legalbates.com/normalize-pdf-margins
+
+### Generic PDF Tools — Organize, Optimize, Convert, Edit & Security (34 Routes)
+- https://www.legalbates.com/merge-pdf
+- https://www.legalbates.com/split-pdf
+- https://www.legalbates.com/remove-pdf-pages
+- https://www.legalbates.com/extract-pdf-pages
+- https://www.legalbates.com/organize-pdf
+- https://www.legalbates.com/rotate-pdf
+- https://www.legalbates.com/crop-pdf
+- https://www.legalbates.com/resize-pdf
+- https://www.legalbates.com/compress-pdf
+- https://www.legalbates.com/repair-pdf
+- https://www.legalbates.com/ocr
+- https://www.legalbates.com/ocr-pdf
+- https://www.legalbates.com/scan-to-pdf
+- https://www.legalbates.com/jpg-to-pdf
+- https://www.legalbates.com/images-to-pdf
+- https://www.legalbates.com/word-to-pdf
+- https://www.legalbates.com/powerpoint-to-pdf
+- https://www.legalbates.com/excel-to-pdf
+- https://www.legalbates.com/html-to-pdf
+- https://www.legalbates.com/pdf-to-jpg
+- https://www.legalbates.com/pdf-to-word
+- https://www.legalbates.com/pdf-to-powerpoint
+- https://www.legalbates.com/pdf-to-excel
+- https://www.legalbates.com/pdf-to-pdfa
+- https://www.legalbates.com/pdf-to-markdown
+- https://www.legalbates.com/add-page-numbers-pdf
+- https://www.legalbates.com/watermark-pdf
+- https://www.legalbates.com/edit-pdf
+- https://www.legalbates.com/pdf-forms
+- https://www.legalbates.com/sign-pdf
+- https://www.legalbates.com/unlock-pdf
+- https://www.legalbates.com/protect-pdf
+- https://www.legalbates.com/compare-pdf
+- https://www.legalbates.com/translate-pdf
 
 ### High-Intent Legal Presets & Practice Workflows (10 Routes)
 - https://www.legalbates.com/bates-stamp-court-exhibits

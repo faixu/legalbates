@@ -112,7 +112,8 @@ export interface AuditLogEntry {
     | 'Permanent Redaction'
     | 'Metadata Sanitization'
     | 'Preset Activated'
-    | 'Exhibit Merger';
+    | 'Exhibit Merger'
+    | 'PDF Utility';
   fileName: string;
   pageCount: number;
   summary: string;

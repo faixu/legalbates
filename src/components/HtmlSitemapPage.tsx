@@ -10,6 +10,7 @@ import React from 'react';
 import { ArrowRight, BookOpen, FileText, Scale, ShieldCheck } from 'lucide-react';
 import { getDescriptiveLinkTitle } from '../data/linkTitles';
 import { GUIDE_HUB_ARTICLES } from '../data/seoRoutesRegistry';
+import { GENERIC_PDF_TOOLS_CATALOG } from '../data/genericPdfToolsCatalog';
 
 interface HtmlSitemapPageProps {
   route?: string;
@@ -73,6 +74,18 @@ export const ALL_SITEMAP_DIRECTORY_GROUPS: DirectoryGroup[] = [
       { label: 'Financial Account & IBAN Redaction', route: '/financial-redaction', title: 'Financial Redaction Workflow' },
       { label: 'HIPAA Medical Records De-Identification', route: '/hipaa-medical-records', title: 'HIPAA Medical Records Redaction' },
     ],
+  },
+  {
+    id: 'generic-pdf-utilities',
+    title: 'All 34 Generic PDF Tools (Local Browser)',
+    description:
+      'Every general-purpose PDF utility—organize, compress, repair, OCR, convert to/from PDF, edit, sign, compare, and translate—running 100% client-side with zero uploads.',
+    icon: 'file',
+    links: GENERIC_PDF_TOOLS_CATALOG.map((tool) => ({
+      label: tool.label,
+      route: tool.route,
+      title: getDescriptiveLinkTitle(tool.route, tool.label),
+    })),
   },
   {
     id: 'guides-and-comparisons',

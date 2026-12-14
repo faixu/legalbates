@@ -236,6 +236,278 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.legalbates.com/merge-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/merge-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/merge-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/split-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/split-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/split-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/remove-pdf-pages</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/remove-pdf-pages" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/remove-pdf-pages" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/extract-pdf-pages</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/extract-pdf-pages" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/extract-pdf-pages" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/organize-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/organize-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/organize-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/rotate-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/rotate-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/rotate-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/crop-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/crop-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/crop-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/resize-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/resize-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/resize-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/compress-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/compress-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/compress-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/repair-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/repair-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/repair-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/ocr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/ocr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/ocr" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/ocr-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/ocr-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/ocr-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/scan-to-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/scan-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/scan-to-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/jpg-to-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/jpg-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/jpg-to-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/images-to-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/images-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/images-to-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/word-to-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/word-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/word-to-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/powerpoint-to-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/powerpoint-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/powerpoint-to-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/excel-to-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/excel-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/excel-to-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/html-to-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/html-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/html-to-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/pdf-to-jpg</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/pdf-to-jpg" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/pdf-to-jpg" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/pdf-to-word</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/pdf-to-word" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/pdf-to-word" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/pdf-to-powerpoint</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/pdf-to-powerpoint" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/pdf-to-powerpoint" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/pdf-to-excel</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/pdf-to-excel" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/pdf-to-excel" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/pdf-to-pdfa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/pdf-to-pdfa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/pdf-to-pdfa" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/pdf-to-markdown</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/pdf-to-markdown" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/pdf-to-markdown" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/add-page-numbers-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/add-page-numbers-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/add-page-numbers-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/watermark-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/watermark-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/watermark-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/edit-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/edit-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/edit-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/pdf-forms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/pdf-forms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/pdf-forms" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/sign-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/sign-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/sign-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/unlock-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/unlock-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/unlock-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/protect-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/protect-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/protect-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/compare-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/compare-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/compare-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/translate-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/translate-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/translate-pdf" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.legalbates.com/redact-ssn-pii-pdf</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/redact-ssn-pii-pdf" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/redact-ssn-pii-pdf" />

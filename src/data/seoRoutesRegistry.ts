@@ -46,6 +46,13 @@ import {
   RESEARCH_REPORT_CONTENT,
   RESEARCH_REPORT_ROUTE,
 } from './researchReport';
+import {
+  GENERIC_PDF_TOOLS_CATALOG,
+  GENERIC_PDF_TOOL_MAP,
+  GENERIC_PDF_TOOL_ROUTES,
+  getGenericPdfToolByRoute,
+  isGenericPdfToolRoute,
+} from './genericPdfToolsCatalog';
 
 export interface ContextualServiceInternalLink {
   roleLabel: string;
@@ -5857,6 +5864,47 @@ export function getRouteSeoPageDefinition(rawRoute: string): RouteSeoPageDefinit
     return SPECIFIC_ROUTE_SEO_DEFINITIONS[cleanRoute];
   }
 
+  if (isGenericPdfToolRoute(cleanRoute)) {
+    const tool = getGenericPdfToolByRoute(cleanRoute)!;
+    const contextualLinks: ContextualServiceInternalLink[] = tool.relatedRoutes
+      .filter((r) => r !== cleanRoute)
+      .slice(0, 4)
+      .map((relRoute, idx) => {
+        const siblingGeneric = GENERIC_PDF_TOOL_MAP[relRoute];
+        const siblingSpecific = SPECIFIC_ROUTE_SEO_DEFINITIONS[relRoute];
+        return {
+          roleLabel: idx === 0 ? 'Related PDF Tool' : idx === 1 ? 'Companion Utility' : 'Next Step',
+          anchorText:
+            siblingGeneric?.label ||
+            siblingSpecific?.h1?.split('—')[0]?.trim() ||
+            getDescriptiveLinkTitle(relRoute),
+          route: relRoute,
+          description:
+            siblingGeneric?.subtitle ||
+            siblingSpecific?.subtitle ||
+            `Open ${getDescriptiveLinkTitle(relRoute)} locally in your browser with zero server uploads.`,
+        };
+      });
+
+    return {
+      route: cleanRoute,
+      title: tool.title,
+      description: tool.description,
+      h1: tool.h1,
+      heroBadge: tool.heroBadge,
+      subtitle: tool.subtitle,
+      primaryKeyword: tool.primaryKeyword,
+      secondaryKeywords: tool.secondaryKeywords,
+      introParagraphs: tool.introParagraphs,
+      primaryActionLabel: tool.ctaLabel,
+      primaryActionRoute: cleanRoute,
+      examples: tool.examples,
+      contextualLinks,
+      faqs: tool.faqs,
+      schemaCategory: `Client-Side PDF Utility — ${tool.category}`,
+    };
+  }
+
   if (isHighIntentPresetRoute(cleanRoute)) {
     const preset = HIGH_INTENT_PRESETS[cleanRoute];
     const siblingPresets = HIGH_INTENT_PRESET_ROUTES.filter((r) => r !== cleanRoute).slice(0, 2);
@@ -6100,6 +6148,7 @@ export const ALL_PUBLISHED_SITEMAP_ROUTES: string[] = [
   '/evidence-photo-prep',
   '/split-discovery-pdf',
   '/normalize-pdf-margins',
+  ...GENERIC_PDF_TOOL_ROUTES,
   ...HIGH_INTENT_PRESET_ROUTES,
   ...TOPIC_CLUSTER_HUB_ROUTES,
   ...COMPARISON_ROUTES,
@@ -6128,48 +6177,14 @@ export const ALL_PUBLISHED_SITEMAP_ROUTES: string[] = [
 export const CONSOLIDATED_CANONICAL_MAP: Record<string, string> = {
   '/remove-pdf-metadata': '/sanitize-pdf-metadata',
   '/hipaa-pdf-redaction': '/hipaa-compliant-pdf-redaction',
-  '/repair-pdf': '/guides/malformed-pdf-structure',
-  '/merge-pdf': '/merge-court-exhibits',
-  '/add-page-numbers-pdf': '/bates-stamp-pdf',
-  '/watermark-pdf': '/privilege-watermark-pdf',
-  '/split-pdf': '/split-discovery-pdf',
-  '/remove-pdf-pages': '/split-discovery-pdf',
-  '/extract-pdf-pages': '/split-discovery-pdf',
-  '/organize-pdf': '/split-discovery-pdf',
-  '/rotate-pdf': '/normalize-pdf-margins',
-  '/crop-pdf': '/normalize-pdf-margins',
-  '/resize-pdf': '/normalize-pdf-margins',
-  '/jpg-to-pdf': '/evidence-photo-prep',
-  '/images-to-pdf': '/evidence-photo-prep',
 };
 
 /**
- * Unrelated generic PDF & image utility slugs permanently retired from LegalBates.
+ * Unrelated image & meme utility slugs permanently retired from LegalBates.
  * Served with HTTP 410 Gone + X-Robots-Tag: noindex, nofollow so Google de-indexes them quickly
  * rather than treating unrelated homepage redirects as soft 404s.
  */
 export const PERMANENTLY_REMOVED_GONE_ROUTES: readonly string[] = [
-  '/scan-to-pdf',
-  '/compress-pdf',
-  '/ocr',
-  '/ocr-pdf',
-  '/word-to-pdf',
-  '/powerpoint-to-pdf',
-  '/excel-to-pdf',
-  '/html-to-pdf',
-  '/pdf-to-jpg',
-  '/pdf-to-word',
-  '/pdf-to-powerpoint',
-  '/pdf-to-excel',
-  '/pdf-to-pdfa',
-  '/pdf-to-markdown',
-  '/edit-pdf',
-  '/pdf-forms',
-  '/sign-pdf',
-  '/unlock-pdf',
-  '/protect-pdf',
-  '/compare-pdf',
-  '/translate-pdf',
   '/image-resizer',
   '/png-to-jpg',
   '/compress-image',
@@ -7141,6 +7156,7 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
             </a>
             <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 text-sm font-medium text-zinc-700">
               <a href="/bates-stamp-pdf" title="Bates Stamp PDF Tool" class="px-3 py-2 rounded-lg whitespace-nowrap shrink-0">Legal Tools</a>
+              <a href="/merge-pdf" title="Merge PDF Files Online Free" class="px-3 py-2 rounded-lg whitespace-nowrap shrink-0">PDF Tools</a>
               <a href="/guides" title="Legal PDF Guides" class="px-3 py-2 rounded-lg whitespace-nowrap shrink-0">Guides</a>
             </nav>
           </div>
@@ -7253,6 +7269,15 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
                 ).join('\n                ')}
               </ul>
             </div>
+          </div>
+          <div class="pt-6 border-t border-slate-100">
+            <h2 class="text-[11px] font-semibold uppercase tracking-wider text-slate-900 mb-3">All Generic PDF Tools (Client-Side)</h2>
+            <ul class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-x-4 gap-y-2">
+              ${GENERIC_PDF_TOOLS_CATALOG.map(
+                (tool) =>
+                  `<li><a href="${escapeHtml(tool.route)}" title="${escapeHtml(getDescriptiveLinkTitle(tool.route, tool.label))}">${escapeHtml(tool.label)}</a></li>`
+              ).join('\n              ')}
+            </ul>
           </div>`
               : ''
           }

@@ -21,6 +21,43 @@ For complete architecture specifications, comparison tables, FAQs, and technical
 - [Split Discovery PDF](https://www.legalbates.com/split-discovery-pdf): Split large multi-exhibit discovery productions by Bates range, page interval, or PDF bookmarks completely offline.
 - [Normalize PDF Margins](https://www.legalbates.com/normalize-pdf-margins): Standardize mixed PDF page dimensions to US Letter with 32pt safe margins for clean, non-overlapping Bates stamps.
 
+## Generic PDF Tools (34 Client-Side Utilities)
+
+- [Merge PDF](https://www.legalbates.com/merge-pdf): Combine multiple PDFs into one ordered file locally in your browser.
+- [Split PDF](https://www.legalbates.com/split-pdf): Split PDF pages by custom page ranges or individual pages offline.
+- [Remove PDF Pages](https://www.legalbates.com/remove-pdf-pages): Delete unwanted pages from any PDF without uploading.
+- [Extract PDF Pages](https://www.legalbates.com/extract-pdf-pages): Save selected PDF pages into a clean new PDF locally.
+- [Organize PDF](https://www.legalbates.com/organize-pdf): Visually reorder, rotate, and delete PDF pages in browser RAM.
+- [Rotate PDF](https://www.legalbates.com/rotate-pdf): Rotate all or specific PDF pages by 90°, 180°, or 270° locally.
+- [Crop PDF](https://www.legalbates.com/crop-pdf): Trim PDF margins cleanly across all or selected pages.
+- [Resize PDF](https://www.legalbates.com/resize-pdf): Scale PDF pages to US Letter, Legal, A4, or A3 locally.
+- [Compress PDF](https://www.legalbates.com/compress-pdf): Optimize PDF streams and rasterize oversized scans to shrink file size locally.
+- [Repair PDF](https://www.legalbates.com/repair-pdf): Inspect and rebuild damaged cross-reference tables and streams in-browser.
+- [OCR PDF](https://www.legalbates.com/ocr): Extract and inspect text layers from PDFs locally in your browser.
+- [Make PDF Searchable (OCR PDF)](https://www.legalbates.com/ocr-pdf): Review and rebuild searchable PDF text layers locally.
+- [Scan to PDF](https://www.legalbates.com/scan-to-pdf): Convert scanned document photos into a crisp multi-page PDF locally.
+- [JPG to PDF](https://www.legalbates.com/jpg-to-pdf): Convert JPG images into a formatted PDF document with zero uploads.
+- [Images to PDF](https://www.legalbates.com/images-to-pdf): Combine PNG, JPG, and WebP images into a single PDF offline.
+- [Word to PDF](https://www.legalbates.com/word-to-pdf): Convert DOCX and text files into formatted PDFs locally in your browser.
+- [PowerPoint to PDF](https://www.legalbates.com/powerpoint-to-pdf): Convert PPTX slide decks into landscape PDF handouts locally.
+- [Excel to PDF](https://www.legalbates.com/excel-to-pdf): Convert XLSX and CSV spreadsheets into clean tabular PDFs offline.
+- [HTML to PDF](https://www.legalbates.com/html-to-pdf): Render HTML markup or files into clean PDFs locally.
+- [PDF to JPG](https://www.legalbates.com/pdf-to-jpg): Export every PDF page to crisp JPG images or a ZIP archive locally.
+- [PDF to Word](https://www.legalbates.com/pdf-to-word): Convert PDF text into an editable Word DOCX document in-browser.
+- [PDF to PowerPoint](https://www.legalbates.com/pdf-to-powerpoint): Turn PDF pages into editable PPTX slide decks locally.
+- [PDF to Excel](https://www.legalbates.com/pdf-to-excel): Extract PDF text tables into XLSX spreadsheets or CSV files locally.
+- [PDF to PDF/A](https://www.legalbates.com/pdf-to-pdfa): Convert PDFs into clean archival-ready PDF/A documents locally.
+- [PDF to Markdown](https://www.legalbates.com/pdf-to-markdown): Extract structured Markdown headings and text from PDFs locally.
+- [Add Page Numbers to PDF](https://www.legalbates.com/add-page-numbers-pdf): Stamp sequential page numbers onto every PDF page offline.
+- [Watermark PDF](https://www.legalbates.com/watermark-pdf): Apply custom diagonal or header text watermarks locally.
+- [Edit PDF](https://www.legalbates.com/edit-pdf): Add text callouts, highlights, and whiteout annotations to PDFs locally.
+- [PDF Forms](https://www.legalbates.com/pdf-forms): Inspect, fill, and flatten interactive AcroForm PDF fields locally.
+- [Sign PDF](https://www.legalbates.com/sign-pdf): Draw or type an electronic signature and embed it onto PDF pages offline.
+- [Unlock PDF](https://www.legalbates.com/unlock-pdf): Remove owner restrictions and re-serialize PDFs locally.
+- [Protect PDF](https://www.legalbates.com/protect-pdf): Harden and flatten PDFs locally with optional watermark and metadata purge.
+- [Compare PDF](https://www.legalbates.com/compare-pdf): Diff two PDFs page-by-page locally and export a redline report.
+- [Translate PDF](https://www.legalbates.com/translate-pdf): Extract text side-by-side and compile clean translated or bilingual PDFs locally.
+
 ## Legal Workflows & High-Intent Presets
 
 - [Bates Stamp Court Exhibits Preset](https://www.legalbates.com/bates-stamp-court-exhibits): Pre-configured court exhibit workflow using `EXH-` prefix, 4-digit zero-padding (`EXH-0001`), and bottom-right placement.

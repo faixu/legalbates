@@ -4,6 +4,10 @@
  */
 
 import { getDescriptiveLinkTitle } from './linkTitles';
+import {
+  GENERIC_PDF_TOOL_MAP,
+  getGenericPdfToolByRoute,
+} from './genericPdfToolsCatalog';
 
 export interface RelatedToolLink {
   label: string;
@@ -425,6 +429,41 @@ const CURATED_RELATED_ROUTES_BY_PATH: Record<string, string[]> = {
 export function getContextualRelatedToolsForRoute(route: string): RelatedToolLink[] {
   const cleanRoute = route.replace(/\/+$/, '').toLowerCase() || '/';
 
+  const genericTool = getGenericPdfToolByRoute(cleanRoute);
+  if (genericTool) {
+    const resolvedGeneric: RelatedToolLink[] = [];
+    for (const relRoute of genericTool.relatedRoutes) {
+      if (relRoute === cleanRoute) continue;
+      const legalEntry = ALL_TOOLS_FLAT_MAP.get(relRoute);
+      if (legalEntry) {
+        resolvedGeneric.push(legalEntry);
+        continue;
+      }
+      const sibling = GENERIC_PDF_TOOL_MAP[relRoute];
+      if (sibling) {
+        resolvedGeneric.push({
+          label: sibling.label,
+          title: getDescriptiveLinkTitle(sibling.route, sibling.label),
+          route: sibling.route,
+          subtext: sibling.subtitle,
+          category: sibling.category,
+        });
+      }
+    }
+    if (resolvedGeneric.length < 4) {
+      for (const fallback of CORE_LEGAL_TOOL_LINKS) {
+        if (
+          fallback.route !== cleanRoute &&
+          !resolvedGeneric.some((r) => r.route === fallback.route)
+        ) {
+          resolvedGeneric.push(fallback);
+          if (resolvedGeneric.length >= 4) break;
+        }
+      }
+    }
+    return resolvedGeneric.slice(0, 4);
+  }
+
   const targetPaths = CURATED_RELATED_ROUTES_BY_PATH[cleanRoute] || [
     '/bates-stamp-pdf',
     '/redact-pdf',
@@ -571,6 +610,23 @@ export function getBreadcrumbsForRoute(route: string): BreadcrumbItem[] {
         label: entry.label,
         title: entry.title,
         route: cleanRoute,
+      },
+    ];
+  }
+
+  const genericTool = getGenericPdfToolByRoute(cleanRoute);
+  if (genericTool) {
+    return [
+      homeCrumb,
+      {
+        label: 'PDF Tools',
+        title: getDescriptiveLinkTitle('/tools', 'All Legal & Generic PDF Tools'),
+        route: '/tools',
+      },
+      {
+        label: genericTool.label,
+        title: getDescriptiveLinkTitle(genericTool.route, genericTool.label),
+        route: genericTool.route,
       },
     ];
   }

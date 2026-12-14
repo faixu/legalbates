@@ -1,9 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  GENERIC_PDF_MEGA_MENU_COLUMNS,
   HEADER_UTILITY_LINKS,
   LEGAL_MEGA_MENU_COLUMNS,
   WORKSPACE_DEDICATED_TOOL_LINKS,
+  filterGenericPdfMenuColumns,
+  isAnyGenericPdfToolRouteActive,
   isAnyLegalToolRouteActive,
   isMegaMenuItemActive,
 } from '../data/legalToolsMenu';
@@ -15,6 +18,46 @@ test('mega-menu contains exact two columns with 4 Discovery & 5 Court Filing too
   assert.equal(LEGAL_MEGA_MENU_COLUMNS[0].items.length, 4);
   assert.equal(LEGAL_MEGA_MENU_COLUMNS[1].heading, 'COURT FILING & EXHIBITS');
   assert.equal(LEGAL_MEGA_MENU_COLUMNS[1].items.length, 5);
+});
+
+test('PDF Tools dropdown contains all 5 categories and 34 unique published generic PDF tool routes', () => {
+  assert.equal(GENERIC_PDF_MEGA_MENU_COLUMNS.length, 5);
+  const allGenericRoutes = GENERIC_PDF_MEGA_MENU_COLUMNS.flatMap((col) =>
+    col.items.map((item) => item.route)
+  );
+  assert.equal(allGenericRoutes.length, 34);
+  assert.equal(new Set(allGenericRoutes).size, 34);
+
+  for (const route of allGenericRoutes) {
+    assert.ok(
+      ALL_PUBLISHED_SITEMAP_ROUTES.includes(route),
+      `Expected generic PDF tool route "${route}" to exist in ALL_PUBLISHED_SITEMAP_ROUTES`
+    );
+  }
+
+  assert.equal(isAnyGenericPdfToolRouteActive('/merge-pdf'), true);
+  assert.equal(isAnyGenericPdfToolRouteActive('/word-to-pdf'), true);
+  assert.equal(isAnyGenericPdfToolRouteActive('/compare-pdf'), true);
+  assert.equal(isAnyGenericPdfToolRouteActive('/'), false);
+  assert.equal(isAnyGenericPdfToolRouteActive('/bates-stamp-pdf'), false);
+  assert.equal(isAnyGenericPdfToolRouteActive('/guides'), false);
+});
+
+test('filterGenericPdfMenuColumns filters tools across categories cleanly', () => {
+  const all = filterGenericPdfMenuColumns(GENERIC_PDF_MEGA_MENU_COLUMNS, '   ');
+  assert.equal(all.length, 5);
+  assert.equal(
+    all.reduce((sum, col) => sum + col.items.length, 0),
+    34
+  );
+
+  const wordMatches = filterGenericPdfMenuColumns(GENERIC_PDF_MEGA_MENU_COLUMNS, 'word');
+  const wordRoutes = wordMatches.flatMap((col) => col.items.map((i) => i.route));
+  assert.ok(wordRoutes.includes('/word-to-pdf'));
+  assert.ok(wordRoutes.includes('/pdf-to-word'));
+
+  const none = filterGenericPdfMenuColumns(GENERIC_PDF_MEGA_MENU_COLUMNS, 'xyznonexistent');
+  assert.equal(none.length, 0);
 });
 
 test('every mega-menu route, quick link, and utility route maps to an existing published route', () => {
@@ -51,3 +94,4 @@ test('isMegaMenuItemActive tracks homepage toolMode and dedicated sub-routes acc
   assert.equal(isAnyLegalToolRouteActive('/guides', 'bates'), false);
   assert.equal(isAnyLegalToolRouteActive('/split-discovery-pdf', 'bates'), true);
 });
+

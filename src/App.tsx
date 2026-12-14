@@ -114,6 +114,13 @@ import {
   isTopicClusterHubRoute,
   type TopicClusterHubRoute,
 } from './data/topicClusterHubs';
+import { getGenericPdfToolByRoute } from './data/genericPdfToolsCatalog';
+
+const GenericPdfToolWorkspace = lazy(() =>
+  import('./components/GenericPdfToolWorkspace').then((m) => ({
+    default: m.GenericPdfToolWorkspace,
+  }))
+);
 
 const ExhibitMergerWorkspace = lazy(() =>
   import('./components/ExhibitMergerWorkspace').then((m) => ({
@@ -300,6 +307,7 @@ export default function App() {
   )
     ? currentRoutePath
     : null;
+  const genericPdfTool = getGenericPdfToolByRoute(currentRoutePath) || null;
 
   // Loaded PDF documents
   const [documents, setDocuments] = useState<LoadedDocumentItem[]>([]);
@@ -1467,6 +1475,27 @@ export default function App() {
                   />
                 </>
               )}
+            </>
+          ) : genericPdfTool ? (
+            <>
+              <ToolBreadcrumbs route={currentRoutePath} onNavigate={navigateToPath} />
+              <GenericPdfToolWorkspace
+                key={genericPdfTool.route}
+                tool={genericPdfTool}
+                onAppendAuditLog={appendAuditLog}
+                onNavigateToRoute={navigateToPath}
+              />
+              <div className="mt-6">
+                <ZeroUploadProofBadge compact onNavigateToRoute={navigateToPath} />
+              </div>
+              <ServiceRouteSeoSection
+                route={currentRoutePath}
+                onNavigateToRoute={navigateToPath}
+              />
+              <RelatedLegalWorkflowsHub
+                currentRoute={currentRoutePath}
+                onNavigateToRoute={navigateToPath}
+              />
             </>
           ) : (
             <>
