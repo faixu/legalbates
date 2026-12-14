@@ -23,6 +23,7 @@ const RETIRED_GENERIC_ROUTES = [
   '/scan-to-pdf',
   '/compress-pdf',
   '/repair-pdf',
+  '/ocr',
   '/ocr-pdf',
   '/jpg-to-pdf',
   '/word-to-pdf',
@@ -431,10 +432,20 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
       serverTsContent.includes(`'${retiredRoute}'`),
       `Expected retired generic route ${retiredRoute} in server.ts 301 redirect set`
     );
-    const slug = retiredRoute.slice(1);
+    const vercelJsonObj = JSON.parse(vercelJsonContent) as {
+      redirects?: Array<{ source?: string; destination?: string; permanent?: boolean }>;
+      rewrites?: Array<{ source?: string; destination?: string }>;
+    };
     assert.ok(
-      vercelJsonContent.includes(slug),
-      `Expected retired generic slug ${slug} in vercel.json 308 redirect rule`
+      vercelJsonContent.indexOf('"redirects"') < vercelJsonContent.indexOf('"rewrites"'),
+      'vercel.json must define "redirects" above "rewrites"'
+    );
+    assert.ok(
+      Array.isArray(vercelJsonObj.redirects) &&
+        vercelJsonObj.redirects.some(
+          (rule) => rule.source === retiredRoute && rule.permanent === true && Boolean(rule.destination)
+        ),
+      `Expected explicit permanent: true redirect rule for ${retiredRoute} in vercel.json`
     );
   }
 
@@ -1200,10 +1211,12 @@ test('SEO Audit Priority Fixes 1-6: sitemap reconciliation, Guides/Home demand c
   for (const exp of expectedClosestRedirects) {
     assert.ok(
       vercelConfig.redirects.some(
-        (r: { source?: string; destination?: string; statusCode?: number }) =>
-          r.source === exp.source && r.destination === exp.destination && r.statusCode === 308
+        (r: { source?: string; destination?: string; permanent?: boolean; statusCode?: number }) =>
+          r.source === exp.source &&
+          r.destination === exp.destination &&
+          (r.permanent === true || r.statusCode === 308)
       ),
-      `Expected 308 redirect ${exp.source} -> ${exp.destination} in vercel.json`
+      `Expected permanent (308) redirect ${exp.source} -> ${exp.destination} in vercel.json`
     );
   }
   for (const removedRoute of ['/redaction-qc', '/efiling-validate', '/ocr-verify', '/privilege-log']) {

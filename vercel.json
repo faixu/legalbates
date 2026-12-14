@@ -46,52 +46,257 @@
     {
       "source": "/remove-pdf-metadata",
       "destination": "/sanitize-pdf-metadata",
-      "statusCode": 308
+      "permanent": true
     },
     {
       "source": "/hipaa-pdf-redaction",
       "destination": "/hipaa-compliant-pdf-redaction",
-      "statusCode": 308
+      "permanent": true
     },
     {
       "source": "/repair-pdf",
       "destination": "/guides/malformed-pdf-structure",
-      "statusCode": 308
+      "permanent": true
     },
     {
       "source": "/merge-pdf",
       "destination": "/merge-court-exhibits",
-      "statusCode": 308
+      "permanent": true
     },
     {
-      "source": "/:slug(split-pdf|remove-pdf-pages|extract-pdf-pages|organize-pdf)",
+      "source": "/split-pdf",
       "destination": "/split-discovery-pdf",
-      "statusCode": 308
+      "permanent": true
+    },
+    {
+      "source": "/remove-pdf-pages",
+      "destination": "/split-discovery-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/extract-pdf-pages",
+      "destination": "/split-discovery-pdf",
+      "permanent": true
+    },
+    {
+      "source": "/organize-pdf",
+      "destination": "/split-discovery-pdf",
+      "permanent": true
     },
     {
       "source": "/add-page-numbers-pdf",
       "destination": "/bates-stamp-pdf",
-      "statusCode": 308
+      "permanent": true
     },
     {
       "source": "/watermark-pdf",
       "destination": "/privilege-watermark-pdf",
-      "statusCode": 308
+      "permanent": true
     },
     {
-      "source": "/:slug(rotate-pdf|crop-pdf|resize-pdf)",
+      "source": "/rotate-pdf",
       "destination": "/normalize-pdf-margins",
-      "statusCode": 308
+      "permanent": true
     },
     {
-      "source": "/:slug(jpg-to-pdf|images-to-pdf|image-resizer|png-to-jpg|compress-image|resize-image|crop-image|rotate-image|convert-to-jpg|convert-from-jpg|watermark-image|blur-face|photo-editor)",
+      "source": "/crop-pdf",
+      "destination": "/normalize-pdf-margins",
+      "permanent": true
+    },
+    {
+      "source": "/resize-pdf",
+      "destination": "/normalize-pdf-margins",
+      "permanent": true
+    },
+    {
+      "source": "/jpg-to-pdf",
       "destination": "/evidence-photo-prep",
-      "statusCode": 308
+      "permanent": true
     },
     {
-      "source": "/:slug(scan-to-pdf|compress-pdf|ocr-pdf|word-to-pdf|powerpoint-to-pdf|excel-to-pdf|html-to-pdf|pdf-to-jpg|pdf-to-word|pdf-to-powerpoint|pdf-to-excel|pdf-to-pdfa|pdf-to-markdown|edit-pdf|pdf-forms|sign-pdf|unlock-pdf|protect-pdf|compare-pdf|translate-pdf|upscale-image|remove-background|meme-generator|html-to-image)",
+      "source": "/images-to-pdf",
+      "destination": "/evidence-photo-prep",
+      "permanent": true
+    },
+    {
+      "source": "/image-resizer",
+      "destination": "/evidence-photo-prep",
+      "permanent": true
+    },
+    {
+      "source": "/png-to-jpg",
+      "destination": "/evidence-photo-prep",
+      "permanent": true
+    },
+    {
+      "source": "/compress-image",
+      "destination": "/evidence-photo-prep",
+      "permanent": true
+    },
+    {
+      "source": "/resize-image",
+      "destination": "/evidence-photo-prep",
+      "permanent": true
+    },
+    {
+      "source": "/crop-image",
+      "destination": "/evidence-photo-prep",
+      "permanent": true
+    },
+    {
+      "source": "/rotate-image",
+      "destination": "/evidence-photo-prep",
+      "permanent": true
+    },
+    {
+      "source": "/convert-to-jpg",
+      "destination": "/evidence-photo-prep",
+      "permanent": true
+    },
+    {
+      "source": "/convert-from-jpg",
+      "destination": "/evidence-photo-prep",
+      "permanent": true
+    },
+    {
+      "source": "/watermark-image",
+      "destination": "/evidence-photo-prep",
+      "permanent": true
+    },
+    {
+      "source": "/blur-face",
+      "destination": "/evidence-photo-prep",
+      "permanent": true
+    },
+    {
+      "source": "/photo-editor",
+      "destination": "/evidence-photo-prep",
+      "permanent": true
+    },
+    {
+      "source": "/scan-to-pdf",
       "destination": "/",
-      "statusCode": 308
+      "permanent": true
+    },
+    {
+      "source": "/compress-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ocr",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ocr-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/word-to-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/powerpoint-to-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/excel-to-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/html-to-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/pdf-to-jpg",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/pdf-to-word",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/pdf-to-powerpoint",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/pdf-to-excel",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/pdf-to-pdfa",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/pdf-to-markdown",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/edit-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/pdf-forms",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sign-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/unlock-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/protect-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/compare-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/translate-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/upscale-image",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/remove-background",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/meme-generator",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/html-to-image",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "headers": [

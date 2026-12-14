@@ -579,6 +579,7 @@ async function startServer() {
       '/photo-editor': '/evidence-photo-prep',
       '/scan-to-pdf': '/',
       '/compress-pdf': '/',
+      '/ocr': '/',
       '/ocr-pdf': '/',
       '/word-to-pdf': '/',
       '/powerpoint-to-pdf': '/',
