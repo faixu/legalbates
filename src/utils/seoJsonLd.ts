@@ -150,6 +150,131 @@ export const DEFAULT_FALLBACK_FAQS: SeoFaqItem[] = [
   },
 ];
 
+export interface HowToStepSpec {
+  name: string;
+  text: string;
+}
+
+export const CORE_LEGAL_TOOL_HOWTO_STEPS: Record<
+  string,
+  { name: string; description: string; steps: [HowToStepSpec, HowToStepSpec, HowToStepSpec] }
+> = {
+  '/bates-stamp-pdf': {
+    name: 'How to Bates Stamp a PDF Locally in Your Browser',
+    description:
+      'Add sequential Bates numbers, custom prefixes, and exhibit stamps to PDFs locally in browser RAM using pdf-lib with zero server uploads.',
+    steps: [
+      {
+        name: 'Load Your Legal PDFs Locally',
+        text: 'Drop one or more PDF files (up to 50MB each) directly into the LegalBates browser workspace. Files stay strictly in local browser RAM with zero server transmission.',
+      },
+      {
+        name: 'Configure Prefix, Zero-Padding & Safe Margin',
+        text: 'Set your Bates prefix (such as EXH- or PROD-), optional suffix, starting number, 3-to-8 digit zero-padding, font family, and corner placement within a 32pt safe margin.',
+      },
+      {
+        name: 'Apply Vector Stamps & Download Clean PDF',
+        text: 'Click Apply Bates Stamp & Download PDF to embed vector Bates labels via pdf-lib, scrub hidden Document Info and XMP metadata, and export a court-ready PDF.',
+      },
+    ],
+  },
+  '/redact-pdf': {
+    name: 'How to Permanently Redact a PDF at 300 DPI Without Uploading',
+    description:
+      'Permanently destroy SSNs, PHI, and confidential PDF text using 300-DPI HTML5 Canvas rasterization and pdf-lib reconstruction locally in browser RAM.',
+    steps: [
+      {
+        name: 'Load Document & Auto-Scan or Draw Redaction Boxes',
+        text: 'Drop your confidential PDF into the browser workspace and run automated pattern detection for FRCP Rule 5.2 SSNs, financial accounts, or HIPAA Safe Harbor identifiers, or draw manual blackout boxes.',
+      },
+      {
+        name: 'Verify Every Staged Region on the Live Preview',
+        text: 'Inspect each highlighted box across pages to verify that typed identifiers, handwritten notes, and scanned signatures are fully covered before flattening.',
+      },
+      {
+        name: 'Burn In at 300 DPI & Export Flattened PDF',
+        text: 'Click Burn-In Redactions & Download PDF to rasterize redacted pages onto a 300-DPI HTML5 Canvas, rebuild a text-free PDF via pdf-lib, and purge XMP metadata.',
+      },
+    ],
+  },
+  '/sanitize-pdf-metadata': {
+    name: 'How to Remove Hidden PDF Metadata & XMP Streams Locally',
+    description:
+      'Inspect and scrub Document Info properties, author history, /PieceInfo dictionaries, and embedded XMP XML streams in browser RAM via pdf-lib.',
+    steps: [
+      {
+        name: 'Load Your Filing or Discovery PDF',
+        text: 'Drop your PDF into the local Metadata Sanitizer workspace to inspect exposed /Author, /Creator, /Producer, timestamps, and XMP XML catalog streams in browser RAM.',
+      },
+      {
+        name: 'Review Detected Metadata & XMP Entries',
+        text: 'Audit the live forensic readout showing Document Info keys, revision software tags, and embedded XMP packets prior to court e-filing or production.',
+      },
+      {
+        name: 'Scrub All Metadata & Download Clean PDF',
+        text: 'Click Strip Metadata & Download Clean PDF to wipe Document Info keys, delete catalog /Metadata XMP streams and /PieceInfo dictionaries via pdf-lib, and preserve visible formatting.',
+      },
+    ],
+  },
+  '/court-exhibits': {
+    name: 'How to Stamp & Prepare Court Exhibit PDFs Locally',
+    description:
+      'Apply Plaintiff/Defendant exhibit stamps, standardize margins, and paginate court exhibits in browser RAM without uploading privileged files.',
+    steps: [
+      {
+        name: 'Drop Your Court Exhibit PDFs',
+        text: 'Load single or multi-document court exhibits directly into the local browser workspace with zero file uploads or signup.',
+      },
+      {
+        name: 'Customize Exhibit Prefix & Corner Placement',
+        text: 'Verify the pre-configured EXHIBIT-A-0001 Times-Roman 11pt top-right layout or adjust prefix, zero-padding, and 32pt safe margin placement in the live preview.',
+      },
+      {
+        name: 'Stamp, Scrub Metadata & Export Court-Ready PDF',
+        text: 'Embed vector exhibit labels via pdf-lib, automatically strip hidden author and XMP metadata, and download your paginated exhibit packet.',
+      },
+    ],
+  },
+  '/merge-court-exhibits': {
+    name: 'How to Merge Court Exhibits with Slip-Sheets & Bookmarks Locally',
+    description:
+      'Combine multiple legal exhibit PDFs into one indexed court filing packet with US Letter divider slip-sheets and clickable bookmarks in browser RAM.',
+    steps: [
+      {
+        name: 'Queue Exhibit PDFs in Filing Order',
+        text: 'Add your exhibit PDFs in the exact sequence required for your motion appendix or trial binder directly inside browser RAM.',
+      },
+      {
+        name: 'Configure Divider Slip-Sheets & Exhibit Index',
+        text: 'Assign Exhibit A, Exhibit B, or custom labels, choose Classic Centered or Bottom-Right Tab US Letter slip-sheets, and enable the automated Table of Contents cover page.',
+      },
+      {
+        name: 'Merge & Download Indexed Court Packet',
+        text: 'Build the merged PDF locally via pdf-lib with clickable PDF bookmarks, optional continuous Bates numbering, and scrubbed XMP metadata.',
+      },
+    ],
+  },
+  '/tools/redact-medical-records-pdf': {
+    name: 'How to Redact Medical Records PDFs Under HIPAA Safe Harbor Locally',
+    description:
+      'De-identify patient charts and remove all 18 HIPAA Safe Harbor PHI identifiers using 300-DPI canvas rasterization with zero ePHI server uploads.',
+    steps: [
+      {
+        name: 'Load Patient Records Strictly in Local Browser RAM',
+        text: 'Drop clinical PDF charts into the offline-capable HIPAA redaction workspace so Protected Health Information never leaves your workstation.',
+      },
+      {
+        name: 'Scan for HIPAA Safe Harbor 18 Identifiers',
+        text: 'Run local regex detection for patient names, MRNs, birth dates, SSNs, phone numbers, and beneficiary IDs, and draw manual boxes over scanned headers or signatures.',
+      },
+      {
+        name: 'Flatten at 300 DPI & Purge Clinical Metadata',
+        text: 'Burn opaque redactions into 300-DPI raster pages via HTML5 Canvas, rebuild a clean PDF with pdf-lib, and strip hidden EHR export metadata before download.',
+      },
+    ],
+  },
+};
+
 export function buildCanonicalUrl(rawRoute: string): string {
   const clean = rawRoute.replace(/\/+$/, '').toLowerCase() || '/';
   return clean === '/' ? 'https://www.legalbates.com/' : `https://www.legalbates.com${clean}`;
@@ -291,7 +416,7 @@ export function buildAsymmetricJsonLdGraph(
     applicationCategory: 'BusinessApplication',
     applicationSubCategory:
       options.schemaSubCategory || 'Legal Document Processing, Bates Numbering & PDF Redaction',
-    operatingSystem: 'All',
+    operatingSystem: 'Any (Web Browser)',
     browserRequirements: 'Requires JavaScript, HTML5 Canvas, and WebAssembly-capable browser',
     softwareVersion: '2.6',
     isAccessibleForFree: true,
@@ -337,9 +462,7 @@ export function buildAsymmetricJsonLdGraph(
   if (options.isGuideArticle || isEditorialComparisonOrHub) {
     const resolvedArticleType =
       options.articleType ||
-      (cleanRoute.startsWith('/research/') ||
-      cleanRoute === '/guides/how-client-side-redaction-works' ||
-      cleanRoute === '/guides/malformed-pdf-structure'
+      (cleanRoute.startsWith('/guides/') || cleanRoute.startsWith('/research/')
         ? 'TechArticle'
         : 'Article');
     graph.push({
@@ -363,10 +486,13 @@ export function buildAsymmetricJsonLdGraph(
       lastReviewed: reviewedIso,
       speakable: {
         '@type': 'SpeakableSpecification',
-        cssSelector: ['.guide-section-h2', '.key-takeaway'],
+        cssSelector: ['.quick-answer-capsule', '.guide-section-h2', '.key-takeaway'],
       },
       author: {
+        '@type': 'Person',
         '@id': 'https://www.legalbates.com/#lead-engineer',
+        name: 'Faisal Hassan Dar',
+        url: 'https://www.legalbates.com/about#lead-engineer',
       },
       reviewedBy: {
         '@id': 'https://www.legalbates.com/#editorial-review-team',
@@ -503,7 +629,7 @@ export function buildAsymmetricJsonLdGraph(
       description: options.description,
       inLanguage: 'en-US',
       applicationCategory: 'BusinessApplication',
-      operatingSystem: 'All',
+      operatingSystem: 'Any (Web Browser)',
       browserRequirements: 'Requires JavaScript, HTML5 Canvas, and WebAssembly-capable browser',
       isAccessibleForFree: true,
       screenshot: safeScreenshotUrl,
@@ -515,6 +641,31 @@ export function buildAsymmetricJsonLdGraph(
     };
     graph.push(webAppNode);
     graph.push(softwareApplicationNode);
+
+    const howToSpec = CORE_LEGAL_TOOL_HOWTO_STEPS[cleanRoute];
+    if (howToSpec) {
+      graph.push({
+        '@type': 'HowTo',
+        '@id': `${canonicalUrl}#howto`,
+        name: howToSpec.name,
+        description: howToSpec.description,
+        inLanguage: 'en-US',
+        totalTime: 'PT2M',
+        tool: [
+          {
+            '@type': 'HowToTool',
+            name: 'LegalBates Client-Side Browser PDF Engine (pdf-lib & pdfjs-dist)',
+          },
+        ],
+        step: howToSpec.steps.map((s, idx) => ({
+          '@type': 'HowToStep',
+          position: idx + 1,
+          name: s.name,
+          text: s.text,
+          url: `${canonicalUrl}#step-${idx + 1}`,
+        })),
+      });
+    }
   }
 
   if (

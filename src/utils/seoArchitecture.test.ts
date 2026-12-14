@@ -488,12 +488,21 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
     assert.ok(vercelJsonContent.includes(`"${route}"`), `Expected ${route} rewrite in vercel.json`);
     assert.ok(serverTsContent.includes(`'${route}'`), `Expected ${route} allowlisted in server.ts`);
 
+    const CORE_HOWTO_ROUTES = new Set([
+      '/bates-stamp-pdf',
+      '/redact-pdf',
+      '/sanitize-pdf-metadata',
+      '/court-exhibits',
+      '/merge-court-exhibits',
+      '/tools/redact-medical-records-pdf',
+    ]);
     const graph = buildRouteJsonLdGraph(route)['@graph'] as Array<Record<string, unknown>>;
+    const hasHowTo = graph.some((node) => node['@type'] === 'HowTo');
     assert.ok(
-      !graph.some((node) => node['@type'] === 'HowTo') &&
+      hasHowTo === CORE_HOWTO_ROUTES.has(route) &&
         graph.some((node) => node['@type'] === 'FAQPage') &&
         graph.some((node) => node['@type'] === 'SoftwareApplication'),
-      `Expected SoftwareApplication + FAQPage (without deprecated HowTo) JSON-LD on ${route}`
+      `Expected SoftwareApplication + FAQPage (and 3-step HowTo only on core legal tools) JSON-LD on ${route}`
     );
     if (!route.startsWith('/guides/')) {
       assert.ok(
@@ -501,7 +510,7 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
           (node) =>
             node['@type'] === 'SoftwareApplication' &&
             node['applicationCategory'] === 'BusinessApplication' &&
-            node['operatingSystem'] === 'All' &&
+            node['operatingSystem'] === 'Any (Web Browser)' &&
             typeof node['offers'] === 'object' &&
             (node['offers'] as Record<string, unknown>)['price'] === '0'
         ),
@@ -582,12 +591,18 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
   assert.ok(!llmsTxt.includes('LegalPDFTools'), 'llms.txt must use unified LegalBates branding');
   assert.ok(!llmsFullTxt.includes('LegalPDFTools'), 'llms-full.txt must use unified LegalBates branding');
 
+  for (const route of INDEXABLE_CANONICAL_SITEMAP_ROUTES) {
+    const canonical =
+      route === '/'
+        ? 'https://www.legalbates.com/'
+        : `https://www.legalbates.com${route}`;
+    assert.ok(llmsTxt.includes(canonical), `Expected primary canonical ${canonical} in public/llms.txt`);
+  }
   for (const route of ALL_PUBLISHED_SITEMAP_ROUTES) {
     const canonical =
       route === '/'
         ? 'https://www.legalbates.com/'
         : `https://www.legalbates.com${route}`;
-    assert.ok(llmsTxt.includes(canonical), `Expected ${canonical} in public/llms.txt`);
     assert.ok(llmsFullTxt.includes(canonical), `Expected ${canonical} in public/llms-full.txt`);
   }
   for (const retiredRoute of RETIRED_GENERIC_ROUTES) {
@@ -627,7 +642,7 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
           Array.isArray(n['featureList']) &&
           (n['featureList'] as unknown[]).length >= 3 &&
           typeof n['browserRequirements'] === 'string' &&
-          n['operatingSystem'] === 'All' &&
+          n['operatingSystem'] === 'Any (Web Browser)' &&
           brand?.['@type'] === 'Brand' &&
           brand?.['name'] === 'LegalBates' &&
           offers?.['price'] === '0' &&
@@ -658,7 +673,8 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
       )
     );
     assert.ok(graph.some((n) => n['@type'] === 'Person'));
-    assert.ok(!graph.some((n) => n['@type'] === 'HowTo') && graph.some((n) => n['@type'] === 'FAQPage'));
+    const expectsHowTo = keyRoute !== '/';
+    assert.ok(graph.some((n) => n['@type'] === 'HowTo') === expectsHowTo && graph.some((n) => n['@type'] === 'FAQPage'));
     assert.ok(!graph.some((n) => n['@type'] === 'QAPage'));
     assert.ok(!graph.some((n) => n['@type'] === 'LocalBusiness'));
 
@@ -753,11 +769,19 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
     assert.ok(homeHtml.includes(`href="${route}"`));
     const graph = buildRouteJsonLdGraph(route)['@graph'] as Array<Record<string, unknown>>;
     const expectedRouteSchemaType = route.startsWith('/guides/') ? 'BreadcrumbList' : 'WebApplication';
+    const coreHowToSet = new Set([
+      '/bates-stamp-pdf',
+      '/redact-pdf',
+      '/sanitize-pdf-metadata',
+      '/court-exhibits',
+      '/merge-court-exhibits',
+      '/tools/redact-medical-records-pdf',
+    ]);
     assert.ok(
       graph.some((n) => n['@type'] === expectedRouteSchemaType) &&
         graph.some((n) => n['@type'] === 'SoftwareApplication') &&
         graph.some((n) => n['@type'] === 'FAQPage') &&
-        !graph.some((n) => n['@type'] === 'HowTo')
+        graph.some((n) => n['@type'] === 'HowTo') === coreHowToSet.has(route)
     );
   }
 
@@ -1732,11 +1756,23 @@ test('E-E-A-T Authorship, Zero HowTo Schema, FAQPage Schema, Official .gov Citat
   assert.ok(!indexHtml.includes('"HowTo"'), 'index.html must not emit deprecated HowTo schema');
   assert.ok(indexHtml.includes('"FAQPage"'), 'index.html must emit FAQPage schema');
 
-  // 1. Zero deprecated HowTo and valid FAQPage across ALL published routes
+  // 1. Scoped 3-step HowTo on the 6 core legal tools only, and valid FAQPage across ALL published routes
+  const coreLegalHowToRoutes = new Set([
+    '/bates-stamp-pdf',
+    '/redact-pdf',
+    '/sanitize-pdf-metadata',
+    '/court-exhibits',
+    '/merge-court-exhibits',
+    '/tools/redact-medical-records-pdf',
+  ]);
   for (const route of ALL_PUBLISHED_SITEMAP_ROUTES) {
     const graphObj = buildRouteJsonLdGraph(route);
     const graph = graphObj['@graph'] as Array<Record<string, unknown>>;
-    assert.ok(!graph.some((n) => n['@type'] === 'HowTo'), `Deprecated HowTo found on ${route}`);
+    assert.equal(
+      graph.some((n) => n['@type'] === 'HowTo'),
+      coreLegalHowToRoutes.has(route),
+      `Unexpected HowTo presence on ${route}`
+    );
     assert.ok(graph.some((n) => n['@type'] === 'FAQPage'), `Expected FAQPage on ${route}`);
   }
 
@@ -1986,7 +2022,7 @@ test('Technical SEO Audit Fixes: canonical alias map, hreflang, raster social im
   assert.ok(guideArticle, 'Expected Article/TechArticle on guide route');
   assert.ok(typeof guideArticle!['lastReviewed'] === 'string');
   const speakable = guideArticle!['speakable'] as Record<string, unknown> | undefined;
-  assert.deepEqual(speakable?.['cssSelector'], ['.guide-section-h2', '.key-takeaway']);
+  assert.deepEqual(speakable?.['cssSelector'], ['.quick-answer-capsule', '.guide-section-h2', '.key-takeaway']);
 
   for (const [infoRoute, expectedType] of [
     ['/about', 'AboutPage'],
@@ -2228,5 +2264,162 @@ test('GSC CTR Optimization Audit: exact sharpened metadata, duplicate-intent can
     }
   }
 });
+
+test('AEO & GEO Audit: deduplicated llms.txt with Entity & Verification, SoftwareApplication/HowTo/TechArticle JSON-LD, and 45-55 word Quick Answer capsules', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const {
+    ALL_PUBLISHED_SITEMAP_ROUTES,
+    buildRouteJsonLdGraph,
+    renderStaticRouteHtml,
+  } = await import('../data/seoRoutesRegistry');
+  const {
+    QUICK_ANSWER_CAPSULES,
+    getQuickAnswerCapsuleForRoute,
+  } = await import('../data/geoAeoContent');
+
+  const llmsTxt = fs.readFileSync(path.resolve(process.cwd(), 'public/llms.txt'), 'utf-8');
+  const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
+
+  // 1. public/llms.txt keeps only primary canonicals and omits consolidated variants (while routes stay live)
+  const keptPrimaries = [
+    '/sanitize-pdf-metadata',
+    '/redact-ssn-pii-pdf',
+    '/tools/redact-medical-records-pdf',
+    '/ocr-pdf',
+  ];
+  for (const primary of keptPrimaries) {
+    assert.ok(
+      llmsTxt.includes(`https://www.legalbates.com${primary}`),
+      `Expected primary canonical ${primary} in public/llms.txt`
+    );
+  }
+  const deduplicatedVariants = [
+    '/strip-pdf-metadata',
+    '/remove-pdf-metadata-before-filing',
+    '/redact-ssn-pii',
+    '/hipaa-compliant-pdf-redaction',
+    '/hipaa-medical-records',
+    '/ocr',
+  ];
+  for (const variant of deduplicatedVariants) {
+    assert.ok(
+      ALL_PUBLISHED_SITEMAP_ROUTES.includes(variant),
+      `Consolidated variant ${variant} must stay live in app routes`
+    );
+    const exactUrlPattern = new RegExp(`https://www\\.legalbates\\.com${variant.replace(/\//g, '\\/')}(?=[)\\s]|$)`);
+    assert.ok(
+      !exactUrlPattern.test(llmsTxt),
+      `Deduplicated variant ${variant} must not appear in public/llms.txt`
+    );
+  }
+  assert.ok(llmsTxt.includes('## Entity & Verification'), 'public/llms.txt must include ## Entity & Verification section');
+  for (const provenanceToken of [
+    'Faisal Hassan Dar',
+    'pdf-lib',
+    'pdfjs-dist',
+    'HTML5 Canvas',
+    'Free forever',
+    'contact@legalbates.com',
+  ]) {
+    assert.ok(
+      llmsTxt.includes(provenanceToken),
+      `Expected provenance token "${provenanceToken}" in public/llms.txt`
+    );
+  }
+
+  // 2. Homepage SoftwareApplication + Organization JSON-LD
+  const homeGraph = buildRouteJsonLdGraph('/')['@graph'] as Array<Record<string, unknown>>;
+  const homeApp = homeGraph.find((n) => n['@type'] === 'SoftwareApplication');
+  const homeOrg = homeGraph.find((n) => n['@type'] === 'Organization');
+  assert.ok(homeApp && homeOrg, 'Homepage must emit SoftwareApplication and Organization JSON-LD');
+  assert.equal(homeApp!['applicationCategory'], 'BusinessApplication');
+  assert.equal(homeApp!['operatingSystem'], 'Any (Web Browser)');
+  assert.equal((homeApp!['offers'] as Record<string, unknown>)['price'], '0');
+  assert.equal((homeApp!['offers'] as Record<string, unknown>)['priceCurrency'], 'USD');
+
+  // 3. Core Legal Tools emit SoftwareApplication + 3-step HowTo + FAQPage
+  const coreLegalTools = [
+    '/bates-stamp-pdf',
+    '/redact-pdf',
+    '/sanitize-pdf-metadata',
+    '/court-exhibits',
+    '/merge-court-exhibits',
+    '/tools/redact-medical-records-pdf',
+  ];
+  for (const toolRoute of coreLegalTools) {
+    const graph = buildRouteJsonLdGraph(toolRoute)['@graph'] as Array<Record<string, unknown>>;
+    const appNode = graph.find((n) => n['@type'] === 'SoftwareApplication');
+    const howToNode = graph.find((n) => n['@type'] === 'HowTo');
+    const faqNode = graph.find((n) => n['@type'] === 'FAQPage');
+    assert.ok(appNode, `Expected SoftwareApplication on ${toolRoute}`);
+    assert.ok(howToNode, `Expected HowTo on ${toolRoute}`);
+    assert.ok(faqNode, `Expected FAQPage on ${toolRoute}`);
+    const steps = howToNode!['step'] as Array<Record<string, unknown>>;
+    assert.equal(steps.length, 3, `Expected exactly 3 HowTo steps on ${toolRoute}`);
+    assert.ok(
+      steps.every((s, idx) => s['@type'] === 'HowToStep' && s['position'] === idx + 1 && typeof s['text'] === 'string'),
+      `Expected valid 1..3 HowToStep items on ${toolRoute}`
+    );
+  }
+
+  // 4. All /guides/* and /research/state-of-client-side-pdf-security-2026 emit TechArticle + FAQPage authored by Faisal Hassan Dar
+  const techArticleRoutes = [
+    ...ALL_PUBLISHED_SITEMAP_ROUTES.filter((r) => r.startsWith('/guides/')),
+    '/research/state-of-client-side-pdf-security-2026',
+  ];
+  assert.ok(techArticleRoutes.length >= 10, 'Expected at least 10 guide/research routes');
+  for (const articleRoute of techArticleRoutes) {
+    const graph = buildRouteJsonLdGraph(articleRoute)['@graph'] as Array<Record<string, unknown>>;
+    const techArticle = graph.find((n) => n['@type'] === 'TechArticle');
+    const faqNode = graph.find((n) => n['@type'] === 'FAQPage');
+    assert.ok(techArticle, `Expected TechArticle schema on ${articleRoute}`);
+    assert.ok(faqNode, `Expected FAQPage schema on ${articleRoute}`);
+    const author = techArticle!['author'] as Record<string, unknown> | undefined;
+    assert.equal(author?.['name'], 'Faisal Hassan Dar', `Expected author Faisal Hassan Dar on ${articleRoute}`);
+  }
+
+  // 5. 45-55 word Quick Answer capsules on the 6 specified routes, rendered directly beneath H1
+  const quickAnswerRoutes = [
+    '/bates-stamp-pdf',
+    '/redact-pdf',
+    '/sanitize-pdf-metadata',
+    '/guides/why-black-boxes-fail-pdf-redaction',
+    '/guides/how-to-permanently-redact-ssns-and-phi-in-a-pdf',
+    '/guides/how-to-bates-stamp-a-pdf-for-court-exhibits',
+  ];
+  assert.equal(Object.keys(QUICK_ANSWER_CAPSULES).length, 6);
+  const requiredTechSpecs = [
+    '300-DPI canvas rasterization',
+    'pdf-lib',
+    'FRCP Rule 5.2',
+    'HIPAA Safe Harbor',
+    'zero server uploads',
+  ];
+  for (const route of quickAnswerRoutes) {
+    const capsule = getQuickAnswerCapsuleForRoute(route);
+    assert.ok(capsule, `Expected Quick Answer capsule for ${route}`);
+    const words = capsule!.answer.trim().split(/\s+/).filter(Boolean);
+    assert.ok(
+      words.length >= 45 && words.length <= 55,
+      `Quick Answer capsule on ${route} must be 45-55 words, got ${words.length}`
+    );
+    for (const spec of requiredTechSpecs) {
+      assert.ok(
+        capsule!.answer.toLowerCase().includes(spec.toLowerCase()),
+        `Quick Answer capsule on ${route} missing technical spec "${spec}"`
+      );
+    }
+    const rendered = renderStaticRouteHtml(route, indexHtml);
+    const h1CloseIdx = rendered.indexOf('</h1>');
+    const capsuleIdx = rendered.indexOf('data-testid="aeo-quick-answer-capsule"');
+    assert.ok(h1CloseIdx > -1 && capsuleIdx > h1CloseIdx, `Quick Answer capsule must appear beneath <h1> on ${route}`);
+    assert.ok(
+      capsuleIdx - h1CloseIdx < 350,
+      `Quick Answer capsule should appear directly beneath <h1> on ${route}`
+    );
+  }
+});
+
 
 

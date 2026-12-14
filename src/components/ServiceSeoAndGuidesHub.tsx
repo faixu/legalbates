@@ -33,6 +33,7 @@ import {
 } from '../data/seoRoutesRegistry';
 import {
   getGeoAeoBundleForRoute,
+  getQuickAnswerCapsuleForRoute,
   mergeDeduplicatedFaqs,
 } from '../data/geoAeoContent';
 import {
@@ -762,6 +763,24 @@ export const GuideArticlePageView: React.FC<GuideArticlePageViewProps> = ({
         <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#0F172A] tracking-tight leading-tight mt-2">
           {article.title}
         </h1>
+        {(() => {
+          const quickAnswer = getQuickAnswerCapsuleForRoute(`/guides/${article.slug}`);
+          if (!quickAnswer) return null;
+          return (
+            <aside
+              data-testid="aeo-quick-answer-capsule"
+              aria-label={quickAnswer.label}
+              className="quick-answer-capsule mt-4 px-4 py-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 border-l-4 border-l-[#2563EB]"
+            >
+              <div className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB] mb-1">
+                {quickAnswer.label}
+              </div>
+              <p className="text-sm text-[#334155] leading-relaxed">
+                {quickAnswer.answer}
+              </p>
+            </aside>
+          );
+        })()}
         <p className="text-base sm:text-lg text-[#475569] mt-4 leading-relaxed">
           {article.summary}
         </p>

@@ -31,6 +31,49 @@ export interface TechnicalSpecRow {
   complianceImpact: string;
 }
 
+export interface QuickAnswerCapsule {
+  label: string;
+  answer: string;
+}
+
+export const QUICK_ANSWER_CAPSULES: Record<string, QuickAnswerCapsule> = {
+  '/bates-stamp-pdf': {
+    label: 'Quick Answer',
+    answer:
+      'LegalBates adds sequential Bates numbers, custom prefixes, and exhibit stamps directly in browser RAM using pdf-lib with zero server uploads. Configure 3-to-8 digit zero-padding, safe 32pt margins, and multi-file discovery sequences while preserving searchable OCR text, paired with 300-DPI canvas rasterization for FRCP Rule 5.2 and HIPAA Safe Harbor compliance.',
+  },
+  '/redact-pdf': {
+    label: 'Quick Answer',
+    answer:
+      'LegalBates permanently redacts PDFs in browser RAM using 300-DPI canvas rasterization and pdf-lib with zero server uploads. Unlike reversible black box overlays, each redacted page is flattened into opaque bitmap pixels so underlying text layers are destroyed completely, supporting FRCP Rule 5.2 and HIPAA Safe Harbor 18-identifier de-identification with XMP scrubbing.',
+  },
+  '/sanitize-pdf-metadata': {
+    label: 'Quick Answer',
+    answer:
+      'LegalBates removes hidden Document Info properties, author names, revision history, /PieceInfo dictionaries, and embedded XMP XML streams locally in browser RAM via pdf-lib with zero server uploads. Run metadata sanitization before court filing or discovery production alongside 300-DPI canvas rasterization to support FRCP Rule 5.2 and HIPAA Safe Harbor privacy.',
+  },
+  '/guides/why-black-boxes-fail-pdf-redaction': {
+    label: 'Quick Answer',
+    answer:
+      'Black box shapes and highlight annotations fail forensic PDF redaction because the underlying vector text stream remains selectable via Ctrl+A and Ctrl+F. True permanent redaction under FRCP Rule 5.2 and HIPAA Safe Harbor requires 300-DPI canvas rasterization and clean pdf-lib reconstruction in browser RAM with zero server uploads so hidden text cannot leak.',
+  },
+  '/guides/how-to-permanently-redact-ssns-and-phi-in-a-pdf': {
+    label: 'Quick Answer',
+    answer:
+      'To permanently redact Social Security Numbers and Protected Health Information under FRCP Rule 5.2 and HIPAA Safe Harbor, run automated pattern detection, burn opaque black pixels via 300-DPI canvas rasterization, rebuild a clean PDF with pdf-lib, and purge hidden XMP metadata locally in browser RAM with zero server uploads.',
+  },
+  '/guides/how-to-bates-stamp-a-pdf-for-court-exhibits': {
+    label: 'Quick Answer',
+    answer:
+      'To Bates stamp court exhibits safely, assign an alpha-numeric prefix like EXHIBIT-A-0001 with 4-to-6 digit zero-padding, place vector stamps inside a 32pt safe margin using pdf-lib with zero server uploads, and strip hidden XMP metadata. For sensitive exhibits under FRCP Rule 5.2 or HIPAA Safe Harbor, apply 300-DPI canvas rasterization first.',
+  },
+};
+
+export function getQuickAnswerCapsuleForRoute(rawRoute: string): QuickAnswerCapsule | null {
+  const clean = (rawRoute || '/').replace(/\/+$/, '').toLowerCase() || '/';
+  return QUICK_ANSWER_CAPSULES[clean] || null;
+}
+
 export interface GeoAeoRouteBundle {
   directAnswers: AeoDirectAnswerBlock[];
   entitySummary: string;

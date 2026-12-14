@@ -25,6 +25,7 @@ import {
 } from '../utils/seoJsonLd';
 import {
   getGeoAeoBundleForRoute,
+  getQuickAnswerCapsuleForRoute,
   mergeDeduplicatedFaqs,
 } from './geoAeoContent';
 import { getDescriptiveLinkTitle } from './linkTitles';
@@ -7289,6 +7290,14 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
             <span>${escapeHtml(def.heroBadge)}</span>
           </div>
           <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-zinc-950 tracking-tight leading-[1.12]">${escapeHtml(def.h1)}</h1>
+          ${(() => {
+            const quickAnswer = getQuickAnswerCapsuleForRoute(def.route);
+            if (!quickAnswer) return '';
+            return `<aside data-testid="aeo-quick-answer-capsule" aria-label="${escapeHtml(quickAnswer.label)}" class="quick-answer-capsule mt-4 max-w-3xl mx-auto text-left px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 border-l-4 border-l-blue-600">
+            <div class="text-xs font-bold uppercase tracking-wider text-blue-600 mb-1">${escapeHtml(quickAnswer.label)}</div>
+            <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(quickAnswer.answer)}</p>
+          </aside>`;
+          })()}
           <p class="text-sm sm:text-base text-zinc-600 mt-3 max-w-3xl mx-auto leading-relaxed">${escapeHtml(def.subtitle)}</p>
         </section>
         ${editorialBylineHtml}

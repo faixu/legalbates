@@ -53,6 +53,7 @@ import {
   type WorkflowPresetId,
   type WorkspaceToolMode,
 } from './utils/legalWorkflows';
+import { getQuickAnswerCapsuleForRoute } from './data/geoAeoContent';
 import {
   exportBatesStampedPdf,
   exportPermanentlyRedactedPdf,
@@ -1539,6 +1540,7 @@ export default function App() {
                   ) : (
                     (() => {
                       const activeRouteSeo = getRouteSeoPageDefinition(currentRoutePath);
+                      const quickAnswer = getQuickAnswerCapsuleForRoute(currentRoutePath);
                       return (
                         <>
                           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium mb-3">
@@ -1547,6 +1549,20 @@ export default function App() {
                           <h1 className="text-3xl sm:text-4xl font-semibold text-zinc-950 tracking-tight">
                             {activeRouteSeo.h1}
                           </h1>
+                          {quickAnswer && (
+                            <aside
+                              data-testid="aeo-quick-answer-capsule"
+                              aria-label={quickAnswer.label}
+                              className="quick-answer-capsule mt-4 max-w-3xl mx-auto text-left px-4 py-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 border-l-4 border-l-[#2563EB]"
+                            >
+                              <div className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB] mb-1">
+                                {quickAnswer.label}
+                              </div>
+                              <p className="text-xs sm:text-sm text-[#334155] leading-relaxed">
+                                {quickAnswer.answer}
+                              </p>
+                            </aside>
+                          )}
                           <p className="text-sm sm:text-base text-zinc-600 mt-3 leading-relaxed">
                             {activeRouteSeo.subtitle}
                           </p>

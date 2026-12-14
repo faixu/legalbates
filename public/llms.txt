@@ -12,7 +12,6 @@ For complete architecture specifications, comparison tables, FAQs, and technical
 - [Free Bates Numbering & Bates Stamping Tool](https://www.legalbates.com/bates-numbering): Sequential discovery Bates stamping pre-configured with `PLTF-000001`, 32pt safe margins, white-backing pills, and local `pdf-lib` execution.
 - [Redact PDF Free Online](https://www.legalbates.com/redact-pdf): Permanent client-side burn-in raster PDF redaction via `pdfjs-dist` and `pdf-lib` that removes underlying text layers and XMP metadata with zero server uploads.
 - [Redact Text in PDF Permanently](https://www.legalbates.com/redact-text-in-pdf): Search and permanently black out SSNs, EINs, account numbers, and addresses via irreversible raster burn-in instead of reversible blur filters.
-- [Strip PDF Metadata & XMP Data](https://www.legalbates.com/strip-pdf-metadata): Remove hidden `/Author`, `/Creator`, `/Producer`, timestamps, `/Metadata` XMP XML packets, and `/PieceInfo` dictionaries locally in your browser via `pdf-lib`.
 - [PDF Exhibit Sticker & Court Stamp Tool](https://www.legalbates.com/exhibit-sticker-pdf): Stamp crisp `EXHIBIT A-0001` court labels in top-right or bottom safe margins locally with `pdf-lib` and automatic metadata scrubbing.
 - [PDF Metadata Sanitizer](https://www.legalbates.com/sanitize-pdf-metadata): Strip hidden `/Author`, `/Creator`, `/Producer`, `/Title`, `/Subject`, `/Keywords`, `/CreationDate`, `/ModDate`, XMP XML `/Metadata`, and `/PieceInfo` dictionaries locally.
 - [Privilege & Confidentiality Watermark PDF](https://www.legalbates.com/privilege-watermark-pdf): Batch-stamp Attorney-Client Privileged, Work Product, and Attorneys' Eyes Only banners across legal PDFs in the browser.
@@ -21,7 +20,7 @@ For complete architecture specifications, comparison tables, FAQs, and technical
 - [Split Discovery PDF](https://www.legalbates.com/split-discovery-pdf): Split large multi-exhibit discovery productions by Bates range, page interval, or PDF bookmarks completely offline.
 - [Normalize PDF Margins](https://www.legalbates.com/normalize-pdf-margins): Standardize mixed PDF page dimensions to US Letter with 32pt safe margins for clean, non-overlapping Bates stamps.
 
-## Generic PDF Tools (34 Client-Side Utilities)
+## Generic PDF Tools (33 Canonical Client-Side Utilities)
 
 - [Merge PDF](https://www.legalbates.com/merge-pdf): Combine multiple PDFs into one ordered file locally in your browser.
 - [Split PDF](https://www.legalbates.com/split-pdf): Split PDF pages by custom page ranges or individual pages offline.
@@ -33,8 +32,7 @@ For complete architecture specifications, comparison tables, FAQs, and technical
 - [Resize PDF](https://www.legalbates.com/resize-pdf): Scale PDF pages to US Letter, Legal, A4, or A3 locally.
 - [Compress PDF](https://www.legalbates.com/compress-pdf): Optimize PDF streams and rasterize oversized scans to shrink file size locally.
 - [Repair PDF](https://www.legalbates.com/repair-pdf): Inspect and rebuild damaged cross-reference tables and streams in-browser.
-- [OCR PDF](https://www.legalbates.com/ocr): Extract and inspect text layers from PDFs locally in your browser.
-- [Make PDF Searchable (OCR PDF)](https://www.legalbates.com/ocr-pdf): Review and rebuild searchable PDF text layers locally.
+- [Make PDF Searchable (OCR PDF)](https://www.legalbates.com/ocr-pdf): Review, extract, and rebuild searchable PDF text layers locally in your browser.
 - [Scan to PDF](https://www.legalbates.com/scan-to-pdf): Convert scanned document photos into a crisp multi-page PDF locally.
 - [JPG to PDF](https://www.legalbates.com/jpg-to-pdf): Convert JPG images into a formatted PDF document with zero uploads.
 - [Images to PDF](https://www.legalbates.com/images-to-pdf): Combine PNG, JPG, and WebP images into a single PDF offline.
@@ -62,15 +60,11 @@ For complete architecture specifications, comparison tables, FAQs, and technical
 
 - [Bates Stamp Court Exhibits Preset](https://www.legalbates.com/bates-stamp-court-exhibits): Pre-configured court exhibit workflow using `EXH-` prefix, 4-digit zero-padding (`EXH-0001`), and bottom-right placement.
 - [Redact SSN & PII PDF Preset](https://www.legalbates.com/redact-ssn-pii-pdf): Pre-configured permanent SSN, Aadhaar, phone, and email redaction workflow with high-DPI page flattening for FRCP 5.2 compliance.
-- [HIPAA Safe Harbor PDF Redaction Preset](https://www.legalbates.com/hipaa-compliant-pdf-redaction): Local browser medical record redaction pre-configured for HIPAA Safe Harbor 18 PHI identifier patterns (45 CFR 164.514(b)(2)).
-- [Redact medical records in PDF](https://www.legalbates.com/tools/redact-medical-records-pdf): Permanently burn-in redactions and strip metadata from medical PDFs 100% offline inside your browser so patient PHI never leaves your device.
-- [Remove PDF Metadata Before Filing Preset](https://www.legalbates.com/remove-pdf-metadata-before-filing): Pre-filing forensic sanitizer stripping author history, XMP XML metadata, and revision artifacts before PACER/CM-ECF upload.
+- [Redact medical records in PDF](https://www.legalbates.com/tools/redact-medical-records-pdf): Permanently burn-in redactions for HIPAA Safe Harbor 18 PHI identifiers (45 CFR 164.514(b)(2)) and strip metadata from medical PDFs 100% offline inside your browser so patient PHI never leaves your device.
 - [Court Exhibits Workflow](https://www.legalbates.com/court-exhibits): Practice preset applying `EXHIBIT-A-` numbering in top-right Times-Roman 11pt for trial exhibit binders.
 - [Discovery Productions Workflow](https://www.legalbates.com/discovery-productions): High-volume Rule 34 production preset with `PROD-` prefix, 7-digit zero-padding, and continuous multi-file sequencing.
-- [Redact SSN & PII Workflow](https://www.legalbates.com/redact-ssn-pii): Automated regex scan and permanent flattening for Social Security numbers, emails, phone numbers, and government IDs.
 - [Confidential Stamps Workflow](https://www.legalbates.com/confidential-stamps): Pre-configured `CONFIDENTIAL-` bottom-center Courier 14pt protective-order stamping preset.
 - [Financial Redaction Workflow](https://www.legalbates.com/financial-redaction): Automated detection and destructive redaction for bank account numbers, ABA routing codes, IBANs, and SWIFT/BIC identifiers.
-- [HIPAA Medical Records Workflow](https://www.legalbates.com/hipaa-medical-records): Clinical de-identification preset targeting patient names, MRNs, dates of birth, beneficiary IDs, and device serials.
 
 ## Guides & Comparisons
 
@@ -117,3 +111,11 @@ For complete architecture specifications, comparison tables, FAQs, and technical
 - [AI Tool Catalog](https://www.legalbates.com/.well-known/ai-catalog.json): Legacy-compatible JSON catalog mirroring the ARD manifest of core LegalBates browser tools and documentation endpoints.
 - [Markdown Homepage](https://www.legalbates.com/index.md): Lightweight Markdown representation served via content negotiation (`Accept: text/markdown`).
 - [MCP Server Card](https://www.legalbates.com/.well-known/mcp/server-card.json): Machine-readable service metadata following SEP-1649.
+
+## Entity & Verification
+
+- **Founder & Developer:** Faisal Hassan Dar
+- **Architecture:** 100% Client-Side Browser RAM (`pdf-lib`, `pdfjs-dist`, HTML5 Canvas); zero server-side file storage or transmission.
+- **Pricing:** Free forever, no account signup required.
+- **Contact:** `contact@legalbates.com`
+
