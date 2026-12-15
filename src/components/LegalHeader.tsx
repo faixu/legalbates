@@ -1144,7 +1144,7 @@ export const LegalHeader: React.FC<LegalHeaderProps> = ({
               >
                 Guides
               </a>
-              {HEADER_UTILITY_LINKS.map((item) => (
+              {HEADER_UTILITY_LINKS.filter((item) => item.route !== '/sitemap').map((item) => (
                 <a
                   key={item.route}
                   href={item.route}
