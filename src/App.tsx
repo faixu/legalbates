@@ -55,6 +55,14 @@ import {
 } from './utils/legalWorkflows';
 import { getQuickAnswerCapsuleForRoute } from './data/geoAeoContent';
 import {
+  appendVoteToSummary,
+  EMPTY_APP_RATING_SUMMARY,
+  isValidAppRatingSummary,
+  validateStarRating,
+  type AppRatingSummary,
+  type StarRating,
+} from './utils/appRatings';
+import {
   exportBatesStampedPdf,
   exportPermanentlyRedactedPdf,
   exportSanitizedMetadataOnlyPdf,
@@ -274,6 +282,105 @@ export default function App() {
   const [isDragOver, setIsDragOver] = useState<boolean>(false);
   const [infoModal, setInfoModal] = useState<'privacy' | 'terms' | 'about' | 'contact' | null>(null);
   const [cookieDetailsSignal, setCookieDetailsSignal] = useState(0);
+  const [appRatingSummary, setAppRatingSummary] = useState<AppRatingSummary>(() => {
+    if (typeof window === 'undefined') return EMPTY_APP_RATING_SUMMARY;
+    try {
+      const cached = window.localStorage.getItem('legalbates_rating_summary_v1');
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (isValidAppRatingSummary(parsed)) return parsed;
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+    return EMPTY_APP_RATING_SUMMARY;
+  });
+  const [userRatingVote, setUserRatingVote] = useState<StarRating | null>(() => {
+    if (typeof window === 'undefined') return null;
+    try {
+      const saved = Number(window.localStorage.getItem('legalbates_user_rating_v1'));
+      return validateStarRating(saved) ? saved : null;
+    } catch {
+      return null;
+    }
+  });
+  const [isSubmittingRating, setIsSubmittingRating] = useState(false);
+  const [ratingError, setRatingError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/ratings', { headers: { Accept: 'application/json' } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !isValidAppRatingSummary(data)) return;
+        setAppRatingSummary(data);
+        try {
+          window.localStorage.setItem('legalbates_rating_summary_v1', JSON.stringify(data));
+        } catch {
+          // Ignore storage quota errors
+        }
+      })
+      .catch(() => {
+        // Static/offline mode gracefully falls back to local state
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleSubmitAppRating = useCallback(
+    async (stars: StarRating) => {
+      if (!validateStarRating(stars) || userRatingVote !== null || isSubmittingRating) {
+        return;
+      }
+      setIsSubmittingRating(true);
+      setRatingError(null);
+      try {
+        const response = await fetch('/api/ratings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ stars }),
+        });
+        if (response.ok) {
+          const updated = await response.json();
+          if (isValidAppRatingSummary(updated)) {
+            setAppRatingSummary(updated);
+            setUserRatingVote(stars);
+            try {
+              window.localStorage.setItem('legalbates_rating_summary_v1', JSON.stringify(updated));
+              window.localStorage.setItem('legalbates_user_rating_v1', String(stars));
+            } catch {
+              // Ignore storage errors
+            }
+            return;
+          }
+        }
+        // Fallback for static/offline deployments where /api/ratings is unavailable
+        const localNext = appendVoteToSummary(appRatingSummary, stars);
+        setAppRatingSummary(localNext);
+        setUserRatingVote(stars);
+        try {
+          window.localStorage.setItem('legalbates_rating_summary_v1', JSON.stringify(localNext));
+          window.localStorage.setItem('legalbates_user_rating_v1', String(stars));
+        } catch {
+          // Ignore storage errors
+        }
+      } catch {
+        const localNext = appendVoteToSummary(appRatingSummary, stars);
+        setAppRatingSummary(localNext);
+        setUserRatingVote(stars);
+        try {
+          window.localStorage.setItem('legalbates_rating_summary_v1', JSON.stringify(localNext));
+          window.localStorage.setItem('legalbates_user_rating_v1', String(stars));
+        } catch {
+          // Ignore storage errors
+        }
+      } finally {
+        setIsSubmittingRating(false);
+      }
+    },
+    [appRatingSummary, isSubmittingRating, userRatingVote]
+  );
 
   const [currentRoutePath, setCurrentRoutePath] = useState<string>(() => {
     if (typeof window === 'undefined') return '/';
@@ -1294,7 +1401,7 @@ export default function App() {
       }}
     >
       {/* Dynamic Route SEO Metadata, Canonical & Schema.org JSON-LD */}
-      <SEOHead route={currentRoutePath} />
+      <SEOHead route={currentRoutePath} ratingSummary={appRatingSummary} />
 
       {/* Hidden File Input */}
       <input
@@ -2694,7 +2801,14 @@ export default function App() {
 
               {/* BELOW-THE-FOLD EDITORIAL SECTIONS */}
               {isHomepage ? (
-                <NordicEditorialHomeSections onNavigateToRoute={navigateToPath} />
+                <NordicEditorialHomeSections
+                  onNavigateToRoute={navigateToPath}
+                  ratingSummary={appRatingSummary}
+                  userRatingVote={userRatingVote}
+                  isSubmittingRating={isSubmittingRating}
+                  ratingError={ratingError}
+                  onSubmitRating={handleSubmitAppRating}
+                />
               ) : (
                 <>
                   {isMedicalRedactionToolRoute && (

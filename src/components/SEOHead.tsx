@@ -16,8 +16,11 @@ import {
   getRouteSeoPageDefinition,
 } from '../data/seoRoutesRegistry';
 
+import type { AppRatingSummary } from '../utils/appRatings';
+
 interface SEOHeadProps {
   route: string;
+  ratingSummary?: AppRatingSummary | null;
 }
 
 export const DEFAULT_RASTER_SOCIAL_IMAGE =
@@ -67,7 +70,7 @@ function upsertAlternateHreflangLink(hreflang: string, href: string): void {
   el.href = href;
 }
 
-export const SEOHead: React.FC<SEOHeadProps> = ({ route }) => {
+export const SEOHead: React.FC<SEOHeadProps> = ({ route, ratingSummary }) => {
   const cleanRoute = route.replace(/\/+$/, '').toLowerCase() || '/';
   const seoDef = getRouteSeoPageDefinition(cleanRoute);
   const indexability = getRouteIndexability(cleanRoute);
@@ -81,7 +84,9 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ route }) => {
     Boolean(getGuideArticleByRoute(cleanRoute)) ||
     cleanRoute === '/guides/bates-numbering-best-practices' ||
     cleanRoute.startsWith('/research/');
-  const jsonLdString = JSON.stringify(buildRouteJsonLdGraph(cleanRoute));
+  const jsonLdString = JSON.stringify(
+    buildRouteJsonLdGraph(cleanRoute, { ratingSummary })
+  );
 
   useEffect(() => {
     document.title = seoDef.title;

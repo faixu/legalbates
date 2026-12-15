@@ -5,7 +5,7 @@
  * Reusable Schema.org JSON-LD builder generating valid rich-snippet & GEO/AEO graphs:
  * - Organization (LegalBates canonical publisher entity with postalCode, verified sameAs & email)
  * - WebSite (canonical site entity)
- * - WebApplication & SoftwareApplication (BusinessApplication, price: "0", InStock Offer, featureList)
+ * - WebApplication (consolidated BusinessApplication with price: "0", InStock Offer, featureList, and conditional AggregateRating)
  * - ImageObject (for route-specific visual comparison diagrams)
  * - Person author & technical reviewer attribution (linked via author & reviewedBy)
  * - BreadcrumbList, Article / TechArticle (with speakable & lastReviewed), ItemList/Product (/compare/*),
@@ -18,6 +18,7 @@ import {
   isComparisonRoute,
 } from '../data/asymmetricSeoData';
 import { getEditorialDatesForRoute, toIsoDateTimeWithTz } from '../data/authors';
+import { buildAggregateRatingSchema, type AppRatingSummary } from './appRatings';
 
 export interface SeoFaqItem {
   question: string;
@@ -59,6 +60,7 @@ export interface BuildAsymmetricJsonLdOptions {
     datePublished: string;
     type?: 'Article' | 'TechArticle';
   }>;
+  ratingSummary?: AppRatingSummary | null;
 }
 
 export const LEGALBATES_AUTHOR_PERSON_SCHEMA: Record<string, unknown> = {
@@ -752,30 +754,44 @@ export function buildAsymmetricJsonLdGraph(
             height: 630,
             caption: options.articleImageAlt || `${options.h1} — application screenshot`,
           });
+    const aggregateRating =
+      cleanRoute === '/' ? buildAggregateRatingSchema(options.ratingSummary) : undefined;
     const webAppNode: Record<string, unknown> = {
       '@type': 'WebApplication',
       '@id': cleanRoute === '/' ? 'https://www.legalbates.com/#webapp' : `${canonicalUrl}#webapplication`,
       name: options.title,
       headline: options.h1,
       url: canonicalUrl,
-      description: options.description,
       inLanguage: 'en-US',
+      dateModified: modifiedDateTime,
+      keywords: keywordsStr,
       applicationCategory: 'BusinessApplication',
+      applicationSubCategory:
+        options.schemaSubCategory || 'Legal Document Processing, Bates Numbering & PDF Redaction',
       operatingSystem: 'Any (Web Browser)',
       browserRequirements: 'Requires JavaScript, HTML5 Canvas, and WebAssembly-capable browser',
+      softwareVersion: '2.6',
       isAccessibleForFree: true,
+      description: options.description,
+      brand: {
+        '@type': 'Brand',
+        name: 'LegalBates',
+      },
       image: {
         '@id': `${canonicalUrl}#primaryimage`,
       },
       screenshot: screenshotValue,
       featureList: resolvedFeatures,
       offers: freeOffer,
+      ...(aggregateRating ? { aggregateRating } : {}),
+      author: {
+        '@id': 'https://www.legalbates.com/#lead-engineer',
+      },
       publisher: {
         '@id': 'https://www.legalbates.com/#organization',
       },
     };
     graph.push(webAppNode);
-    graph.push(softwareApplicationNode);
 
     const howToSpec = CORE_LEGAL_TOOL_HOWTO_STEPS[cleanRoute];
     if (howToSpec) {

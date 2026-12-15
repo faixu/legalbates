@@ -24,6 +24,7 @@ import {
   LEGALBATES_REVIEWER_PERSON_SCHEMA,
   LEGALBATES_WEBSITE_SCHEMA,
 } from '../utils/seoJsonLd';
+import { formatRatingValue, type AppRatingSummary } from '../utils/appRatings';
 import {
   getGeoAeoBundleForRoute,
   getQuickAnswerCapsuleForRoute,
@@ -6456,7 +6457,14 @@ function escapeHtml(str: string): string {
  * Builds route-specific Schema.org JSON-LD (@graph with Organization, WebSite, BreadcrumbList,
  * SoftwareApplication/Article/TechArticle/WebPage, VideoObject, and QAPage).
  */
-export function buildRouteJsonLdGraph(rawRoute: string): Record<string, unknown> {
+export interface RouteRenderRatingOptions {
+  ratingSummary?: AppRatingSummary | null;
+}
+
+export function buildRouteJsonLdGraph(
+  rawRoute: string,
+  options?: RouteRenderRatingOptions
+): Record<string, unknown> {
   const def = getRouteSeoPageDefinition(rawRoute);
   const indexability = getRouteIndexability(def.route);
   const matchedGuide = getGuideArticleByRoute(def.route);
@@ -6631,6 +6639,7 @@ export function buildRouteJsonLdGraph(rawRoute: string): Record<string, unknown>
     breadcrumbItems: crumbs,
     video: guideVideo,
     authorPublishedWorks,
+    ratingSummary: def.route === '/' ? options?.ratingSummary : undefined,
   });
 }
 
@@ -6639,7 +6648,11 @@ export function buildRouteJsonLdGraph(rawRoute: string): Record<string, unknown>
  * so crawlers, Search Console, and static hosts receive unique title, description, H1,
  * intentional meta robots, canonical URL, structured data, and differentiated page copy.
  */
-export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): string {
+export function renderStaticRouteHtml(
+  rawRoute: string,
+  templateHtml: string,
+  options?: RouteRenderRatingOptions
+): string {
   const def = getRouteSeoPageDefinition(rawRoute);
   const indexability = getRouteIndexability(def.route);
   const matchedGuide = getGuideArticleByRoute(def.route);
@@ -7600,6 +7613,19 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
         ${examplesHtml}
         ${primaryStatutoryReferencesHtml}
         ${contextualLinksHtml}
+        ${(() => {
+          if (def.route !== '/') return '';
+          const rating = options?.ratingSummary;
+          if (rating && rating.ratingCount > 0 && rating.ratingValue >= 1 && rating.ratingValue <= 5) {
+            const formatted = formatRatingValue(rating.ratingValue);
+            const countLabel = rating.ratingCount === 1 ? '1 user rating' : `${rating.ratingCount} user ratings`;
+            return `<section aria-label="Practitioner User Ratings" class="mt-10 p-6 bg-white rounded-2xl border border-slate-200">
+          <h2 class="text-xl font-bold text-slate-900">Practitioner Feedback</h2>
+          <p class="text-sm text-slate-700 mt-2">Rated <strong>${escapeHtml(formatted)} out of 5</strong> based on <strong>${escapeHtml(countLabel)}</strong> submitted by LegalBates users.</p>
+        </section>`;
+          }
+          return '';
+        })()}
         ${faqsHtml}
       </main>
       <footer class="border-t border-[#E2E8F0] bg-white py-10 px-6 text-xs text-slate-600">
@@ -7817,7 +7843,7 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
   }
 
   // Inject complete route-specific JSON-LD @graph (Organization, WebApplication/SoftwareApplication/Article/TechArticle/ItemList, VideoObject, FAQPage, BreadcrumbList) on every route including '/'
-  const jsonLdString = JSON.stringify(buildRouteJsonLdGraph(def.route), null, 2);
+  const jsonLdString = JSON.stringify(buildRouteJsonLdGraph(def.route, options), null, 2);
   html = html.replace(
     /<script(?:\s+id="dynamic-route-jsonld")?\s+type="application\/ld\+json">[\s\S]*?<\/script>/i,
     `<script id="dynamic-route-jsonld" type="application/ld+json">\n${jsonLdString}\n    </script>`

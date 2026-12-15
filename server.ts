@@ -21,6 +21,13 @@ import {
   submitToIndexNow,
   verifyIndexNowAdminAuth,
 } from './src/utils/indexNow';
+import {
+  appendVoteToSummary,
+  EMPTY_APP_RATING_SUMMARY,
+  isValidAppRatingSummary,
+  validateStarRating,
+  type AppRatingSummary,
+} from './src/utils/appRatings';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -152,6 +159,31 @@ function stripPdfMetadataServer(pdfDoc: PDFDocument): void {
   } catch {
     // Ignore if absent
   }
+}
+
+const RATINGS_DATA_PATH = path.join(__dirname, 'data', 'app-ratings.json');
+
+function loadServerRatingSummary(): AppRatingSummary {
+  try {
+    if (!fs.existsSync(RATINGS_DATA_PATH)) {
+      return EMPTY_APP_RATING_SUMMARY;
+    }
+    const raw = fs.readFileSync(RATINGS_DATA_PATH, 'utf-8');
+    const parsed = JSON.parse(raw);
+    return isValidAppRatingSummary(parsed) ? parsed : EMPTY_APP_RATING_SUMMARY;
+  } catch {
+    return EMPTY_APP_RATING_SUMMARY;
+  }
+}
+
+function saveServerRatingSummary(summary: AppRatingSummary): void {
+  const dir = path.dirname(RATINGS_DATA_PATH);
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
+  const tmpPath = `${RATINGS_DATA_PATH}.tmp`;
+  fs.writeFileSync(tmpPath, JSON.stringify(summary, null, 2), 'utf-8');
+  fs.renameSync(tmpPath, RATINGS_DATA_PATH);
 }
 
 async function startServer() {
@@ -313,6 +345,22 @@ async function startServer() {
       rate_limiting: 'slowapi / sliding-window active',
       timestamp: new Date().toISOString(),
     });
+  });
+
+  // Live practitioner rating summary endpoints (single source of truth for UI + WebApplication AggregateRating JSON-LD)
+  app.get('/api/ratings', createRateLimiter(120), (_req: Request, res: Response) => {
+    res.json(loadServerRatingSummary());
+  });
+
+  app.post('/api/ratings', createRateLimiter(15), (req: Request, res: Response) => {
+    const rawStars = Number(req.body?.stars);
+    if (!validateStarRating(rawStars)) {
+      res.status(400).json({ detail: 'Rating must be an integer between 1 and 5.' });
+      return;
+    }
+    const updated = appendVoteToSummary(loadServerRatingSummary(), rawStars);
+    saveServerRatingSummary(updated);
+    res.status(201).json(updated);
   });
 
   // Server-side Bates Stamping endpoint (/api/bates-stamp and /api/v1/bates-stamp)
@@ -797,7 +845,10 @@ export function injectQuery(url, queryToInject) {
       try {
         const indexPath = path.join(__dirname, 'index.html');
         const rawTemplate = fs.readFileSync(indexPath, 'utf-8');
-        const routeSpecificHtml = renderStaticRouteHtml(normalizedPath, rawTemplate);
+        const ratingSummary = normalizedPath === '/' ? loadServerRatingSummary() : undefined;
+        const routeSpecificHtml = renderStaticRouteHtml(normalizedPath, rawTemplate, {
+          ratingSummary,
+        });
         const transformed = await vite.transformIndexHtml(req.originalUrl, routeSpecificHtml);
         const mtime = fs.statSync(indexPath).mtime;
         sendHtmlWithConditionalCache(req, res, transformed, mtime);
@@ -849,6 +900,14 @@ export function injectQuery(url, queryToInject) {
       if (fs.existsSync(routeStaticFile)) {
         const html = fs.readFileSync(routeStaticFile, 'utf-8');
         const mtime = fs.statSync(routeStaticFile).mtime;
+        if (normalizedPath === '/') {
+          const ratingSummary = loadServerRatingSummary();
+          if (ratingSummary.ratingCount > 0) {
+            const hydratedHtml = renderStaticRouteHtml('/', html, { ratingSummary });
+            sendHtmlWithConditionalCache(req, res, hydratedHtml, new Date());
+            return;
+          }
+        }
         sendHtmlWithConditionalCache(req, res, html, mtime);
         return;
       }
@@ -856,7 +915,10 @@ export function injectQuery(url, queryToInject) {
       const baseIndexPath = path.join(distPath, 'index.html');
       if (fs.existsSync(baseIndexPath)) {
         const rawTemplate = fs.readFileSync(baseIndexPath, 'utf-8');
-        const routeSpecificHtml = renderStaticRouteHtml(normalizedPath, rawTemplate);
+        const ratingSummary = normalizedPath === '/' ? loadServerRatingSummary() : undefined;
+        const routeSpecificHtml = renderStaticRouteHtml(normalizedPath, rawTemplate, {
+          ratingSummary,
+        });
         const mtime = fs.statSync(baseIndexPath).mtime;
         sendHtmlWithConditionalCache(req, res, routeSpecificHtml, mtime);
         return;

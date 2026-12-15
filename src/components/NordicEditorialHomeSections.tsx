@@ -2,9 +2,16 @@ import React from 'react';
 import { ArrowRight, ChevronDown, Cpu, Layers, ShieldCheck } from 'lucide-react';
 import { LEGAL_MEGA_MENU_COLUMNS } from '../data/legalToolsMenu';
 import { renderMegaMenuIcon } from './LegalHeader';
+import { AppRatingSection } from './AppRatingSection';
+import type { AppRatingSummary, StarRating } from '../utils/appRatings';
 
 interface NordicEditorialHomeSectionsProps {
   onNavigateToRoute: (route: string) => void;
+  ratingSummary: AppRatingSummary;
+  userRatingVote: StarRating | null;
+  isSubmittingRating: boolean;
+  ratingError: string | null;
+  onSubmitRating: (stars: StarRating) => void;
 }
 
 const PROCESSING_STEPS = [
@@ -58,6 +65,11 @@ const HOME_FAQS: Array<{ question: string; answer: string }> = [
 
 export const NordicEditorialHomeSections: React.FC<NordicEditorialHomeSectionsProps> = ({
   onNavigateToRoute,
+  ratingSummary,
+  userRatingVote,
+  isSubmittingRating,
+  ratingError,
+  onSubmitRating,
 }) => {
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, route: string) => {
     e.preventDefault();
@@ -193,7 +205,16 @@ export const NordicEditorialHomeSections: React.FC<NordicEditorialHomeSectionsPr
         </div>
       </section>
 
-      {/* Section C — Frequently Asked Questions */}
+      {/* Section C — Live Practitioner Ratings (Synced with WebApplication AggregateRating JSON-LD) */}
+      <AppRatingSection
+        summary={ratingSummary}
+        userVote={userRatingVote}
+        isSubmitting={isSubmittingRating}
+        errorMessage={ratingError}
+        onSubmitRating={onSubmitRating}
+      />
+
+      {/* Section D — Frequently Asked Questions */}
       <section aria-labelledby="home-faq-heading" className="space-y-6">
         <div className="max-w-2xl">
           <p className="font-mono text-xs font-medium uppercase tracking-wider text-zinc-600">

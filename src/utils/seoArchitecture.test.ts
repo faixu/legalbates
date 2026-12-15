@@ -509,23 +509,30 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
     ]);
     const graph = buildRouteJsonLdGraph(route)['@graph'] as Array<Record<string, unknown>>;
     const hasHowTo = graph.some((node) => node['@type'] === 'HowTo');
+    const appNodes = graph.filter(
+      (node) => node['@type'] === 'WebApplication' || node['@type'] === 'SoftwareApplication'
+    );
+    assert.equal(
+      appNodes.length,
+      1,
+      `Expected exactly 1 consolidated WebApplication/SoftwareApplication node on ${route}, got ${appNodes.length}`
+    );
     assert.ok(
       hasHowTo === CORE_HOWTO_ROUTES.has(route) &&
-        graph.some((node) => node['@type'] === 'FAQPage') &&
-        graph.some((node) => node['@type'] === 'SoftwareApplication'),
-      `Expected SoftwareApplication + FAQPage (and 3-step HowTo only on core legal tools) JSON-LD on ${route}`
+        graph.some((node) => node['@type'] === 'FAQPage'),
+      `Expected consolidated app schema + FAQPage (and 3-step HowTo only on core legal tools) JSON-LD on ${route}`
     );
     if (!route.startsWith('/guides/')) {
       assert.ok(
-        graph.some(
+        appNodes.some(
           (node) =>
-            node['@type'] === 'SoftwareApplication' &&
+            (node['@type'] === 'WebApplication' || node['@type'] === 'SoftwareApplication') &&
             node['applicationCategory'] === 'BusinessApplication' &&
             node['operatingSystem'] === 'Any (Web Browser)' &&
             typeof node['offers'] === 'object' &&
             (node['offers'] as Record<string, unknown>)['price'] === '0'
         ),
-        `Expected SoftwareApplication JSON-LD with string price "0" on ${route}`
+        `Expected WebApplication/SoftwareApplication JSON-LD with string price "0" on ${route}`
       );
       if (!route.startsWith('/compare/')) {
         assert.ok(
@@ -644,7 +651,7 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
     ]);
     assert.ok(
       graph.some((n) => {
-        if (n['@type'] !== 'SoftwareApplication') return false;
+        if (n['@type'] !== 'WebApplication') return false;
         const brand = n['brand'] as Record<string, unknown> | undefined;
         const offers = n['offers'] as Record<string, unknown> | undefined;
         const shipping = offers?.['shippingDetails'] as Record<string, unknown> | undefined;
@@ -800,9 +807,12 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
       '/merge-court-exhibits',
       '/tools/redact-medical-records-pdf',
     ]);
+    const appSchemaNodes = graph.filter(
+      (n) => n['@type'] === 'WebApplication' || n['@type'] === 'SoftwareApplication'
+    );
+    assert.equal(appSchemaNodes.length, 1, `Expected 1 consolidated app schema node on ${route}`);
     assert.ok(
       graph.some((n) => n['@type'] === expectedRouteSchemaType) &&
-        graph.some((n) => n['@type'] === 'SoftwareApplication') &&
         graph.some((n) => n['@type'] === 'FAQPage') &&
         graph.some((n) => n['@type'] === 'HowTo') === coreHowToSet.has(route)
     );
@@ -2423,17 +2433,88 @@ test('AEO & GEO Audit: deduplicated llms.txt with Entity & Verification, Softwar
     );
   }
 
-  // 2. Homepage SoftwareApplication + Organization JSON-LD
+  // 2. Homepage single consolidated WebApplication (#webapp) + Organization JSON-LD
   const homeGraph = buildRouteJsonLdGraph('/')['@graph'] as Array<Record<string, unknown>>;
-  const homeApp = homeGraph.find((n) => n['@type'] === 'SoftwareApplication');
+  const homeAppNodes = homeGraph.filter(
+    (n) => n['@type'] === 'WebApplication' || n['@type'] === 'SoftwareApplication'
+  );
+  assert.equal(homeAppNodes.length, 1, 'Homepage must emit exactly 1 consolidated WebApplication node (no duplicate SoftwareApplication)');
+  const homeApp = homeAppNodes[0];
   const homeOrg = homeGraph.find((n) => n['@type'] === 'Organization');
-  assert.ok(homeApp && homeOrg, 'Homepage must emit SoftwareApplication and Organization JSON-LD');
-  assert.equal(homeApp!['applicationCategory'], 'BusinessApplication');
-  assert.equal(homeApp!['operatingSystem'], 'Any (Web Browser)');
-  assert.equal((homeApp!['offers'] as Record<string, unknown>)['price'], '0');
-  assert.equal((homeApp!['offers'] as Record<string, unknown>)['priceCurrency'], 'USD');
+  assert.ok(homeApp && homeOrg, 'Homepage must emit WebApplication and Organization JSON-LD');
+  assert.equal(homeApp['@type'], 'WebApplication');
+  assert.equal(homeApp['@id'], 'https://www.legalbates.com/#webapp');
+  assert.equal(homeApp['applicationCategory'], 'BusinessApplication');
+  assert.equal(homeApp['operatingSystem'], 'Any (Web Browser)');
+  assert.equal((homeApp['offers'] as Record<string, unknown>)['price'], '0');
+  assert.equal((homeApp['offers'] as Record<string, unknown>)['priceCurrency'], 'USD');
 
-  // 3. Core Legal Tools emit SoftwareApplication + 3-step HowTo + FAQPage
+  // 2b. Verify dynamic AggregateRating sync when real ratings exist (and zero fake ratings when count=0)
+  assert.equal('aggregateRating' in homeApp, false, 'Homepage must not emit fabricated aggregateRating when ratingCount is 0');
+  const { computeRatingSummaryFromVotes } = await import('./appRatings');
+  const realSummary = computeRatingSummaryFromVotes([5, 5, 5, 4, 5]);
+  const ratedHomeGraph = buildRouteJsonLdGraph('/', { ratingSummary: realSummary })['@graph'] as Array<Record<string, unknown>>;
+  const ratedWebApp = ratedHomeGraph.find((n) => n['@id'] === 'https://www.legalbates.com/#webapp');
+  assert.deepEqual(ratedWebApp?.['aggregateRating'], {
+    '@type': 'AggregateRating',
+    ratingValue: '4.8',
+    ratingCount: 5,
+    bestRating: '5',
+    worstRating: '1',
+  });
+  const indexHtmlRaw = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
+  const indexLd = JSON.parse(
+    indexHtmlRaw.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/i)![1]
+  );
+  const indexAppNodes = (indexLd['@graph'] as Array<Record<string, unknown>>).filter(
+    (n) => n['@type'] === 'WebApplication' || n['@type'] === 'SoftwareApplication'
+  );
+  assert.equal(indexAppNodes.length, 1, 'index.html must emit exactly 1 consolidated WebApplication block');
+  assert.equal(indexAppNodes[0]['@id'], 'https://www.legalbates.com/#webapp');
+  assert.equal('aggregateRating' in indexAppNodes[0], false, 'Static index.html must omit aggregateRating when no real ratings exist');
+  assert.equal(indexHtmlRaw.includes('#software'), false, 'index.html must not contain legacy #software references');
+
+  const collectGraphIdIntegrity = (graph: Array<Record<string, unknown>>): string[] => {
+    const defined = new Set<string>();
+    const refs = new Set<string>();
+    const walk = (node: unknown): void => {
+      if (Array.isArray(node)) {
+        for (const item of node) walk(item);
+        return;
+      }
+      if (node && typeof node === 'object') {
+        const rec = node as Record<string, unknown>;
+        const keys = Object.keys(rec);
+        if (typeof rec['@id'] === 'string') {
+          if (keys.length === 1) refs.add(rec['@id']);
+          else defined.add(rec['@id']);
+        }
+        for (const [k, v] of Object.entries(rec)) {
+          if (k !== '@id') walk(v);
+        }
+      }
+    };
+    walk(graph);
+    return [...refs].filter((ref) => !defined.has(ref));
+  };
+  assert.deepEqual(
+    collectGraphIdIntegrity(indexLd['@graph'] as Array<Record<string, unknown>>),
+    [],
+    'index.html JSON-LD @graph must have zero broken @id references'
+  );
+  assert.deepEqual(
+    collectGraphIdIntegrity(homeGraph),
+    [],
+    'Homepage JSON-LD @graph must have zero broken @id references'
+  );
+
+  const ratedStaticHtml = renderStaticRouteHtml('/', indexHtmlRaw, { ratingSummary: realSummary });
+  assert.ok(
+    ratedStaticHtml.includes('4.8 out of 5') && ratedStaticHtml.includes('5 user ratings'),
+    'SSR homepage HTML must visibly display the exact ratingValue and ratingCount emitted in JSON-LD'
+  );
+
+  // 3. Core Legal Tools emit consolidated WebApplication + 3-step HowTo + FAQPage
   const coreLegalTools = [
     '/bates-stamp-pdf',
     '/redact-pdf',
@@ -2444,10 +2525,14 @@ test('AEO & GEO Audit: deduplicated llms.txt with Entity & Verification, Softwar
   ];
   for (const toolRoute of coreLegalTools) {
     const graph = buildRouteJsonLdGraph(toolRoute)['@graph'] as Array<Record<string, unknown>>;
-    const appNode = graph.find((n) => n['@type'] === 'SoftwareApplication');
+    const toolAppNodes = graph.filter(
+      (n) => n['@type'] === 'WebApplication' || n['@type'] === 'SoftwareApplication'
+    );
+    assert.equal(toolAppNodes.length, 1, `Expected 1 consolidated WebApplication on ${toolRoute}`);
+    const appNode = toolAppNodes[0];
     const howToNode = graph.find((n) => n['@type'] === 'HowTo');
     const faqNode = graph.find((n) => n['@type'] === 'FAQPage');
-    assert.ok(appNode, `Expected SoftwareApplication on ${toolRoute}`);
+    assert.equal(appNode['@type'], 'WebApplication', `Expected WebApplication on ${toolRoute}`);
     assert.ok(howToNode, `Expected HowTo on ${toolRoute}`);
     assert.ok(faqNode, `Expected FAQPage on ${toolRoute}`);
     const steps = howToNode!['step'] as Array<Record<string, unknown>>;
@@ -2914,7 +2999,8 @@ test('Google Byline Dates guidance: 1:1 visible/JSON-LD parity, ISO-8601 UTC noo
         nodeType === 'AboutPage' ||
         nodeType === 'ContactPage' ||
         nodeType === 'CollectionPage' ||
-        nodeType === 'SoftwareApplication'
+        nodeType === 'SoftwareApplication' ||
+        nodeType === 'WebApplication'
       ) {
         if (typeof node['datePublished'] === 'string') {
           assert.match(
