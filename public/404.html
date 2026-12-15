@@ -29,8 +29,26 @@
         <p class="lead">
           The URL you requested may have been moved, mistyped, or removed. Every LegalBates PDF
           Bates numbering, permanent redaction, and metadata sanitization tool runs locally in your
-          browser—use the links below to jump directly to the workflow you need.
+          browser—search below or use the links to jump directly to the workflow you need.
         </p>
+        <form id="tool-finder-form" class="finder" role="search" aria-label="Search LegalBates tools and guides">
+          <label for="tool-search" class="finder-label">Find a LegalBates tool or practice guide</label>
+          <div class="finder-row">
+            <input
+              id="tool-search"
+              name="q"
+              type="search"
+              class="finder-input"
+              placeholder="Search tools &amp; guides (e.g., Bates, HIPAA, bank statement, repair, Adobe)..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn-primary">Find</button>
+          </div>
+          <p id="search-status" class="finder-status" aria-live="polite">
+            Type a workflow, rule, or tool name (for example: Bates, HIPAA, bank statement, repair, or Adobe).
+          </p>
+          <div id="search-results" class="finder-results" hidden></div>
+        </form>
         <div class="actions">
           <a href="/" class="btn-primary" title="LegalBates Home">Return to LegalBates Workspace</a>
           <a href="/sitemap" class="btn-secondary" title="HTML Sitemap">Browse All Tools &amp; Guides</a>
@@ -107,5 +125,6 @@
         </span>
       </div>
     </footer>
+    <script src="/404.js" defer></script>
   </body>
 </html>

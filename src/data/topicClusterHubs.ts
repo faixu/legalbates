@@ -42,21 +42,21 @@ export const TOPIC_CLUSTER_HUB_ROUTES: TopicClusterHubRoute[] = [
 export const TOPIC_CLUSTER_HUBS: Record<TopicClusterHubRoute, TopicClusterHubDefinition> = {
   '/bates-numbering-guide': {
     route: '/bates-numbering-guide',
-    eyebrow: 'Bates Numbering Topic Cluster · Canonical Hub & Spoke Map',
+    eyebrow: 'Bates Numbering Practice Hub · Complete Workflow Guide',
     architectureSummary:
-      'Every Bates-related page on LegalBates serves a distinct litigation intent so general stamping tools, court exhibit presets, discovery batching workflows, and practitioner rules never compete for the same query. Use the differentiation matrix below to launch the exact spoke matching your filing stage.',
+      'Every Bates numbering tool and guide on LegalBates is tailored to a specific litigation stage—from quick single-file stamping and court exhibit presets to multi-document Rule 34 discovery batches. Use the workflow matrix below to open the tool or reference guide that matches your filing.',
     ctaLabel: 'Open Bates Stamp PDF Workspace',
     ctaRoute: '/bates-stamp-pdf',
     secondaryCtaLabel: 'Open 3-PDF Sample Batch Guide',
     secondaryCtaRoute: '/guides/how-to-add-bates-numbers-to-pdf',
-    sisterHubLabel: 'Explore PDF Redaction Pillar Hub',
+    sisterHubLabel: 'Explore PDF Redaction Practice Hub',
     sisterHubRoute: '/pdf-redaction-guide',
     spokes: [
       {
         route: '/bates-stamp-pdf',
         anchorLabel: 'Bates Stamp PDF Tool',
-        intentTier: 'Transactional Utility',
-        targetIntent: 'bates stamp pdf online free',
+        intentTier: 'Interactive Tool',
+        targetIntent: 'Custom Bates stamping & styling',
         differentiationRole:
           'Primary browser Bates stamper with custom prefix, suffix, any corner anchor, and white backing pill.',
         whenToUse:
@@ -65,8 +65,8 @@ export const TOPIC_CLUSTER_HUBS: Record<TopicClusterHubRoute, TopicClusterHubDef
       {
         route: '/bates-numbering',
         anchorLabel: 'Sequential Bates Numbering Tool',
-        intentTier: 'Transactional Utility',
-        targetIntent: 'bates numbering',
+        intentTier: 'Interactive Tool',
+        targetIntent: '6-digit sequential discovery numbering',
         differentiationRole:
           'Pre-configured with PLTF-000001 six-digit sequential discovery numbering and index logging.',
         whenToUse:
@@ -76,7 +76,7 @@ export const TOPIC_CLUSTER_HUBS: Record<TopicClusterHubRoute, TopicClusterHubDef
         route: '/bates-stamp-court-exhibits',
         anchorLabel: 'Court Exhibit Bates Preset (EXH-0001)',
         intentTier: 'Practice Preset',
-        targetIntent: 'bates stamp court exhibits online free',
+        targetIntent: 'Court exhibit & CM/ECF filing',
         differentiationRole:
           'Locks EXH- prefix, 4-digit padding, Times-Roman 11pt, and bottom-right placement to clear top CM/ECF stamps.',
         whenToUse:
@@ -86,7 +86,7 @@ export const TOPIC_CLUSTER_HUBS: Record<TopicClusterHubRoute, TopicClusterHubDef
         route: '/discovery-productions',
         anchorLabel: 'Discovery Productions Batch Workflow',
         intentTier: 'Practice Preset',
-        targetIntent: 'frcp rule 34 discovery production batching',
+        targetIntent: 'FRCP Rule 34 multi-file batching',
         differentiationRole:
           'Configures PROD- prefix with 7-digit padding, multi-file continuous carry-over, and Chain-of-Custody PDF log.',
         whenToUse:
@@ -96,7 +96,7 @@ export const TOPIC_CLUSTER_HUBS: Record<TopicClusterHubRoute, TopicClusterHubDef
         route: '/guides/bates-numbering-best-practices',
         anchorLabel: 'Bates Numbering Best Practices',
         intentTier: 'Standards Guide',
-        targetIntent: 'bates numbering best practices',
+        targetIntent: 'Firm-wide formatting & margin rules',
         differentiationRole:
           'Authoritative convention guide covering 6-8 digit padding rules, 36pt margins, and protective legends.',
         whenToUse:
@@ -105,8 +105,8 @@ export const TOPIC_CLUSTER_HUBS: Record<TopicClusterHubRoute, TopicClusterHubDef
       {
         route: '/guides/bates-numbering-without-adobe-acrobat',
         anchorLabel: 'Bates Numbering Without Adobe Acrobat',
-        intentTier: 'Alternative Guide',
-        targetIntent: 'adobe bates numbering alternative free',
+        intentTier: 'Workflow Guide',
+        targetIntent: 'Browser stamping without desktop licenses',
         differentiationRole:
           'Walkthrough replacing paid Acrobat Pro Bates tools with offline local browser processing.',
         whenToUse:
@@ -116,7 +116,7 @@ export const TOPIC_CLUSTER_HUBS: Record<TopicClusterHubRoute, TopicClusterHubDef
         route: '/guides/how-to-add-bates-numbers-to-pdf',
         anchorLabel: 'How to Add Bates Numbers to PDF',
         intentTier: 'Interactive Tutorial',
-        targetIntent: 'how to add bates numbers to pdf',
+        targetIntent: 'Step-by-step practice with sample files',
         differentiationRole:
           'Hands-on tutorial featuring a downloadable 3-PDF DEF- sample batch, footer relocation simulator, and range log.',
         whenToUse:
@@ -143,21 +143,21 @@ export const TOPIC_CLUSTER_HUBS: Record<TopicClusterHubRoute, TopicClusterHubDef
   },
   '/pdf-redaction-guide': {
     route: '/pdf-redaction-guide',
-    eyebrow: 'PDF Redaction Topic Cluster · Canonical Hub & Spoke Map',
+    eyebrow: 'PDF Redaction Practice Hub · Complete Workflow Guide',
     architectureSummary:
-      'To avoid keyword overlap between general blackout tools, statutory FRCP Rule 5.2 presets, HIPAA Safe Harbor de-identification, banking workflows, and forensic verification guides, LegalBates separates each redaction use case into a specialized spoke page.',
+      'Different filings require different redaction presets—from general contract blackouts and FRCP Rule 5.2 PII screening to HIPAA Safe Harbor medical records and financial statements. Use the matrix below to launch the redaction workspace or verification guide suited to your document.',
     ctaLabel: 'Open 300-DPI PDF Redactor',
     ctaRoute: '/redact-pdf',
     secondaryCtaLabel: 'Open Redaction Verification Guide',
     secondaryCtaRoute: '/guides/how-to-check-if-pdf-is-properly-redacted',
-    sisterHubLabel: 'Explore Bates Numbering Pillar Hub',
+    sisterHubLabel: 'Explore Bates Numbering Practice Hub',
     sisterHubRoute: '/bates-numbering-guide',
     spokes: [
       {
         route: '/redact-pdf',
         anchorLabel: 'Permanent PDF Redaction (300 DPI)',
-        intentTier: 'Transactional Utility',
-        targetIntent: 'redact pdf',
+        intentTier: 'Interactive Tool',
+        targetIntent: 'General 300-DPI burn-in redaction',
         differentiationRole:
           'Core general-purpose 300-DPI HTML5 Canvas burn-in redactor destroying underlying vector text streams.',
         whenToUse:
@@ -166,8 +166,8 @@ export const TOPIC_CLUSTER_HUBS: Record<TopicClusterHubRoute, TopicClusterHubDef
       {
         route: '/redact-text-in-pdf',
         anchorLabel: 'Redact Text in PDF Permanently',
-        intentTier: 'Transactional Utility',
-        targetIntent: 'redact text in pdf',
+        intentTier: 'Interactive Tool',
+        targetIntent: 'Removing selectable PDF text',
         differentiationRole:
           'Focuses on searching and erasing selectable characters instead of unsafe blur filters or black shape overlays.',
         whenToUse:
@@ -177,7 +177,7 @@ export const TOPIC_CLUSTER_HUBS: Record<TopicClusterHubRoute, TopicClusterHubDef
         route: '/redact-ssn-pii-pdf',
         anchorLabel: 'FRCP 5.2 SSN & PII Redaction Preset',
         intentTier: 'Statutory Preset',
-        targetIntent: 'permanent ssn redaction pdf offline',
+        targetIntent: 'FRCP Rule 5.2 SSN & personal data',
         differentiationRole:
           'Pre-arms automated US SSN, Aadhaar, phone, and email detection with offline raster flattening for court dockets.',
         whenToUse:
@@ -187,7 +187,7 @@ export const TOPIC_CLUSTER_HUBS: Record<TopicClusterHubRoute, TopicClusterHubDef
         route: '/hipaa-compliant-pdf-redaction',
         anchorLabel: 'HIPAA Safe Harbor PDF Redaction',
         intentTier: 'Healthcare Preset',
-        targetIntent: 'hipaa compliant pdf redaction tool free',
+        targetIntent: 'HIPAA Safe Harbor 18 PHI identifiers',
         differentiationRole:
           'Targets 45 CFR § 164.514(b)(2) Safe Harbor 18 PHI identifiers including MRNs, dates, and beneficiary numbers.',
         whenToUse:
@@ -197,7 +197,7 @@ export const TOPIC_CLUSTER_HUBS: Record<TopicClusterHubRoute, TopicClusterHubDef
         route: '/financial-redaction',
         anchorLabel: 'Financial & Bank Account Redaction',
         intentTier: 'Practice Preset',
-        targetIntent: 'redact bank account aba swift iban pdf',
+        targetIntent: 'Bank statements, routing & account numbers',
         differentiationRole:
           'Pre-configures financial regex patterns for IBANs, ABA routing codes, SWIFT/BICs, and account digits.',
         whenToUse:
@@ -207,7 +207,7 @@ export const TOPIC_CLUSTER_HUBS: Record<TopicClusterHubRoute, TopicClusterHubDef
         route: '/tools/redact-medical-records-pdf',
         anchorLabel: 'Medical Records Redaction Workspace',
         intentTier: 'Dedicated Clinical Tool',
-        targetIntent: 'redact medical records pdf',
+        targetIntent: 'Hospital charts & scanned clinic notes',
         differentiationRole:
           'Dedicated medical chart workspace pairing automated PHI scanning with manual review tips for handwritten intake notes.',
         whenToUse:
@@ -217,7 +217,7 @@ export const TOPIC_CLUSTER_HUBS: Record<TopicClusterHubRoute, TopicClusterHubDef
         route: '/guides/why-black-boxes-fail-pdf-redaction',
         anchorLabel: 'Why Black Boxes Fail PDF Redaction',
         intentTier: 'Forensic Walkthrough',
-        targetIntent: 'how to redact a pdf',
+        targetIntent: 'Inspecting & preventing redaction leaks',
         differentiationRole:
           'Technical breakdown of annotation overlay leaks featuring an interactive mock court exhibit walkthrough.',
         whenToUse:

@@ -1329,7 +1329,7 @@ export const ServiceRouteSeoSection: React.FC<ServiceRouteSeoSectionProps> = ({
           <div className="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-0.5">
               <div className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
-                Topic Pillar Architecture
+                Related Practice Guide
               </div>
               <p className="text-xs sm:text-sm text-[#334155]">
                 <strong className="text-[#0F172A]">{pillarHub.hubLabel}:</strong>{' '}

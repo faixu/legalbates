@@ -17,6 +17,7 @@ import {
   COMPARISON_PAGES,
   isComparisonRoute,
 } from '../data/asymmetricSeoData';
+import { getEditorialDatesForRoute } from '../data/authors';
 
 export interface SeoFaqItem {
   question: string;
@@ -58,9 +59,9 @@ export const LEGALBATES_AUTHOR_PERSON_SCHEMA: Record<string, unknown> = {
   '@type': 'Person',
   '@id': 'https://www.legalbates.com/#lead-engineer',
   name: 'Faisal Hassan Dar',
-  jobTitle: 'Lead Legal PDF Systems Engineer — LegalBates Editorial Team',
+  jobTitle: 'Founder & Software Engineer, LegalBates',
   description:
-    'Specializing in client-side pdf-lib / pdfjs-dist browser architecture, FRCP Rule 5.2, and HIPAA Safe Harbor formatting.',
+    'Creator of LegalBates, specializing in client-side pdf-lib / pdfjs-dist browser architecture, FRCP Rule 5.2, and HIPAA Safe Harbor formatting.',
   url: 'https://www.legalbates.com/about#lead-engineer',
   sameAs: [
     'https://github.com/faixu',
@@ -72,14 +73,13 @@ export const LEGALBATES_AUTHOR_PERSON_SCHEMA: Record<string, unknown> = {
 };
 
 export const LEGALBATES_REVIEWER_PERSON_SCHEMA: Record<string, unknown> = {
-  '@type': 'Person',
+  '@type': 'Organization',
   '@id': 'https://www.legalbates.com/#editorial-review-team',
-  name: 'LegalBates Technical & Workflow Review Team',
-  jobTitle: 'Security, eDiscovery & Redaction Verification QA',
+  name: 'LegalBates Verification & Automated QA',
   description:
-    'Technical review group verifying client-side raster text elimination, XMP packet deletion, and official U.S. Courts & HHS statutory citations.',
+    'Automated pdf-lib / pdfjs-dist regression suite and manual founder QA verifying raster text elimination, XMP packet deletion, and official U.S. Courts & HHS statutory citations.',
   url: 'https://www.legalbates.com/about#editorial-review-team',
-  worksFor: {
+  parentOrganization: {
     '@id': 'https://www.legalbates.com/#organization',
   },
 };
@@ -291,9 +291,10 @@ export function buildAsymmetricJsonLdGraph(
   ];
 
   const cleanRoute = (options.route || '/').replace(/\/+$/, '').toLowerCase() || '/';
-  const reviewedIso = options.reviewedDate || '2026-12-10';
-  const modifiedIso = options.dateModified || '2026-12-13';
-  const publishedIso = options.datePublished || '2026-12-07';
+  const routeEditorialDates = getEditorialDatesForRoute(cleanRoute, options.dateModified);
+  const reviewedIso = options.reviewedDate || routeEditorialDates.reviewedIso;
+  const modifiedIso = options.dateModified || routeEditorialDates.updatedIso;
+  const publishedIso = options.datePublished || routeEditorialDates.publishedIso;
 
   const resolvedBreadcrumbItems =
     options.breadcrumbItems && options.breadcrumbItems.length > 0

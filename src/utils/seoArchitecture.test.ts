@@ -1821,9 +1821,9 @@ test('E-E-A-T Authorship, Zero HowTo Schema, FAQPage Schema, Official .gov Citat
     );
     assert.ok(
       graph.some(
-        (n) => n['@type'] === 'Person' && n['name'] === TECHNICAL_REVIEWER.name
+        (n) => n['@type'] === 'Organization' && n['name'] === TECHNICAL_REVIEWER.name
       ),
-      `Expected Technical Reviewer Person schema on ${editorialRoute}`
+      `Expected Technical Verification Organization schema on ${editorialRoute}`
     );
   }
 
@@ -2713,6 +2713,99 @@ test('Google AI-Content Guidance Refinements: scaled-content consolidation, plai
       `Policy/contact page ${policyRoute} should not display an article-style author byline`
     );
   }
+});
+
+test('SQEG Dec 2026 audit fixes: zero exposed SEO jargon, first-party comparison disclosures, honest QA attribution, 404 search finder, and per-route JSON-LD date resolution', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const { renderStaticRouteHtml, buildRouteJsonLdGraph } = await import('../data/seoRoutesRegistry');
+  const { buildAsymmetricJsonLdGraph } = await import('./seoJsonLd');
+  const { COMPARISON_ROUTES } = await import('../data/asymmetricSeoData');
+  const { PRIMARY_AUTHOR, TECHNICAL_REVIEWER, getEditorialDatesForRoute } = await import('../data/authors');
+  const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
+
+  // 1. Zero exposed internal SEO jargon on workflow hubs and tool components
+  const forbiddenVisibleJargon = [
+    'Anti-Cannibalization Architecture',
+    'Spoke Page Differentiation Matrix',
+    'Target Query Focus',
+    'Intent Tier',
+    'Topic Pillar Architecture',
+  ];
+  for (const hubRoute of ['/bates-numbering-guide', '/pdf-redaction-guide']) {
+    const html = renderStaticRouteHtml(hubRoute, indexHtml);
+    assert.ok(html.includes('How to Choose the Right Workflow'), `Expected practitioner heading on ${hubRoute}`);
+    assert.ok(html.includes('Workflow Comparison Matrix'), `Expected clean table heading on ${hubRoute}`);
+    for (const term of forbiddenVisibleJargon) {
+      assert.ok(!html.includes(term), `Exposed SEO jargon "${term}" must not appear on ${hubRoute}`);
+    }
+  }
+  const hubComponentSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/TopicClusterHubPage.tsx'), 'utf-8');
+  const serviceHubSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/ServiceSeoAndGuidesHub.tsx'), 'utf-8');
+  for (const term of forbiddenVisibleJargon) {
+    assert.ok(!hubComponentSrc.includes(term), `TopicClusterHubPage.tsx must not render "${term}"`);
+    assert.ok(!serviceHubSrc.includes(term), `ServiceSeoAndGuidesHub.tsx must not render "${term}"`);
+  }
+
+  // 2. First-Party Comparison Disclosure & verified pricing date caption on all 8 /compare/* pages
+  for (const cmpRoute of COMPARISON_ROUTES) {
+    const html = renderStaticRouteHtml(cmpRoute, indexHtml);
+    assert.ok(
+      html.includes('data-testid="first-party-comparison-notice"') &&
+        html.includes('First-Party Comparison Disclosure:'),
+      `Missing first-party comparison disclosure on ${cmpRoute}`
+    );
+    assert.ok(
+      html.includes('data-testid="comparison-pricing-verified-date"') &&
+        html.includes('Pricing &amp; features verified:'),
+      `Missing pricing verified date caption on ${cmpRoute}`
+    );
+  }
+
+  // 3. Honest solo founder authorship & Organization-typed verification QA (no separate Person "Review Team")
+  assert.equal(PRIMARY_AUTHOR.name, 'Faisal Hassan Dar');
+  assert.equal(PRIMARY_AUTHOR.role, 'Founder & Software Engineer, LegalBates');
+  const aboutGraph = buildRouteJsonLdGraph('/about')['@graph'] as Array<Record<string, unknown>>;
+  assert.ok(
+    !aboutGraph.some((n) => n['@type'] === 'Person' && String(n['name'] || '').includes('Team')),
+    'JSON-LD must not model a review team as a separate @type: Person'
+  );
+  assert.ok(
+    aboutGraph.some((n) => n['@type'] === 'Organization' && n['name'] === TECHNICAL_REVIEWER.name),
+    'Verification QA entity must be modeled as @type: Organization'
+  );
+
+  // 4. Custom 404.html includes CSP-compliant interactive Tool & Guide Finder
+  const notFoundHtml = fs.readFileSync(path.resolve(process.cwd(), 'public/404.html'), 'utf-8');
+  const notFoundJs = fs.readFileSync(path.resolve(process.cwd(), 'public/404.js'), 'utf-8');
+  assert.ok(notFoundHtml.includes('id="tool-search"'), '404.html must include interactive search input');
+  assert.ok(notFoundHtml.includes('src="/404.js"'), '404.html must load external CSP-compliant /404.js');
+  assert.ok(!notFoundHtml.includes('<script>'), '404.html must not contain inline <script> blocks');
+  assert.ok(notFoundJs.includes('/bates-stamp-pdf') && notFoundJs.includes('/tools/redact-medical-records-pdf'));
+
+  // 5. Dynamic per-route editorial date resolution in buildAsymmetricJsonLdGraph (no hardcoded 2026-12-13 drift)
+  const sampleRoute = '/guides/bates-number-examples';
+  const expectedDates = getEditorialDatesForRoute(sampleRoute);
+  const directGraph = buildAsymmetricJsonLdGraph({
+    route: sampleRoute,
+    title: 'Bates Number Examples',
+    description: 'Examples of Bates numbering formats.',
+    h1: 'Bates Number Examples',
+    keywords: ['bates number examples'],
+    faqs: [],
+    isGuideArticle: true,
+  })['@graph'] as Array<Record<string, unknown>>;
+  const articleNode = directGraph.find((n) => n['@type'] === 'TechArticle' || n['@type'] === 'Article');
+  assert.equal(
+    articleNode?.['dateModified'],
+    `${expectedDates.updatedIso}T00:00:00+00:00`,
+    'buildAsymmetricJsonLdGraph must resolve per-route dateModified when omitted'
+  );
+  assert.equal(
+    articleNode?.['lastReviewed'],
+    expectedDates.reviewedIso,
+    'buildAsymmetricJsonLdGraph must resolve per-route lastReviewed when omitted'
+  );
 });
 
 

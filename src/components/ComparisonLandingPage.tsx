@@ -126,7 +126,7 @@ export const ComparisonLandingPage: React.FC<ComparisonLandingPageProps> = ({
       </header>
 
       {/* Executive Summary Card */}
-      <section className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-6 sm:p-7 space-y-2.5">
+      <section className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-6 sm:p-7 space-y-3">
         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
           <ShieldCheck className="w-4 h-4" aria-hidden="true" />
           <span>Executive Privacy &amp; Workflow Summary</span>
@@ -134,6 +134,16 @@ export const ComparisonLandingPage: React.FC<ComparisonLandingPageProps> = ({
         <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
           {page.executiveSummary}
         </p>
+        <aside
+          data-testid="first-party-comparison-notice"
+          aria-label="First-Party Comparison Disclosure"
+          className="pt-3 border-t border-slate-200/80 text-xs text-slate-600 leading-relaxed"
+        >
+          <strong className="text-[#0F172A]">First-Party Comparison Disclosure:</strong>{' '}
+          This page is published by LegalBates, the developer of LegalBates. All technical claims
+          are backed by reproducible offline browser tests, and we explicitly note below where{' '}
+          {page.competitorName} or desktop/hosted suites remain the better fit.
+        </aside>
       </section>
 
       {/* Reusable Verify Offline E-E-A-T Component */}
@@ -144,13 +154,21 @@ export const ComparisonLandingPage: React.FC<ComparisonLandingPageProps> = ({
         aria-label={`Side-by-side comparison of LegalBates vs ${page.competitorName}`}
         className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xs"
       >
-        <div className="px-6 py-5 border-b border-slate-200 bg-[#F8FAFC]">
-          <h2 className="text-xl font-bold text-[#0F172A]">
-            Side-by-Side Feature &amp; Privacy Comparison
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Comparing File Upload Risk, Daily Limits, Account Requirement, Redaction Flattening, and Cost.
-          </p>
+        <div className="px-6 py-5 border-b border-slate-200 bg-[#F8FAFC] flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2 className="text-xl font-bold text-[#0F172A]">
+              Side-by-Side Feature &amp; Privacy Comparison
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 mt-1">
+              Comparing File Upload Risk, Daily Limits, Account Requirement, Redaction Flattening, and Cost.
+            </p>
+          </div>
+          <span
+            data-testid="comparison-pricing-verified-date"
+            className="text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg px-2.5 py-1 whitespace-nowrap"
+          >
+            Pricing &amp; features verified: {HOW_WE_TESTED_DISCLOSURE.verifiedDateLabel}
+          </span>
         </div>
 
         <div className="overflow-x-auto">
@@ -211,13 +229,18 @@ export const ComparisonLandingPage: React.FC<ComparisonLandingPageProps> = ({
           data-testid="all-competitors-matrix-table"
           className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xs"
         >
-          <div className="px-6 py-5 border-b border-slate-200 bg-[#F8FAFC]">
-            <h2 className="text-xl font-bold text-[#0F172A]">
-              Master 7-Platform Legal PDF &amp; eDiscovery Comparison Matrix
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 mt-1">
-              Side-by-side matrix comparing Upload Risk, Cost/Pricing, Redaction Permanence, Bates Sequencing, Metadata Purge, and Account Requirement.
-            </p>
+          <div className="px-6 py-5 border-b border-slate-200 bg-[#F8FAFC] flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h2 className="text-xl font-bold text-[#0F172A]">
+                Master 7-Platform Legal PDF &amp; eDiscovery Comparison Matrix
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                Side-by-side matrix comparing Upload Risk, Cost/Pricing, Redaction Permanence, Bates Sequencing, Metadata Purge, and Account Requirement.
+              </p>
+            </div>
+            <span className="text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg px-2.5 py-1 whitespace-nowrap">
+              Pricing &amp; features verified: {HOW_WE_TESTED_DISCLOSURE.verifiedDateLabel}
+            </span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs sm:text-sm">

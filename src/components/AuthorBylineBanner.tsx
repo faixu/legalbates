@@ -67,7 +67,7 @@ export const AuthorBylineBanner: React.FC<AuthorBylineBannerProps> = ({
               </div>
               <div>
                 <h2 className="text-lg sm:text-xl font-bold text-[#0F172A]">
-                  Editorial Team &amp; Technical Reviewers
+                  Author &amp; Technical Verification Process
                 </h2>
                 <p className="text-xs text-[#475569]">
                   Last Updated: {resolvedUpdatedLabel} · Reviewed for Technical &amp; Workflow Accuracy: {resolvedReviewedLabel}
@@ -115,7 +115,7 @@ export const AuthorBylineBanner: React.FC<AuthorBylineBannerProps> = ({
 
             <article id="editorial-review-team" className="p-5 rounded-xl bg-[#F8FAFC] border border-slate-200/80 space-y-2 scroll-mt-20">
               <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
-                Technical &amp; Workflow Review
+                Verification Process
               </div>
               <h3 className="text-base font-bold text-[#0F172A]">
                 {TECHNICAL_REVIEWER.name}

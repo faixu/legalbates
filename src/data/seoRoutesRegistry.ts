@@ -6757,8 +6757,14 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
         </div>`
             : ''
         }
+        <div data-testid="first-party-comparison-notice" class="p-4 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-700">
+          <strong class="text-slate-900">First-Party Comparison Disclosure:</strong> This page is published by LegalBates, the developer of LegalBates. All technical claims are backed by reproducible offline browser tests, and we explicitly note below where ${escapeHtml(matchedComparison.competitorName)} or desktop/hosted suites remain the better fit.
+        </div>
         <div class="p-6 bg-white rounded-2xl border border-slate-200 overflow-x-auto">
-          <h2 class="text-2xl font-bold text-slate-900">Side-by-Side Comparison: LegalBates vs. ${escapeHtml(matchedComparison.competitorName)}</h2>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-2xl font-bold text-slate-900">Side-by-Side Comparison: LegalBates vs. ${escapeHtml(matchedComparison.competitorName)}</h2>
+            <span data-testid="comparison-pricing-verified-date" class="text-xs font-medium text-slate-600">Pricing &amp; features verified: ${escapeHtml(HOW_WE_TESTED_DISCLOSURE.verifiedDateLabel)}</span>
+          </div>
           <table class="w-full mt-4 text-left border-collapse border border-slate-200 text-sm">
             <thead>
               <tr class="bg-slate-50 border-b border-slate-200">
@@ -6825,20 +6831,20 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
     : null;
 
   const topicClusterHubHtml = matchedHub
-    ? `<section data-testid="spoke-differentiation-matrix" aria-label="Spoke Page Differentiation Matrix" class="mt-10 space-y-6">
+    ? `<section data-testid="spoke-differentiation-matrix" aria-label="Workflow Comparison Matrix" class="mt-10 space-y-6">
         <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200">
-          <h2 class="text-xl font-bold text-slate-900">Anti-Cannibalization Architecture &amp; Intent Mapping</h2>
+          <h2 class="text-xl font-bold text-slate-900">How to Choose the Right Workflow</h2>
           <p class="text-sm text-slate-700 mt-2 leading-relaxed">${escapeHtml(matchedHub.architectureSummary)}</p>
         </div>
         <div class="p-6 bg-white rounded-2xl border border-slate-200 overflow-x-auto">
-          <h2 class="text-2xl font-bold text-slate-900">Spoke Page Differentiation Matrix (${matchedHub.spokes.length} Dedicated Workflows)</h2>
+          <h2 class="text-2xl font-bold text-slate-900">Workflow Comparison Matrix (${matchedHub.spokes.length} Dedicated Tools &amp; Guides)</h2>
           <table class="w-full mt-4 text-left border-collapse border border-slate-200 text-sm">
             <thead>
               <tr class="bg-slate-50 border-b border-slate-200">
-                <th scope="col" class="px-4 py-3 font-semibold text-slate-900">Spoke Route</th>
-                <th scope="col" class="px-4 py-3 font-semibold text-slate-700">Intent Tier</th>
-                <th scope="col" class="px-4 py-3 font-semibold text-slate-700">Target Query Focus</th>
-                <th scope="col" class="px-4 py-3 font-semibold text-slate-700">Distinct Capabilities &amp; When to Use</th>
+                <th scope="col" class="px-4 py-3 font-semibold text-slate-900">Tool or Guide</th>
+                <th scope="col" class="px-4 py-3 font-semibold text-slate-700">Workflow Type</th>
+                <th scope="col" class="px-4 py-3 font-semibold text-slate-700">Primary Use Case</th>
+                <th scope="col" class="px-4 py-3 font-semibold text-slate-700">Capabilities &amp; When to Use</th>
               </tr>
             </thead>
             <tbody>
@@ -6847,7 +6853,7 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
                   (spoke) => `<tr class="border-b border-slate-100">
                     <th scope="row" class="px-4 py-3 font-semibold text-slate-900"><a href="${escapeHtml(spoke.route)}" title="${escapeHtml(getDescriptiveLinkTitle(spoke.route, spoke.anchorLabel))}" class="text-blue-700 underline">${escapeHtml(spoke.anchorLabel)}</a></th>
                     <td class="px-4 py-3 text-slate-700">${escapeHtml(spoke.intentTier)}</td>
-                    <td class="px-4 py-3 font-mono text-xs text-slate-800">${escapeHtml(spoke.targetIntent)}</td>
+                    <td class="px-4 py-3 text-xs font-medium text-slate-800">${escapeHtml(spoke.targetIntent)}</td>
                     <td class="px-4 py-3 text-slate-700">${escapeHtml(spoke.differentiationRole)} Use when: ${escapeHtml(spoke.whenToUse)}</td>
                   </tr>`
                 )

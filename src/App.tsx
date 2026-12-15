@@ -1510,19 +1510,19 @@ export default function App() {
               ) : (
                 <section
                   className={`max-w-4xl mx-auto text-center ${
-                    isRedactPdfRoute ? 'mt-6 mb-7 sm:mt-7 sm:mb-8' : 'mb-7'
+                    isRedactPdfRoute ? 'mt-4 mb-5 sm:mt-5 sm:mb-6' : 'mb-5'
                   }`}
                 >
                   {isHomepage ? (
                     <>
-                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-medium mb-4">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-medium mb-3">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
                         <span>100% Client-Side Execution · No Files Leave Your Device</span>
                       </div>
                       <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-zinc-950 tracking-tight leading-[1.12]">
                         Bates Stamp, Redact &amp; Sanitize Legal PDFs in Your Browser.
                       </h1>
-                      <p className="text-sm sm:text-base text-zinc-600 mt-3 max-w-3xl mx-auto leading-relaxed">
+                      <p className="text-sm sm:text-base text-zinc-600 mt-2.5 max-w-3xl mx-auto leading-relaxed">
                         Court-ready Bates numbering, permanent 300-DPI burn-in redaction, and deep metadata removal powered locally via pdf-lib and HTML5 Canvas.
                       </p>
                     </>
@@ -1532,29 +1532,30 @@ export default function App() {
                       const quickAnswer = getQuickAnswerCapsuleForRoute(currentRoutePath);
                       return (
                         <>
-                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium mb-3">
+                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium mb-2.5">
                             <span>{activeRouteSeo.heroBadge}</span>
                           </div>
-                          <h1 className="text-3xl sm:text-4xl font-semibold text-zinc-950 tracking-tight">
+                          <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-semibold text-zinc-950 tracking-tight leading-tight">
                             {activeRouteSeo.h1}
                           </h1>
-                          {quickAnswer && (
+                          {quickAnswer ? (
                             <aside
                               data-testid="aeo-quick-answer-capsule"
                               aria-label={quickAnswer.label}
-                              className="quick-answer-capsule mt-4 max-w-3xl mx-auto text-left px-4 py-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 border-l-4 border-l-[#2563EB]"
+                              className="quick-answer-capsule mt-3 max-w-3xl mx-auto text-left px-4 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 border-l-4 border-l-[#2563EB]"
                             >
-                              <div className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB] mb-1">
+                              <div className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB] mb-0.5">
                                 {quickAnswer.label}
                               </div>
-                              <p className="text-xs sm:text-sm text-[#334155] leading-relaxed">
+                              <p className="text-xs sm:text-[13px] text-[#334155] leading-relaxed">
                                 {quickAnswer.answer}
                               </p>
                             </aside>
+                          ) : (
+                            <p className="text-sm sm:text-base text-zinc-600 mt-2.5 leading-relaxed">
+                              {activeRouteSeo.subtitle}
+                            </p>
                           )}
-                          <p className="text-sm sm:text-base text-zinc-600 mt-3 leading-relaxed">
-                            {activeRouteSeo.subtitle}
-                          </p>
                         </>
                       );
                     })()

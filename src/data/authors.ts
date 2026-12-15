@@ -255,11 +255,11 @@ export const PRIMARY_AUTHOR: EditorialProfile = {
   id: 'faisal-hassan-dar',
   schemaId: 'https://www.legalbates.com/#lead-engineer',
   name: 'Faisal Hassan Dar',
-  role: 'Lead Legal PDF Systems Engineer — LegalBates Editorial Team',
-  shortRole: 'Lead Legal PDF Systems Engineer',
+  role: 'Founder & Software Engineer, LegalBates',
+  shortRole: 'Founder & Software Engineer',
   credentials:
-    'Architect of LegalBates client-side pdf-lib, pdfjs-dist, and HTML5 Canvas processing pipeline; specializes in FRCP Rule 5.2 raster burn-in redaction, Rule 34 continuous Bates pagination, and PDF/XMP container sanitization.',
-  bio: 'Faisal Hassan Dar leads engineering and technical documentation for LegalBates, focusing on zero-upload browser PDF manipulation, cryptographic-free local RAM isolation, and verifiable text-stream destruction.',
+    'Creator of LegalBates client-side pdf-lib, pdfjs-dist, and HTML5 Canvas processing pipeline; focuses on FRCP Rule 5.2 raster burn-in redaction, Rule 34 continuous Bates pagination, and PDF/XMP container sanitization.',
+  bio: 'Faisal Hassan Dar builds and maintains LegalBates and writes its technical workflow guides, focusing on zero-upload browser PDF manipulation, local RAM isolation, and verifiable text-stream destruction.',
   profileUrl: '/about',
   sameAs: [
     'https://github.com/faixu',
@@ -270,12 +270,12 @@ export const PRIMARY_AUTHOR: EditorialProfile = {
 export const TECHNICAL_REVIEWER: EditorialProfile = {
   id: 'legalbates-review-team',
   schemaId: 'https://www.legalbates.com/#editorial-review-team',
-  name: 'LegalBates Technical & Workflow Review Team',
-  role: 'Security, eDiscovery & Redaction Verification QA',
-  shortRole: 'Technical & Workflow Review QA',
+  name: 'LegalBates Verification & Automated QA',
+  role: 'Automated pdf-lib / pdfjs-dist Regression Suite & Founder QA',
+  shortRole: 'Automated & Manual QA',
   credentials:
-    'Automated and manual QA group verifying Ctrl+A / Ctrl+F / pdftotext UTF-8 text-layer elimination, Document Info / XMP packet clearing, and primary .gov statutory citation accuracy.',
-  bio: 'Every LegalBates guide, hub, and comparison matrix undergoes pre-publication technical verification against live pdf-lib binary fixtures and official U.S. Courts and HHS regulatory documentation.',
+    'Automated unit tests and manual founder QA verifying Ctrl+A / Ctrl+F / pdftotext UTF-8 text-layer elimination, Document Info / XMP packet clearing, and primary .gov statutory citation accuracy.',
+  bio: 'Every LegalBates guide, workflow hub, and comparison matrix is verified against live pdf-lib binary test fixtures and official U.S. Courts and HHS regulatory documentation before publication.',
   profileUrl: '/about',
   sameAs: ['https://www.legalbates.com/about'],
 };
@@ -283,7 +283,7 @@ export const TECHNICAL_REVIEWER: EditorialProfile = {
 export const EDITORIAL_REVIEW_POLICY = {
   heading: 'Editorial Review & Technical Accuracy Policy',
   summary:
-    'All technical guides, statutory summaries, and tool benchmarks on LegalBates are authored by PDF systems engineers and cross-checked against primary government sources (uscourts.gov and hhs.gov) plus automated binary PDF regression tests before publication.',
+    'All technical guides, statutory summaries, and tool benchmarks on LegalBates are authored by Faisal Hassan Dar and cross-checked against primary government sources (uscourts.gov and hhs.gov) plus automated binary PDF regression tests before publication.',
   standards: [
     'Verifiable Engine Claims: Every technical claim regarding raster burn-in, XMP XML deletion, or continuous Bates range tracking is backed by unit and container inspection tests.',
     'Primary Statutory Anchoring: References to FRCP Rule 5.2, FRE 901/902, and HIPAA Safe Harbor 45 CFR § 164.514 link directly to official U.S. Courts and HHS guidance.',

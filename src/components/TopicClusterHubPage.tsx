@@ -103,11 +103,11 @@ export const TopicClusterHubPage: React.FC<TopicClusterHubPageProps> = ({
         />
       </header>
 
-      {/* Canonical Routing & Anti-Cannibalization Summary */}
+      {/* Workflow Selection Summary */}
       <section className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-6 sm:p-7 space-y-2.5">
         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
           <Compass className="w-4 h-4" aria-hidden="true" />
-          <span>Anti-Cannibalization Architecture &amp; Intent Mapping</span>
+          <span>How to Choose the Right Workflow</span>
         </div>
         <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
           {hub.architectureSummary}
@@ -116,18 +116,18 @@ export const TopicClusterHubPage: React.FC<TopicClusterHubPageProps> = ({
 
       <ZeroUploadProofBadge onNavigateToRoute={onNavigateToRoute} />
 
-      {/* Spoke Page Differentiation Matrix */}
+      {/* Workflow Comparison Matrix */}
       <section
         data-testid="spoke-differentiation-matrix"
-        aria-label="Spoke Page Differentiation Matrix"
+        aria-label="Workflow Comparison Matrix"
         className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xs"
       >
         <div className="px-6 py-5 border-b border-slate-200 bg-[#F8FAFC]">
           <h2 className="text-xl font-bold text-[#0F172A]">
-            Spoke Page Differentiation Matrix ({hub.spokes.length} Dedicated Workflows)
+            Workflow Comparison Matrix ({hub.spokes.length} Dedicated Tools &amp; Guides)
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Each spoke route targets a distinct user intent, pre-configured setting, or compliance framework with zero overlapping canonicals.
+            Compare each tool preset and practice guide by filing stage, compliance scope, and built-in settings.
           </p>
         </div>
         <div className="overflow-x-auto">
@@ -135,16 +135,16 @@ export const TopicClusterHubPage: React.FC<TopicClusterHubPageProps> = ({
             <thead>
               <tr className="border-b border-slate-200 bg-white">
                 <th scope="col" className="py-3.5 px-5 font-semibold text-xs uppercase tracking-wider text-slate-600">
-                  Spoke Route
+                  Tool or Guide
                 </th>
                 <th scope="col" className="py-3.5 px-5 font-semibold text-xs uppercase tracking-wider text-slate-600">
-                  Intent Tier
+                  Workflow Type
                 </th>
                 <th scope="col" className="py-3.5 px-5 font-semibold text-xs uppercase tracking-wider text-slate-600">
-                  Target Query Focus
+                  Primary Use Case
                 </th>
                 <th scope="col" className="py-3.5 px-5 font-semibold text-xs uppercase tracking-wider text-slate-600">
-                  Distinct Capabilities &amp; When to Use
+                  Capabilities &amp; When to Use
                 </th>
               </tr>
             </thead>
@@ -170,7 +170,7 @@ export const TopicClusterHubPage: React.FC<TopicClusterHubPageProps> = ({
                       {spoke.intentTier}
                     </span>
                   </td>
-                  <td className="py-4 px-5 font-mono text-xs text-slate-800">
+                  <td className="py-4 px-5 text-xs font-medium text-slate-800">
                     {spoke.targetIntent}
                   </td>
                   <td className="py-4 px-5 text-xs sm:text-sm text-slate-700 space-y-1 leading-relaxed">
@@ -207,7 +207,7 @@ export const TopicClusterHubPage: React.FC<TopicClusterHubPageProps> = ({
       <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-4 shadow-2xs">
         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
           <HelpCircle className="w-4 h-4" aria-hidden="true" />
-          <span>Cluster Navigation &amp; Workflow Q&amp;A</span>
+          <span>Workflow Questions &amp; Answers</span>
         </div>
         <h2 className="text-xl font-bold text-[#0F172A]">
           Frequently Asked Questions — {seoDef.h1}

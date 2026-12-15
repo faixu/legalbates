@@ -85,6 +85,9 @@ h1 {
   display: inline-block;
   background: #2563EB;
   color: #FFFFFF;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
   font-size: 14px;
   font-weight: 600;
   padding: 10px 20px;
@@ -102,6 +105,86 @@ h1 {
   border-radius: 10px;
 }
 .btn-secondary:hover { border-color: #2563EB; color: #2563EB; text-decoration: none; }
+.finder {
+  margin: 0 0 22px;
+  max-width: 640px;
+}
+.finder-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0F172A;
+  margin-bottom: 6px;
+}
+.finder-row {
+  display: flex;
+  gap: 8px;
+}
+.finder-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #0F172A;
+  background: #F8FAFC;
+}
+.finder-input:focus {
+  outline: 2px solid #2563EB;
+  outline-offset: 1px;
+  background: #FFFFFF;
+}
+.finder-status {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #64748B;
+}
+.finder-results {
+  margin-top: 10px;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  background: #F8FAFC;
+  padding: 8px;
+}
+.finder-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.finder-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+}
+.finder-link:hover {
+  border-color: #2563EB;
+  text-decoration: none;
+}
+.finder-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1D4ED8;
+}
+.finder-meta {
+  font-size: 12px;
+  color: #64748B;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.finder-empty {
+  margin: 0;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: #475569;
+}
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
