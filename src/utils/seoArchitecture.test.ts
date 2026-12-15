@@ -821,13 +821,19 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
     assert.ok(!/legalbates/i.test(d.description));
   }
 
-  // Verify index.html keeps GTM/Clarity/AdSense deferred until after paint/interaction, includes AdSense ownership meta, unified LegalBates title, and preloads hero SVG
+  // Verify index.html includes the single GTM-TQ8VX382 Google tag immediately after <head>, keeps AdSense/Clarity out of <head>, includes AdSense ownership meta, unified LegalBates title, and preloads hero SVG
   const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
   const headSection = indexHtml.slice(0, indexHtml.indexOf('</head>'));
-  assert.ok(!headSection.includes('googletagmanager.com/gtm.js'));
+  assert.match(
+    headSection,
+    /<head>\s*<script async src="https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-TQ8VX382"><\/script>\s*<script>\s*window\.dataLayer = window\.dataLayer \|\| \[\];\s*function gtag\(\)\{dataLayer\.push\(arguments\);\}\s*gtag\('js', new Date\(\)\);\s*<\/script>/,
+    'index.html must include the exact GTM-TQ8VX382 Google tag immediately after <head>'
+  );
+  const gtmScriptMatches = indexHtml.match(/googletagmanager\.com\/gtm\.js/gi) || [];
+  assert.equal(gtmScriptMatches.length, 1, 'index.html must not contain more than one Google tag');
   assert.ok(
     !headSection.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'),
-    'AdSense script must be deferred via deferred-init.js rather than loaded in <head>'
+    'AdSense script must not be loaded in <head>'
   );
   assert.ok(
     headSection.includes('<meta name="google-adsense-account" content="ca-pub-1411723901337472" />'),
@@ -852,7 +858,7 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
   );
   assert.ok(
     indexHtml.includes('<script defer src="/assets/js/deferred-init.js"></script>'),
-    'Deferred analytics and font activation must load via external deferred-init.js without inline scripts'
+    'Deferred consent and font activation must load via external deferred-init.js'
   );
   const deferredInitJs = fs.readFileSync(
     path.resolve(process.cwd(), 'public/assets/js/deferred-init.js'),
@@ -861,24 +867,40 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
   assert.ok(
     deferredInitJs.includes("getElementById('google-fonts-preload')") &&
       deferredInitJs.includes("setAttribute('rel', 'stylesheet')") &&
-      deferredInitJs.includes('GTM-WKK282MZ') &&
+      deferredInitJs.includes('GTM-TQ8VX382') &&
+      !deferredInitJs.includes('googletagmanager.com/gtm.js') &&
       deferredInitJs.includes('legalbates_cookie_consent_v1') &&
       deferredInitJs.includes("analytics_storage: 'denied'") &&
       deferredInitJs.includes("ad_storage: 'denied'") &&
       !deferredInitJs.includes('adsbygoogle.js'),
-    'deferred-init.js must activate Google Fonts, gate GTM analytics strictly behind user consent, and omit advertising trackers'
+    'deferred-init.js must activate Google Fonts, manage GTM-TQ8VX382 consent without injecting a duplicate Google tag, and omit advertising trackers'
   );
   const notFoundHtml = fs.readFileSync(path.resolve(process.cwd(), 'public/404.html'), 'utf-8');
+  const goneHtml = fs.readFileSync(path.resolve(process.cwd(), 'public/410.html'), 'utf-8');
   assert.ok(
     !notFoundHtml.includes('<style>') && notFoundHtml.includes('href="/404.css"'),
     '404.html must use external /404.css instead of inline <style>'
   );
+  for (const [label, htmlDoc] of [
+    ['public/404.html', notFoundHtml],
+    ['public/410.html', goneHtml],
+  ] as const) {
+    assert.equal(
+      (htmlDoc.match(/googletagmanager\.com\/gtm\.js\?id=GTM-TQ8VX382/gi) || []).length,
+      1,
+      `${label} must include exactly one GTM-TQ8VX382 Google tag`
+    );
+  }
   assert.ok(
     indexHtml.includes('Bates Stamp, Redact &amp; Sanitize Legal PDFs in Your Browser.'),
     'index.html initial HTML must serve the marketing H1'
   );
   const executableInlineScriptMatches = indexHtml.match(/<script(?![^>]*type="application\/ld\+json")(?![^>]*\bsrc=)[^>]*>/gi) || [];
-  assert.equal(executableInlineScriptMatches.length, 0, 'index.html must not contain inline executable <script> tags');
+  assert.equal(
+    executableInlineScriptMatches.length,
+    1,
+    'index.html must contain only the single SHA-256 allowlisted inline Google tag bootstrap <script>'
+  );
   assert.ok(
     !headSection.includes('href="/site.webmanifest"'),
     'index.html should not include a duplicate static manifest link when VitePWA injects manifest.webmanifest'
@@ -2778,7 +2800,11 @@ test('SQEG Dec 2026 audit fixes: zero exposed SEO jargon, first-party comparison
   const notFoundJs = fs.readFileSync(path.resolve(process.cwd(), 'public/404.js'), 'utf-8');
   assert.ok(notFoundHtml.includes('id="tool-search"'), '404.html must include interactive search input');
   assert.ok(notFoundHtml.includes('src="/404.js"'), '404.html must load external CSP-compliant /404.js');
-  assert.ok(!notFoundHtml.includes('<script>'), '404.html must not contain inline <script> blocks');
+  assert.equal(
+    (notFoundHtml.match(/<script>/g) || []).length,
+    1,
+    '404.html must only contain the single SHA-256 allowlisted Google tag inline <script>'
+  );
   assert.ok(notFoundJs.includes('/bates-stamp-pdf') && notFoundJs.includes('/tools/redact-medical-records-pdf'));
 
   // 5. Dynamic per-route editorial date resolution in buildAsymmetricJsonLdGraph (no hardcoded 2026-12-13 drift)

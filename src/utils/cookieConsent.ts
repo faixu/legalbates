@@ -20,7 +20,7 @@ export interface CookieInventoryItem {
 export const COOKIE_CONSENT_STORAGE_KEY = 'legalbates_cookie_consent_v1';
 export const COOKIE_CONSENT_VERSION = 1;
 export const COOKIE_CONSENT_EVENT = 'legalbates:consent-changed';
-export const GTM_CONTAINER_ID = 'GTM-WKK282MZ';
+export const GTM_CONTAINER_ID = 'GTM-TQ8VX382';
 
 export const COOKIE_INVENTORY: readonly CookieInventoryItem[] = [
   {

@@ -5,8 +5,8 @@
   }
 
   var CONSENT_STORAGE_KEY = 'legalbates_cookie_consent_v1';
-  var GTM_ID = 'GTM-WKK282MZ';
-  var analyticsLoaded = false;
+  var GTM_ID = 'GTM-TQ8VX382';
+  var consentApplied = false;
 
   window.dataLayer = window.dataLayer || [];
   window.gtag =
@@ -34,11 +34,11 @@
     }
   }
 
-  function loadAnalyticsIfConsented() {
-    if (analyticsLoaded) return;
+  function applyAnalyticsConsentIfGranted() {
+    if (consentApplied) return;
     if (!hasAcceptedAnalyticsConsent()) return;
 
-    analyticsLoaded = true;
+    consentApplied = true;
     window['ga-disable-' + GTM_ID] = false;
     window.gtag('consent', 'update', {
       analytics_storage: 'granted',
@@ -46,28 +46,12 @@
       ad_user_data: 'denied',
       ad_personalization: 'denied',
     });
-    window.gtag('js', new Date());
-
-    if (!document.querySelector('script[src*="googletagmanager.com/gtm.js?id=' + GTM_ID + '"]')) {
-      var gtm = document.createElement('script');
-      gtm.async = true;
-      gtm.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
-      document.body.appendChild(gtm);
-    }
   }
 
-  window.__legalbatesLoadAnalytics = loadAnalyticsIfConsented;
+  window.__legalbatesLoadAnalytics = applyAnalyticsConsentIfGranted;
 
-  // If the visitor already accepted analytics on an earlier visit, defer loading until after paint/idle
+  // If the visitor already accepted analytics on an earlier visit, apply granted analytics consent
   if (hasAcceptedAnalyticsConsent()) {
-    window.addEventListener('load', function () {
-      window.setTimeout(function () {
-        if ('requestIdleCallback' in window) {
-          window.requestIdleCallback(loadAnalyticsIfConsented, { timeout: 2500 });
-        } else {
-          loadAnalyticsIfConsented();
-        }
-      }, 1500);
-    });
+    applyAnalyticsConsentIfGranted();
   }
 })();
