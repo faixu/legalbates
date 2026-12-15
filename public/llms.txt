@@ -12,7 +12,6 @@ For complete architecture specifications, comparison tables, FAQs, and technical
 - [Free Bates Numbering & Bates Stamping Tool](https://www.legalbates.com/bates-numbering): Sequential discovery Bates stamping pre-configured with `PLTF-000001`, 32pt safe margins, white-backing pills, and local `pdf-lib` execution.
 - [Redact PDF Free Online](https://www.legalbates.com/redact-pdf): Permanent client-side burn-in raster PDF redaction via `pdfjs-dist` and `pdf-lib` that removes underlying text layers and XMP metadata with zero server uploads.
 - [Redact Text in PDF Permanently](https://www.legalbates.com/redact-text-in-pdf): Search and permanently black out SSNs, EINs, account numbers, and addresses via irreversible raster burn-in instead of reversible blur filters.
-- [PDF Exhibit Sticker & Court Stamp Tool](https://www.legalbates.com/exhibit-sticker-pdf): Stamp crisp `EXHIBIT A-0001` court labels in top-right or bottom safe margins locally with `pdf-lib` and automatic metadata scrubbing.
 - [PDF Metadata Sanitizer](https://www.legalbates.com/sanitize-pdf-metadata): Strip hidden `/Author`, `/Creator`, `/Producer`, `/Title`, `/Subject`, `/Keywords`, `/CreationDate`, `/ModDate`, XMP XML `/Metadata`, and `/PieceInfo` dictionaries locally.
 - [Privilege & Confidentiality Watermark PDF](https://www.legalbates.com/privilege-watermark-pdf): Batch-stamp Attorney-Client Privileged, Work Product, and Attorneys' Eyes Only banners across legal PDFs in the browser.
 - [Court-Ready PDF Merger & Slip-Sheet Inserter](https://www.legalbates.com/merge-court-exhibits): Combine multiple court exhibits with auto-generated cover slip-sheets and sequential Bates numbering locally.
@@ -20,45 +19,22 @@ For complete architecture specifications, comparison tables, FAQs, and technical
 - [Split Discovery PDF](https://www.legalbates.com/split-discovery-pdf): Split large multi-exhibit discovery productions by Bates range, page interval, or PDF bookmarks completely offline.
 - [Normalize PDF Margins](https://www.legalbates.com/normalize-pdf-margins): Standardize mixed PDF page dimensions to US Letter with 32pt safe margins for clean, non-overlapping Bates stamps.
 
-## Generic PDF Tools (33 Canonical Client-Side Utilities)
+## Companion Legal-Adjacent PDF Utilities (11 Indexed Client-Side Tools)
 
 - [Merge PDF](https://www.legalbates.com/merge-pdf): Combine multiple PDFs into one ordered file locally in your browser.
 - [Split PDF](https://www.legalbates.com/split-pdf): Split PDF pages by custom page ranges or individual pages offline.
-- [Remove PDF Pages](https://www.legalbates.com/remove-pdf-pages): Delete unwanted pages from any PDF without uploading.
-- [Extract PDF Pages](https://www.legalbates.com/extract-pdf-pages): Save selected PDF pages into a clean new PDF locally.
-- [Organize PDF](https://www.legalbates.com/organize-pdf): Visually reorder, rotate, and delete PDF pages in browser RAM.
-- [Rotate PDF](https://www.legalbates.com/rotate-pdf): Rotate all or specific PDF pages by 90°, 180°, or 270° locally.
-- [Crop PDF](https://www.legalbates.com/crop-pdf): Trim PDF margins cleanly across all or selected pages.
-- [Resize PDF](https://www.legalbates.com/resize-pdf): Scale PDF pages to US Letter, Legal, A4, or A3 locally.
-- [Compress PDF](https://www.legalbates.com/compress-pdf): Optimize PDF streams and rasterize oversized scans to shrink file size locally.
-- [Repair PDF](https://www.legalbates.com/repair-pdf): Inspect and rebuild damaged cross-reference tables and streams in-browser.
-- [Make PDF Searchable (OCR PDF)](https://www.legalbates.com/ocr-pdf): Review, extract, and rebuild searchable PDF text layers locally in your browser.
-- [Scan to PDF](https://www.legalbates.com/scan-to-pdf): Convert scanned document photos into a crisp multi-page PDF locally.
-- [JPG to PDF](https://www.legalbates.com/jpg-to-pdf): Convert JPG images into a formatted PDF document with zero uploads.
-- [Images to PDF](https://www.legalbates.com/images-to-pdf): Combine PNG, JPG, and WebP images into a single PDF offline.
-- [Word to PDF](https://www.legalbates.com/word-to-pdf): Convert DOCX and text files into formatted PDFs locally in your browser.
-- [PowerPoint to PDF](https://www.legalbates.com/powerpoint-to-pdf): Convert PPTX slide decks into landscape PDF handouts locally.
-- [Excel to PDF](https://www.legalbates.com/excel-to-pdf): Convert XLSX and CSV spreadsheets into clean tabular PDFs offline.
-- [HTML to PDF](https://www.legalbates.com/html-to-pdf): Render HTML markup or files into clean PDFs locally.
-- [PDF to JPG](https://www.legalbates.com/pdf-to-jpg): Export every PDF page to crisp JPG images or a ZIP archive locally.
-- [PDF to Word](https://www.legalbates.com/pdf-to-word): Convert PDF text into an editable Word DOCX document in-browser.
-- [PDF to PowerPoint](https://www.legalbates.com/pdf-to-powerpoint): Turn PDF pages into editable PPTX slide decks locally.
-- [PDF to Excel](https://www.legalbates.com/pdf-to-excel): Extract PDF text tables into XLSX spreadsheets or CSV files locally.
-- [PDF to PDF/A](https://www.legalbates.com/pdf-to-pdfa): Convert PDFs into clean archival-ready PDF/A documents locally.
-- [PDF to Markdown](https://www.legalbates.com/pdf-to-markdown): Extract structured Markdown headings and text from PDFs locally.
+- [Compress PDF](https://www.legalbates.com/compress-pdf): Optimize PDF streams and rasterize oversized scans to meet CM/ECF court file-size limits locally.
+- [Repair PDF](https://www.legalbates.com/repair-pdf): Inspect and rebuild damaged cross-reference tables, missing `%%EOF` trailers, and malformed PDF streams in-browser.
+- [Make PDF Searchable (OCR PDF)](https://www.legalbates.com/ocr-pdf): Review, extract, and audit searchable PDF text layers locally in your browser.
+- [PDF to PDF/A](https://www.legalbates.com/pdf-to-pdfa): Convert PDFs into clean archival-ready PDF/A documents locally for court preservation.
 - [Add Page Numbers to PDF](https://www.legalbates.com/add-page-numbers-pdf): Stamp sequential page numbers onto every PDF page offline.
 - [Watermark PDF](https://www.legalbates.com/watermark-pdf): Apply custom diagonal or header text watermarks locally.
-- [Edit PDF](https://www.legalbates.com/edit-pdf): Add text callouts, highlights, and whiteout annotations to PDFs locally.
-- [PDF Forms](https://www.legalbates.com/pdf-forms): Inspect, fill, and flatten interactive AcroForm PDF fields locally.
-- [Sign PDF](https://www.legalbates.com/sign-pdf): Draw or type an electronic signature and embed it onto PDF pages offline.
 - [Unlock PDF](https://www.legalbates.com/unlock-pdf): Remove owner restrictions and re-serialize PDFs locally.
 - [Protect PDF](https://www.legalbates.com/protect-pdf): Harden and flatten PDFs locally with optional watermark and metadata purge.
 - [Compare PDF](https://www.legalbates.com/compare-pdf): Diff two PDFs page-by-page locally and export a redline report.
-- [Translate PDF](https://www.legalbates.com/translate-pdf): Extract text side-by-side and compile clean translated or bilingual PDFs locally.
 
 ## Legal Workflows & High-Intent Presets
 
-- [Bates Stamp Court Exhibits Preset](https://www.legalbates.com/bates-stamp-court-exhibits): Pre-configured court exhibit workflow using `EXH-` prefix, 4-digit zero-padding (`EXH-0001`), and bottom-right placement.
 - [Redact SSN & PII PDF Preset](https://www.legalbates.com/redact-ssn-pii-pdf): Pre-configured permanent SSN, Aadhaar, phone, and email redaction workflow with high-DPI page flattening for FRCP 5.2 compliance.
 - [Redact medical records in PDF](https://www.legalbates.com/tools/redact-medical-records-pdf): Permanently burn-in redactions for HIPAA Safe Harbor 18 PHI identifiers (45 CFR 164.514(b)(2)) and strip metadata from medical PDFs 100% offline inside your browser so patient PHI never leaves your device.
 - [Court Exhibits Workflow](https://www.legalbates.com/court-exhibits): Practice preset applying `EXHIBIT-A-` numbering in top-right Times-Roman 11pt for trial exhibit binders.
@@ -76,7 +52,6 @@ For complete architecture specifications, comparison tables, FAQs, and technical
 - [Bates numbering best practices](https://www.legalbates.com/guides/bates-numbering-best-practices): Legal industry standards for Bates stamping discovery PDFs—including prefix conventions (SMITH-000001), 6–8 digit zero-padding, safe bottom-right margins, and Confidential/AEO designations.
 - [Bates Numbering Examples & Formatting Guide](https://www.legalbates.com/guides/bates-number-examples): Interactive Bates Format Previewer and litigation reference table covering Plaintiff (`PLTF-000001`), Defendant (`DEF-000001-CONFIDENTIAL`), Multi-Volume (`VOL2-PLTF-001481`), Exhibit, and Subpoena conventions.
 - [History of the Bates Numbering Machine](https://www.legalbates.com/guides/bates-numbering-machine-history): How Edwin G. Bates’s 1891 mechanical self-advancing Bates stamp machine evolved into modern browser-based PDF Bates numbering.
-- [Free Browser Alternative to Adobe Acrobat Pro](https://www.legalbates.com/guides/adobe-acrobat-redaction-bates-alternative): Objective comparison of Adobe Acrobat Pro, Foxit PDF Editor Pro, Kofax/Tungsten Power PDF, and LegalBates for local Bates stamping and permanent PDF redaction.
 - [How to Verify a PDF Is Permanently Redacted](https://www.legalbates.com/guides/how-to-check-if-pdf-is-properly-redacted): Actionable 4-step forensic verification checklist (`Ctrl+A`/`Ctrl+F`, XMP metadata audit, `/Annots` & layer check, stream sanity check) to prevent un-redaction leaks.
 - [How to Add Bates Numbers to a PDF](https://www.legalbates.com/guides/how-to-add-bates-numbers-to-pdf): Step-by-step guide to Bates prefix standards, zero-padding rules, and margin coordinates.
 - [Adobe Bates Numbering Alternative](https://www.legalbates.com/guides/bates-numbering-without-adobe-acrobat): How to Bates stamp litigation PDFs in the browser without an Adobe Acrobat Pro license.
@@ -88,7 +63,6 @@ For complete architecture specifications, comparison tables, FAQs, and technical
 - [How Client-Side Redaction Works](https://www.legalbates.com/guides/how-client-side-redaction-works): Architecture deep dive into `pdfjs-dist`, HTML5 Canvas flattening, and `pdf-lib` reconstruction.
 - [Malformed PDF Structure: Causes, Fixes, and Safe Repair Steps](https://www.legalbates.com/guides/malformed-pdf-structure): Diagnose corrupted cross-reference (`xref`) tables, missing `%%EOF` markers, and broken object streams and re-serialize PDFs locally via `/sanitize-pdf-metadata`.
 - [LegalBates vs. Smallpdf & Sejda](https://www.legalbates.com/compare/legalbates-vs-smallpdf-sejda): Privacy, daily limit, redaction flattening, and cost comparison against cloud PDF sites.
-- [Adobe Acrobat Bates Stamping Alternative Comparison](https://www.legalbates.com/compare/adobe-acrobat-bates-stamping-alternative): Side-by-side comparison of free browser Bates stamping versus Adobe Acrobat Pro subscriptions.
 - [LegalBates vs. Xodo PDF Redaction](https://www.legalbates.com/compare/legalbates-vs-xodo-pdf-redaction): Comparison of zero-upload local raster redaction against Xodo cloud and paid plans.
 - [LegalBates vs. Adobe Acrobat](https://www.legalbates.com/compare/legalbates-vs-adobe-acrobat): Comparison of browser privacy, Bates sequencing, and redaction locks versus paid Adobe Acrobat Pro seats.
 - [LegalBates vs. Foxit PDF Editor](https://www.legalbates.com/compare/legalbates-vs-foxit-pdf-editor): Comparison of zero-install browser tools against Foxit PDF Editor Pro licensing.

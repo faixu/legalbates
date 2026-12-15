@@ -36,11 +36,15 @@ import {
 } from './topicClusterHubs';
 import { HOW_TO_QUESTIONS_CATALOG } from './howToQuestionsCatalog';
 import {
+  EDITORIAL_AI_DISCLOSURE,
   EDITORIAL_DATES,
   EDITORIAL_REVIEW_POLICY,
+  HOW_WE_TESTED_DISCLOSURE,
   OFFICIAL_STATUTORY_URLS,
   PRIMARY_AUTHOR,
   TECHNICAL_REVIEWER,
+  getEditorialDatesForRoute,
+  getYmylReliabilityNoticeForRoute,
 } from './authors';
 import { getGuideVideoBySlug } from './guides';
 import {
@@ -6255,6 +6259,11 @@ export const CONSOLIDATED_CANONICAL_MAP: Record<string, string> = {
   '/hipaa-compliant-pdf-redaction': '/tools/redact-medical-records-pdf',
   '/hipaa-medical-records': '/tools/redact-medical-records-pdf',
   '/ocr': '/ocr-pdf',
+  // Consolidate overlapping Adobe-alternative & court-exhibit URLs to avoid scaled-content overlap while keeping routes HTTP 200 live
+  '/compare/adobe-acrobat-bates-stamping-alternative': '/compare/legalbates-vs-adobe-acrobat',
+  '/guides/adobe-acrobat-redaction-bates-alternative': '/guides/bates-numbering-without-adobe-acrobat',
+  '/bates-stamp-court-exhibits': '/court-exhibits',
+  '/exhibit-sticker-pdf': '/court-exhibits',
 };
 
 /**
@@ -6284,12 +6293,51 @@ const PERMANENTLY_REMOVED_GONE_SET = new Set<string>(PERMANENTLY_REMOVED_GONE_RO
 const ALL_PUBLISHED_ROUTE_SET = new Set<string>(ALL_PUBLISHED_SITEMAP_ROUTES);
 
 /**
+ * Consumer/non-legal generic PDF format converters and editors kept 100% live & usable
+ * for visitors via the PDF Tools dropdown and /tools directory, but marked `noindex, follow`
+ * and excluded from sitemap.xml so Google evaluates LegalBates strictly on its core
+ * legal eDiscovery, redaction, Bates stamping, and court-filing topical focus.
+ * Legal-adjacent utilities (/repair-pdf, /ocr-pdf, /merge-pdf, /split-pdf, /compress-pdf,
+ * /pdf-to-pdfa, /protect-pdf, /unlock-pdf, /compare-pdf, /add-page-numbers-pdf, /watermark-pdf)
+ * remain indexed.
+ */
+export const NON_INDEXABLE_GENERIC_UTILITY_ROUTES: readonly string[] = [
+  '/remove-pdf-pages',
+  '/extract-pdf-pages',
+  '/organize-pdf',
+  '/rotate-pdf',
+  '/crop-pdf',
+  '/resize-pdf',
+  '/scan-to-pdf',
+  '/jpg-to-pdf',
+  '/images-to-pdf',
+  '/word-to-pdf',
+  '/powerpoint-to-pdf',
+  '/excel-to-pdf',
+  '/html-to-pdf',
+  '/pdf-to-jpg',
+  '/pdf-to-word',
+  '/pdf-to-powerpoint',
+  '/pdf-to-excel',
+  '/pdf-to-markdown',
+  '/edit-pdf',
+  '/pdf-forms',
+  '/sign-pdf',
+  '/translate-pdf',
+] as const;
+
+const NON_INDEXABLE_GENERIC_UTILITY_SET = new Set<string>(NON_INDEXABLE_GENERIC_UTILITY_ROUTES);
+
+/**
  * Focused, non-cannibalizing primary canonical routes included in sitemap.xml (index, follow).
  * Duplicate-intent variant routes remain live (HTTP 200) with rel="canonical" pointing to their primary URL.
+ * Off-focus generic consumer converters remain live (HTTP 200) with `noindex, follow`.
  */
 export const INDEXABLE_CANONICAL_SITEMAP_ROUTES: string[] = Array.from(
   new Set(ALL_PUBLISHED_SITEMAP_ROUTES)
-).filter((route) => !CONSOLIDATED_CANONICAL_MAP[route]);
+).filter(
+  (route) => !CONSOLIDATED_CANONICAL_MAP[route] && !NON_INDEXABLE_GENERIC_UTILITY_SET.has(route)
+);
 
 const INDEXABLE_CANONICAL_SET = new Set<string>(INDEXABLE_CANONICAL_SITEMAP_ROUTES);
 
@@ -6365,7 +6413,7 @@ export function buildRouteJsonLdGraph(rawRoute: string): Record<string, unknown>
         headline: def.h1,
         inLanguage: 'en-US',
         url: canonicalUrl,
-        dateModified: EDITORIAL_DATES.updatedIso,
+        dateModified: getEditorialDatesForRoute('/guides').updatedIso,
         keywords: routeKeywordsString,
         description: def.description,
         isPartOf: {
@@ -6375,27 +6423,33 @@ export function buildRouteJsonLdGraph(rawRoute: string): Record<string, unknown>
           '@id': 'https://www.legalbates.com/#organization',
         },
       },
-      ...GUIDE_HUB_ARTICLES.map((article) => ({
-        '@type': 'Article',
-        '@id': `https://www.legalbates.com/guides/${article.slug}`,
-        headline: article.title,
-        description: article.metaDescription || article.summary,
-        url: `https://www.legalbates.com/guides/${article.slug}`,
-        datePublished: EDITORIAL_DATES.publishedIso,
-        dateModified: article.dateModified || EDITORIAL_DATES.updatedIso,
-        lastReviewed: EDITORIAL_DATES.reviewedIso,
-        author: {
-          '@type': 'Person',
-          '@id': 'https://www.legalbates.com/#lead-engineer',
-          name: PRIMARY_AUTHOR.name,
-          jobTitle: PRIMARY_AUTHOR.role,
-          url: 'https://www.legalbates.com/about#lead-engineer',
-        },
-        reviewedBy: LEGALBATES_REVIEWER_PERSON_SCHEMA,
-        publisher: {
-          '@id': 'https://www.legalbates.com/#organization',
-        },
-      })),
+      ...GUIDE_HUB_ARTICLES.map((article) => {
+        const artDates = getEditorialDatesForRoute(
+          `/guides/${article.slug}`,
+          article.dateModified
+        );
+        return {
+          '@type': 'Article',
+          '@id': `https://www.legalbates.com/guides/${article.slug}`,
+          headline: article.title,
+          description: article.metaDescription || article.summary,
+          url: `https://www.legalbates.com/guides/${article.slug}`,
+          datePublished: artDates.publishedIso,
+          dateModified: artDates.updatedIso,
+          lastReviewed: artDates.reviewedIso,
+          author: {
+            '@type': 'Person',
+            '@id': 'https://www.legalbates.com/#lead-engineer',
+            name: PRIMARY_AUTHOR.name,
+            jobTitle: PRIMARY_AUTHOR.role,
+            url: 'https://www.legalbates.com/about#lead-engineer',
+          },
+          reviewedBy: LEGALBATES_REVIEWER_PERSON_SCHEMA,
+          publisher: {
+            '@id': 'https://www.legalbates.com/#organization',
+          },
+        };
+      }),
     ];
     if (synchronizedFaqs.length > 0) {
       graph.push({
@@ -6432,6 +6486,8 @@ export function buildRouteJsonLdGraph(rawRoute: string): Record<string, unknown>
 
   const guideVideo = matchedGuide ? getGuideVideoBySlug(matchedGuide.slug) || undefined : undefined;
 
+  const routeEditorialDates = getEditorialDatesForRoute(def.route, matchedGuide?.dateModified);
+
   return buildAsymmetricJsonLdGraph({
     route: def.route,
     canonicalOverrideUrl: canonicalUrl,
@@ -6452,9 +6508,9 @@ export function buildRouteJsonLdGraph(rawRoute: string): Record<string, unknown>
     articleImageSrc: proofProfile.comparisonImage.src,
     articleImageAlt: proofProfile.comparisonImage.alt,
     authorName: proofProfile.authorName,
-    datePublished: EDITORIAL_DATES.publishedIso,
-    dateModified: matchedGuide?.dateModified || EDITORIAL_DATES.updatedIso,
-    reviewedDate: EDITORIAL_DATES.reviewedIso,
+    datePublished: routeEditorialDates.publishedIso,
+    dateModified: routeEditorialDates.updatedIso,
+    reviewedDate: routeEditorialDates.reviewedIso,
     schemaSubCategory: def.schemaCategory,
     breadcrumbItems: crumbs,
     video: guideVideo,
@@ -6477,10 +6533,10 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
 
   const renderArticleMarkup = (art: GuideArticleDefinition, isStandalone: boolean) => {
     const guideVideo = isStandalone ? getGuideVideoBySlug(art.slug) : null;
-    const guideUpdatedIso = art.dateModified || EDITORIAL_DATES.updatedIso;
+    const artDates = getEditorialDatesForRoute(`/guides/${art.slug}`, art.dateModified);
     return `
     <article id="${escapeHtml(art.id)}" class="p-6 bg-white rounded-2xl border border-slate-200">
-      <div class="text-xs font-semibold uppercase tracking-wider text-blue-600">${escapeHtml(art.categoryBadge)} • ${escapeHtml(art.readingTime)} • <time datetime="${escapeHtml(guideUpdatedIso)}">Updated ${escapeHtml(EDITORIAL_DATES.updatedLabel)}</time></div>
+      <div class="text-xs font-semibold uppercase tracking-wider text-blue-600">${escapeHtml(art.categoryBadge)} • ${escapeHtml(art.readingTime)} • <time datetime="${escapeHtml(artDates.updatedIso)}">Updated ${escapeHtml(artDates.updatedLabel)}</time></div>
       ${
         isStandalone
           ? ''
@@ -6575,6 +6631,14 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
           : ''
       }
       <p class="key-takeaway mt-5 text-sm font-semibold text-slate-900">Key Takeaway: ${escapeHtml(art.keyTakeaway)}</p>
+      ${
+        isStandalone
+          ? `<aside data-testid="editorial-ai-disclosure" aria-label="${escapeHtml(EDITORIAL_AI_DISCLOSURE.heading)}" class="mt-5 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1">
+              <p class="font-semibold text-slate-900">${escapeHtml(EDITORIAL_AI_DISCLOSURE.heading)}</p>
+              <p class="leading-relaxed">${escapeHtml(EDITORIAL_AI_DISCLOSURE.body)}</p>
+            </aside>`
+          : ''
+      }
       ${(() => {
         const path3 = getGuideThreeLinkPath(art.slug);
         return `<div class="mt-5 pt-4 border-t border-slate-200">
@@ -6729,6 +6793,14 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
               ${matchedComparison.whenToChooseCompetitor.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
             </ul>
           </div>
+        </div>
+        <div data-testid="how-we-tested-disclosure" class="p-6 bg-slate-50 rounded-2xl border border-slate-200 space-y-3 text-sm text-slate-700">
+          <h2 class="text-lg font-bold text-slate-900">${escapeHtml(HOW_WE_TESTED_DISCLOSURE.heading)}</h2>
+          <p>${escapeHtml(HOW_WE_TESTED_DISCLOSURE.summary)}</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            ${HOW_WE_TESTED_DISCLOSURE.methodologyPoints.map((pt) => `<li><strong>${escapeHtml(pt.label)}:</strong> ${escapeHtml(pt.detail)}</li>`).join('')}
+          </ul>
+          <p class="text-xs text-slate-600">${escapeHtml(HOW_WE_TESTED_DISCLOSURE.automationDisclosure)}</p>
         </div>
         ${matchedComparison.analysisSections
           .map(
@@ -6885,18 +6957,15 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
   const isRedactionStaticRoute =
     def.route.includes('redact') || def.route.includes('hipaa') || def.route.includes('financial');
 
-  const isTrustPolicyRoute =
-    def.route === '/about' ||
-    def.route === '/privacy' ||
-    def.route === '/terms' ||
-    def.route === '/contact';
+  const isAboutPage = def.route === '/about';
+  const routeDates = getEditorialDatesForRoute(def.route, matchedGuide?.dateModified);
   const showEditorialByline =
     isStandaloneGuidePage ||
     Boolean(matchedHub) ||
     Boolean(matchedComparison) ||
     def.route === '/guides' ||
     def.route === RESEARCH_REPORT_ROUTE ||
-    isTrustPolicyRoute;
+    isAboutPage;
 
   const editorialBylineHtml = showEditorialByline
     ? `<aside data-testid="editorial-author-byline" aria-label="Editorial Authorship and Technical Review" class="max-w-4xl mx-auto mb-8 p-4 rounded-xl bg-white border border-slate-200 text-xs text-slate-700 space-y-2">
@@ -6906,18 +6975,35 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
             <span class="text-slate-600"> — ${escapeHtml(PRIMARY_AUTHOR.role)}</span>
           </div>
           <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-600">
-            <span>Last Updated: <time datetime="${EDITORIAL_DATES.updatedIso}">${escapeHtml(EDITORIAL_DATES.updatedLabel)}</time></span>
-            <span id="editorial-review-team">Reviewed for Technical &amp; Workflow Accuracy: <time datetime="${EDITORIAL_DATES.reviewedIso}">${escapeHtml(EDITORIAL_DATES.reviewedLabel)}</time> (${escapeHtml(TECHNICAL_REVIEWER.name)})</span>
+            <span>Last Updated: <time datetime="${escapeHtml(routeDates.updatedIso)}">${escapeHtml(routeDates.updatedLabel)}</time></span>
+            <span id="editorial-review-team">Reviewed for Technical &amp; Workflow Accuracy: <time datetime="${escapeHtml(routeDates.reviewedIso)}">${escapeHtml(routeDates.reviewedLabel)}</time> (${escapeHtml(TECHNICAL_REVIEWER.name)})</span>
           </div>
         </div>
         ${
-          isTrustPolicyRoute
+          isAboutPage
             ? `<div class="pt-2 border-t border-slate-100 space-y-1">
                 <p class="font-semibold text-slate-900">${escapeHtml(EDITORIAL_REVIEW_POLICY.heading)}</p>
                 <p class="text-slate-600">${escapeHtml(EDITORIAL_REVIEW_POLICY.summary)}</p>
               </div>`
             : ''
         }
+      </aside>`
+    : '';
+
+  const ymylNotice = getYmylReliabilityNoticeForRoute(def.route);
+  const ymylNoticeHtml = ymylNotice
+    ? `<aside data-testid="ymyl-reliability-notice" aria-label="${escapeHtml(ymylNotice.badge)}" class="max-w-4xl mx-auto mt-6 mb-6 p-4 rounded-xl bg-amber-50/60 border border-amber-200/80 text-xs text-slate-700 space-y-1.5">
+        <div class="font-semibold uppercase tracking-wider text-amber-900">${escapeHtml(ymylNotice.badge)}</div>
+        <p class="font-semibold text-slate-900">${escapeHtml(ymylNotice.heading)}</p>
+        <p class="leading-relaxed">${escapeHtml(ymylNotice.body)}</p>
+        <div class="flex flex-wrap gap-4 pt-1">
+          <a href="${escapeHtml(ymylNotice.primarySourceUrl)}" title="${escapeHtml(getDescriptiveLinkTitle(ymylNotice.primarySourceUrl, ymylNotice.primarySourceLabel))}" target="_blank" rel="noopener noreferrer" class="font-semibold text-blue-700 underline">${escapeHtml(ymylNotice.primarySourceLabel)}</a>
+          ${
+            ymylNotice.secondarySourceUrl && ymylNotice.secondarySourceLabel
+              ? `<a href="${escapeHtml(ymylNotice.secondarySourceUrl)}" title="${escapeHtml(getDescriptiveLinkTitle(ymylNotice.secondarySourceUrl, ymylNotice.secondarySourceLabel))}" target="_blank" rel="noopener noreferrer" class="font-semibold text-blue-700 underline">${escapeHtml(ymylNotice.secondarySourceLabel)}</a>`
+              : ''
+          }
+        </div>
       </aside>`
     : '';
 
@@ -6960,6 +7046,14 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
               </div>`
             )
             .join('')}
+          <div data-testid="how-we-tested-disclosure" class="p-6 bg-white rounded-2xl border border-slate-200 space-y-3 text-sm text-slate-700">
+            <h2 class="text-lg font-bold text-slate-900">${escapeHtml(HOW_WE_TESTED_DISCLOSURE.heading)}</h2>
+            <p>${escapeHtml(HOW_WE_TESTED_DISCLOSURE.summary)}</p>
+            <ul class="list-disc pl-5 space-y-1.5">
+              ${HOW_WE_TESTED_DISCLOSURE.methodologyPoints.map((pt) => `<li><strong>${escapeHtml(pt.label)}:</strong> ${escapeHtml(pt.detail)}</li>`).join('')}
+            </ul>
+            <p class="text-xs text-slate-600">${escapeHtml(HOW_WE_TESTED_DISCLOSURE.automationDisclosure)}</p>
+          </div>
           <div data-testid="research-citation-box" class="p-6 bg-slate-50 rounded-2xl border border-slate-200 space-y-2 text-xs">
             <h2 class="text-base font-bold text-slate-900">Cite This Report (APA &amp; BibTeX)</h2>
             <p class="font-mono text-slate-700"><strong>APA:</strong> ${escapeHtml(RESEARCH_REPORT_CONTENT.citations.apa)}</p>
@@ -7244,7 +7338,10 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
     def.route === '/bates-numbering-guide' ||
     def.route === '/pdf-redaction-guide' ||
     def.route === RESEARCH_REPORT_ROUTE ||
-    isTrustPolicyRoute;
+    def.route === '/about' ||
+    def.route === '/privacy' ||
+    def.route === '/terms' ||
+    def.route === '/contact';
 
   const primaryStatutoryReferencesHtml = showPrimaryStatutoryReferences
     ? `<section aria-label="Authoritative Statutory and Regulatory Primary Sources" class="mt-10 p-6 bg-white rounded-2xl border border-slate-200 space-y-3">
@@ -7310,6 +7407,7 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
         ${guidesArticlesHtml}
         ${geoComparisonAndSpecsHtml}
         ${proofAndTrustHtml}
+        ${ymylNoticeHtml}
         ${examplesHtml}
         ${primaryStatutoryReferencesHtml}
         ${contextualLinksHtml}

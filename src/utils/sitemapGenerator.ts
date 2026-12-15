@@ -7,7 +7,7 @@
  * xmlns:xhtml + <xhtml:link rel="alternate" hreflang="x-default" /> tags.
  */
 
-import { EDITORIAL_DATES } from '../data/authors';
+import { getEditorialDatesForRoute } from '../data/authors';
 import { isGenericPdfToolRoute } from '../data/genericPdfToolsCatalog';
 import { RESEARCH_REPORT_CONTENT, RESEARCH_REPORT_ROUTE } from '../data/researchReport';
 import {
@@ -74,13 +74,10 @@ export function getSitemapRouteRank(route: string): number {
 
 export function getSitemapLastmod(route: string): string {
   if (route === RESEARCH_REPORT_ROUTE) {
-    return RESEARCH_REPORT_CONTENT.updatedDateIso || EDITORIAL_DATES.updatedIso;
+    return getEditorialDatesForRoute(route, RESEARCH_REPORT_CONTENT.updatedDateIso).updatedIso;
   }
   const guide = getGuideArticleByRoute(route);
-  if (guide?.dateModified) {
-    return guide.dateModified;
-  }
-  return EDITORIAL_DATES.updatedIso;
+  return getEditorialDatesForRoute(route, guide?.dateModified).updatedIso;
 }
 
 export function getSitemapChangefreq(route: string): 'weekly' | 'monthly' {

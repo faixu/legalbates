@@ -39,6 +39,218 @@ export const EDITORIAL_DATES = {
   reviewedLabel: 'December 10, 2026',
 } as const;
 
+export interface RouteEditorialDates {
+  publishedIso: string;
+  updatedIso: string;
+  updatedLabel: string;
+  reviewedIso: string;
+  reviewedLabel: string;
+}
+
+const MONTH_NAMES = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+] as const;
+
+export function formatIsoDateLabel(isoDate: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate.trim());
+  if (!match) return isoDate;
+  const year = match[1];
+  const monthIdx = Number(match[2]) - 1;
+  const day = Number(match[3]);
+  const month = MONTH_NAMES[monthIdx] || match[2];
+  return `${month} ${day}, ${year}`;
+}
+
+/**
+ * Per-page publication and substantive-update dates.
+ * Only bump a route's updatedIso when that specific page's content,
+ * workflow, or verification fixtures actually change.
+ */
+export const ROUTE_EDITORIAL_DATES: Record<string, { publishedIso: string; updatedIso: string; reviewedIso?: string }> = {
+  '/': { publishedIso: '2026-12-07', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
+  '/bates-stamp-pdf': { publishedIso: '2026-12-07', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
+  '/redact-pdf': { publishedIso: '2026-12-07', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
+  '/sanitize-pdf-metadata': { publishedIso: '2026-12-07', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
+  '/court-exhibits': { publishedIso: '2026-12-07', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
+  '/financial-redaction': { publishedIso: '2026-12-08', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
+  '/repair-pdf': { publishedIso: '2026-12-10', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
+  '/merge-court-exhibits': { publishedIso: '2026-12-07', updatedIso: '2026-12-12', reviewedIso: '2026-12-12' },
+  '/bates-numbering': { publishedIso: '2026-12-07', updatedIso: '2026-12-13', reviewedIso: '2026-12-13' },
+  '/tools/redact-medical-records-pdf': { publishedIso: '2026-12-08', updatedIso: '2026-12-12', reviewedIso: '2026-12-12' },
+  '/guides/how-to-add-bates-numbers-to-pdf': { publishedIso: '2026-12-07', updatedIso: '2026-12-13', reviewedIso: '2026-12-13' },
+  '/guides/why-black-boxes-fail-pdf-redaction': { publishedIso: '2026-12-07', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
+  '/guides/how-to-permanently-redact-ssns-and-phi-in-a-pdf': { publishedIso: '2026-12-07', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
+  '/guides/how-to-bates-stamp-a-pdf-for-court-exhibits': { publishedIso: '2026-12-07', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
+  '/guides/bates-number-examples': { publishedIso: '2026-12-07', updatedIso: '2026-12-10', reviewedIso: '2026-12-10' },
+  '/guides/bates-numbering-best-practices': { publishedIso: '2026-12-07', updatedIso: '2026-12-11', reviewedIso: '2026-12-11' },
+  '/guides/how-client-side-redaction-works': { publishedIso: '2026-12-07', updatedIso: '2026-12-11', reviewedIso: '2026-12-11' },
+  '/guides/how-to-check-if-pdf-is-properly-redacted': { publishedIso: '2026-12-08', updatedIso: '2026-12-11', reviewedIso: '2026-12-11' },
+  '/guides/malformed-pdf-structure': { publishedIso: '2026-12-09', updatedIso: '2026-12-12', reviewedIso: '2026-12-12' },
+  '/guides/legal-pdf-how-to-questions': { publishedIso: '2026-12-09', updatedIso: '2026-12-11', reviewedIso: '2026-12-11' },
+  '/research/state-of-client-side-pdf-security-2026': { publishedIso: '2026-12-09', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
+  '/compare/legalbates-vs-adobe-acrobat': { publishedIso: '2026-12-08', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
+  '/compare/legalbates-vs-smallpdf-sejda': { publishedIso: '2026-12-08', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
+  '/compare/adobe-acrobat-bates-stamping-alternative': { publishedIso: '2026-12-08', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
+  '/compare/legalbates-vs-xodo-pdf-redaction': { publishedIso: '2026-12-08', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
+  '/compare/legalbates-vs-foxit-pdf-editor': { publishedIso: '2026-12-08', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
+  '/compare/legalbates-vs-ilovepdf': { publishedIso: '2026-12-08', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
+  '/compare/legalbates-vs-logikcull-everlaw': { publishedIso: '2026-12-08', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
+  '/compare/all-tools': { publishedIso: '2026-12-08', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
+  '/bates-numbering-guide': { publishedIso: '2026-12-08', updatedIso: '2026-12-12', reviewedIso: '2026-12-12' },
+  '/pdf-redaction-guide': { publishedIso: '2026-12-08', updatedIso: '2026-12-12', reviewedIso: '2026-12-12' },
+  '/about': { publishedIso: '2026-12-07', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
+  '/privacy': { publishedIso: '2026-12-07', updatedIso: '2026-12-12', reviewedIso: '2026-12-12' },
+  '/terms': { publishedIso: '2026-12-07', updatedIso: '2026-12-10', reviewedIso: '2026-12-10' },
+  '/contact': { publishedIso: '2026-12-07', updatedIso: '2026-12-10', reviewedIso: '2026-12-10' },
+};
+
+export function getEditorialDatesForRoute(
+  rawRoute?: string,
+  fallbackUpdatedIso?: string
+): RouteEditorialDates {
+  const clean = rawRoute ? rawRoute.replace(/\/+$/, '').toLowerCase() || '/' : '';
+  const entry = clean ? ROUTE_EDITORIAL_DATES[clean] : undefined;
+  const publishedIso = entry?.publishedIso || EDITORIAL_DATES.publishedIso;
+  const updatedIso = entry?.updatedIso || fallbackUpdatedIso || '2026-12-10';
+  const reviewedIso = entry?.reviewedIso || updatedIso;
+  return {
+    publishedIso,
+    updatedIso,
+    updatedLabel: formatIsoDateLabel(updatedIso),
+    reviewedIso,
+    reviewedLabel: formatIsoDateLabel(reviewedIso),
+  };
+}
+
+export const HOW_WE_TESTED_DISCLOSURE = {
+  heading: 'How We Tested & Editorial Disclosure',
+  verifiedDateLabel: 'December 14, 2026',
+  summary:
+    'Every comparison row and security benchmark on LegalBates is verified against reproducible PDF test fixtures and public vendor documentation—never copied marketing claims.',
+  methodologyPoints: [
+    {
+      label: 'PDF Fixtures Verified',
+      detail:
+        'Tested using our built-in synthetic legal fixtures: a 3-PDF DEF- discovery batch (9 pages), Exhibit-C-Wire-Authorization.pdf (repeated typed account numbers + scanned PNG signature), and Draft-Motion-Brief.pdf (populated /Author, /Creator, XMP XML, and 3 bookmarks).',
+    },
+    {
+      label: 'Reproducible Verification Steps',
+      detail:
+        'Confirmed zero uploaded PDF bytes in Chrome DevTools (Network tab) and Airplane Mode; validated redacted exports via Ctrl+A, Ctrl+F, and UTF-8 stream inspection; verified Document Info/XMP deletion via automated pdf-lib unit tests.',
+    },
+    {
+      label: 'Pricing & Competitor Accuracy',
+      detail:
+        'Competitor capabilities and subscription tiers reflect publicly published vendor documentation reviewed on December 14, 2026. Trade-offs explicitly note where desktop Acrobat Pro or hosted eDiscovery platforms remain the better fit.',
+    },
+  ],
+  automationDisclosure:
+    'AI & Editorial Process Disclosure: Drafting and formatting may use AI assistance. Every software behavior claim, PDF regression fixture, and statutory reference on LegalBates is engineered and manually verified by Faisal Hassan Dar against live pdf-lib test runs and official uscourts.gov / hhs.gov documentation.',
+} as const;
+
+export const EDITORIAL_AI_DISCLOSURE = {
+  heading: 'How This Guide Was Produced & Verified',
+  body: 'Drafting and formatting of LegalBates documentation may use AI assistance. Every technical claim, Bates/redaction verification step, and statutory citation is authored and manually verified by Faisal Hassan Dar against live pdf-lib / pdfjs-dist test fixtures and official U.S. Courts (uscourts.gov) and HHS (hhs.gov) primary sources.',
+} as const;
+
+export interface YmylReliabilityNotice {
+  domain: 'health' | 'financial' | 'civic-legal';
+  badge: string;
+  heading: string;
+  body: string;
+  primarySourceLabel: string;
+  primarySourceUrl: string;
+  secondarySourceLabel?: string;
+  secondarySourceUrl?: string;
+}
+
+const YMYL_HEALTH_ROUTES = new Set<string>([
+  '/tools/redact-medical-records-pdf',
+  '/guides/how-to-permanently-redact-ssns-and-phi-in-a-pdf',
+  '/hipaa-compliant-pdf-redaction',
+  '/hipaa-medical-records',
+]);
+
+const YMYL_FINANCIAL_ROUTES = new Set<string>([
+  '/financial-redaction',
+  '/redact-ssn-pii-pdf',
+  '/redact-ssn-pii',
+  '/redact-pdf',
+  '/redact-text-in-pdf',
+  '/pdf-redaction-guide',
+  '/guides/why-black-boxes-fail-pdf-redaction',
+  '/guides/how-to-check-if-pdf-is-properly-redacted',
+  '/guides/how-client-side-redaction-works',
+]);
+
+const YMYL_CIVIC_LEGAL_ROUTES = new Set<string>([
+  '/bates-stamp-pdf',
+  '/bates-numbering',
+  '/court-exhibits',
+  '/bates-stamp-court-exhibits',
+  '/exhibit-sticker-pdf',
+  '/merge-court-exhibits',
+  '/discovery-productions',
+  '/sanitize-pdf-metadata',
+  '/bates-numbering-guide',
+  '/guides/how-to-bates-stamp-a-pdf-for-court-exhibits',
+  '/guides/how-to-add-bates-numbers-to-pdf',
+  '/guides/bates-numbering-best-practices',
+  '/guides/pdf-metadata-removal-before-discovery-production',
+]);
+
+export function getYmylReliabilityNoticeForRoute(rawRoute: string): YmylReliabilityNotice | null {
+  const clean = (rawRoute || '/').replace(/\/+$/, '').toLowerCase() || '/';
+  if (YMYL_HEALTH_ROUTES.has(clean)) {
+    return {
+      domain: 'health',
+      badge: 'Health Privacy Scope (HIPAA)',
+      heading: 'Client-Side Redaction Tool — Not HIPAA Legal Advice',
+      body: 'Automated scans assist review but cannot catch handwritten notes or unstructured clinical text. Independently verify every exported page with Ctrl+A and Ctrl+F against all 18 Safe Harbor identifiers.',
+      primarySourceLabel: 'HHS.gov HIPAA Safe Harbor (45 CFR § 164.514)',
+      primarySourceUrl: OFFICIAL_STATUTORY_URLS.HIPAA_SAFE_HARBOR,
+      secondarySourceLabel: 'U.S. Courts FRCP Rule 5.2',
+      secondarySourceUrl: OFFICIAL_STATUTORY_URLS.FRCP_RULE_5_2,
+    };
+  }
+  if (YMYL_FINANCIAL_ROUTES.has(clean)) {
+    return {
+      domain: 'financial',
+      badge: 'Financial & PII Scope',
+      heading: 'Verification Tool — Audit Exports Before Filing',
+      body: 'Automated pattern detection speeds review alongside manual redaction boxes; LegalBates is not legal or financial compliance advice. Audit every exported PDF with Ctrl+A and Ctrl+F before filing.',
+      primarySourceLabel: 'U.S. Courts FRCP Rule 5.2',
+      primarySourceUrl: OFFICIAL_STATUTORY_URLS.FRCP_RULE_5_2,
+      secondarySourceLabel: 'ABA Model Rule 1.6',
+      secondarySourceUrl: OFFICIAL_STATUTORY_URLS.ABA_RULE_1_6,
+    };
+  }
+  if (YMYL_CIVIC_LEGAL_ROUTES.has(clean)) {
+    return {
+      domain: 'civic-legal',
+      badge: 'Court-Filing Scope & Verification',
+      heading: 'Software Documentation — Confirm Local Court Rules',
+      body: 'LegalBates provides client-side PDF tooling, not legal advice. Margin, prefix, and CM/ECF filing rules vary by court—confirm local standing orders with licensed counsel before filing.',
+      primarySourceLabel: 'U.S. Courts Federal Rules of Civil Procedure',
+      primarySourceUrl: OFFICIAL_STATUTORY_URLS.FRCP_RULE_5_2,
+      secondarySourceLabel: 'ABA Model Rule 1.6',
+      secondarySourceUrl: OFFICIAL_STATUTORY_URLS.ABA_RULE_1_6,
+    };
+  }
+  return null;
+}
+
 export const PRIMARY_AUTHOR: EditorialProfile = {
   id: 'faisal-hassan-dar',
   schemaId: 'https://www.legalbates.com/#lead-engineer',
@@ -76,5 +288,6 @@ export const EDITORIAL_REVIEW_POLICY = {
     'Verifiable Engine Claims: Every technical claim regarding raster burn-in, XMP XML deletion, or continuous Bates range tracking is backed by unit and container inspection tests.',
     'Primary Statutory Anchoring: References to FRCP Rule 5.2, FRE 901/902, and HIPAA Safe Harbor 45 CFR § 164.514 link directly to official U.S. Courts and HHS guidance.',
     'Clear Legal-Utility Boundary: LegalBates publishes software workflow documentation and engineering benchmarks—not attorney-client legal advice. Confirm local court e-filing rules with licensed counsel.',
+    'Transparent AI & Production Process: Documentation drafting and formatting may use AI assistance; all technical assertions, PDF fixtures, and statutory citations are manually reviewed by Faisal Hassan Dar against automated test runs and primary .gov sources.',
   ],
 } as const;

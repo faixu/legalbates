@@ -1368,11 +1368,14 @@ export default function App() {
                   </section>
                 );
               })()}
-              <AuthorBylineBanner
-                variant="full"
-                onNavigateToRoute={navigateToPath}
-                className="mb-10"
-              />
+              {currentRoutePath === '/about' && (
+                <AuthorBylineBanner
+                  variant="full"
+                  route={currentRoutePath}
+                  onNavigateToRoute={navigateToPath}
+                  className="mb-10"
+                />
+              )}
               <ServiceRouteSeoSection
                 route={currentRoutePath}
                 onNavigateToRoute={navigateToPath}
@@ -1437,10 +1440,6 @@ export default function App() {
                 route={currentRoutePath}
                 onNavigateToRoute={navigateToPath}
               />
-              <RelatedLegalWorkflowsHub
-                currentRoute={currentRoutePath}
-                onNavigateToRoute={navigateToPath}
-              />
             </>
           ) : specializedToolRoute ? (
             <>
@@ -1465,16 +1464,10 @@ export default function App() {
                   }
                 />
               ) : (
-                <>
-                  <ServiceRouteSeoSection
-                    route={currentRoutePath}
-                    onNavigateToRoute={navigateToPath}
-                  />
-                  <RelatedLegalWorkflowsHub
-                    currentRoute={currentRoutePath}
-                    onNavigateToRoute={navigateToPath}
-                  />
-                </>
+                <ServiceRouteSeoSection
+                  route={currentRoutePath}
+                  onNavigateToRoute={navigateToPath}
+                />
               )}
             </>
           ) : genericPdfTool ? (
@@ -1491,10 +1484,6 @@ export default function App() {
               </div>
               <ServiceRouteSeoSection
                 route={currentRoutePath}
-                onNavigateToRoute={navigateToPath}
-              />
-              <RelatedLegalWorkflowsHub
-                currentRoute={currentRoutePath}
                 onNavigateToRoute={navigateToPath}
               />
             </>
@@ -2738,7 +2727,7 @@ export default function App() {
                     />
                   )}
 
-                  {!highIntentToolRoute && (
+                  {isHomepage && !highIntentToolRoute && (
                     <RelatedLegalWorkflowsHub
                       currentRoute={currentRoutePath}
                       onNavigateToRoute={navigateToPath}

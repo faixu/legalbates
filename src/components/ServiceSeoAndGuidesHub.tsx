@@ -49,7 +49,13 @@ import { WorkflowNextStepBanner } from './WorkflowNextStepBanner';
 import { getDescriptiveLinkTitle } from '../data/linkTitles';
 import { AuthorBylineBanner } from './AuthorBylineBanner';
 import { getGuideVideoBySlug, getUpwardPillarHubForRoute } from '../data/guides';
-import { EDITORIAL_DATES, TECHNICAL_REVIEWER } from '../data/authors';
+import {
+  EDITORIAL_AI_DISCLOSURE,
+  TECHNICAL_REVIEWER,
+  getEditorialDatesForRoute,
+  getYmylReliabilityNoticeForRoute,
+} from '../data/authors';
+import { isGenericPdfToolRoute } from '../data/genericPdfToolsCatalog';
 
 function navigateInternalLink(
   e: React.MouseEvent<HTMLAnchorElement>,
@@ -296,7 +302,7 @@ export const ProofAndTrustSection: React.FC<ProofAndTrustSectionProps> = ({
             </div>
             <div>
               <div className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
-                Authored &amp; Maintained By · Last Updated: {EDITORIAL_DATES.updatedLabel} · {proof.authorReviewedDate}
+                Authored &amp; Maintained By · Last Updated: {getEditorialDatesForRoute(route).updatedLabel} · {proof.authorReviewedDate}
               </div>
               <h3 className="text-sm sm:text-base font-bold text-[#0F172A] mt-0.5">
                 {proof.authorName}
@@ -566,7 +572,7 @@ export const GuidesTopicalHubView: React.FC<GuidesTopicalHubViewProps> = ({
                 Written &amp; Reviewed by Faisal Hassan Dar, Lead Legal PDF Systems Engineer — LegalBates Editorial Team
               </div>
               <p className="text-xs text-[#475569]">
-                Specializing in client-side <code className="font-mono text-[#0F172A]">pdf-lib</code> / <code className="font-mono text-[#0F172A]">pdfjs-dist</code> browser architecture, FRCP Rule 5.2, and HIPAA Safe Harbor formatting · <strong className="text-[#0F172A]">Last Updated: {EDITORIAL_DATES.updatedLabel}</strong> · Reviewed for Technical &amp; Workflow Accuracy: {TECHNICAL_REVIEWER.name} ({EDITORIAL_DATES.reviewedLabel})
+                Specializing in client-side <code className="font-mono text-[#0F172A]">pdf-lib</code> / <code className="font-mono text-[#0F172A]">pdfjs-dist</code> browser architecture, FRCP Rule 5.2, and HIPAA Safe Harbor formatting · <strong className="text-[#0F172A]">Last Updated: {getEditorialDatesForRoute('/guides').updatedLabel}</strong> · Reviewed for Technical &amp; Workflow Accuracy: {TECHNICAL_REVIEWER.name} ({getEditorialDatesForRoute('/guides').reviewedLabel})
               </p>
               <p className="text-[11px] text-[#475569]">
                 LegalBates provides local PDF processing software and technical workflow documentation—it does not constitute legal advice.
@@ -786,6 +792,8 @@ export const GuideArticlePageView: React.FC<GuideArticlePageViewProps> = ({
         </p>
 
         <AuthorBylineBanner
+          route={`/guides/${article.slug}`}
+          updatedIso={article.dateModified}
           onNavigateToRoute={onNavigateToRoute}
           className="mt-5"
         />
@@ -1132,7 +1140,7 @@ export const GuideArticlePageView: React.FC<GuideArticlePageViewProps> = ({
                 {proof.authorName}
               </div>
               <p className="text-xs text-[#475569] font-medium">
-                {proof.authorRole} · <strong className="text-[#0F172A]">Last Updated: {EDITORIAL_DATES.updatedLabel}</strong> · Reviewed for Technical &amp; Workflow Accuracy: {TECHNICAL_REVIEWER.name} ({EDITORIAL_DATES.reviewedLabel})
+                {proof.authorRole} · <strong className="text-[#0F172A]">Last Updated: {getEditorialDatesForRoute(`/guides/${article.slug}`, article.dateModified).updatedLabel}</strong> · Reviewed for Technical &amp; Workflow Accuracy: {TECHNICAL_REVIEWER.name} ({getEditorialDatesForRoute(`/guides/${article.slug}`, article.dateModified).reviewedLabel})
               </p>
               <p className="text-xs text-[#475569] leading-relaxed">
                 {proof.authorBio}
@@ -1149,6 +1157,59 @@ export const GuideArticlePageView: React.FC<GuideArticlePageViewProps> = ({
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </a>
         </div>
+
+        {/* Transparent AI & Verification Process Disclosure */}
+        <aside
+          data-testid="editorial-ai-disclosure"
+          aria-label={EDITORIAL_AI_DISCLOSURE.heading}
+          className="pt-4 border-t border-slate-200 space-y-1 text-xs text-[#475569]"
+        >
+          <div className="font-semibold text-[#0F172A]">{EDITORIAL_AI_DISCLOSURE.heading}</div>
+          <p className="leading-relaxed">{EDITORIAL_AI_DISCLOSURE.body}</p>
+        </aside>
+
+        {/* YMYL Domain Reliability & Non-Advice Scope Notice */}
+        {(() => {
+          const ymylNotice = getYmylReliabilityNoticeForRoute(articleRoute);
+          if (!ymylNotice) return null;
+          return (
+            <aside
+              data-testid="ymyl-reliability-notice"
+              aria-label={ymylNotice.badge}
+              className="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-1.5 text-xs text-[#334155]"
+            >
+              <div className="text-[11px] font-bold uppercase tracking-wider text-amber-900">
+                {ymylNotice.badge}
+              </div>
+              <div className="font-semibold text-[#0F172A]">{ymylNotice.heading}</div>
+              <p className="leading-relaxed">{ymylNotice.body}</p>
+              <div className="flex flex-wrap gap-4 pt-1">
+                <a
+                  href={ymylNotice.primarySourceUrl}
+                  title={getDescriptiveLinkTitle(ymylNotice.primarySourceUrl, ymylNotice.primarySourceLabel)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-[#1D4ED8] hover:underline"
+                >
+                  <span>{ymylNotice.primarySourceLabel}</span>
+                  <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                </a>
+                {ymylNotice.secondarySourceUrl && ymylNotice.secondarySourceLabel && (
+                  <a
+                    href={ymylNotice.secondarySourceUrl}
+                    title={getDescriptiveLinkTitle(ymylNotice.secondarySourceUrl, ymylNotice.secondarySourceLabel)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-semibold text-[#1D4ED8] hover:underline"
+                  >
+                    <span>{ymylNotice.secondarySourceLabel}</span>
+                    <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            </aside>
+          );
+        })()}
       </section>
 
       {/* Article-Specific FAQs */}
@@ -1257,9 +1318,12 @@ export const ServiceRouteSeoSection: React.FC<ServiceRouteSeoSectionProps> = ({
         />
       )}
 
-      {/* Upward Canonical Pillar Hub Link */}
+      {/* Upward Canonical Pillar Hub Link (legal routes only; keep generic utilities uncluttered) */}
       {(() => {
-        const pillarHub = showWorkflowNextStep ? getUpwardPillarHubForRoute(route) : null;
+        const pillarHub =
+          showWorkflowNextStep && !isGenericPdfToolRoute(route)
+            ? getUpwardPillarHubForRoute(route)
+            : null;
         if (!pillarHub) return null;
         return (
           <div className="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1555,8 +1619,8 @@ export const ServiceRouteSeoSection: React.FC<ServiceRouteSeoSectionProps> = ({
         </div>
       )}
 
-      {/* 4c. Contextual Related Sibling Tools (4-6 links per tool page for <=2-click crawl depth) */}
-      {route !== '/' && (
+      {/* 4c. Contextual Related Sibling Tools (only when contextualLinks above isn't already showing curated links) */}
+      {route !== '/' && def.contextualLinks.length === 0 && (
         <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-2xs">
           <RelatedToolsInternalLinks
             route={route}
@@ -1565,6 +1629,51 @@ export const ServiceRouteSeoSection: React.FC<ServiceRouteSeoSectionProps> = ({
           />
         </div>
       )}
+
+      {/* 4d. YMYL Domain Reliability & Primary Source Verification Notice (Health / Financial / Court-Filing routes) */}
+      {(() => {
+        const ymylNotice = getYmylReliabilityNoticeForRoute(route);
+        if (!ymylNotice) return null;
+        return (
+          <aside
+            data-testid="ymyl-reliability-notice"
+            aria-label={ymylNotice.badge}
+            className="p-5 sm:p-6 rounded-2xl bg-amber-50/60 border border-amber-200/80 space-y-2 text-xs sm:text-sm text-[#334155]"
+          >
+            <div className="text-[11px] font-bold uppercase tracking-wider text-amber-900">
+              {ymylNotice.badge}
+            </div>
+            <h2 className="text-sm sm:text-base font-bold text-[#0F172A]">
+              {ymylNotice.heading}
+            </h2>
+            <p className="leading-relaxed">{ymylNotice.body}</p>
+            <div className="flex flex-wrap gap-4 pt-1 text-xs">
+              <a
+                href={ymylNotice.primarySourceUrl}
+                title={getDescriptiveLinkTitle(ymylNotice.primarySourceUrl, ymylNotice.primarySourceLabel)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-[#1D4ED8] hover:underline"
+              >
+                <span>{ymylNotice.primarySourceLabel}</span>
+                <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+              </a>
+              {ymylNotice.secondarySourceUrl && ymylNotice.secondarySourceLabel && (
+                <a
+                  href={ymylNotice.secondarySourceUrl}
+                  title={getDescriptiveLinkTitle(ymylNotice.secondarySourceUrl, ymylNotice.secondarySourceLabel)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-[#1D4ED8] hover:underline"
+                >
+                  <span>{ymylNotice.secondarySourceLabel}</span>
+                  <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          </aside>
+        );
+      })()}
 
       {/* 5. Route-Specific & Query Fan-Out Frequently Asked Questions (Synced 1:1 with QAPage JSON-LD) */}
       {synchronizedFaqs.length > 0 && (

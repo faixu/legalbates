@@ -20,6 +20,7 @@ import {
   type ComparisonRoute,
 } from '../data/asymmetricSeoData';
 import { getDescriptiveLinkTitle } from '../data/linkTitles';
+import { HOW_WE_TESTED_DISCLOSURE } from '../data/authors';
 import { ToolBreadcrumbs } from './InternalLinkingSection';
 import { ZeroUploadProofBadge } from './ZeroUploadProofBadge';
 import { RelatedLegalWorkflowsHub } from './RelatedLegalWorkflowsHub';
@@ -63,6 +64,7 @@ export const ComparisonLandingPage: React.FC<ComparisonLandingPageProps> = ({
           {page.subtitle}
         </p>
         <AuthorBylineBanner
+          route={route}
           onNavigateToRoute={onNavigateToRoute}
           className="max-w-3xl mx-auto mt-3"
         />
@@ -301,6 +303,45 @@ export const ComparisonLandingPage: React.FC<ComparisonLandingPageProps> = ({
             ))}
           </ul>
         </div>
+      </section>
+
+      {/* How We Tested & Editorial Process Disclosure */}
+      <section
+        data-testid="how-we-tested-disclosure"
+        aria-labelledby="how-we-tested-heading"
+        className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-6 sm:p-7 space-y-4"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+            <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+            <span>Verification Methodology</span>
+          </div>
+          <span className="text-xs text-slate-500">
+            Last verified: {HOW_WE_TESTED_DISCLOSURE.verifiedDateLabel}
+          </span>
+        </div>
+        <h2 id="how-we-tested-heading" className="text-lg font-bold text-[#0F172A]">
+          {HOW_WE_TESTED_DISCLOSURE.heading}
+        </h2>
+        <p className="text-sm text-slate-700 leading-relaxed">
+          {HOW_WE_TESTED_DISCLOSURE.summary}
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {HOW_WE_TESTED_DISCLOSURE.methodologyPoints.map((pt) => (
+            <div
+              key={pt.label}
+              className="p-4 rounded-xl bg-white border border-slate-200 space-y-1.5"
+            >
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">
+                {pt.label}
+              </h3>
+              <p className="text-xs text-slate-600 leading-relaxed">{pt.detail}</p>
+            </div>
+          ))}
+        </div>
+        <p className="text-xs text-slate-600 leading-relaxed pt-2 border-t border-slate-200/80">
+          {HOW_WE_TESTED_DISCLOSURE.automationDisclosure}
+        </p>
       </section>
 
       {/* Deep-Dive Legal & Technical Analysis */}

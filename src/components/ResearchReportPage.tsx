@@ -18,6 +18,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { RESEARCH_REPORT_CONTENT } from '../data/researchReport';
+import { HOW_WE_TESTED_DISCLOSURE } from '../data/authors';
 import { getDescriptiveLinkTitle } from '../data/linkTitles';
 import { ToolBreadcrumbs } from './InternalLinkingSection';
 import { AuthorBylineBanner } from './AuthorBylineBanner';
@@ -81,6 +82,7 @@ export const ResearchReportPage: React.FC<ResearchReportPageProps> = ({
 
         <AuthorBylineBanner
           variant="compact"
+          route={report.route}
           onNavigateToRoute={onNavigateToRoute}
         />
 
@@ -255,6 +257,45 @@ export const ResearchReportPage: React.FC<ResearchReportPageProps> = ({
             </li>
           ))}
         </ul>
+      </section>
+
+      {/* How We Tested & Editorial Disclosure */}
+      <section
+        data-testid="how-we-tested-disclosure"
+        aria-label="How We Tested and Editorial Disclosure"
+        className="bg-white rounded-2xl border border-zinc-200 p-6 space-y-4"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-700">
+            <FileCheck2 className="w-4 h-4" aria-hidden="true" />
+            <span>Reproducible Verification &amp; Process</span>
+          </div>
+          <span className="text-xs text-zinc-500">
+            Last verified: {HOW_WE_TESTED_DISCLOSURE.verifiedDateLabel}
+          </span>
+        </div>
+        <h2 className="text-lg font-semibold text-zinc-950">
+          {HOW_WE_TESTED_DISCLOSURE.heading}
+        </h2>
+        <p className="text-sm text-zinc-700 leading-relaxed">
+          {HOW_WE_TESTED_DISCLOSURE.summary}
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {HOW_WE_TESTED_DISCLOSURE.methodologyPoints.map((pt) => (
+            <div
+              key={pt.label}
+              className="p-4 rounded-xl bg-zinc-50 border border-zinc-200 space-y-1.5"
+            >
+              <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-900">
+                {pt.label}
+              </h3>
+              <p className="text-xs text-zinc-600 leading-relaxed">{pt.detail}</p>
+            </div>
+          ))}
+        </div>
+        <p className="text-xs text-zinc-600 leading-relaxed pt-2 border-t border-zinc-200">
+          {HOW_WE_TESTED_DISCLOSURE.automationDisclosure}
+        </p>
       </section>
 
       {/* Interactive Cite This Report Widget (APA & BibTeX) */}

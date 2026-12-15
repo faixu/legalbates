@@ -97,6 +97,7 @@ export const TopicClusterHubPage: React.FC<TopicClusterHubPageProps> = ({
         </div>
 
         <AuthorBylineBanner
+          route={hub.route}
           onNavigateToRoute={onNavigateToRoute}
           className="max-w-3xl mx-auto mt-4"
         />

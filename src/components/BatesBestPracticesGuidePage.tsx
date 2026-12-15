@@ -21,7 +21,11 @@ import {
 } from 'lucide-react';
 import { ToolBreadcrumbs } from './InternalLinkingSection';
 import { AuthorBylineBanner } from './AuthorBylineBanner';
-import { OFFICIAL_STATUTORY_URLS } from '../data/authors';
+import {
+  EDITORIAL_AI_DISCLOSURE,
+  OFFICIAL_STATUTORY_URLS,
+  getYmylReliabilityNoticeForRoute,
+} from '../data/authors';
 import {
   getGuideThreeLinkPath,
   getRouteSeoPageDefinition,
@@ -250,7 +254,10 @@ export const BatesBestPracticesGuidePage: React.FC<BatesBestPracticesGuidePagePr
           </a>
         </div>
 
-        <AuthorBylineBanner onNavigateToRoute={onNavigateToRoute} />
+        <AuthorBylineBanner
+          route="/guides/bates-numbering-best-practices"
+          onNavigateToRoute={onNavigateToRoute}
+        />
       </header>
 
       {/* Why Standardized Bates Numbering Prevents Discovery Disputes */}
@@ -798,8 +805,39 @@ export const BatesBestPracticesGuidePage: React.FC<BatesBestPracticesGuidePagePr
             </a>
           </div>
         </div>
+        {(() => {
+          const ymylNotice = getYmylReliabilityNoticeForRoute('/guides/bates-numbering-best-practices');
+          return (
+            <div className="space-y-4">
+              <aside
+                data-testid="editorial-ai-disclosure"
+                aria-label={EDITORIAL_AI_DISCLOSURE.heading}
+                className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1"
+              >
+                <div className="font-semibold text-[#0F172A]">{EDITORIAL_AI_DISCLOSURE.heading}</div>
+                <p className="leading-relaxed">{EDITORIAL_AI_DISCLOSURE.body}</p>
+              </aside>
+              {ymylNotice && (
+                <aside
+                  data-testid="ymyl-reliability-notice"
+                  aria-label={ymylNotice.badge}
+                  className="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 text-xs text-slate-700 space-y-1"
+                >
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-amber-900">
+                    {ymylNotice.badge}
+                  </div>
+                  <div className="font-semibold text-[#0F172A]">{ymylNotice.heading}</div>
+                  <p className="leading-relaxed">{ymylNotice.body}</p>
+                </aside>
+              )}
+            </div>
+          );
+        })()}
         <div data-testid="bates-guide-editorial-authorship">
-          <AuthorBylineBanner onNavigateToRoute={onNavigateToRoute} />
+          <AuthorBylineBanner
+            route="/guides/bates-numbering-best-practices"
+            onNavigateToRoute={onNavigateToRoute}
+          />
         </div>
       </section>
     </article>

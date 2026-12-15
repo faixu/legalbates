@@ -10,18 +10,20 @@
 import React from 'react';
 import { Award, Calendar, CheckCircle2, ExternalLink, FileCheck2, ShieldCheck } from 'lucide-react';
 import {
-  EDITORIAL_DATES,
   EDITORIAL_REVIEW_POLICY,
   OFFICIAL_STATUTORY_URLS,
   PRIMARY_AUTHOR,
   TECHNICAL_REVIEWER,
+  getEditorialDatesForRoute,
 } from '../data/authors';
 import { getDescriptiveLinkTitle } from '../data/linkTitles';
 
 interface AuthorBylineBannerProps {
   variant?: 'compact' | 'full';
+  route?: string;
   onNavigateToRoute?: (route: string) => void;
   updatedLabel?: string;
+  updatedIso?: string;
   reviewedLabel?: string;
   className?: string;
 }
@@ -39,11 +41,17 @@ function handleInternalNav(
 
 export const AuthorBylineBanner: React.FC<AuthorBylineBannerProps> = ({
   variant = 'compact',
+  route,
   onNavigateToRoute,
-  updatedLabel = EDITORIAL_DATES.updatedLabel,
-  reviewedLabel = EDITORIAL_DATES.reviewedLabel,
+  updatedLabel,
+  updatedIso,
+  reviewedLabel,
   className = '',
 }) => {
+  const routeDates = getEditorialDatesForRoute(route, updatedIso);
+  const resolvedUpdatedIso = updatedIso || routeDates.updatedIso;
+  const resolvedUpdatedLabel = updatedLabel || routeDates.updatedLabel;
+  const resolvedReviewedLabel = reviewedLabel || routeDates.reviewedLabel;
   if (variant === 'full') {
     return (
       <section
@@ -62,7 +70,7 @@ export const AuthorBylineBanner: React.FC<AuthorBylineBannerProps> = ({
                   Editorial Team &amp; Technical Reviewers
                 </h2>
                 <p className="text-xs text-[#475569]">
-                  Last Updated: {updatedLabel} · Reviewed for Technical &amp; Workflow Accuracy: {reviewedLabel}
+                  Last Updated: {resolvedUpdatedLabel} · Reviewed for Technical &amp; Workflow Accuracy: {resolvedReviewedLabel}
                 </p>
               </div>
             </div>
@@ -214,14 +222,14 @@ export const AuthorBylineBanner: React.FC<AuthorBylineBannerProps> = ({
         <span className="inline-flex items-center gap-1.5">
           <Calendar className="w-3.5 h-3.5 text-[#2563EB]" aria-hidden="true" />
           <span>
-            Last Updated: <time dateTime={EDITORIAL_DATES.updatedIso} className="font-semibold text-[#0F172A]">{updatedLabel}</time>
+            Last Updated: <time dateTime={resolvedUpdatedIso} className="font-semibold text-[#0F172A]">{resolvedUpdatedLabel}</time>
           </span>
         </span>
         <span className="inline-flex items-center gap-1.5">
           <FileCheck2 className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
           <span>
             Reviewed for Technical &amp; Workflow Accuracy:{' '}
-            <strong className="text-[#0F172A]">{TECHNICAL_REVIEWER.name}</strong> ({reviewedLabel})
+            <strong className="text-[#0F172A]">{TECHNICAL_REVIEWER.name}</strong> ({resolvedReviewedLabel})
           </span>
         </span>
       </div>

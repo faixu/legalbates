@@ -40,47 +40,47 @@ export const QUICK_ANSWER_CAPSULES: Record<string, QuickAnswerCapsule> = {
   '/bates-stamp-pdf': {
     label: 'Quick Answer',
     answer:
-      'LegalBates adds sequential Bates numbers, custom prefixes, and exhibit stamps directly in browser RAM using pdf-lib with zero server uploads. Configure 3-to-8 digit zero-padding, safe 32pt margins, and multi-file discovery sequences while preserving searchable OCR text, paired with 300-DPI canvas rasterization for FRCP Rule 5.2 and HIPAA Safe Harbor compliance.',
+      'Add sequential Bates numbers, custom prefixes, and exhibit labels directly in your browser using pdf-lib with zero server uploads. Choose 3-to-8 digit zero-padding, safe 32pt margins, and continuous multi-file numbering while keeping your original document text searchable.',
   },
   '/redact-pdf': {
     label: 'Quick Answer',
     answer:
-      'LegalBates permanently redacts PDFs in browser RAM using 300-DPI canvas rasterization and pdf-lib with zero server uploads. Unlike reversible black box overlays, each redacted page is flattened into opaque bitmap pixels so underlying text layers are destroyed completely, supporting FRCP Rule 5.2 and HIPAA Safe Harbor 18-identifier de-identification with XMP scrubbing.',
+      'Permanently redact sensitive text by flattening each page onto a 300-DPI canvas and rebuilding a clean PDF with pdf-lib in browser RAM—zero files leave your device. Unlike black rectangle overlays, underlying text is destroyed completely so it cannot be copied or searched.',
   },
   '/sanitize-pdf-metadata': {
     label: 'Quick Answer',
     answer:
-      'LegalBates removes hidden Document Info properties, author names, revision history, /PieceInfo dictionaries, and embedded XMP XML streams locally in browser RAM via pdf-lib with zero server uploads. Run metadata sanitization before court filing or discovery production alongside 300-DPI canvas rasterization to support FRCP Rule 5.2 and HIPAA Safe Harbor privacy.',
+      'Inspect and purge hidden PDF Document Info properties (/Author, /Creator, /Producer, timestamps), embedded XMP XML packets, and /PieceInfo dictionaries locally in your browser via pdf-lib before court e-filing or discovery production, with zero server uploads.',
   },
   '/guides/why-black-boxes-fail-pdf-redaction': {
     label: 'Quick Answer',
     answer:
-      'Black box shapes and highlight annotations fail forensic PDF redaction because the underlying vector text stream remains selectable via Ctrl+A and Ctrl+F. True permanent redaction under FRCP Rule 5.2 and HIPAA Safe Harbor requires 300-DPI canvas rasterization and clean pdf-lib reconstruction in browser RAM with zero server uploads so hidden text cannot leak.',
+      'Black rectangles and highlighter marks fail because they sit on an annotation layer above intact PDF text—anyone can select the hidden words with Ctrl+A or search them with Ctrl+F. True permanent redaction under FRCP Rule 5.2 requires 300-DPI canvas rasterization so no underlying text survives.',
   },
   '/guides/how-to-permanently-redact-ssns-and-phi-in-a-pdf': {
     label: 'Quick Answer',
     answer:
-      'To permanently redact Social Security Numbers and Protected Health Information under FRCP Rule 5.2 and HIPAA Safe Harbor, run automated pattern detection, burn opaque black pixels via 300-DPI canvas rasterization, rebuild a clean PDF with pdf-lib, and purge hidden XMP metadata locally in browser RAM with zero server uploads.',
+      'To permanently remove Social Security Numbers and HIPAA Safe Harbor identifiers without risking data leaks, scan for sensitive patterns, manually box scanned signatures, burn redactions at 300 DPI in local browser RAM, strip hidden XMP metadata, and verify the export with Ctrl+A and Ctrl+F.',
   },
   '/guides/how-to-bates-stamp-a-pdf-for-court-exhibits': {
     label: 'Quick Answer',
     answer:
-      'To Bates stamp court exhibits safely, assign an alpha-numeric prefix like EXHIBIT-A-0001 with 4-to-6 digit zero-padding, place vector stamps inside a 32pt safe margin using pdf-lib with zero server uploads, and strip hidden XMP metadata. For sensitive exhibits under FRCP Rule 5.2 or HIPAA Safe Harbor, apply 300-DPI canvas rasterization first.',
+      'Use a clear prefix with 4-to-6 zero-padded digits (such as EXHIBIT-A-0001), place the stamp inside a 32pt–36pt safe margin so it clears footers and court seals, keep the text layer searchable, and strip hidden metadata before uploading your exhibit packet to CM/ECF.',
   },
   '/court-exhibits': {
     label: 'Quick Answer',
     answer:
-      'LegalBates stamps Plaintiff and Defendant exhibit stickers, sequential EXH-A-001 Bates labels, and separator slip-sheets directly in browser RAM via pdf-lib stream reconstruction with zero server uploads. Enforce 32pt court filing margins, scrub hidden XMP metadata, and pair exhibits with 300-DPI raster burn-in redaction to satisfy FRCP Rule 5.2 privacy mandates before filing.',
+      'Stamp Plaintiff and Defendant exhibit labels, sequential EXH-A-001 numbering, and US Letter separator slip-sheets locally in your browser via pdf-lib with zero server uploads. Preview 32pt margin clearance on page 1 and scrub hidden XMP metadata before e-filing.',
   },
   '/financial-redaction': {
     label: 'Quick Answer',
     answer:
-      'LegalBates permanently redacts bank statements, ABA routing codes, IBANs, and SSNs locally in browser RAM using 300-DPI raster burn-in and clean pdf-lib stream reconstruction with zero server uploads. Every redacted page is flattened into opaque bitmap pixels so underlying account digits cannot be copied or searched, satisfying FRCP Rule 5.2 discovery privacy rules.',
+      'Automatically flag bank account numbers, 9-digit ABA routing codes, IBANs, and SSNs on bank statements, draw manual boxes over check signatures, and permanently burn redactions at 300 DPI in local browser RAM so no hidden digits remain copyable under FRCP Rule 5.2.',
   },
   '/repair-pdf': {
     label: 'Quick Answer',
     answer:
-      'LegalBates repairs malformed PDF structure errors, broken cross-reference (xref) tables, and missing %%EOF trailers locally in browser RAM via lenient pdf-lib stream reconstruction with zero server uploads. Recoverable pages are re-serialized into a clean ISO-compliant PDF container ready for court e-filing, 300-DPI raster burn-in redaction, and FRCP Rule 5.2 metadata sanitization workflows.',
+      'Fix malformed PDF structure errors, corrupted cross-reference (xref) tables, and missing %%EOF markers locally in your browser using lenient pdf-lib re-serialization with zero server uploads. Recoverable pages are copied into a fresh, ISO-compliant PDF container ready for e-filing.',
   },
 };
 

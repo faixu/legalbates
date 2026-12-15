@@ -90,6 +90,7 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
     GUIDE_ARTICLE_ROUTES,
     GUIDE_HUB_ARTICLES,
     INDEXABLE_CANONICAL_SITEMAP_ROUTES,
+    NON_INDEXABLE_GENERIC_UTILITY_ROUTES,
     buildRouteJsonLdGraph,
     getGuideArticleByRoute,
     getProofAndTrustForRoute,
@@ -354,9 +355,9 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
     );
   }
 
-  // Verify primary legal presets remain self-canonical and indexable; consolidated HIPAA variant points to primary canonical
+  // Verify primary legal presets remain self-canonical and indexable; consolidated variants point to primary canonicals
   for (const presetRoute of [
-    '/bates-stamp-court-exhibits',
+    '/court-exhibits',
     '/financial-redaction',
     '/confidential-stamps',
   ]) {
@@ -368,6 +369,10 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
       `Expected ${presetRoute} to be self-canonical`
     );
   }
+  assert.equal(
+    getRouteIndexability('/bates-stamp-court-exhibits').canonicalUrl,
+    'https://www.legalbates.com/court-exhibits'
+  );
   assert.equal(
     getRouteIndexability('/hipaa-medical-records').canonicalUrl,
     'https://www.legalbates.com/tools/redact-medical-records-pdf'
@@ -453,8 +458,12 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
     if (genericRoute === '/ocr') {
       assert.equal(idx.indexable, false, '/ocr consolidates canonical to /ocr-pdf');
       assert.equal(idx.canonicalUrl, 'https://www.legalbates.com/ocr-pdf');
+    } else if (NON_INDEXABLE_GENERIC_UTILITY_ROUTES.includes(genericRoute)) {
+      assert.equal(idx.indexable, false, `Consumer generic PDF converter ${genericRoute} must be noindex, follow to preserve legal topical focus`);
+      assert.equal(idx.robotsContent, 'noindex, follow');
+      assert.equal(idx.canonicalUrl, `https://www.legalbates.com${genericRoute}`);
     } else {
-      assert.equal(idx.indexable, true, `Restored generic PDF tool ${genericRoute} must be indexable`);
+      assert.equal(idx.indexable, true, `Legal-adjacent generic PDF utility ${genericRoute} must remain indexable`);
       assert.equal(idx.canonicalUrl, `https://www.legalbates.com${genericRoute}`);
     }
   }
@@ -468,6 +477,8 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
   const consolidatedPresetSet = new Set<string>([
     '/hipaa-compliant-pdf-redaction',
     '/remove-pdf-metadata-before-filing',
+    '/bates-stamp-court-exhibits',
+    '/compare/adobe-acrobat-bates-stamping-alternative',
   ]);
   for (const route of asymmetricRoutes) {
     assert.ok(
@@ -763,11 +774,19 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
   assert.match(sitemapXmlText, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
   assert.ok(sitemapXmlText.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'));
   assert.ok(sitemapXmlText.includes('hreflang="x-default"'));
+  const consolidatedHighIntentSet = new Set<string>([
+    '/exhibit-sticker-pdf',
+    '/guides/adobe-acrobat-redaction-bates-alternative',
+  ]);
   for (const [route, expectedTitle] of Object.entries(EXPECTED_HIGH_INTENT_TITLES)) {
     const def = getRouteSeoPageDefinition(route);
     assert.equal(def.title, expectedTitle, `Exact title mismatch on ${route}`);
     assert.ok(def.faqs.length >= 4);
-    assert.ok(sitemapXmlText.includes(`<loc>https://www.legalbates.com${route}</loc>`));
+    if (consolidatedHighIntentSet.has(route)) {
+      assert.ok(!sitemapXmlText.includes(`<loc>https://www.legalbates.com${route}</loc>`));
+    } else {
+      assert.ok(sitemapXmlText.includes(`<loc>https://www.legalbates.com${route}</loc>`));
+    }
     assert.ok(homeHtml.includes(`href="${route}"`));
     const graph = buildRouteJsonLdGraph(route)['@graph'] as Array<Record<string, unknown>>;
     const expectedRouteSchemaType = route.startsWith('/guides/') ? 'BreadcrumbList' : 'WebApplication';
@@ -1915,8 +1934,6 @@ test('SEO tightening: Bates & discovery routes take top sitemap priority and sib
   for (const tier2Legal of [
     '/privilege-watermark-pdf',
     '/split-discovery-pdf',
-    '/exhibit-sticker-pdf',
-    '/bates-stamp-court-exhibits',
     '/redact-ssn-pii-pdf',
     '/tools/redact-medical-records-pdf',
     '/financial-redaction',
@@ -2391,25 +2408,26 @@ test('AEO & GEO Audit: deduplicated llms.txt with Entity & Verification, Softwar
     '/guides/how-to-bates-stamp-a-pdf-for-court-exhibits',
   ];
   assert.equal(Object.keys(QUICK_ANSWER_CAPSULES).length, 9);
-  const requiredTechSpecs = [
-    '300-DPI canvas rasterization',
-    'pdf-lib',
-    'FRCP Rule 5.2',
-    'HIPAA Safe Harbor',
-    'zero server uploads',
-  ];
+  const routeSpecificCapsuleSpecs: Record<string, string[]> = {
+    '/bates-stamp-pdf': ['pdf-lib', 'zero server uploads', '32pt'],
+    '/redact-pdf': ['300-DPI', 'pdf-lib', 'browser RAM'],
+    '/sanitize-pdf-metadata': ['XMP', 'pdf-lib', 'zero server uploads'],
+    '/guides/why-black-boxes-fail-pdf-redaction': ['FRCP Rule 5.2', '300-DPI canvas rasterization', 'Ctrl+A'],
+    '/guides/how-to-permanently-redact-ssns-and-phi-in-a-pdf': ['HIPAA Safe Harbor', '300 DPI', 'XMP'],
+    '/guides/how-to-bates-stamp-a-pdf-for-court-exhibits': ['EXHIBIT-A-0001', '32pt', 'CM/ECF'],
+  };
   for (const route of quickAnswerRoutes) {
     const capsule = getQuickAnswerCapsuleForRoute(route);
     assert.ok(capsule, `Expected Quick Answer capsule for ${route}`);
     const words = capsule!.answer.trim().split(/\s+/).filter(Boolean);
     assert.ok(
-      words.length >= 45 && words.length <= 55,
-      `Quick Answer capsule on ${route} must be 45-55 words, got ${words.length}`
+      words.length >= 25 && words.length <= 60,
+      `Quick Answer capsule on ${route} must be a concise people-first summary (25-60 words), got ${words.length}`
     );
-    for (const spec of requiredTechSpecs) {
+    for (const spec of routeSpecificCapsuleSpecs[route]) {
       assert.ok(
         capsule!.answer.toLowerCase().includes(spec.toLowerCase()),
-        `Quick Answer capsule on ${route} missing technical spec "${spec}"`
+        `Quick Answer capsule on ${route} missing route-specific factual detail "${spec}"`
       );
     }
     const rendered = renderStaticRouteHtml(route, indexHtml);
@@ -2459,30 +2477,29 @@ test('Striking-Distance GSC CTR & AEO Optimization (/court-exhibits, /financial-
     },
   };
 
-  const requiredCapsuleSpecs = [
-    '300-DPI raster burn-in',
-    'pdf-lib stream reconstruction',
-    'FRCP Rule 5.2',
-    'zero server uploads',
-  ];
+  const routeSpecificTargetSpecs: Record<string, string[]> = {
+    '/court-exhibits': ['Plaintiff', 'Defendant', 'EXH-A-001', 'pdf-lib', 'zero server uploads'],
+    '/financial-redaction': ['300 DPI', 'FRCP Rule 5.2', 'ABA routing'],
+    '/repair-pdf': ['malformed PDF structure', 'xref', '%%EOF', 'pdf-lib', 'zero server uploads'],
+  };
 
   for (const [route, expected] of Object.entries(targets)) {
     const def = getRouteSeoPageDefinition(route);
     assert.equal(def.title, expected.title, `Exact CTR title mismatch on ${route}`);
     assert.equal(def.description, expected.description, `Exact CTR description mismatch on ${route}`);
 
-    // Quick Answer capsule: 45-55 words + required legal/technical specs + rendered directly below H1
+    // Quick Answer capsule: natural concise people-first summary + route-specific factual specs + rendered directly below H1
     const capsule = getQuickAnswerCapsuleForRoute(route);
     assert.ok(capsule, `Expected Quick Answer capsule on ${route}`);
     const words = capsule!.answer.trim().split(/\s+/).filter(Boolean);
     assert.ok(
-      words.length >= 45 && words.length <= 55,
-      `Quick Answer capsule on ${route} must be 45-55 words, got ${words.length}`
+      words.length >= 25 && words.length <= 60,
+      `Quick Answer capsule on ${route} must be 25-60 words, got ${words.length}`
     );
-    for (const spec of requiredCapsuleSpecs) {
+    for (const spec of routeSpecificTargetSpecs[route]) {
       assert.ok(
         capsule!.answer.toLowerCase().includes(spec.toLowerCase()),
-        `Quick Answer capsule on ${route} missing spec "${spec}"`
+        `Quick Answer capsule on ${route} missing route-specific spec "${spec}"`
       );
     }
 
@@ -2525,6 +2542,180 @@ test('Striking-Distance GSC CTR & AEO Optimization (/court-exhibits, /financial-
     }
   }
 });
+
+test('People-First Content & E-E-A-T Audit: focused indexability, natural Quick Answers, authentic per-route dates, and How We Tested disclosures', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const {
+    ALL_PUBLISHED_SITEMAP_ROUTES,
+    INDEXABLE_CANONICAL_SITEMAP_ROUTES,
+    NON_INDEXABLE_GENERIC_UTILITY_ROUTES,
+    buildRouteJsonLdGraph,
+    getRouteIndexability,
+    renderStaticRouteHtml,
+  } = await import('../data/seoRoutesRegistry');
+  const { getEditorialDatesForRoute } = await import('../data/authors');
+  const { getQuickAnswerCapsuleForRoute } = await import('../data/geoAeoContent');
+
+  const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
+  const sitemapXml = fs.readFileSync(path.resolve(process.cwd(), 'public/sitemap.xml'), 'utf-8');
+  const llmsTxt = fs.readFileSync(path.resolve(process.cwd(), 'public/llms.txt'), 'utf-8');
+
+  // 1. All 22 consumer format converters stay live (HTTP 200) with noindex, follow and are excluded from sitemap.xml & llms.txt
+  assert.equal(NON_INDEXABLE_GENERIC_UTILITY_ROUTES.length, 22);
+  for (const route of NON_INDEXABLE_GENERIC_UTILITY_ROUTES) {
+    assert.ok(ALL_PUBLISHED_SITEMAP_ROUTES.includes(route), `${route} must stay live in ALL_PUBLISHED_SITEMAP_ROUTES`);
+    assert.ok(!INDEXABLE_CANONICAL_SITEMAP_ROUTES.includes(route), `${route} must be excluded from INDEXABLE_CANONICAL_SITEMAP_ROUTES`);
+    const idx = getRouteIndexability(route);
+    assert.equal(idx.indexable, false);
+    assert.equal(idx.robotsContent, 'noindex, follow');
+    assert.ok(!sitemapXml.includes(`<loc>https://www.legalbates.com${route}</loc>`), `${route} must not appear in public/sitemap.xml`);
+    assert.ok(!llmsTxt.includes(`https://www.legalbates.com${route})`), `${route} must not appear in public/llms.txt`);
+  }
+
+  // 1b. All 11 legal-adjacent generic utilities remain indexed in sitemap.xml & llms.txt
+  const indexedLegalAdjacentUtilities = [
+    '/merge-pdf',
+    '/split-pdf',
+    '/compress-pdf',
+    '/repair-pdf',
+    '/ocr-pdf',
+    '/pdf-to-pdfa',
+    '/add-page-numbers-pdf',
+    '/watermark-pdf',
+    '/unlock-pdf',
+    '/protect-pdf',
+    '/compare-pdf',
+  ];
+  for (const route of indexedLegalAdjacentUtilities) {
+    const idx = getRouteIndexability(route);
+    assert.equal(idx.indexable, true, `${route} must remain indexable`);
+    assert.ok(sitemapXml.includes(`<loc>https://www.legalbates.com${route}</loc>`), `${route} must appear in public/sitemap.xml`);
+    assert.ok(llmsTxt.includes(`https://www.legalbates.com${route}`), `${route} must appear in public/llms.txt`);
+  }
+
+  // 2. Quick Answer capsules avoid cross-topic keyword stuffing
+  assert.ok(!/hipaa/i.test(getQuickAnswerCapsuleForRoute('/bates-stamp-pdf')!.answer), '/bates-stamp-pdf Quick Answer must not stuff HIPAA');
+  assert.ok(!/hipaa|300-dpi|frcp rule 5\.2/i.test(getQuickAnswerCapsuleForRoute('/repair-pdf')!.answer), '/repair-pdf Quick Answer must not stuff redaction jargon');
+  assert.ok(!/300-dpi/i.test(getQuickAnswerCapsuleForRoute('/court-exhibits')!.answer), '/court-exhibits Quick Answer must not stuff 300-DPI redaction jargon');
+
+  // 3. Authentic per-route editorial dates differ across routes (no global sitewide date bumping)
+  const batesExamplesDates = getEditorialDatesForRoute('/guides/bates-number-examples');
+  const blackBoxesDates = getEditorialDatesForRoute('/guides/why-black-boxes-fail-pdf-redaction');
+  assert.equal(batesExamplesDates.updatedIso, '2026-12-10');
+  assert.equal(blackBoxesDates.updatedIso, '2026-12-14');
+  assert.notEqual(batesExamplesDates.updatedIso, blackBoxesDates.updatedIso);
+
+  const batesExamplesGraph = buildRouteJsonLdGraph('/guides/bates-number-examples')['@graph'] as Array<Record<string, unknown>>;
+  const batesArticleNode = batesExamplesGraph.find((n) => n['@type'] === 'TechArticle');
+  assert.equal(batesArticleNode?.['dateModified'], '2026-12-10T00:00:00+00:00');
+  const batesExamplesHtml = renderStaticRouteHtml('/guides/bates-number-examples', indexHtml);
+  assert.ok(batesExamplesHtml.includes('December 10, 2026'), 'Static HTML for /guides/bates-number-examples should display authentic December 10, 2026 update date');
+
+  // 4. How We Tested & Editorial Disclosure appears on comparison pages and the 2026 research report
+  for (const disclosureRoute of [
+    '/compare/legalbates-vs-adobe-acrobat',
+    '/compare/all-tools',
+    '/research/state-of-client-side-pdf-security-2026',
+  ]) {
+    const html = renderStaticRouteHtml(disclosureRoute, indexHtml);
+    assert.ok(
+      html.includes('data-testid="how-we-tested-disclosure"'),
+      `Expected How We Tested & Editorial Disclosure block in static HTML on ${disclosureRoute}`
+    );
+  }
+});
+
+test('Google AI-Content Guidance Refinements: scaled-content consolidation, plain-English AI disclosure, YMYL reliability notices, and right-sized bylines', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const {
+    ALL_PUBLISHED_SITEMAP_ROUTES,
+    CONSOLIDATED_CANONICAL_MAP,
+    INDEXABLE_CANONICAL_SITEMAP_ROUTES,
+    getRouteIndexability,
+    renderStaticRouteHtml,
+  } = await import('../data/seoRoutesRegistry');
+  const {
+    EDITORIAL_AI_DISCLOSURE,
+    HOW_WE_TESTED_DISCLOSURE,
+    OFFICIAL_STATUTORY_URLS,
+    getYmylReliabilityNoticeForRoute,
+  } = await import('../data/authors');
+
+  const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
+  const sitemapXml = fs.readFileSync(path.resolve(process.cwd(), 'public/sitemap.xml'), 'utf-8');
+  const llmsTxt = fs.readFileSync(path.resolve(process.cwd(), 'public/llms.txt'), 'utf-8');
+
+  // 1. Overlapping Adobe-alternative and court-exhibit routes consolidate cleanly onto primary canonicals while staying live
+  const consolidatedPairs: Array<[string, string]> = [
+    ['/compare/adobe-acrobat-bates-stamping-alternative', '/compare/legalbates-vs-adobe-acrobat'],
+    ['/guides/adobe-acrobat-redaction-bates-alternative', '/guides/bates-numbering-without-adobe-acrobat'],
+    ['/bates-stamp-court-exhibits', '/court-exhibits'],
+    ['/exhibit-sticker-pdf', '/court-exhibits'],
+  ];
+  for (const [variant, primary] of consolidatedPairs) {
+    assert.equal(CONSOLIDATED_CANONICAL_MAP[variant], primary);
+    assert.ok(ALL_PUBLISHED_SITEMAP_ROUTES.includes(variant), `${variant} must remain live (no 404)`);
+    assert.ok(!INDEXABLE_CANONICAL_SITEMAP_ROUTES.includes(variant), `${variant} must be excluded from sitemap index`);
+    assert.equal(getRouteIndexability(variant).canonicalUrl, `https://www.legalbates.com${primary}`);
+    assert.ok(!sitemapXml.includes(`<loc>https://www.legalbates.com${variant}</loc>`), `${variant} must not appear in public/sitemap.xml`);
+    assert.ok(!llmsTxt.includes(`https://www.legalbates.com${variant})`), `${variant} must not appear in public/llms.txt`);
+    assert.ok(sitemapXml.includes(`<loc>https://www.legalbates.com${primary}</loc>`), `Primary ${primary} must remain in public/sitemap.xml`);
+  }
+
+  // 2. Plain-English AI assistance disclosure appears on standalone guides and uses direct wording
+  assert.match(EDITORIAL_AI_DISCLOSURE.body, /AI assistance/i);
+  assert.match(HOW_WE_TESTED_DISCLOSURE.automationDisclosure, /AI assistance/i);
+  for (const guideRoute of [
+    '/guides/how-to-add-bates-numbers-to-pdf',
+    '/guides/why-black-boxes-fail-pdf-redaction',
+    '/guides/how-to-permanently-redact-ssns-and-phi-in-a-pdf',
+  ]) {
+    const html = renderStaticRouteHtml(guideRoute, indexHtml);
+    assert.ok(
+      html.includes('data-testid="editorial-ai-disclosure"'),
+      `Expected plain-English AI disclosure on ${guideRoute}`
+    );
+  }
+
+  // 3. YMYL reliability & primary-source notices cover Health, Financial, and Civic-Legal domains without cluttering non-YMYL pages
+  assert.equal(getYmylReliabilityNoticeForRoute('/tools/redact-medical-records-pdf')?.domain, 'health');
+  assert.equal(getYmylReliabilityNoticeForRoute('/financial-redaction')?.domain, 'financial');
+  assert.equal(getYmylReliabilityNoticeForRoute('/bates-stamp-pdf')?.domain, 'civic-legal');
+  assert.equal(getYmylReliabilityNoticeForRoute('/word-to-pdf'), null);
+  assert.equal(getYmylReliabilityNoticeForRoute('/contact'), null);
+
+  const hipaaHtml = renderStaticRouteHtml('/tools/redact-medical-records-pdf', indexHtml);
+  assert.ok(hipaaHtml.includes('data-testid="ymyl-reliability-notice"'));
+  assert.ok(hipaaHtml.includes(OFFICIAL_STATUTORY_URLS.HIPAA_SAFE_HARBOR));
+
+  const finHtml = renderStaticRouteHtml('/financial-redaction', indexHtml);
+  assert.ok(finHtml.includes('data-testid="ymyl-reliability-notice"'));
+  assert.ok(finHtml.includes(OFFICIAL_STATUTORY_URLS.FRCP_RULE_5_2));
+
+  // 4. Right-sized bylines + per-route dates in static HTML (byline on /about & editorial routes, omitted on /privacy, /terms, /contact)
+  const batesExHtml = renderStaticRouteHtml('/guides/bates-number-examples', indexHtml);
+  const bylineSlice = batesExHtml.slice(
+    batesExHtml.indexOf('data-testid="editorial-author-byline"'),
+    batesExHtml.indexOf('data-testid="editorial-author-byline"') + 900
+  );
+  assert.ok(bylineSlice.includes('December 10, 2026'), 'Static byline on /guides/bates-number-examples must display authentic December 10, 2026 date');
+  assert.ok(!bylineSlice.includes('December 14, 2026'), 'Static byline on /guides/bates-number-examples must not show global bumped date');
+
+  const pillarHubHtml = renderStaticRouteHtml('/bates-numbering-guide', indexHtml);
+  assert.ok(pillarHubHtml.includes('December 12, 2026'), 'Pillar hub /bates-numbering-guide must display authentic December 12, 2026 date');
+
+  assert.ok(renderStaticRouteHtml('/about', indexHtml).includes('data-testid="editorial-author-byline"'));
+  for (const policyRoute of ['/privacy', '/terms', '/contact']) {
+    assert.ok(
+      !renderStaticRouteHtml(policyRoute, indexHtml).includes('data-testid="editorial-author-byline"'),
+      `Policy/contact page ${policyRoute} should not display an article-style author byline`
+    );
+  }
+});
+
+
 
 
 
