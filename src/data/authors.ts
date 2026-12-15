@@ -117,7 +117,17 @@ export const ROUTE_EDITORIAL_DATES: Record<string, { publishedIso: string; updat
   '/guides/how-client-side-redaction-works': { publishedIso: '2026-12-07', updatedIso: '2026-12-11', reviewedIso: '2026-12-11' },
   '/guides/how-to-check-if-pdf-is-properly-redacted': { publishedIso: '2026-12-08', updatedIso: '2026-12-11', reviewedIso: '2026-12-11' },
   '/guides/malformed-pdf-structure': { publishedIso: '2026-12-09', updatedIso: '2026-12-12', reviewedIso: '2026-12-12' },
-  '/guides/legal-pdf-how-to-questions': { publishedIso: '2026-12-09', updatedIso: '2026-12-11', reviewedIso: '2026-12-11' },
+  '/guides/legal-pdf-how-to-questions': { publishedIso: '2026-12-09', updatedIso: '2026-12-15', reviewedIso: '2026-12-15' },
+  '/guides/how-to-redact-bank-statements-pdf': { publishedIso: '2026-12-15', updatedIso: '2026-12-15', reviewedIso: '2026-12-15' },
+  '/guides/can-you-remove-bates-numbers-from-pdf': { publishedIso: '2026-12-15', updatedIso: '2026-12-15', reviewedIso: '2026-12-15' },
+  '/guides/remove-comments-and-tracked-changes-from-pdf': { publishedIso: '2026-12-15', updatedIso: '2026-12-15', reviewedIso: '2026-12-15' },
+  '/guides/redacting-pdfs-for-government-contracts-foia': { publishedIso: '2026-12-15', updatedIso: '2026-12-15', reviewedIso: '2026-12-15' },
+  '/guides/how-to-redact-a-pdf-on-mac-or-windows': { publishedIso: '2026-12-15', updatedIso: '2026-12-15', reviewedIso: '2026-12-15' },
+  '/guides/batch-redact-pdfs-and-reduce-file-size': { publishedIso: '2026-12-15', updatedIso: '2026-12-15', reviewedIso: '2026-12-15' },
+  '/guides/what-information-should-be-redacted-from-documents': { publishedIso: '2026-12-15', updatedIso: '2026-12-15', reviewedIso: '2026-12-15' },
+  '/guides/what-happens-if-pdf-is-not-redacted-properly': { publishedIso: '2026-12-15', updatedIso: '2026-12-15', reviewedIso: '2026-12-15' },
+  '/guides/free-vs-paid-pdf-redaction-software': { publishedIso: '2026-12-15', updatedIso: '2026-12-15', reviewedIso: '2026-12-15' },
+  '/guides/bates-numbering-requirements-for-legal-discovery': { publishedIso: '2026-12-15', updatedIso: '2026-12-15', reviewedIso: '2026-12-15' },
   '/research/state-of-client-side-pdf-security-2026': { publishedIso: '2026-12-09', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
   '/compare/legalbates-vs-adobe-acrobat': { publishedIso: '2026-12-08', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
   '/compare/legalbates-vs-smallpdf-sejda': { publishedIso: '2026-12-08', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
@@ -130,7 +140,7 @@ export const ROUTE_EDITORIAL_DATES: Record<string, { publishedIso: string; updat
   '/bates-numbering-guide': { publishedIso: '2026-12-08', updatedIso: '2026-12-12', reviewedIso: '2026-12-12' },
   '/pdf-redaction-guide': { publishedIso: '2026-12-08', updatedIso: '2026-12-12', reviewedIso: '2026-12-12' },
   '/about': { publishedIso: '2026-12-07', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
-  '/author/faisal-hassan-dar': { publishedIso: '2026-12-07', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
+  '/author/faisal-hassan-dar': { publishedIso: '2026-12-07', updatedIso: '2026-12-15', reviewedIso: '2026-12-15' },
   '/privacy': { publishedIso: '2026-12-07', updatedIso: '2026-12-12', reviewedIso: '2026-12-12' },
   '/terms': { publishedIso: '2026-12-07', updatedIso: '2026-12-10', reviewedIso: '2026-12-10' },
   '/contact': { publishedIso: '2026-12-07', updatedIso: '2026-12-10', reviewedIso: '2026-12-10' },
@@ -216,6 +226,8 @@ const YMYL_FINANCIAL_ROUTES = new Set<string>([
   '/guides/why-black-boxes-fail-pdf-redaction',
   '/guides/how-to-check-if-pdf-is-properly-redacted',
   '/guides/how-client-side-redaction-works',
+  '/guides/how-to-redact-bank-statements-pdf',
+  '/guides/how-to-redact-a-pdf-on-mac-or-windows',
 ]);
 
 const YMYL_CIVIC_LEGAL_ROUTES = new Set<string>([
@@ -232,6 +244,14 @@ const YMYL_CIVIC_LEGAL_ROUTES = new Set<string>([
   '/guides/how-to-add-bates-numbers-to-pdf',
   '/guides/bates-numbering-best-practices',
   '/guides/pdf-metadata-removal-before-discovery-production',
+  '/guides/can-you-remove-bates-numbers-from-pdf',
+  '/guides/remove-comments-and-tracked-changes-from-pdf',
+  '/guides/redacting-pdfs-for-government-contracts-foia',
+  '/guides/batch-redact-pdfs-and-reduce-file-size',
+  '/guides/what-information-should-be-redacted-from-documents',
+  '/guides/what-happens-if-pdf-is-not-redacted-properly',
+  '/guides/free-vs-paid-pdf-redaction-software',
+  '/guides/bates-numbering-requirements-for-legal-discovery',
 ]);
 
 export function getYmylReliabilityNoticeForRoute(rawRoute: string): YmylReliabilityNotice | null {

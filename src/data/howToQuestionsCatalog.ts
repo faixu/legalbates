@@ -535,4 +535,84 @@ export const HOW_TO_QUESTIONS_CATALOG: LegalPdfHowToQuestion[] = [
     toolLabel: 'View 7-Platform Comparison Matrix',
     toolTitle: 'Compare All PDF Competitors Matrix',
   },
+  {
+    id: 'is-bates-numbering-required-for-all-legal-documents',
+    number: 32,
+    category: 'Bates Numbering',
+    question: 'Is Bates numbering required for all legal documents or only litigation discovery?',
+    shortAnswer:
+      'No—routine contracts, wills, and internal memos do not require Bates numbers. Bates stamping is used primarily for litigation discovery productions (FRCP Rule 34), multi-page court exhibits, regulatory subpoenas, and deposition binders where parties must cite exact page IDs.',
+    steps: [
+      'Check your case scheduling order, ESI protocol, or subpoena instructions for mandatory prefix and padding rules.',
+      'Use /bates-stamp-pdf for discovery sets and /court-exhibits for motion or trial exhibit attachments.',
+      'Skip Bates numbering on standalone transactional agreements unless a closing binder index specifically calls for it.',
+    ],
+    toolRoute: '/guides/bates-numbering-best-practices',
+    toolLabel: 'Read Bates Numbering Rules',
+    toolTitle: 'Bates Numbering Guide',
+  },
+  {
+    id: 'how-long-does-bates-numbering-take-for-large-sets',
+    number: 33,
+    category: 'Bates Numbering',
+    question: 'How long does Bates numbering take for large multi-file document sets?',
+    shortAnswer:
+      'Vector Bates stamping in a modern desktop browser typically stamps hundreds of pages in a few seconds because pdf-lib writes lightweight text operators without re-rendering page images. Processing time scales mainly with total file size (up to 50 MB per PDF) and local workstation RAM.',
+    steps: [
+      'Queue related exhibits in filing order inside /discovery-productions for continuous multi-file numbering.',
+      'Keep unredacted PDFs in vector mode so stamping stays fast and text remains searchable.',
+      'For multi-gigabyte productions exceeding thousands of files, plan batch runs in desktop Acrobat Pro or a dedicated e-discovery platform.',
+    ],
+    toolRoute: '/discovery-productions',
+    toolLabel: 'Open Discovery Batch Preset',
+    toolTitle: 'Discovery Productions',
+  },
+  {
+    id: 'what-happens-if-you-dont-redact-a-pdf-properly',
+    number: 34,
+    category: 'Permanent Redaction',
+    question: 'What happens if a PDF is not redacted properly before court filing or public release?',
+    shortAnswer:
+      'Reversible black rectangles and highlighter overlays leave underlying SSNs, bank numbers, medical PHI, or privileged strategy text selectable via Ctrl+A and indexed in public dockets—risking court sanctions under FRCP Rule 5.2, HIPAA breach notifications, or waiver of privilege.',
+    steps: [
+      'Always use 300-DPI raster burn-in via /redact-pdf rather than drawing opaque shapes or highlights.',
+      'Run the 4-part pre-sharing audit at /guides/how-to-check-if-pdf-is-properly-redacted (Ctrl+A, Ctrl+F, metadata, and annotations).',
+      'If an improperly redacted document was already filed, contact the court clerk immediately to request emergency sealing and file a corrected replacement.',
+    ],
+    toolRoute: '/guides/how-to-check-if-pdf-is-properly-redacted',
+    toolLabel: 'Run Pre-Sharing Redaction Audit',
+    toolTitle: 'How to Verify PDF Redaction',
+  },
+  {
+    id: 'can-you-remove-bates-numbers-from-a-pdf',
+    number: 35,
+    category: 'Bates Numbering',
+    question: 'Can you remove Bates numbers from a PDF or fix a wrong Bates prefix?',
+    shortAnswer:
+      'Only Adobe Acrobat’s own tagged pagination artifacts can be removed automatically; standard vector stamps and scanned Bates numbers cannot be cleanly undone. Never erase opposing counsel’s Bates numbers—for unproduced internal drafts, always re-stamp from untouched source originals.',
+    steps: [
+      'Archive a read-only master copy of raw exhibits before running any Bates batch.',
+      'If an internal draft has a prefix typo, re-run /bates-stamp-pdf on the clean original files after verifying the page-1 preview.',
+      'To add exhibit numbers onto opposing counsel’s Bates-stamped PDF, place EXHIBIT-A-0001 in an open top-right corner via /court-exhibits.',
+    ],
+    toolRoute: '/guides/can-you-remove-bates-numbers-from-pdf',
+    toolLabel: 'Read Bates Removal Guide',
+    toolTitle: 'Can You Remove Bates Numbers from a PDF Guide',
+  },
+  {
+    id: 'how-to-remove-comments-and-tracked-changes-from-pdf',
+    number: 36,
+    category: 'Metadata & Security',
+    question: 'How do I remove hidden comments, sticky notes, and Word tracked changes from a PDF?',
+    shortAnswer:
+      'Accept all changes and delete all comments in Word before saving as PDF—hiding markup does not delete it. Then scrub remaining Document Info, XMP /Metadata, and /PieceInfo streams locally via /sanitize-pdf-metadata and verify the Comments sidebar is empty.',
+    steps: [
+      'In Word or Google Docs, accept/reject every tracked change, turn off Track Changes, and delete all comments before exporting.',
+      'Drop the exported PDF into /sanitize-pdf-metadata to inspect and strip Author, Creator, XMP XML, and /PieceInfo streams locally.',
+      'Open the output and confirm zero entries appear in the Annotations/Comments pane and Document Properties (Ctrl+D).',
+    ],
+    toolRoute: '/guides/remove-comments-and-tracked-changes-from-pdf',
+    toolLabel: 'Read Comments & Tracked Changes Guide',
+    toolTitle: 'Remove Comments and Tracked Changes from PDF Guide',
+  },
 ];

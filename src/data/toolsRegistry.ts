@@ -693,7 +693,47 @@ export function getBreadcrumbsForRoute(route: string): BreadcrumbItem[] {
     },
     '/guides/legal-pdf-how-to-questions': {
       category: { label: 'Guides', route: '/guides' },
-      label: '31 Legal PDF How-To Questions',
+      label: '36 Legal PDF How-To Questions',
+    },
+    '/guides/how-to-redact-bank-statements-pdf': {
+      category: { label: 'Guides', route: '/guides' },
+      label: 'How to Redact Bank Statements & Financial PDFs',
+    },
+    '/guides/can-you-remove-bates-numbers-from-pdf': {
+      category: { label: 'Guides', route: '/guides' },
+      label: 'Can You Remove Bates Numbers from a PDF?',
+    },
+    '/guides/remove-comments-and-tracked-changes-from-pdf': {
+      category: { label: 'Guides', route: '/guides' },
+      label: 'Remove Comments & Tracked Changes from PDFs',
+    },
+    '/guides/redacting-pdfs-for-government-contracts-foia': {
+      category: { label: 'Guides', route: '/guides' },
+      label: 'Redacting PDFs for Government Contracts & FOIA',
+    },
+    '/guides/how-to-redact-a-pdf-on-mac-or-windows': {
+      category: { label: 'Guides', route: '/guides' },
+      label: 'How to Redact a PDF on Mac or Windows',
+    },
+    '/guides/batch-redact-pdfs-and-reduce-file-size': {
+      category: { label: 'Guides', route: '/guides' },
+      label: 'Batch Redact PDFs & Reduce File Size',
+    },
+    '/guides/what-information-should-be-redacted-from-documents': {
+      category: { label: 'Guides', route: '/guides' },
+      label: 'What Information Should Be Redacted',
+    },
+    '/guides/what-happens-if-pdf-is-not-redacted-properly': {
+      category: { label: 'Guides', route: '/guides' },
+      label: 'Improper PDF Redaction Risks & Protection',
+    },
+    '/guides/free-vs-paid-pdf-redaction-software': {
+      category: { label: 'Guides', route: '/guides' },
+      label: 'Free vs. Paid PDF Redaction Software',
+    },
+    '/guides/bates-numbering-requirements-for-legal-discovery': {
+      category: { label: 'Guides', route: '/guides' },
+      label: 'Bates Numbering Requirements for Discovery',
     },
     '/research/state-of-client-side-pdf-security-2026': {
       category: { label: 'Guides', route: '/guides' },

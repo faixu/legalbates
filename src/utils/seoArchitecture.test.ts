@@ -228,12 +228,22 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
     assert.equal(cluster.h1, check.h1);
   }
 
-  // Guides Hub + 14 standalone guide article routes
-  assert.equal(GUIDE_HUB_ARTICLES.length, 14);
-  assert.equal(GUIDE_ARTICLE_ROUTES.length, 14);
+  // Guides Hub + 24 standalone guide article routes
+  assert.equal(GUIDE_HUB_ARTICLES.length, 24);
+  assert.equal(GUIDE_ARTICLE_ROUTES.length, 24);
   assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/bates-numbering-machine-history'));
   assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/malformed-pdf-structure'));
   assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/legal-pdf-how-to-questions'));
+  assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/how-to-redact-bank-statements-pdf'));
+  assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/can-you-remove-bates-numbers-from-pdf'));
+  assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/remove-comments-and-tracked-changes-from-pdf'));
+  assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/redacting-pdfs-for-government-contracts-foia'));
+  assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/how-to-redact-a-pdf-on-mac-or-windows'));
+  assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/batch-redact-pdfs-and-reduce-file-size'));
+  assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/what-information-should-be-redacted-from-documents'));
+  assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/what-happens-if-pdf-is-not-redacted-properly'));
+  assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/free-vs-paid-pdf-redaction-software'));
+  assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/bates-numbering-requirements-for-legal-discovery'));
   const cloudCompareDef = getRouteSeoPageDefinition('/guides/client-side-bates-stamping-vs-cloud-ediscovery');
   assert.equal(cloudCompareDef.title, 'Client-Side Bates vs. Cloud E-Discovery | LegalBates');
   assert.equal(
@@ -1829,10 +1839,10 @@ test('Topic Cluster Hubs, 8 Comparison Pages, 31 How-To Questions, and Sitewide 
   const allToolsHtml = renderStaticRouteHtml('/compare/all-tools', indexHtml);
   assert.ok(allToolsHtml.includes('all-competitors-matrix-table'), 'Expected all-competitors-matrix-table on /compare/all-tools');
 
-  // 4. Validate 31 How-To Questions Catalog & /guides/legal-pdf-how-to-questions static HTML
-  assert.equal(HOW_TO_QUESTIONS_CATALOG.length, 31, 'Expected exactly 31 how-to questions in catalog');
+  // 4. Validate 36 How-To Questions Catalog & /guides/legal-pdf-how-to-questions static HTML
+  assert.equal(HOW_TO_QUESTIONS_CATALOG.length, 36, 'Expected exactly 36 how-to questions in catalog');
   const howToHtml = renderStaticRouteHtml('/guides/legal-pdf-how-to-questions', indexHtml);
-  for (let n = 1; n <= 31; n++) {
+  for (let n = 1; n <= 36; n++) {
     const code = `Q${String(n).padStart(2, '0')}`;
     assert.ok(howToHtml.includes(code), `Expected ${code} in /guides/legal-pdf-how-to-questions static HTML`);
   }
@@ -2568,7 +2578,7 @@ test('AEO & GEO Audit: deduplicated llms.txt with Entity & Verification, Softwar
     '/guides/how-to-permanently-redact-ssns-and-phi-in-a-pdf',
     '/guides/how-to-bates-stamp-a-pdf-for-court-exhibits',
   ];
-  assert.equal(Object.keys(QUICK_ANSWER_CAPSULES).length, 9);
+  assert.equal(Object.keys(QUICK_ANSWER_CAPSULES).length, 19);
   const routeSpecificCapsuleSpecs: Record<string, string[]> = {
     '/bates-stamp-pdf': ['pdf-lib', 'zero server uploads', '32pt'],
     '/redact-pdf': ['300-DPI', 'pdf-lib', 'browser RAM'],
@@ -3193,3 +3203,70 @@ test('Google ProfilePage guidance: /author/faisal-hassan-dar emits valid Profile
   assert.ok(vercelJson.includes('"/author/faisal-hassan-dar"'));
   assert.ok(redirectsFile.includes('/author/faisal-hassan-dar /author/faisal-hassan-dar/index.html 200'));
 });
+
+test('Consolidated people-first guides (10 new routes): Google AI-content E-E-A-T, authentic 2026-12-15 dates, YMYL notices, Quick Answers, and full routing parity', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const {
+    ALL_PUBLISHED_SITEMAP_ROUTES,
+    buildRouteJsonLdGraph,
+    getGuideArticleByRoute,
+    renderStaticRouteHtml,
+  } = await import('../data/seoRoutesRegistry');
+  const {
+    getEditorialDatesForRoute,
+    getYmylReliabilityNoticeForRoute,
+  } = await import('../data/authors');
+  const { getQuickAnswerCapsuleForRoute } = await import('../data/geoAeoContent');
+
+  const newGuideRoutes = [
+    '/guides/how-to-redact-bank-statements-pdf',
+    '/guides/can-you-remove-bates-numbers-from-pdf',
+    '/guides/remove-comments-and-tracked-changes-from-pdf',
+    '/guides/redacting-pdfs-for-government-contracts-foia',
+    '/guides/how-to-redact-a-pdf-on-mac-or-windows',
+    '/guides/batch-redact-pdfs-and-reduce-file-size',
+    '/guides/what-information-should-be-redacted-from-documents',
+    '/guides/what-happens-if-pdf-is-not-redacted-properly',
+    '/guides/free-vs-paid-pdf-redaction-software',
+    '/guides/bates-numbering-requirements-for-legal-discovery',
+  ];
+
+  const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
+  const serverTs = fs.readFileSync(path.resolve(process.cwd(), 'server.ts'), 'utf-8');
+  const vercelJson = fs.readFileSync(path.resolve(process.cwd(), 'vercel.json'), 'utf-8');
+  const llmsTxt = fs.readFileSync(path.resolve(process.cwd(), 'public/llms.txt'), 'utf-8');
+  const llmsFullTxt = fs.readFileSync(path.resolve(process.cwd(), 'public/llms-full.txt'), 'utf-8');
+
+  for (const route of newGuideRoutes) {
+    assert.ok(ALL_PUBLISHED_SITEMAP_ROUTES.includes(route), `Expected ${route} in sitemap routes`);
+    assert.ok(getGuideArticleByRoute(route), `Expected guide definition for ${route}`);
+    assert.ok(serverTs.includes(`'${route}'`), `Expected ${route} in server.ts VALID_SPA_PATHS`);
+    assert.ok(vercelJson.includes(`"${route}"`), `Expected ${route} in vercel.json rewrites`);
+    assert.ok(llmsTxt.includes(`https://www.legalbates.com${route}`), `Expected ${route} in llms.txt`);
+    assert.ok(llmsFullTxt.includes(`https://www.legalbates.com${route}`), `Expected ${route} in llms-full.txt`);
+
+    const dates = getEditorialDatesForRoute(route);
+    assert.equal(dates.publishedIso, '2026-12-15', `Expected authentic publish date on ${route}`);
+    assert.equal(dates.updatedIso, '2026-12-15', `Expected authentic update date on ${route}`);
+
+    const ymyl = getYmylReliabilityNoticeForRoute(route);
+    assert.ok(ymyl, `Expected YMYL reliability notice on ${route}`);
+
+    const quickAnswer = getQuickAnswerCapsuleForRoute(route);
+    assert.ok(quickAnswer, `Expected Quick Answer capsule on ${route}`);
+    const wc = quickAnswer.answer.trim().split(/\s+/).length;
+    assert.ok(wc >= 35 && wc <= 60, `Expected concise Quick Answer (35-60 words) on ${route}, got ${wc}`);
+
+    const graph = buildRouteJsonLdGraph(route)['@graph'] as Array<Record<string, unknown>>;
+    const article = graph.find((n) => n['@type'] === 'TechArticle' || n['@type'] === 'Article');
+    assert.ok(article, `Expected TechArticle/Article schema on ${route}`);
+    assert.equal((article['author'] as Record<string, unknown>)['name'], 'Faisal Hassan Dar');
+    assert.equal(article['datePublished'], '2026-12-15T12:00:00+00:00');
+
+    const staticHtml = renderStaticRouteHtml(route, indexHtml);
+    assert.ok(staticHtml.includes('December 15, 2026'), `Expected visible December 15, 2026 byline on ${route}`);
+    assert.ok(staticHtml.includes('Faisal Hassan Dar'), `Expected human author byline on ${route}`);
+  }
+});
+

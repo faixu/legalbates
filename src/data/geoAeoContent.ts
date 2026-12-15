@@ -82,6 +82,56 @@ export const QUICK_ANSWER_CAPSULES: Record<string, QuickAnswerCapsule> = {
     answer:
       'Fix malformed PDF structure errors, corrupted cross-reference (xref) tables, and missing %%EOF markers locally in your browser using lenient pdf-lib re-serialization with zero server uploads. Recoverable pages are copied into a fresh, ISO-compliant PDF container ready for e-filing.',
   },
+  '/guides/how-to-redact-bank-statements-pdf': {
+    label: 'Quick Answer',
+    answer:
+      'Confirm in writing what your lender or court requires left visible, keep the last four account digits intact for FRCP Rule 5.2 filings, manually box scanned check images, and burn redactions locally at 300 DPI so zero hidden digits remain copyable via Ctrl+A or Ctrl+F.',
+  },
+  '/guides/can-you-remove-bates-numbers-from-pdf': {
+    label: 'Quick Answer',
+    answer:
+      'Only Adobe Acrobat’s own tagged pagination artifacts can be stripped automatically; standard vector stamps and scanned Bates numbers cannot be cleanly removed. Never erase opposing counsel’s Bates stamps—re-stamp unproduced drafts from clean source originals or place exhibit labels in an open corner.',
+  },
+  '/guides/remove-comments-and-tracked-changes-from-pdf': {
+    label: 'Quick Answer',
+    answer:
+      'Hiding markup never deletes it. Accept all tracked changes and delete all comments in Word before saving as PDF, then wipe remaining Document Info, XMP XML /Metadata, and /PieceInfo dictionaries locally via /sanitize-pdf-metadata and confirm the Comments sidebar is empty.',
+  },
+  '/guides/redacting-pdfs-for-government-contracts-foia': {
+    label: 'Quick Answer',
+    answer:
+      'Never upload restricted federal proposals or FOIA packets to public cloud PDF sites or rely on black rectangle overlays. Burn proprietary pricing tables and PII locally at 300 DPI in offline browser RAM, purge XMP metadata, and audit every page with Ctrl+A and Ctrl+F.',
+  },
+  '/guides/how-to-redact-a-pdf-on-mac-or-windows': {
+    label: 'Quick Answer',
+    answer:
+      'On Mac, only Preview’s dedicated Tools → Redact permanently removes text (never Markup shapes), and it leaves metadata intact; Windows has no built-in permanent redactor. Browser-native 300-DPI burn-in destroys underlying text streams and strips XMP metadata identically across both platforms.',
+  },
+  '/guides/batch-redact-pdfs-and-reduce-file-size': {
+    label: 'Quick Answer',
+    answer:
+      'Permanent raster redaction enlarges PDFs because compact vector text becomes high-DPI bitmaps. Keep unredacted exhibits as vectors, redact sensitive files first at 200–300 DPI, compress or split locally to clear 10–35 MB CM/ECF caps, and apply vector Bates numbers last.',
+  },
+  '/guides/what-information-should-be-redacted-from-documents': {
+    label: 'Quick Answer',
+    answer:
+      'Under FRCP Rule 5.2 redact all but the last four SSN or financial account digits, birth month and day, and minor names; under HIPAA Safe Harbor remove all 18 patient identifiers. Always inspect headers, scanned checks, email chains, and XMP metadata before 300-DPI burn-in.',
+  },
+  '/guides/what-happens-if-pdf-is-not-redacted-properly': {
+    label: 'Quick Answer',
+    answer:
+      'Improper black-box redactions can be reversed in seconds via Ctrl+A copy-paste, pdftotext extraction, or deleting overlay shapes—exposing firms to privilege waiver, Rule 5.2 sanctions, and breach notices. Permanently destroy text at 300 DPI, wipe XMP metadata, and never rely on copy-lock passwords.',
+  },
+  '/guides/free-vs-paid-pdf-redaction-software': {
+    label: 'Quick Answer',
+    answer:
+      'Paid editors like Acrobat Pro and Everlaw beat free tools on searchable vector excision, FOIA reason codes, and 10,000-page productions. For solo and small-firm filings up to 50 MB, free client-side 300-DPI browser redaction delivers true permanent text destruction without risky cloud uploads.',
+  },
+  '/guides/bates-numbering-requirements-for-legal-discovery': {
+    label: 'Quick Answer',
+    answer:
+      'FRCP Rule 34 requires organized, labeled productions without naming Bates explicitly, yet court ESI orders make sequential Bates numbers effectively mandatory in civil discovery. Do not Bates-stamp pleadings; use slip-sheets for native Excel files, and stamp clean vector sequences last.',
+  },
 };
 
 export function getQuickAnswerCapsuleForRoute(rawRoute: string): QuickAnswerCapsule | null {

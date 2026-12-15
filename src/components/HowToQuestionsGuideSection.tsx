@@ -2,7 +2,7 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Interactive 31 Legal PDF How-To Questions Explorer rendered on
+ * Interactive Legal PDF How-To Questions Explorer rendered on
  * /guides/legal-pdf-how-to-questions with category filtering, search,
  * step-by-step instructions, and direct tool launch links.
  */
@@ -50,7 +50,7 @@ export const HowToQuestionsGuideSection: React.FC<HowToQuestionsGuideSectionProp
   return (
     <section
       data-testid="how-to-questions-explorer"
-      aria-label="31 Legal PDF How-To Questions and Step-by-Step Answers"
+      aria-label={`${HOW_TO_QUESTIONS_CATALOG.length} Legal PDF How-To Questions and Step-by-Step Answers`}
       className="max-w-4xl mx-auto bg-white rounded-2xl border border-[#E2E8F0] p-6 sm:p-8 shadow-2xs space-y-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
@@ -60,7 +60,7 @@ export const HowToQuestionsGuideSection: React.FC<HowToQuestionsGuideSectionProp
             <span>Practitioner Q&amp;A Knowledge Index</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A] mt-1">
-            Browse All 31 Legal PDF How-To Questions ({filteredQuestions.length} Shown)
+            Browse All {HOW_TO_QUESTIONS_CATALOG.length} Legal PDF How-To Questions ({filteredQuestions.length} Shown)
           </h2>
         </div>
         <div className="relative w-full sm:w-72">
@@ -72,8 +72,8 @@ export const HowToQuestionsGuideSection: React.FC<HowToQuestionsGuideSectionProp
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Filter 31 questions (e.g., SSN, CM/ECF)..."
-            aria-label="Filter 31 legal PDF how-to questions"
+            placeholder={`Filter ${HOW_TO_QUESTIONS_CATALOG.length} questions (e.g., SSN, CM/ECF)...`}
+            aria-label={`Filter ${HOW_TO_QUESTIONS_CATALOG.length} legal PDF how-to questions`}
             className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-[#F8FAFC] text-[#0F172A] focus:outline-none focus:border-[#2563EB]"
           />
         </div>
@@ -130,7 +130,7 @@ export const HowToQuestionsGuideSection: React.FC<HowToQuestionsGuideSectionProp
             }}
             className="text-xs font-semibold text-[#2563EB] hover:underline"
           >
-            Reset filter to view all 31 questions
+            Reset filter to view all {HOW_TO_QUESTIONS_CATALOG.length} questions
           </button>
         </div>
       ) : (

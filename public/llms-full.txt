@@ -158,7 +158,7 @@ Yes. LegalBates runs natively on desktop (macOS, Windows, Linux) and mobile brow
 - https://www.legalbates.com/compare/legalbates-vs-logikcull-everlaw
 - https://www.legalbates.com/compare/all-tools
 
-### Legal Practice Guides, Research & Dedicated Tools (18 Routes)
+### Legal Practice Guides, Research & Dedicated Tools (28 Routes)
 - https://www.legalbates.com/research/state-of-client-side-pdf-security-2026
 - https://www.legalbates.com/guides
 - https://www.legalbates.com/guides/legal-pdf-how-to-questions
@@ -176,6 +176,16 @@ Yes. LegalBates runs natively on desktop (macOS, Windows, Linux) and mobile brow
 - https://www.legalbates.com/guides/pdf-metadata-removal-before-discovery-production
 - https://www.legalbates.com/guides/how-client-side-redaction-works
 - https://www.legalbates.com/guides/malformed-pdf-structure
+- https://www.legalbates.com/guides/how-to-redact-bank-statements-pdf
+- https://www.legalbates.com/guides/can-you-remove-bates-numbers-from-pdf
+- https://www.legalbates.com/guides/remove-comments-and-tracked-changes-from-pdf
+- https://www.legalbates.com/guides/redacting-pdfs-for-government-contracts-foia
+- https://www.legalbates.com/guides/how-to-redact-a-pdf-on-mac-or-windows
+- https://www.legalbates.com/guides/batch-redact-pdfs-and-reduce-file-size
+- https://www.legalbates.com/guides/what-information-should-be-redacted-from-documents
+- https://www.legalbates.com/guides/what-happens-if-pdf-is-not-redacted-properly
+- https://www.legalbates.com/guides/free-vs-paid-pdf-redaction-software
+- https://www.legalbates.com/guides/bates-numbering-requirements-for-legal-discovery
 - https://www.legalbates.com/tools/redact-medical-records-pdf
 
 ### Company & Legal Pages (7 Routes)

@@ -32,6 +32,10 @@ import {
 } from './geoAeoContent';
 import { getDescriptiveLinkTitle } from './linkTitles';
 import {
+  ADDITIONAL_GUIDE_WORKFLOW_LINK_PATHS,
+  ADDITIONAL_PEOPLE_FIRST_GUIDES,
+} from './additionalGuides';
+import {
   TOPIC_CLUSTER_HUB_ROUTES,
   TOPIC_CLUSTER_HUBS,
   isTopicClusterHubRoute,
@@ -1901,11 +1905,11 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
   {
     id: 'legal-pdf-how-to-questions',
     slug: 'legal-pdf-how-to-questions',
-    categoryBadge: 'Practitioner Knowledge Base • 31 Legal PDF How-To Q&As',
-    title: '31 Legal PDF How-To Questions: Bates, Redaction, Metadata & Filing',
-    seoTitle: '31 Legal PDF How-To Questions & Answers | LegalBates',
+    categoryBadge: 'Practitioner Knowledge Base • 36 Legal PDF How-To Q&As',
+    title: '36 Legal PDF How-To Questions: Bates, Redaction, Metadata & Filing',
+    seoTitle: '36 Legal PDF How-To Questions & Answers | LegalBates',
     metaDescription:
-      'Step-by-step answers to 31 legal PDF how-to questions on Bates stamping, permanent 300-DPI redaction, metadata purging, and court exhibit e-filing.',
+      'Step-by-step answers to 36 legal PDF how-to questions on Bates stamping, permanent 300-DPI redaction, metadata purging, comments, and court e-filing.',
     primaryKeyword: 'legal pdf how to questions and answers',
     secondaryKeywords: [
       'how to bates stamp pdf faq',
@@ -1914,11 +1918,11 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
       'legal pdf discovery how to answers',
     ],
     summary:
-      'Complete searchable index of 31 practical legal PDF how-to questions covering continuous sequential Bates numbering, permanent 300-DPI FRCP 5.2 and HIPAA redaction, Document Info and XMP metadata scrubbing, EXIF photo cleaning, and CM/ECF court exhibit assembly.',
-    readingTime: '14 min read',
-    dateModified: '2026-12-11',
+      'Complete searchable index of 36 practical legal PDF how-to questions covering continuous sequential Bates numbering, Bates removal rules, permanent 300-DPI FRCP 5.2 and HIPAA redaction, comments and XMP metadata scrubbing, EXIF photo cleaning, and CM/ECF court exhibit assembly.',
+    readingTime: '15 min read',
+    dateModified: '2026-12-15',
     topCallout: {
-      eyebrow: '31 Verified Client-Side Workflows',
+      eyebrow: '36 Verified Client-Side Workflows',
       description:
         'Every question below resolves 100% inside your local browser workspace via pdf-lib, pdfjs-dist, and HTML5 Canvas—zero file uploads, zero watermarks, and zero daily limits.',
       ctaLabel: 'Open Bates & Redaction Workspace',
@@ -1941,19 +1945,19 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
     ],
     sections: [
       {
-        heading: 'How These 31 Legal PDF Workflows Are Organized',
+        heading: 'How These 36 Legal PDF Workflows Are Organized',
         paragraphs: [
-          'Litigation paralegals, solo attorneys, and healthcare compliance officers repeatedly run into the same 31 technical bottlenecks between receiving raw client documents and filing clean exhibits on PACER, CM/ECF, or state e-filing portals.',
-          'Use the interactive explorer above to filter across Bates Numbering (Q01–Q08), Permanent Redaction (Q09–Q16), Metadata & Security (Q17–Q23), and Court Exhibits & Filing (Q24–Q31)—and launch each matching zero-upload browser tool directly from any answer.',
+          'Litigation paralegals, solo attorneys, and healthcare compliance officers repeatedly run into the same 36 technical bottlenecks between receiving raw client documents and filing clean exhibits on PACER, CM/ECF, or state e-filing portals.',
+          'Use the interactive explorer above to filter across Bates Numbering (11 Q&As), Permanent Redaction (9 Q&As), Metadata & Security (8 Q&As), and Court Exhibits & Filing (8 Q&As)—and launch each matching zero-upload browser tool directly from any answer.',
         ],
         table: {
           caption: 'Summary of the 4 Legal PDF How-To Question Clusters',
           headers: ['Workflow Cluster', 'Questions Covered', 'Core Technical Standards', 'Primary Browser Tool'],
           rows: [
-            ['Bates Numbering (Q01–Q08)', '8 Questions', 'PLTF-/EXH- prefixes, 6-digit padding, bottom-right 32pt margins', '/bates-stamp-pdf'],
-            ['Permanent Redaction (Q09–Q16)', '8 Questions', '300-DPI Canvas burn-in, FRCP 5.2, HIPAA 18 PHI, Ctrl+F 0 hits', '/redact-pdf'],
-            ['Metadata & Security (Q17–Q23)', '7 Questions', '/Info keys, XMP /Metadata, EXIF GPS scrub, ABA Rule 1.6', '/sanitize-pdf-metadata'],
-            ['Court Exhibits & Filing (Q24–Q31)', '8 Questions', 'US Letter slip-sheets, bookmarks, split sizes, searchable OCR', '/merge-court-exhibits'],
+            ['Bates Numbering', '11 Questions', 'PLTF-/EXH- prefixes, 6-digit padding, bottom-right 32pt margins, removal rules', '/bates-stamp-pdf'],
+            ['Permanent Redaction', '9 Questions', '300-DPI Canvas burn-in, FRCP 5.2, HIPAA 18 PHI, Ctrl+F 0 hits', '/redact-pdf'],
+            ['Metadata & Security', '8 Questions', '/Info keys, XMP /Metadata, comments & tracked changes, EXIF GPS, ABA Rule 1.6', '/sanitize-pdf-metadata'],
+            ['Court Exhibits & Filing', '8 Questions', 'US Letter slip-sheets, bookmarks, split sizes, searchable OCR', '/merge-court-exhibits'],
           ],
         },
       },
@@ -1962,9 +1966,9 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
       'Always perform 300-DPI permanent redaction first, normalize mixed scan margins second, assemble court exhibits third, and apply sequential Bates numbering plus XMP metadata scrubbing last.',
     faqs: [
       {
-        question: 'How are the 31 legal PDF how-to questions categorized on this page?',
+        question: 'How are the 36 legal PDF how-to questions categorized on this page?',
         answer:
-          'All 31 questions are organized into four operational clusters matching litigation preparation order: Bates Numbering (Q01–Q08), Permanent Redaction (Q09–Q16), Metadata & Security (Q17–Q23), and Court Exhibits & Filing (Q24–Q31).',
+          'All 36 questions are organized into four operational clusters matching litigation preparation order: Bates Numbering, Permanent Redaction, Metadata & Security, and Court Exhibits & Filing.',
       },
       {
         question: 'Do the step-by-step tools linked in each answer upload my PDFs to a server?',
@@ -1977,12 +1981,13 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
           'Always redact SSNs and PHI permanently first via /redact-pdf, standardize mixed scan dimensions via /normalize-pdf-margins, combine exhibits via /merge-court-exhibits, and stamp sequential Bates numbers with metadata scrubbing last.',
       },
       {
-        question: 'Can I search or filter the 31 questions for specific rules like FRCP 5.2 or HIPAA?',
+        question: 'Can I search or filter the 36 questions for specific rules like FRCP 5.2 or HIPAA?',
         answer:
           'Yes. Use the category filter buttons and keyword search bar at the top of the explorer to filter questions by Bates numbering, redaction, metadata security, or court filing topics instantly.',
       },
     ],
   },
+  ...ADDITIONAL_PEOPLE_FIRST_GUIDES,
 ];
 
 const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
@@ -4970,6 +4975,7 @@ export function getGuideThreeLinkPath(slugOrRoute: string): GuideWorkflowLinkPat
         description: 'Inspect and wipe Document Info keys, XMP streams, and /PieceInfo dictionaries locally.',
       },
     },
+    ...ADDITIONAL_GUIDE_WORKFLOW_LINK_PATHS,
   };
 
   return (
@@ -7029,7 +7035,7 @@ export function renderStaticRouteHtml(
           ${
             matchedGuide.slug === 'legal-pdf-how-to-questions'
               ? `<div data-testid="how-to-questions-explorer" class="p-6 bg-white rounded-2xl border border-slate-200 space-y-4">
-              <h2 class="text-2xl font-bold text-slate-900">All 31 Legal PDF How-To Questions &amp; Step-by-Step Answers</h2>
+              <h2 class="text-2xl font-bold text-slate-900">All ${HOW_TO_QUESTIONS_CATALOG.length} Legal PDF How-To Questions &amp; Step-by-Step Answers</h2>
               <div class="space-y-4">
                 ${HOW_TO_QUESTIONS_CATALOG.map(
                   (q) => `<article id="qa-${q.number}" class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
