@@ -2608,7 +2608,7 @@ test('People-First Content & E-E-A-T Audit: focused indexability, natural Quick 
 
   const batesExamplesGraph = buildRouteJsonLdGraph('/guides/bates-number-examples')['@graph'] as Array<Record<string, unknown>>;
   const batesArticleNode = batesExamplesGraph.find((n) => n['@type'] === 'TechArticle');
-  assert.equal(batesArticleNode?.['dateModified'], '2026-12-10T00:00:00+00:00');
+  assert.equal(batesArticleNode?.['dateModified'], '2026-12-10T12:00:00+00:00');
   const batesExamplesHtml = renderStaticRouteHtml('/guides/bates-number-examples', indexHtml);
   assert.ok(batesExamplesHtml.includes('December 10, 2026'), 'Static HTML for /guides/bates-number-examples should display authentic December 10, 2026 update date');
 
@@ -2696,10 +2696,8 @@ test('Google AI-Content Guidance Refinements: scaled-content consolidation, plai
 
   // 4. Right-sized bylines + per-route dates in static HTML (byline on /about & editorial routes, omitted on /privacy, /terms, /contact)
   const batesExHtml = renderStaticRouteHtml('/guides/bates-number-examples', indexHtml);
-  const bylineSlice = batesExHtml.slice(
-    batesExHtml.indexOf('data-testid="editorial-author-byline"'),
-    batesExHtml.indexOf('data-testid="editorial-author-byline"') + 900
-  );
+  const bylineStart = batesExHtml.indexOf('data-testid="editorial-author-byline"');
+  const bylineSlice = batesExHtml.slice(bylineStart, batesExHtml.indexOf('</aside>', bylineStart));
   assert.ok(bylineSlice.includes('December 10, 2026'), 'Static byline on /guides/bates-number-examples must display authentic December 10, 2026 date');
   assert.ok(!bylineSlice.includes('December 14, 2026'), 'Static byline on /guides/bates-number-examples must not show global bumped date');
 
@@ -2798,7 +2796,7 @@ test('SQEG Dec 2026 audit fixes: zero exposed SEO jargon, first-party comparison
   const articleNode = directGraph.find((n) => n['@type'] === 'TechArticle' || n['@type'] === 'Article');
   assert.equal(
     articleNode?.['dateModified'],
-    `${expectedDates.updatedIso}T00:00:00+00:00`,
+    `${expectedDates.updatedIso}T12:00:00+00:00`,
     'buildAsymmetricJsonLdGraph must resolve per-route dateModified when omitted'
   );
   assert.equal(
@@ -2808,8 +2806,224 @@ test('SQEG Dec 2026 audit fixes: zero exposed SEO jargon, first-party comparison
   );
 });
 
+test('Google Byline Dates guidance: 1:1 visible/JSON-LD parity, ISO-8601 UTC noon timezone, zero competing footer dates, and synced /privacy & /terms badges', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const {
+    ALL_PUBLISHED_SITEMAP_ROUTES,
+    buildRouteJsonLdGraph,
+    renderStaticRouteHtml,
+  } = await import('../data/seoRoutesRegistry');
+  const { getEditorialDatesForRoute, toIsoDateTimeWithTz } = await import('../data/authors');
+  const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
 
+  // 1. toIsoDateTimeWithTz produces explicit UTC noon timestamp
+  assert.equal(toIsoDateTimeWithTz('2026-12-14'), '2026-12-14T12:00:00+00:00');
+  assert.equal(toIsoDateTimeWithTz('2026-12-07'), '2026-12-07T12:00:00+00:00');
 
+  // 2. All structured data datePublished / dateModified values use explicit ISO-8601 time + timezone (no midnight UTC shift, no bare YYYY-MM-DD)
+  const isoTzRegex = /^\d{4}-\d{2}-\d{2}T12:00:00\+00:00$/;
+  for (const route of ALL_PUBLISHED_SITEMAP_ROUTES) {
+    const graph = buildRouteJsonLdGraph(route)['@graph'] as Array<Record<string, unknown>>;
+    for (const node of graph) {
+      const nodeType = String(node['@type'] || '');
+      if (
+        nodeType === 'Article' ||
+        nodeType === 'TechArticle' ||
+        nodeType === 'WebPage' ||
+        nodeType === 'AboutPage' ||
+        nodeType === 'ContactPage' ||
+        nodeType === 'CollectionPage' ||
+        nodeType === 'SoftwareApplication'
+      ) {
+        if (typeof node['datePublished'] === 'string') {
+          assert.match(
+            node['datePublished'],
+            isoTzRegex,
+            `${route} (${nodeType}) datePublished must include T12:00:00+00:00`
+          );
+        }
+        if (typeof node['dateModified'] === 'string') {
+          assert.match(
+            node['dateModified'],
+            isoTzRegex,
+            `${route} (${nodeType}) dateModified must include T12:00:00+00:00`
+          );
+        }
+      }
+    }
+  }
 
+  // 3. Visible Published + Last updated byline matches JSON-LD 1:1 on guides, hubs, comparisons, research, and /about
+  for (const route of [
+    '/guides/why-black-boxes-fail-pdf-redaction',
+    '/guides/bates-number-examples',
+    '/bates-numbering-guide',
+    '/compare/legalbates-vs-adobe-acrobat',
+    '/research/state-of-client-side-pdf-security-2026',
+    '/about',
+  ]) {
+    const expected = getEditorialDatesForRoute(route);
+    const html = renderStaticRouteHtml(route, indexHtml);
+    assert.ok(
+      html.includes(`Published <time datetime="${expected.publishedDateTimeIso}">${expected.publishedLabel}</time>`),
+      `${route} static HTML must display Published date matching JSON-LD`
+    );
+    assert.ok(
+      html.includes(`Last updated: <time datetime="${expected.updatedDateTimeIso}">${expected.updatedLabel}</time>`),
+      `${route} static HTML must display Last updated date matching JSON-LD`
+    );
+    assert.ok(
+      !html.includes('Last Reviewed: December 10, 2026'),
+      `${route} must not render competing stale Last Reviewed date in footer proof block`
+    );
+  }
 
+  // 4. Standalone guides have no competing raw ISO fallback or duplicate eyebrow <time>
+  const guidesHubSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/ServiceSeoAndGuidesHub.tsx'),
+    'utf-8'
+  );
+  assert.ok(
+    !guidesHubSrc.includes("article.dateModified || '2026-12-13'"),
+    'ServiceSeoAndGuidesHub.tsx must not fall back to hardcoded 2026-12-13 date'
+  );
+  const redactionGuideHtml = renderStaticRouteHtml('/guides/why-black-boxes-fail-pdf-redaction', indexHtml);
+  const timeTagMatches = redactionGuideHtml.match(/<time\b/g) || [];
+  assert.equal(
+    timeTagMatches.length,
+    2,
+    'Standalone guide static HTML should emit only the 2 authoritative byline <time> tags (Published + Last updated)'
+  );
 
+  // 5. /privacy and /terms hero badges match ROUTE_EDITORIAL_DATES 1:1 (no Effective December 9 drift)
+  const privacyHtml = renderStaticRouteHtml('/privacy', indexHtml);
+  assert.ok(privacyHtml.includes('Last updated December 12, 2026'));
+  assert.ok(!privacyHtml.includes('Effective December 9, 2026'));
+
+  const termsHtml = renderStaticRouteHtml('/terms', indexHtml);
+  assert.ok(termsHtml.includes('Last updated December 10, 2026'));
+  assert.ok(!termsHtml.includes('Effective December 9, 2026'));
+});
+
+test('Google ProfilePage guidance: /author/faisal-hassan-dar emits valid ProfilePage JSON-LD, links all Article authors, and maintains /about as AboutPage', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const {
+    ALL_PUBLISHED_SITEMAP_ROUTES,
+    GUIDE_HUB_ARTICLES,
+    INDEXABLE_CANONICAL_SITEMAP_ROUTES,
+    buildRouteJsonLdGraph,
+    renderStaticRouteHtml,
+  } = await import('../data/seoRoutesRegistry');
+  const { AUTHOR_PROFILE_ROUTE, PRIMARY_AUTHOR, getEditorialDatesForRoute } = await import(
+    '../data/authors'
+  );
+
+  assert.equal(AUTHOR_PROFILE_ROUTE, '/author/faisal-hassan-dar');
+  assert.ok(
+    INDEXABLE_CANONICAL_SITEMAP_ROUTES.includes(AUTHOR_PROFILE_ROUTE),
+    '/author/faisal-hassan-dar must be an indexable canonical sitemap route'
+  );
+
+  // 1. ProfilePage JSON-LD on /author/faisal-hassan-dar
+  const profileGraph = buildRouteJsonLdGraph(AUTHOR_PROFILE_ROUTE)['@graph'] as Array<
+    Record<string, unknown>
+  >;
+  const profilePage = profileGraph.find((n) => n['@type'] === 'ProfilePage');
+  assert.ok(profilePage, 'Expected ProfilePage node in /author/faisal-hassan-dar JSON-LD');
+
+  const expectedDates = getEditorialDatesForRoute(AUTHOR_PROFILE_ROUTE);
+  assert.equal(profilePage?.['dateCreated'], expectedDates.publishedDateTimeIso);
+  assert.equal(profilePage?.['dateModified'], expectedDates.updatedDateTimeIso);
+
+  const mainEntity = profilePage?.['mainEntity'] as Record<string, unknown>;
+  assert.equal(mainEntity?.['@type'], 'Person');
+  assert.equal(mainEntity?.['@id'], 'https://www.legalbates.com/#lead-engineer');
+  assert.equal(mainEntity?.['name'], PRIMARY_AUTHOR.name);
+  assert.equal(mainEntity?.['alternateName'], 'faixu');
+  assert.equal(mainEntity?.['identifier'], 'faisal-hassan-dar');
+  assert.equal(mainEntity?.['url'], 'https://www.legalbates.com/author/faisal-hassan-dar');
+  assert.equal(
+    'image' in mainEntity,
+    false,
+    'Person mainEntity must NOT include a placeholder/icon image property'
+  );
+  assert.ok(
+    Array.isArray(mainEntity?.['sameAs']) &&
+      (mainEntity['sameAs'] as string[]).includes('https://github.com/faixu'),
+    'Person mainEntity must include GitHub sameAs verification link'
+  );
+
+  const interaction = mainEntity?.['agentInteractionStatistic'] as Record<string, unknown>;
+  assert.equal(interaction?.['@type'], 'InteractionCounter');
+  assert.equal(interaction?.['interactionType'], 'https://schema.org/WriteAction');
+
+  const hasPart = profilePage?.['hasPart'] as Array<Record<string, unknown>>;
+  const expectedWorkCount = GUIDE_HUB_ARTICLES.length + 2; // 2026 research report + bates-numbering-best-practices + all guide articles
+  assert.equal(hasPart.length, expectedWorkCount);
+  assert.equal(interaction?.['userInteractionCount'], expectedWorkCount);
+  for (const part of hasPart) {
+    assert.ok(typeof part['headline'] === 'string' && (part['headline'] as string).length > 5);
+    assert.ok(
+      typeof part['url'] === 'string' &&
+        (part['url'] as string).startsWith('https://www.legalbates.com/')
+    );
+    assert.match(String(part['datePublished']), /^\d{4}-\d{2}-\d{2}T12:00:00\+00:00$/);
+    assert.deepEqual(part['author'], { '@id': 'https://www.legalbates.com/#lead-engineer' });
+  }
+
+  // 2. /about remains Organization AboutPage (not ProfilePage)
+  const aboutGraph = buildRouteJsonLdGraph('/about')['@graph'] as Array<Record<string, unknown>>;
+  const aboutPage = aboutGraph.find((n) => n['@type'] === 'AboutPage');
+  assert.ok(aboutPage, '/about must remain AboutPage');
+  assert.deepEqual(aboutPage?.['mainEntity'], { '@id': 'https://www.legalbates.com/#organization' });
+
+  // 3. Every Article / TechArticle across all published routes points author.url to /author/faisal-hassan-dar
+  for (const route of ALL_PUBLISHED_SITEMAP_ROUTES) {
+    const graph = buildRouteJsonLdGraph(route)['@graph'] as Array<Record<string, unknown>>;
+    for (const node of graph) {
+      if (node['@type'] === 'Article' || node['@type'] === 'TechArticle') {
+        const author = node['author'] as Record<string, unknown> | undefined;
+        assert.equal(
+          author?.['url'],
+          'https://www.legalbates.com/author/faisal-hassan-dar',
+          `${route} (${String(node['@type'])}) author.url must point to /author/faisal-hassan-dar`
+        );
+      }
+    }
+  }
+
+  // 4. Static prerendered HTML for /author/faisal-hassan-dar and guide bylines
+  const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
+  const profileHtml = renderStaticRouteHtml(AUTHOR_PROFILE_ROUTE, indexHtml);
+  assert.ok(profileHtml.includes('data-testid="author-profile-static"'));
+  assert.ok(profileHtml.includes('data-testid="author-published-works"'));
+  assert.ok(profileHtml.includes('"@type": "ProfilePage"'));
+  assert.ok(!profileHtml.includes('data-testid="editorial-author-byline"'));
+
+  const guideHtml = renderStaticRouteHtml('/guides/why-black-boxes-fail-pdf-redaction', indexHtml);
+  assert.ok(
+    guideHtml.includes('href="/author/faisal-hassan-dar"'),
+    'Static guide editorial byline must link author name to /author/faisal-hassan-dar'
+  );
+  assert.ok(
+    !guideHtml.includes('/about#lead-engineer'),
+    'Static guide HTML must not contain legacy /about#lead-engineer author links'
+  );
+
+  // 5. Parity across sitemap.xml, llms.txt, llms-full.txt, server.ts, vercel.json, and public/_redirects
+  const sitemapXml = fs.readFileSync(path.resolve(process.cwd(), 'public/sitemap.xml'), 'utf-8');
+  const llmsTxt = fs.readFileSync(path.resolve(process.cwd(), 'public/llms.txt'), 'utf-8');
+  const llmsFullTxt = fs.readFileSync(path.resolve(process.cwd(), 'public/llms-full.txt'), 'utf-8');
+  const serverTs = fs.readFileSync(path.resolve(process.cwd(), 'server.ts'), 'utf-8');
+  const vercelJson = fs.readFileSync(path.resolve(process.cwd(), 'vercel.json'), 'utf-8');
+  const redirectsFile = fs.readFileSync(path.resolve(process.cwd(), 'public/_redirects'), 'utf-8');
+
+  assert.ok(sitemapXml.includes('<loc>https://www.legalbates.com/author/faisal-hassan-dar</loc>'));
+  assert.ok(llmsTxt.includes('https://www.legalbates.com/author/faisal-hassan-dar'));
+  assert.ok(llmsFullTxt.includes('https://www.legalbates.com/author/faisal-hassan-dar'));
+  assert.ok(serverTs.includes("'/author/faisal-hassan-dar'"));
+  assert.ok(vercelJson.includes('"/author/faisal-hassan-dar"'));
+  assert.ok(redirectsFile.includes('/author/faisal-hassan-dar /author/faisal-hassan-dar/index.html 200'));
+});

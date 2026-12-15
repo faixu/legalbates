@@ -178,9 +178,10 @@ Yes. LegalBates runs natively on desktop (macOS, Windows, Linux) and mobile brow
 - https://www.legalbates.com/guides/malformed-pdf-structure
 - https://www.legalbates.com/tools/redact-medical-records-pdf
 
-### Company & Legal Pages (6 Routes)
+### Company & Legal Pages (7 Routes)
 - https://www.legalbates.com/tools
 - https://www.legalbates.com/about
+- https://www.legalbates.com/author/faisal-hassan-dar
 - https://www.legalbates.com/privacy
 - https://www.legalbates.com/terms
 - https://www.legalbates.com/contact

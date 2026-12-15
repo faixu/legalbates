@@ -8,10 +8,14 @@
  * expertise without fabricated attorney licenses or bar numbers.
  */
 
+export const AUTHOR_PROFILE_ROUTE = '/author/faisal-hassan-dar' as const;
+
 export interface EditorialProfile {
   id: string;
   schemaId: string;
   name: string;
+  alternateName?: string;
+  identifier?: string;
   role: string;
   shortRole: string;
   credentials: string;
@@ -41,10 +45,25 @@ export const EDITORIAL_DATES = {
 
 export interface RouteEditorialDates {
   publishedIso: string;
+  publishedLabel: string;
+  publishedDateTimeIso: string;
   updatedIso: string;
   updatedLabel: string;
+  updatedDateTimeIso: string;
   reviewedIso: string;
   reviewedLabel: string;
+}
+
+/**
+ * Formats a YYYY-MM-DD date string into an ISO-8601 timestamp with explicit UTC timezone
+ * at 12:00:00+00:00 (noon UTC) so the calendar day stays consistent across UTC and all U.S. timezones.
+ */
+export function toIsoDateTimeWithTz(isoDate: string): string {
+  const trimmed = (isoDate || '').trim();
+  if (/^\d{4}-\d{2}-\d{2}T/.test(trimmed)) return trimmed;
+  const match = /^(\d{4}-\d{2}-\d{2})$/.exec(trimmed);
+  if (!match) return trimmed;
+  return `${match[1]}T12:00:00+00:00`;
 }
 
 const MONTH_NAMES = [
@@ -88,6 +107,7 @@ export const ROUTE_EDITORIAL_DATES: Record<string, { publishedIso: string; updat
   '/merge-court-exhibits': { publishedIso: '2026-12-07', updatedIso: '2026-12-12', reviewedIso: '2026-12-12' },
   '/bates-numbering': { publishedIso: '2026-12-07', updatedIso: '2026-12-13', reviewedIso: '2026-12-13' },
   '/tools/redact-medical-records-pdf': { publishedIso: '2026-12-08', updatedIso: '2026-12-12', reviewedIso: '2026-12-12' },
+  '/guides': { publishedIso: '2026-12-07', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
   '/guides/how-to-add-bates-numbers-to-pdf': { publishedIso: '2026-12-07', updatedIso: '2026-12-13', reviewedIso: '2026-12-13' },
   '/guides/why-black-boxes-fail-pdf-redaction': { publishedIso: '2026-12-07', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
   '/guides/how-to-permanently-redact-ssns-and-phi-in-a-pdf': { publishedIso: '2026-12-07', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
@@ -110,6 +130,7 @@ export const ROUTE_EDITORIAL_DATES: Record<string, { publishedIso: string; updat
   '/bates-numbering-guide': { publishedIso: '2026-12-08', updatedIso: '2026-12-12', reviewedIso: '2026-12-12' },
   '/pdf-redaction-guide': { publishedIso: '2026-12-08', updatedIso: '2026-12-12', reviewedIso: '2026-12-12' },
   '/about': { publishedIso: '2026-12-07', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
+  '/author/faisal-hassan-dar': { publishedIso: '2026-12-07', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
   '/privacy': { publishedIso: '2026-12-07', updatedIso: '2026-12-12', reviewedIso: '2026-12-12' },
   '/terms': { publishedIso: '2026-12-07', updatedIso: '2026-12-10', reviewedIso: '2026-12-10' },
   '/contact': { publishedIso: '2026-12-07', updatedIso: '2026-12-10', reviewedIso: '2026-12-10' },
@@ -126,8 +147,11 @@ export function getEditorialDatesForRoute(
   const reviewedIso = entry?.reviewedIso || updatedIso;
   return {
     publishedIso,
+    publishedLabel: formatIsoDateLabel(publishedIso),
+    publishedDateTimeIso: toIsoDateTimeWithTz(publishedIso),
     updatedIso,
     updatedLabel: formatIsoDateLabel(updatedIso),
+    updatedDateTimeIso: toIsoDateTimeWithTz(updatedIso),
     reviewedIso,
     reviewedLabel: formatIsoDateLabel(reviewedIso),
   };
@@ -255,12 +279,14 @@ export const PRIMARY_AUTHOR: EditorialProfile = {
   id: 'faisal-hassan-dar',
   schemaId: 'https://www.legalbates.com/#lead-engineer',
   name: 'Faisal Hassan Dar',
+  alternateName: 'faixu',
+  identifier: 'faisal-hassan-dar',
   role: 'Founder & Software Engineer, LegalBates',
   shortRole: 'Founder & Software Engineer',
   credentials:
     'Creator of LegalBates client-side pdf-lib, pdfjs-dist, and HTML5 Canvas processing pipeline; focuses on FRCP Rule 5.2 raster burn-in redaction, Rule 34 continuous Bates pagination, and PDF/XMP container sanitization.',
   bio: 'Faisal Hassan Dar builds and maintains LegalBates and writes its technical workflow guides, focusing on zero-upload browser PDF manipulation, local RAM isolation, and verifiable text-stream destruction.',
-  profileUrl: '/about',
+  profileUrl: AUTHOR_PROFILE_ROUTE,
   sameAs: [
     'https://github.com/faixu',
     'https://github.com/faixu/legal-pdf-tools',

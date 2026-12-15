@@ -95,6 +95,7 @@ const VALID_SPA_PATHS = new Set([
   '/tools',
   '/tools/redact-medical-records-pdf',
   '/about',
+  '/author/faisal-hassan-dar',
   '/privacy',
   '/terms',
   '/contact',

@@ -288,6 +288,7 @@
     { "source": "/research/state-of-client-side-pdf-security-2026", "destination": "/research/state-of-client-side-pdf-security-2026/index.html" },
     { "source": "/tools/redact-medical-records-pdf", "destination": "/tools/redact-medical-records-pdf/index.html" },
     { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/author/faisal-hassan-dar", "destination": "/author/faisal-hassan-dar/index.html" },
     { "source": "/privacy", "destination": "/privacy/index.html" },
     { "source": "/terms", "destination": "/terms/index.html" },
     { "source": "/contact", "destination": "/contact/index.html" },

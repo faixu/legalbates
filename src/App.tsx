@@ -178,6 +178,11 @@ const ResearchReportPage = lazy(() =>
     default: m.ResearchReportPage,
   }))
 );
+const AuthorProfilePage = lazy(() =>
+  import('./components/AuthorProfilePage').then((m) => ({
+    default: m.AuthorProfilePage,
+  }))
+);
 
 const HIGH_INTENT_TOOL_ROUTES: readonly HighIntentToolRoute[] = [
   '/redact-pdf',
@@ -1346,6 +1351,14 @@ export default function App() {
             </>
           ) : isAllUtilitiesRoute ? (
             <HtmlSitemapPage route={currentRoutePath} onNavigateToRoute={navigateToPath} />
+          ) : currentRoutePath === '/author/faisal-hassan-dar' ? (
+            <>
+              <AuthorProfilePage onNavigateToRoute={navigateToPath} />
+              <RelatedLegalWorkflowsHub
+                currentRoute={currentRoutePath}
+                onNavigateToRoute={navigateToPath}
+              />
+            </>
           ) : currentRoutePath === '/about' ||
             currentRoutePath === '/privacy' ||
             currentRoutePath === '/terms' ||
@@ -1712,14 +1725,14 @@ export default function App() {
                       <div
                         role="tablist"
                         aria-label="Legal PDF Processing Mode"
-                        className="grid grid-cols-3 p-1 bg-zinc-200/70 rounded-xl gap-1"
+                        className="grid grid-cols-3 items-stretch p-1 bg-zinc-200/70 rounded-xl gap-1"
                       >
                         <button
                           type="button"
                           role="tab"
                           aria-selected={toolMode === 'bates'}
                           onClick={() => setToolMode('bates')}
-                          className={`px-2.5 py-2 text-xs font-semibold rounded-lg transition-all whitespace-nowrap ${
+                          className={`min-w-0 flex items-center justify-center text-center px-1.5 sm:px-2.5 py-2 text-[11px] sm:text-xs leading-tight font-semibold rounded-lg transition-all whitespace-normal sm:whitespace-nowrap ${
                             toolMode === 'bates'
                               ? 'bg-white text-zinc-950 shadow-2xs'
                               : 'text-zinc-700 hover:text-zinc-950'
@@ -1732,7 +1745,7 @@ export default function App() {
                           role="tab"
                           aria-selected={toolMode === 'redact'}
                           onClick={() => setToolMode('redact')}
-                          className={`px-2.5 py-2 text-xs font-semibold rounded-lg transition-all whitespace-nowrap ${
+                          className={`min-w-0 flex items-center justify-center text-center px-1.5 sm:px-2.5 py-2 text-[11px] sm:text-xs leading-tight font-semibold rounded-lg transition-all whitespace-normal sm:whitespace-nowrap ${
                             toolMode === 'redact'
                               ? 'bg-white text-zinc-950 shadow-2xs'
                               : 'text-zinc-700 hover:text-zinc-950'
@@ -1745,7 +1758,7 @@ export default function App() {
                           role="tab"
                           aria-selected={toolMode === 'metadata'}
                           onClick={() => setToolMode('metadata')}
-                          className={`px-2.5 py-2 text-xs font-semibold rounded-lg transition-all whitespace-nowrap ${
+                          className={`min-w-0 flex items-center justify-center text-center px-1.5 sm:px-2.5 py-2 text-[11px] sm:text-xs leading-tight font-semibold rounded-lg transition-all whitespace-normal sm:whitespace-nowrap ${
                             toolMode === 'metadata'
                               ? 'bg-white text-zinc-950 shadow-2xs'
                               : 'text-zinc-700 hover:text-zinc-950'
@@ -2976,6 +2989,7 @@ export default function App() {
                   { label: 'Terms of Use', route: '/terms', title: 'Terms of Service' },
                   { label: 'Security Architecture', route: '/guides/how-client-side-redaction-works', title: 'How Client-Side Redaction Works' },
                   { label: 'About LegalBates', route: '/about', title: 'About LegalBates' },
+                  { label: 'Author Profile', route: '/author/faisal-hassan-dar', title: 'Faisal Hassan Dar — LegalBates Author Profile' },
                   { label: 'Contact', route: '/contact', title: 'Contact LegalBates' },
                   { label: 'HTML Sitemap', route: '/sitemap', title: 'HTML Sitemap' },
                 ].map((item) => (

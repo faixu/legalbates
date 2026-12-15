@@ -800,6 +800,10 @@ export function getBreadcrumbsForRoute(route: string): BreadcrumbItem[] {
       label: 'HIPAA Medical Records Redaction',
     },
     '/about': { label: 'About LegalBates' },
+    '/author/faisal-hassan-dar': {
+      category: { label: 'About LegalBates', route: '/about' },
+      label: 'Faisal Hassan Dar',
+    },
     '/privacy': { label: 'Privacy Policy' },
     '/terms': { label: 'Terms of Use' },
     '/contact': { label: 'Contact Support' },

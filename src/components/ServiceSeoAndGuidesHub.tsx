@@ -50,7 +50,9 @@ import { getDescriptiveLinkTitle } from '../data/linkTitles';
 import { AuthorBylineBanner } from './AuthorBylineBanner';
 import { getGuideVideoBySlug, getUpwardPillarHubForRoute } from '../data/guides';
 import {
+  AUTHOR_PROFILE_ROUTE,
   EDITORIAL_AI_DISCLOSURE,
+  PRIMARY_AUTHOR,
   TECHNICAL_REVIEWER,
   getEditorialDatesForRoute,
   getYmylReliabilityNoticeForRoute,
@@ -302,13 +304,20 @@ export const ProofAndTrustSection: React.FC<ProofAndTrustSectionProps> = ({
             </div>
             <div>
               <div className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
-                Authored &amp; Maintained By · Last Updated: {getEditorialDatesForRoute(route).updatedLabel} · {proof.authorReviewedDate}
+                Authored &amp; Maintained By · Last updated: <time dateTime={getEditorialDatesForRoute(route).updatedDateTimeIso}>{getEditorialDatesForRoute(route).updatedLabel}</time>
               </div>
               <h3 className="text-sm sm:text-base font-bold text-[#0F172A] mt-0.5">
-                {proof.authorName}
+                <a
+                  href={AUTHOR_PROFILE_ROUTE}
+                  title={getDescriptiveLinkTitle(AUTHOR_PROFILE_ROUTE, proof.authorName)}
+                  onClick={(e) => navigateInternalLink(e, AUTHOR_PROFILE_ROUTE, onNavigateToRoute)}
+                  className="hover:text-[#2563EB] hover:underline transition-colors"
+                >
+                  {proof.authorName}
+                </a>
               </h3>
               <p className="text-xs text-[#475569] font-medium">
-                {proof.authorRole} · Reviewed for Technical &amp; Workflow Accuracy: {TECHNICAL_REVIEWER.name}
+                {proof.authorRole} · Verified by {TECHNICAL_REVIEWER.name}
               </p>
               <p className="text-xs text-[#475569] mt-1.5 leading-relaxed max-w-3xl">
                 {proof.authorBio}
@@ -569,10 +578,19 @@ export const GuidesTopicalHubView: React.FC<GuidesTopicalHubViewProps> = ({
             </div>
             <div className="space-y-1">
               <div className="text-xs sm:text-sm font-bold text-[#0F172A]">
-                Written &amp; Reviewed by Faisal Hassan Dar, Lead Legal PDF Systems Engineer — LegalBates Editorial Team
+                Written &amp; Maintained by{' '}
+                <a
+                  href={AUTHOR_PROFILE_ROUTE}
+                  title={getDescriptiveLinkTitle(AUTHOR_PROFILE_ROUTE, PRIMARY_AUTHOR.name)}
+                  onClick={(e) => navigateInternalLink(e, AUTHOR_PROFILE_ROUTE, onNavigateToRoute)}
+                  className="underline decoration-slate-300 underline-offset-2 hover:text-[#2563EB] hover:decoration-[#2563EB] transition-colors"
+                >
+                  {PRIMARY_AUTHOR.name}
+                </a>
+                , {PRIMARY_AUTHOR.role}
               </div>
               <p className="text-xs text-[#475569]">
-                Specializing in client-side <code className="font-mono text-[#0F172A]">pdf-lib</code> / <code className="font-mono text-[#0F172A]">pdfjs-dist</code> browser architecture, FRCP Rule 5.2, and HIPAA Safe Harbor formatting · <strong className="text-[#0F172A]">Last Updated: {getEditorialDatesForRoute('/guides').updatedLabel}</strong> · Reviewed for Technical &amp; Workflow Accuracy: {TECHNICAL_REVIEWER.name} ({getEditorialDatesForRoute('/guides').reviewedLabel})
+                Specializing in client-side <code className="font-mono text-[#0F172A]">pdf-lib</code> / <code className="font-mono text-[#0F172A]">pdfjs-dist</code> browser architecture, FRCP Rule 5.2, and HIPAA Safe Harbor formatting · Published <time dateTime={getEditorialDatesForRoute('/guides').publishedDateTimeIso} className="font-semibold text-[#0F172A]">{getEditorialDatesForRoute('/guides').publishedLabel}</time> · Last updated: <time dateTime={getEditorialDatesForRoute('/guides').updatedDateTimeIso} className="font-semibold text-[#0F172A]">{getEditorialDatesForRoute('/guides').updatedLabel}</time>
               </p>
               <p className="text-[11px] text-[#475569]">
                 LegalBates provides local PDF processing software and technical workflow documentation—it does not constitute legal advice.
@@ -760,10 +778,6 @@ export const GuideArticlePageView: React.FC<GuideArticlePageViewProps> = ({
           <span>{article.categoryBadge}</span>
           <span aria-hidden="true" className="text-slate-400">•</span>
           <span className="text-slate-600">{article.readingTime}</span>
-          <span aria-hidden="true" className="text-slate-400">•</span>
-          <time dateTime={article.dateModified || '2026-12-13'} className="text-slate-600 normal-case font-medium">
-            Updated {article.dateModified || '2026-12-13'}
-          </time>
         </div>
 
         <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#0F172A] tracking-tight leading-tight mt-2">
@@ -792,8 +806,7 @@ export const GuideArticlePageView: React.FC<GuideArticlePageViewProps> = ({
         </p>
 
         <AuthorBylineBanner
-          route={`/guides/${article.slug}`}
-          updatedIso={article.dateModified}
+          route={articleRoute}
           onNavigateToRoute={onNavigateToRoute}
           className="mt-5"
         />
@@ -1137,10 +1150,17 @@ export const GuideArticlePageView: React.FC<GuideArticlePageViewProps> = ({
             </div>
             <div className="space-y-1">
               <div className="text-xs sm:text-sm font-bold text-[#0F172A]">
-                {proof.authorName}
+                <a
+                  href={AUTHOR_PROFILE_ROUTE}
+                  title={getDescriptiveLinkTitle(AUTHOR_PROFILE_ROUTE, proof.authorName)}
+                  onClick={(e) => navigateInternalLink(e, AUTHOR_PROFILE_ROUTE, onNavigateToRoute)}
+                  className="hover:text-[#2563EB] hover:underline transition-colors"
+                >
+                  {proof.authorName}
+                </a>
               </div>
               <p className="text-xs text-[#475569] font-medium">
-                {proof.authorRole} · <strong className="text-[#0F172A]">Last Updated: {getEditorialDatesForRoute(`/guides/${article.slug}`, article.dateModified).updatedLabel}</strong> · Reviewed for Technical &amp; Workflow Accuracy: {TECHNICAL_REVIEWER.name} ({getEditorialDatesForRoute(`/guides/${article.slug}`, article.dateModified).reviewedLabel})
+                {proof.authorRole} · Verified by {TECHNICAL_REVIEWER.name}
               </p>
               <p className="text-xs text-[#475569] leading-relaxed">
                 {proof.authorBio}

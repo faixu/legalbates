@@ -42,6 +42,7 @@ const CORE_LEGAL_TIER_2_ROUTES = new Set<string>([
 
 const UTILITY_AND_TRUST_ROUTES = new Set<string>([
   '/about',
+  '/author/faisal-hassan-dar',
   '/privacy',
   '/terms',
   '/contact',

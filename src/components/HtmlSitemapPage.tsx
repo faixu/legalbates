@@ -154,6 +154,11 @@ export const ALL_SITEMAP_DIRECTORY_GROUPS: DirectoryGroup[] = [
     icon: 'file',
     links: [
       { label: 'About LegalBates', route: '/about', title: 'About LegalBates' },
+      {
+        label: 'Author Profile: Faisal Hassan Dar',
+        route: '/author/faisal-hassan-dar',
+        title: 'Faisal Hassan Dar — LegalBates Author Profile',
+      },
       { label: 'Privacy Policy', route: '/privacy', title: 'Privacy Policy' },
       { label: 'Terms of Use', route: '/terms', title: 'Terms of Service' },
       { label: 'Contact Support', route: '/contact', title: 'Contact LegalBates' },

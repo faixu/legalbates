@@ -253,7 +253,7 @@
     <loc>https://www.legalbates.com/guides</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/guides" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides" />
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -540,6 +540,14 @@
     <loc>https://www.legalbates.com/about</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/about" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/about" />
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/author/faisal-hassan-dar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/author/faisal-hassan-dar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/author/faisal-hassan-dar" />
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

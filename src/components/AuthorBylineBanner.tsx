@@ -10,6 +10,7 @@
 import React from 'react';
 import { Award, Calendar, CheckCircle2, ExternalLink, FileCheck2, ShieldCheck } from 'lucide-react';
 import {
+  AUTHOR_PROFILE_ROUTE,
   EDITORIAL_REVIEW_POLICY,
   OFFICIAL_STATUTORY_URLS,
   PRIMARY_AUTHOR,
@@ -70,7 +71,8 @@ export const AuthorBylineBanner: React.FC<AuthorBylineBannerProps> = ({
                   Author &amp; Technical Verification Process
                 </h2>
                 <p className="text-xs text-[#475569]">
-                  Last Updated: {resolvedUpdatedLabel} · Reviewed for Technical &amp; Workflow Accuracy: {resolvedReviewedLabel}
+                  Published <time dateTime={routeDates.publishedDateTimeIso} className="font-semibold text-[#0F172A]">{routeDates.publishedLabel}</time> · Last updated:{' '}
+                  <time dateTime={routeDates.updatedDateTimeIso} className="font-semibold text-[#0F172A]">{resolvedUpdatedLabel}</time>
                 </p>
               </div>
             </div>
@@ -99,7 +101,14 @@ export const AuthorBylineBanner: React.FC<AuthorBylineBannerProps> = ({
                 Primary Author
               </div>
               <h3 className="text-base font-bold text-[#0F172A]">
-                {PRIMARY_AUTHOR.name}
+                <a
+                  href={AUTHOR_PROFILE_ROUTE}
+                  title={getDescriptiveLinkTitle(AUTHOR_PROFILE_ROUTE, PRIMARY_AUTHOR.name)}
+                  onClick={(e) => handleInternalNav(e, AUTHOR_PROFILE_ROUTE, onNavigateToRoute)}
+                  className="hover:text-[#2563EB] hover:underline transition-colors"
+                >
+                  {PRIMARY_AUTHOR.name}
+                </a>
               </h3>
               <p className="text-xs font-semibold text-[#334155]">
                 {PRIMARY_AUTHOR.role}
@@ -111,6 +120,16 @@ export const AuthorBylineBanner: React.FC<AuthorBylineBannerProps> = ({
                 <strong className="text-[#0F172A]">Domain Focus:</strong>{' '}
                 {PRIMARY_AUTHOR.credentials}
               </p>
+              <div className="pt-1">
+                <a
+                  href={AUTHOR_PROFILE_ROUTE}
+                  title={getDescriptiveLinkTitle(AUTHOR_PROFILE_ROUTE, PRIMARY_AUTHOR.name)}
+                  onClick={(e) => handleInternalNav(e, AUTHOR_PROFILE_ROUTE, onNavigateToRoute)}
+                  className="text-xs font-semibold text-[#2563EB] hover:underline"
+                >
+                  View Author Profile &amp; Published Guides →
+                </a>
+              </div>
             </article>
 
             <article id="editorial-review-team" className="p-5 rounded-xl bg-[#F8FAFC] border border-slate-200/80 space-y-2 scroll-mt-20">
@@ -203,7 +222,17 @@ export const AuthorBylineBanner: React.FC<AuthorBylineBannerProps> = ({
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-[#0F172A]">
-          <span className="font-bold">By {PRIMARY_AUTHOR.name}</span>
+          <span className="font-bold">
+            By{' '}
+            <a
+              href={AUTHOR_PROFILE_ROUTE}
+              title={getDescriptiveLinkTitle(AUTHOR_PROFILE_ROUTE, PRIMARY_AUTHOR.name)}
+              onClick={(e) => handleInternalNav(e, AUTHOR_PROFILE_ROUTE, onNavigateToRoute)}
+              className="text-[#0F172A] underline decoration-slate-300 underline-offset-2 hover:text-[#2563EB] hover:decoration-[#2563EB] transition-colors"
+            >
+              {PRIMARY_AUTHOR.name}
+            </a>
+          </span>
           <span className="hidden sm:inline text-slate-400" aria-hidden="true">·</span>
           <span className="text-[#475569]">{PRIMARY_AUTHOR.role}</span>
           <span className="hidden sm:inline text-slate-400" aria-hidden="true">·</span>
@@ -213,7 +242,7 @@ export const AuthorBylineBanner: React.FC<AuthorBylineBannerProps> = ({
             onClick={(e) => handleInternalNav(e, '/about', onNavigateToRoute)}
             className="font-semibold text-[#2563EB] hover:underline"
           >
-            Author Bio &amp; Editorial Policy
+            Editorial Policy
           </a>
         </div>
       </div>
@@ -222,14 +251,20 @@ export const AuthorBylineBanner: React.FC<AuthorBylineBannerProps> = ({
         <span className="inline-flex items-center gap-1.5">
           <Calendar className="w-3.5 h-3.5 text-[#2563EB]" aria-hidden="true" />
           <span>
-            Last Updated: <time dateTime={resolvedUpdatedIso} className="font-semibold text-[#0F172A]">{resolvedUpdatedLabel}</time>
+            Published{' '}
+            <time dateTime={routeDates.publishedDateTimeIso} className="font-semibold text-[#0F172A]">
+              {routeDates.publishedLabel}
+            </time>
+            {' · '}Last updated:{' '}
+            <time dateTime={routeDates.updatedDateTimeIso} className="font-semibold text-[#0F172A]">
+              {resolvedUpdatedLabel}
+            </time>
           </span>
         </span>
         <span className="inline-flex items-center gap-1.5">
           <FileCheck2 className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
           <span>
-            Reviewed for Technical &amp; Workflow Accuracy:{' '}
-            <strong className="text-[#0F172A]">{TECHNICAL_REVIEWER.name}</strong> ({resolvedReviewedLabel})
+            Verified by <strong className="text-[#0F172A]">{TECHNICAL_REVIEWER.name}</strong>
           </span>
         </span>
       </div>

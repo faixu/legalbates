@@ -73,6 +73,7 @@ For complete architecture specifications, comparison tables, FAQs, and technical
 ## Company & Machine-Readable Resources
 
 - [About LegalBates](https://www.legalbates.com/about): Engineering mission, local browser processing architecture, and legal editorial standards.
+- [Author Profile: Faisal Hassan Dar](https://www.legalbates.com/author/faisal-hassan-dar): Creator and lead software engineer profile (`@faixu`) listing all published LegalBates technical guides, engineering benchmarks, and client-side PDF architecture work.
 - [Privacy Policy](https://www.legalbates.com/privacy): Zero-upload processing guarantee confirming client PDFs never leave browser memory.
 - [Terms of Use](https://www.legalbates.com/terms): Usage terms and disclaimers for LegalBates client-side document tools.
 - [Contact LegalBates](https://www.legalbates.com/contact): Direct support and compliance contact (`contact@legalbates.com`).
@@ -88,7 +89,7 @@ For complete architecture specifications, comparison tables, FAQs, and technical
 
 ## Entity & Verification
 
-- **Founder & Developer:** Faisal Hassan Dar
+- **Founder & Developer:** [Faisal Hassan Dar](https://www.legalbates.com/author/faisal-hassan-dar) (`@faixu`)
 - **Architecture:** 100% Client-Side Browser RAM (`pdf-lib`, `pdfjs-dist`, HTML5 Canvas); zero server-side file storage or transmission.
 - **Pricing:** Free forever, no account signup required.
 - **Contact:** `contact@legalbates.com`

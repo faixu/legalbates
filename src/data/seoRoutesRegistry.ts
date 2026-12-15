@@ -36,6 +36,7 @@ import {
 } from './topicClusterHubs';
 import { HOW_TO_QUESTIONS_CATALOG } from './howToQuestionsCatalog';
 import {
+  AUTHOR_PROFILE_ROUTE,
   EDITORIAL_AI_DISCLOSURE,
   EDITORIAL_DATES,
   EDITORIAL_REVIEW_POLICY,
@@ -3823,13 +3824,80 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
     schemaCategory: 'Legal Technology Organization',
   },
 
+  '/author/faisal-hassan-dar': {
+    route: '/author/faisal-hassan-dar',
+    title: 'Faisal Hassan Dar — LegalBates Author Profile & Guides',
+    description:
+      'Author profile for Faisal Hassan Dar (@faixu), creator of LegalBates. Browse technical guides on Bates numbering, 300-DPI PDF redaction, and security.',
+    h1: 'Faisal Hassan Dar — Founder & Software Engineer, LegalBates',
+    heroBadge: 'Author Profile · @faixu · LegalBates Creator',
+    subtitle:
+      'Creator and lead software engineer of LegalBates, specializing in browser-native pdf-lib / pdfjs-dist document pipelines, permanent raster redaction, and litigation production standards.',
+    primaryKeyword: 'faisal hassan dar legalbates',
+    secondaryKeywords: [
+      'legalbates author profile',
+      'client side pdf architecture engineer',
+      'faixu legal pdf tools',
+    ],
+    introParagraphs: [
+      'Faisal Hassan Dar (@faixu) is the founder and lead software engineer of LegalBates, a zero-upload legal PDF utility suite running locally inside the user’s browser via pdf-lib, pdfjs-dist, and HTML5 Canvas.',
+      'His engineering and technical writing focus on irreversible 300-DPI raster redaction verification, sequential FRCP Rule 34 Bates numbering, Document Info and XMP metadata deletion, and reproducible client-side security benchmarks.',
+    ],
+    primaryActionLabel: 'Explore Legal PDF Guides',
+    primaryActionRoute: '/guides',
+    examples: [],
+    contextualLinks: [
+      {
+        roleLabel: 'Organization',
+        anchorText: 'About LegalBates & Editorial Policy',
+        route: '/about',
+        description: 'Read about LegalBates’s zero-upload architecture and verification standards.',
+      },
+      {
+        roleLabel: 'Research',
+        anchorText: '2026 Client-Side PDF Security Report',
+        route: '/research/state-of-client-side-pdf-security-2026',
+        description: 'Review engineering benchmarks comparing local raster redaction and cloud PDF platforms.',
+      },
+      {
+        roleLabel: 'Practice Hub',
+        anchorText: 'All Legal PDF Guides',
+        route: '/guides',
+        description: 'Browse all client-side Bates numbering, redaction, and metadata guides.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Who is Faisal Hassan Dar in relation to LegalBates?',
+        answer:
+          'Faisal Hassan Dar (@faixu) is the founder and software engineer who built LegalBates and authors its technical documentation on browser-native Bates numbering, 300-DPI raster redaction, and PDF metadata removal.',
+      },
+      {
+        question: 'How are technical guides authored by Faisal Hassan Dar verified?',
+        answer:
+          'Every technical claim is tested against LegalBates’s automated pdf-lib and pdfjs-dist verification suite and cross-checked against primary government sources including U.S. Courts FRCP Rule 5.2 and HHS HIPAA Safe Harbor guidance.',
+      },
+      {
+        question: 'Where can I inspect the source code and open-source architecture behind LegalBates?',
+        answer:
+          'You can review Faisal Hassan Dar’s GitHub profile (@faixu) and the LegalBates repository at github.com/faixu/legal-pdf-tools, or verify zero outbound uploads directly in your browser DevTools Network tab.',
+      },
+      {
+        question: 'Does Faisal Hassan Dar or LegalBates provide legal advice?',
+        answer:
+          'No. LegalBates provides client-side PDF processing software and technical workflow documentation; legal teams must consult licensed counsel and applicable local court rules before filing.',
+      },
+    ],
+    schemaCategory: 'Author Profile',
+  },
+
   '/privacy': {
     route: '/privacy',
     title: 'Privacy Policy — Client-Side PDF Guarantee | LegalBates',
     description:
       'Learn how client-side Bates stamping, 300-DPI permanent PDF redaction, and metadata removal execute in local browser memory with zero file uploads.',
     h1: 'Privacy Policy & Zero-Upload Security Guarantee',
-    heroBadge: 'Local Browser Memory • Zero Remote File Storage • Effective December 9, 2026',
+    heroBadge: 'Local Browser Memory • Zero Remote File Storage • Last updated December 12, 2026',
     subtitle:
       'Detailed privacy disclosures covering local ArrayBuffer document execution, GDPR/CCPA data-handling posture, analytics and advertising technologies, and browser cache controls.',
     primaryKeyword: 'legalbates privacy policy',
@@ -3900,7 +3968,7 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
     description:
       'Review permitted commercial and litigation use, practitioner verification duties, 50MB file limits, warranty disclaimers, and client-side tool terms.',
     h1: 'Terms of Use & Practitioner Verification Standards',
-    heroBadge: 'Terms of Service • LegalBates • Effective December 9, 2026',
+    heroBadge: 'Terms of Service • LegalBates • Last updated December 10, 2026',
     subtitle:
       'Binding terms governing access to browser-native Bates stamping, 300-DPI PDF redaction, exhibit merging, and metadata sanitization utilities.',
     primaryKeyword: 'legalbates terms of use',
@@ -6240,6 +6308,7 @@ export const ALL_PUBLISHED_SITEMAP_ROUTES: string[] = [
   '/tools/redact-medical-records-pdf',
   '/tools',
   '/about',
+  '/author/faisal-hassan-dar',
   '/privacy',
   '/terms',
   '/contact',
@@ -6413,7 +6482,8 @@ export function buildRouteJsonLdGraph(rawRoute: string): Record<string, unknown>
         headline: def.h1,
         inLanguage: 'en-US',
         url: canonicalUrl,
-        dateModified: getEditorialDatesForRoute('/guides').updatedIso,
+        datePublished: getEditorialDatesForRoute('/guides').publishedDateTimeIso,
+        dateModified: getEditorialDatesForRoute('/guides').updatedDateTimeIso,
         keywords: routeKeywordsString,
         description: def.description,
         isPartOf: {
@@ -6434,15 +6504,15 @@ export function buildRouteJsonLdGraph(rawRoute: string): Record<string, unknown>
           headline: article.title,
           description: article.metaDescription || article.summary,
           url: `https://www.legalbates.com/guides/${article.slug}`,
-          datePublished: artDates.publishedIso,
-          dateModified: artDates.updatedIso,
+          datePublished: artDates.publishedDateTimeIso,
+          dateModified: artDates.updatedDateTimeIso,
           lastReviewed: artDates.reviewedIso,
           author: {
             '@type': 'Person',
             '@id': 'https://www.legalbates.com/#lead-engineer',
             name: PRIMARY_AUTHOR.name,
             jobTitle: PRIMARY_AUTHOR.role,
-            url: 'https://www.legalbates.com/about#lead-engineer',
+            url: `https://www.legalbates.com${AUTHOR_PROFILE_ROUTE}`,
           },
           reviewedBy: LEGALBATES_REVIEWER_PERSON_SCHEMA,
           publisher: {
@@ -6488,6 +6558,34 @@ export function buildRouteJsonLdGraph(rawRoute: string): Record<string, unknown>
 
   const routeEditorialDates = getEditorialDatesForRoute(def.route, matchedGuide?.dateModified);
 
+  const authorPublishedWorks =
+    def.route === AUTHOR_PROFILE_ROUTE
+      ? [
+          {
+            headline: RESEARCH_REPORT_CONTENT.h1,
+            url: `https://www.legalbates.com${RESEARCH_REPORT_ROUTE}`,
+            datePublished: getEditorialDatesForRoute(RESEARCH_REPORT_ROUTE).publishedIso,
+            type: 'TechArticle' as const,
+          },
+          {
+            headline: 'Bates Numbering Best Practices for Litigation & Discovery',
+            url: 'https://www.legalbates.com/guides/bates-numbering-best-practices',
+            datePublished: getEditorialDatesForRoute('/guides/bates-numbering-best-practices')
+              .publishedIso,
+            type: 'TechArticle' as const,
+          },
+          ...GUIDE_HUB_ARTICLES.map((article) => ({
+            headline: article.title,
+            url: `https://www.legalbates.com/guides/${article.slug}`,
+            datePublished: getEditorialDatesForRoute(
+              `/guides/${article.slug}`,
+              article.dateModified
+            ).publishedIso,
+            type: 'TechArticle' as const,
+          })),
+        ]
+      : undefined;
+
   return buildAsymmetricJsonLdGraph({
     route: def.route,
     canonicalOverrideUrl: canonicalUrl,
@@ -6514,6 +6612,7 @@ export function buildRouteJsonLdGraph(rawRoute: string): Record<string, unknown>
     schemaSubCategory: def.schemaCategory,
     breadcrumbItems: crumbs,
     video: guideVideo,
+    authorPublishedWorks,
   });
 }
 
@@ -6536,7 +6635,7 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
     const artDates = getEditorialDatesForRoute(`/guides/${art.slug}`, art.dateModified);
     return `
     <article id="${escapeHtml(art.id)}" class="p-6 bg-white rounded-2xl border border-slate-200">
-      <div class="text-xs font-semibold uppercase tracking-wider text-blue-600">${escapeHtml(art.categoryBadge)} • ${escapeHtml(art.readingTime)} • <time datetime="${escapeHtml(artDates.updatedIso)}">Updated ${escapeHtml(artDates.updatedLabel)}</time></div>
+      <div class="text-xs font-semibold uppercase tracking-wider text-blue-600">${escapeHtml(art.categoryBadge)} • ${escapeHtml(art.readingTime)}${isStandalone ? '' : ` • <time datetime="${escapeHtml(artDates.updatedDateTimeIso)}">Updated ${escapeHtml(artDates.updatedLabel)}</time>`}</div>
       ${
         isStandalone
           ? ''
@@ -6964,25 +7063,28 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
     def.route.includes('redact') || def.route.includes('hipaa') || def.route.includes('financial');
 
   const isAboutPage = def.route === '/about';
+  const isAuthorProfilePage = def.route === AUTHOR_PROFILE_ROUTE;
   const routeDates = getEditorialDatesForRoute(def.route, matchedGuide?.dateModified);
   const showEditorialByline =
-    isStandaloneGuidePage ||
-    Boolean(matchedHub) ||
-    Boolean(matchedComparison) ||
-    def.route === '/guides' ||
-    def.route === RESEARCH_REPORT_ROUTE ||
-    isAboutPage;
+    !isAuthorProfilePage &&
+    (isStandaloneGuidePage ||
+      Boolean(matchedHub) ||
+      Boolean(matchedComparison) ||
+      def.route === '/guides' ||
+      def.route === RESEARCH_REPORT_ROUTE ||
+      isAboutPage);
 
   const editorialBylineHtml = showEditorialByline
     ? `<aside data-testid="editorial-author-byline" aria-label="Editorial Authorship and Technical Review" class="max-w-4xl mx-auto mb-8 p-4 rounded-xl bg-white border border-slate-200 text-xs text-slate-700 space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span id="lead-engineer" class="font-semibold text-slate-900">By <a href="/about#lead-engineer" title="About LegalBates" class="text-blue-700 underline">${escapeHtml(PRIMARY_AUTHOR.name)}</a></span>
+            <span id="lead-engineer" class="font-semibold text-slate-900">By <a href="${AUTHOR_PROFILE_ROUTE}" title="${escapeHtml(getDescriptiveLinkTitle(AUTHOR_PROFILE_ROUTE, PRIMARY_AUTHOR.name))}" class="text-blue-700 underline">${escapeHtml(PRIMARY_AUTHOR.name)}</a></span>
             <span class="text-slate-600"> — ${escapeHtml(PRIMARY_AUTHOR.role)}</span>
           </div>
           <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-600">
-            <span>Last Updated: <time datetime="${escapeHtml(routeDates.updatedIso)}">${escapeHtml(routeDates.updatedLabel)}</time></span>
-            <span id="editorial-review-team">Reviewed for Technical &amp; Workflow Accuracy: <time datetime="${escapeHtml(routeDates.reviewedIso)}">${escapeHtml(routeDates.reviewedLabel)}</time> (${escapeHtml(TECHNICAL_REVIEWER.name)})</span>
+            <span>Published <time datetime="${escapeHtml(routeDates.publishedDateTimeIso)}">${escapeHtml(routeDates.publishedLabel)}</time></span>
+            <span>Last updated: <time datetime="${escapeHtml(routeDates.updatedDateTimeIso)}">${escapeHtml(routeDates.updatedLabel)}</time></span>
+            <span id="editorial-review-team">Verified by ${escapeHtml(TECHNICAL_REVIEWER.name)}</span>
           </div>
         </div>
         ${
@@ -6994,6 +7096,67 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
             : ''
         }
       </aside>`
+    : '';
+
+  const authorProfileStaticWorks = isAuthorProfilePage
+    ? [
+        {
+          route: RESEARCH_REPORT_ROUTE,
+          title: RESEARCH_REPORT_CONTENT.h1,
+          summary: RESEARCH_REPORT_CONTENT.subtitle,
+          dates: getEditorialDatesForRoute(RESEARCH_REPORT_ROUTE),
+        },
+        {
+          route: '/guides/bates-numbering-best-practices',
+          title: 'Bates Numbering Best Practices for Litigation & Discovery',
+          summary:
+            'Operational standards for FRCP Rule 34 Bates prefixes, zero-padding conventions, safe margins, and confidentiality designations.',
+          dates: getEditorialDatesForRoute('/guides/bates-numbering-best-practices'),
+        },
+        ...GUIDE_HUB_ARTICLES.map((article) => ({
+          route: `/guides/${article.slug}`,
+          title: article.title,
+          summary: article.summary,
+          dates: getEditorialDatesForRoute(`/guides/${article.slug}`, article.dateModified),
+        })),
+      ]
+    : [];
+
+  const authorProfileHtml = isAuthorProfilePage
+    ? `<section data-testid="author-profile-static" aria-label="Author Profile and Published Works" class="max-w-5xl mx-auto my-8 space-y-6">
+        <div class="p-6 bg-white rounded-2xl border border-slate-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-blue-700">Author Profile · @${escapeHtml(PRIMARY_AUTHOR.alternateName || 'faixu')}</div>
+              <h2 class="text-xl font-bold text-slate-900 mt-0.5">${escapeHtml(PRIMARY_AUTHOR.name)}</h2>
+              <p class="text-xs font-medium text-slate-600">${escapeHtml(PRIMARY_AUTHOR.role)}</p>
+            </div>
+            <div class="flex flex-wrap gap-3 text-xs font-semibold">
+              <a href="https://github.com/faixu" target="_blank" rel="noopener noreferrer" title="${escapeHtml(getDescriptiveLinkTitle('https://github.com/faixu'))}" class="text-blue-700 underline">GitHub (@faixu)</a>
+              <a href="https://github.com/faixu/legal-pdf-tools" target="_blank" rel="noopener noreferrer" title="${escapeHtml(getDescriptiveLinkTitle('https://github.com/faixu/legal-pdf-tools'))}" class="text-blue-700 underline">LegalBates Repository</a>
+            </div>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(PRIMARY_AUTHOR.bio)}</p>
+          <p class="text-xs text-slate-600"><strong>Technical Focus:</strong> ${escapeHtml(PRIMARY_AUTHOR.credentials)}</p>
+          <div class="text-xs text-slate-600 pt-2 border-t border-slate-100">
+            Profile created <time datetime="${escapeHtml(routeDates.publishedDateTimeIso)}">${escapeHtml(routeDates.publishedLabel)}</time> · Last updated: <time datetime="${escapeHtml(routeDates.updatedDateTimeIso)}">${escapeHtml(routeDates.updatedLabel)}</time> · ${authorProfileStaticWorks.length} published guides &amp; reports
+          </div>
+        </div>
+        <div data-testid="author-published-works" class="space-y-3">
+          <h2 class="text-xl font-bold text-slate-900">Published Guides &amp; Technical Reports (${authorProfileStaticWorks.length})</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${authorProfileStaticWorks
+              .map(
+                (work) => `<article class="p-4 bg-white rounded-xl border border-slate-200 space-y-1.5">
+              <h3 class="text-sm font-bold text-slate-900"><a href="${escapeHtml(work.route)}" title="${escapeHtml(getDescriptiveLinkTitle(work.route, work.title))}" class="hover:text-blue-700 underline">${escapeHtml(work.title)}</a></h3>
+              <p class="text-xs text-slate-600">${escapeHtml(work.summary)}</p>
+              <div class="text-[11px] text-slate-500">Published <time datetime="${escapeHtml(work.dates.publishedDateTimeIso)}">${escapeHtml(work.dates.publishedLabel)}</time> · Updated <time datetime="${escapeHtml(work.dates.updatedDateTimeIso)}">${escapeHtml(work.dates.updatedLabel)}</time></div>
+            </article>`
+              )
+              .join('\n')}
+          </div>
+        </div>
+      </section>`
     : '';
 
   const ymylNotice = getYmylReliabilityNoticeForRoute(def.route);
@@ -7121,7 +7284,7 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
               </div>
               <div class="pt-3 border-t border-slate-100">
                 <p class="font-bold text-slate-900">${escapeHtml(proof.authorName)} — ${escapeHtml(proof.authorRole)}</p>
-                <p class="mt-1">${escapeHtml(proof.authorBio)} (${escapeHtml(proof.authorReviewedDate)}). <a href="/about" title="About LegalBates" class="text-blue-600 font-semibold underline">About LegalBates &amp; Engineering Standards</a></p>
+                <p class="mt-1">${escapeHtml(proof.authorBio)} <a href="/about" title="About LegalBates" class="text-blue-600 font-semibold underline">About LegalBates &amp; Engineering Standards</a></p>
               </div>
             </div>
           </div>
@@ -7141,12 +7304,12 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
           </div>
           <div class="pt-3 border-t border-slate-200">
             <p class="font-bold text-slate-900">${escapeHtml(proof.authorName)} — ${escapeHtml(proof.authorRole)}</p>
-            <p class="mt-1">${escapeHtml(proof.authorBio)} (<time datetime="${EDITORIAL_DATES.reviewedIso}">${escapeHtml(proof.authorReviewedDate)}</time>). <a href="/about" title="About LegalBates" class="text-blue-600 font-semibold underline">About LegalBates</a></p>
+            <p class="mt-1">${escapeHtml(proof.authorBio)} <a href="/about" title="About LegalBates" class="text-blue-600 font-semibold underline">About LegalBates</a></p>
           </div>
         </section>`
     : `<aside aria-label="Local Browser Architecture Note" class="mt-8 p-5 bg-white rounded-xl border border-slate-200 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-3">
           <span><strong class="text-slate-900">${escapeHtml(def.h1)}</strong> — executes 100% locally in browser memory via pdf-lib &amp; pdfjs-dist (up to 50 MB per session, zero uploads).</span>
-          <span>Reviewed ${escapeHtml(EDITORIAL_DATES.reviewedLabel)} · <a href="/about" title="About LegalBates" class="text-blue-700 font-semibold underline">About LegalBates</a></span>
+          <span><a href="/about" title="About LegalBates" class="text-blue-700 font-semibold underline">About LegalBates</a></span>
         </aside>`;
 
   const examplesHtml =
@@ -7345,6 +7508,7 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
     def.route === '/pdf-redaction-guide' ||
     def.route === RESEARCH_REPORT_ROUTE ||
     def.route === '/about' ||
+    def.route === AUTHOR_PROFILE_ROUTE ||
     def.route === '/privacy' ||
     def.route === '/terms' ||
     def.route === '/contact';
@@ -7404,6 +7568,7 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
           <p class="text-sm sm:text-base text-zinc-600 mt-3 max-w-3xl mx-auto leading-relaxed">${escapeHtml(def.subtitle)}</p>
         </section>
         ${editorialBylineHtml}
+        ${authorProfileHtml}
         ${serviceOverviewHtml}
         ${aeoDirectAnswersHtml}
         ${presetWorkflowHtml}
@@ -7516,6 +7681,7 @@ export function renderStaticRouteHtml(rawRoute: string, templateHtml: string): s
               <a href="/llms.txt" title="LegalBates LLMs Summary">llms.txt</a>
               <a href="/llms-full.txt" title="LegalBates Full Documentation for LLMs">llms-full.txt</a>
               <a href="/about" title="About LegalBates">About</a>
+              <a href="/author/faisal-hassan-dar" title="Faisal Hassan Dar — LegalBates Author Profile">Author</a>
               <a href="/privacy" title="Privacy Policy">Privacy Policy</a>
               <a href="/terms" title="Terms of Service">Terms of Use</a>
               <a href="/contact" title="Contact LegalBates">Contact</a>

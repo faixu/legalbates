@@ -17,7 +17,7 @@ import {
   COMPARISON_PAGES,
   isComparisonRoute,
 } from '../data/asymmetricSeoData';
-import { getEditorialDatesForRoute } from '../data/authors';
+import { getEditorialDatesForRoute, toIsoDateTimeWithTz } from '../data/authors';
 
 export interface SeoFaqItem {
   question: string;
@@ -53,16 +53,24 @@ export interface BuildAsymmetricJsonLdOptions {
   featureList?: string[];
   canonicalOverrideUrl?: string;
   video?: SeoVideoObject;
+  authorPublishedWorks?: Array<{
+    headline: string;
+    url: string;
+    datePublished: string;
+    type?: 'Article' | 'TechArticle';
+  }>;
 }
 
 export const LEGALBATES_AUTHOR_PERSON_SCHEMA: Record<string, unknown> = {
   '@type': 'Person',
   '@id': 'https://www.legalbates.com/#lead-engineer',
   name: 'Faisal Hassan Dar',
+  alternateName: 'faixu',
+  identifier: 'faisal-hassan-dar',
   jobTitle: 'Founder & Software Engineer, LegalBates',
   description:
     'Creator of LegalBates, specializing in client-side pdf-lib / pdfjs-dist browser architecture, FRCP Rule 5.2, and HIPAA Safe Harbor formatting.',
-  url: 'https://www.legalbates.com/about#lead-engineer',
+  url: 'https://www.legalbates.com/author/faisal-hassan-dar',
   sameAs: [
     'https://github.com/faixu',
     'https://github.com/faixu/legal-pdf-tools',
@@ -295,6 +303,8 @@ export function buildAsymmetricJsonLdGraph(
   const reviewedIso = options.reviewedDate || routeEditorialDates.reviewedIso;
   const modifiedIso = options.dateModified || routeEditorialDates.updatedIso;
   const publishedIso = options.datePublished || routeEditorialDates.publishedIso;
+  const publishedDateTime = toIsoDateTimeWithTz(publishedIso);
+  const modifiedDateTime = toIsoDateTimeWithTz(modifiedIso);
 
   const resolvedBreadcrumbItems =
     options.breadcrumbItems && options.breadcrumbItems.length > 0
@@ -332,6 +342,7 @@ export function buildAsymmetricJsonLdGraph(
     itemListElement: breadcrumbListItems,
   });
 
+  const isAuthorProfileRoute = cleanRoute === '/author/faisal-hassan-dar';
   const isInformationalRoute =
     cleanRoute === '/about' ||
     cleanRoute === '/privacy' ||
@@ -412,7 +423,7 @@ export function buildAsymmetricJsonLdGraph(
         ? 'https://www.legalbates.com/'
         : canonicalUrl,
     inLanguage: 'en-US',
-    dateModified: modifiedIso,
+    dateModified: modifiedDateTime,
     keywords: keywordsStr,
     applicationCategory: 'BusinessApplication',
     applicationSubCategory:
@@ -482,8 +493,8 @@ export function buildAsymmetricJsonLdGraph(
       image: {
         '@id': `${canonicalUrl}#primaryimage`,
       },
-      datePublished: `${publishedIso}T00:00:00+00:00`,
-      dateModified: `${modifiedIso}T00:00:00+00:00`,
+      datePublished: publishedDateTime,
+      dateModified: modifiedDateTime,
       lastReviewed: reviewedIso,
       speakable: {
         '@type': 'SpeakableSpecification',
@@ -493,7 +504,7 @@ export function buildAsymmetricJsonLdGraph(
         '@type': 'Person',
         '@id': 'https://www.legalbates.com/#lead-engineer',
         name: 'Faisal Hassan Dar',
-        url: 'https://www.legalbates.com/about#lead-engineer',
+        url: 'https://www.legalbates.com/author/faisal-hassan-dar',
       },
       reviewedBy: {
         '@id': 'https://www.legalbates.com/#editorial-review-team',
@@ -577,6 +588,51 @@ export function buildAsymmetricJsonLdGraph(
     }
 
     graph.push(softwareApplicationNode);
+  } else if (isAuthorProfileRoute) {
+    const works = options.authorPublishedWorks || [];
+    const profilePersonEntity: Record<string, unknown> = {
+      ...LEGALBATES_AUTHOR_PERSON_SCHEMA,
+      ...(works.length > 0
+        ? {
+            agentInteractionStatistic: {
+              '@type': 'InteractionCounter',
+              interactionType: 'https://schema.org/WriteAction',
+              userInteractionCount: works.length,
+            },
+          }
+        : {}),
+    };
+    const profilePageNode: Record<string, unknown> = {
+      '@type': 'ProfilePage',
+      '@id': `${canonicalUrl}#profilepage`,
+      url: canonicalUrl,
+      name: options.title,
+      description: options.description,
+      inLanguage: 'en-US',
+      dateCreated: publishedDateTime,
+      dateModified: modifiedDateTime,
+      mainEntity: profilePersonEntity,
+      isPartOf: {
+        '@id': 'https://www.legalbates.com/#website',
+      },
+      publisher: {
+        '@id': 'https://www.legalbates.com/#organization',
+      },
+      ...(works.length > 0
+        ? {
+            hasPart: works.map((work) => ({
+              '@type': work.type || 'TechArticle',
+              headline: work.headline,
+              url: work.url,
+              datePublished: toIsoDateTimeWithTz(work.datePublished),
+              author: {
+                '@id': 'https://www.legalbates.com/#lead-engineer',
+              },
+            })),
+          }
+        : {}),
+    };
+    graph.push(profilePageNode);
   } else if (isInformationalRoute) {
     const pageType =
       cleanRoute === '/about'
@@ -594,8 +650,8 @@ export function buildAsymmetricJsonLdGraph(
       description: options.description,
       inLanguage: 'en-US',
       url: canonicalUrl,
-      datePublished: publishedIso,
-      dateModified: modifiedIso,
+      datePublished: publishedDateTime,
+      dateModified: modifiedDateTime,
       lastReviewed: reviewedIso,
       author: {
         '@id': 'https://www.legalbates.com/#lead-engineer',
