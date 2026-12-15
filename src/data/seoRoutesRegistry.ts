@@ -19,6 +19,7 @@ import {
 } from './asymmetricSeoData';
 import {
   buildAsymmetricJsonLdGraph,
+  buildImageObjectSchema,
   LEGALBATES_ORGANIZATION_SCHEMA,
   LEGALBATES_REVIEWER_PERSON_SCHEMA,
   LEGALBATES_WEBSITE_SCHEMA,
@@ -6471,10 +6472,18 @@ export function buildRouteJsonLdGraph(rawRoute: string): Record<string, unknown>
   if (def.route === '/guides') {
     const breadcrumbSchema = buildBreadcrumbJsonLdForRoute(def.route);
     const routeKeywordsString = [def.primaryKeyword, ...def.secondaryKeywords].join(', ');
+    const primaryImageId = `${canonicalUrl}#primaryimage`;
     const graph: Array<Record<string, unknown>> = [
       LEGALBATES_ORGANIZATION_SCHEMA,
       LEGALBATES_WEBSITE_SCHEMA,
       breadcrumbSchema,
+      buildImageObjectSchema({
+        id: primaryImageId,
+        url: proofProfile.comparisonImage.src,
+        width: 1200,
+        height: 630,
+        caption: proofProfile.comparisonImage.alt || `${def.h1} — technical workflow diagram`,
+      }),
       {
         '@type': 'CollectionPage',
         '@id': `${canonicalUrl}#collection`,
@@ -6486,6 +6495,12 @@ export function buildRouteJsonLdGraph(rawRoute: string): Record<string, unknown>
         dateModified: getEditorialDatesForRoute('/guides').updatedDateTimeIso,
         keywords: routeKeywordsString,
         description: def.description,
+        primaryImageOfPage: {
+          '@id': primaryImageId,
+        },
+        image: {
+          '@id': primaryImageId,
+        },
         isPartOf: {
           '@id': 'https://www.legalbates.com/#website',
         },
@@ -6504,6 +6519,9 @@ export function buildRouteJsonLdGraph(rawRoute: string): Record<string, unknown>
           headline: article.title,
           description: article.metaDescription || article.summary,
           url: `https://www.legalbates.com/guides/${article.slug}`,
+          image: {
+            '@id': primaryImageId,
+          },
           datePublished: artDates.publishedDateTimeIso,
           dateModified: artDates.updatedDateTimeIso,
           lastReviewed: artDates.reviewedIso,

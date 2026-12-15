@@ -678,9 +678,11 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
         (n) =>
           n['@type'] === 'ImageObject' &&
           n['license'] === 'https://www.legalbates.com/terms' &&
-          n['acquireLicensePage'] === 'https://www.legalbates.com/terms' &&
-          typeof n['creditText'] === 'string' &&
-          typeof n['copyrightNotice'] === 'string'
+          n['acquireLicensePage'] === 'https://www.legalbates.com/contact' &&
+          n['creditText'] === 'LegalBates' &&
+          n['copyrightNotice'] === '© 2026 LegalBates. All rights reserved.' &&
+          (n['creator'] as Record<string, unknown> | undefined)?.['@type'] === 'Organization' &&
+          (n['creator'] as Record<string, unknown> | undefined)?.['name'] === 'LegalBates'
       )
     );
     assert.ok(graph.some((n) => n['@type'] === 'Person'));
@@ -1480,6 +1482,15 @@ test('GSC Image Metadata: every ImageObject across index.html and all published 
 
   const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
 
+  assert.ok(
+    ALL_PUBLISHED_SITEMAP_ROUTES.includes('/terms'),
+    'license target /terms must be a live published route'
+  );
+  assert.ok(
+    ALL_PUBLISHED_SITEMAP_ROUTES.includes('/contact'),
+    'acquireLicensePage target /contact must be a live published route'
+  );
+
   const collectImageObjects = (node: unknown, out: Array<Record<string, unknown>> = []): Array<Record<string, unknown>> => {
     if (!node || typeof node !== 'object') return out;
     if (Array.isArray(node)) {
@@ -1497,8 +1508,38 @@ test('GSC Image Metadata: every ImageObject across index.html and all published 
     return out;
   };
 
+  const assertNoPlainStringImageFields = (
+    node: unknown,
+    imageIds: Set<string>,
+    label: string
+  ): void => {
+    if (!node || typeof node !== 'object') return;
+    if (Array.isArray(node)) {
+      for (const item of node) assertNoPlainStringImageFields(item, imageIds, label);
+      return;
+    }
+    const record = node as Record<string, unknown>;
+    for (const [key, val] of Object.entries(record)) {
+      if (key === 'image' || key === 'logo' || key === 'screenshot') {
+        assert.ok(
+          typeof val === 'object' && val !== null && !Array.isArray(val),
+          `Expected ${key} on ${label} to be an ImageObject or @id reference, got ${typeof val}`
+        );
+        const objVal = val as Record<string, unknown>;
+        if (!objVal['@type'] && typeof objVal['@id'] === 'string') {
+          assert.ok(
+            imageIds.has(objVal['@id']),
+            `Unresolved ImageObject @id reference (${objVal['@id']}) on ${label}.${key}`
+          );
+        }
+      }
+      assertNoPlainStringImageFields(val, imageIds, label);
+    }
+  };
+
   const assertValidImageObjects = (jsonLdDoc: unknown, label: string): void => {
     const imageObjects = collectImageObjects(jsonLdDoc);
+    assert.ok(imageObjects.length >= 3, `Expected at least 3 ImageObjects (#logo, #organization-image, #primaryimage) on ${label}`);
     const seenIds = new Set<string>();
     for (const img of imageObjects) {
       const id = String(img['@id'] || img['contentUrl'] || img['url'] || '');
@@ -1506,14 +1547,24 @@ test('GSC Image Metadata: every ImageObject across index.html and all published 
       seenIds.add(id);
       assert.ok(typeof img['url'] === 'string' && (img['url'] as string).startsWith('https://'), `Missing url on ${label}`);
       assert.ok(typeof img['contentUrl'] === 'string' && (img['contentUrl'] as string).startsWith('https://'), `Missing contentUrl on ${label}`);
-      assert.equal(img['width'], 1200, `Unexpected width on ${label}`);
-      assert.equal(img['height'], 630, `Unexpected height on ${label}`);
+      assert.ok(typeof img['width'] === 'number' && (img['width'] as number) > 0, `Missing width on ${label}`);
+      assert.ok(typeof img['height'] === 'number' && (img['height'] as number) > 0, `Missing height on ${label}`);
+      if (id.endsWith('#primaryimage')) {
+        assert.equal(img['width'], 1200, `Unexpected #primaryimage width on ${label}`);
+        assert.equal(img['height'], 630, `Unexpected #primaryimage height on ${label}`);
+      }
       assert.ok(typeof img['caption'] === 'string' && (img['caption'] as string).trim().length > 0, `Missing caption on ${label}`);
       assert.equal(img['copyrightNotice'], '© 2026 LegalBates. All rights reserved.', `Invalid copyrightNotice on ${label}`);
       assert.equal(img['license'], 'https://www.legalbates.com/terms', `Invalid license on ${label}`);
-      assert.equal(img['acquireLicensePage'], 'https://www.legalbates.com/terms', `Invalid acquireLicensePage on ${label}`);
+      assert.equal(img['acquireLicensePage'], 'https://www.legalbates.com/contact', `Invalid acquireLicensePage on ${label}`);
       assert.equal(img['creditText'], 'LegalBates', `Invalid creditText on ${label}`);
+      assert.deepEqual(
+        img['creator'],
+        { '@type': 'Organization', name: 'LegalBates' },
+        `Invalid creator on ${label}`
+      );
     }
+    assertNoPlainStringImageFields(jsonLdDoc, seenIds, label);
   };
 
   // 1. Validate static index.html JSON-LD
@@ -2052,9 +2103,12 @@ test('Technical SEO Audit Fixes: canonical alias map, hreflang, raster social im
   const homeGraph = buildRouteJsonLdGraph('/')['@graph'] as Array<Record<string, unknown>>;
   const webAppNode = homeGraph.find((n) => n['@type'] === 'WebApplication' && n['@id'] === 'https://www.legalbates.com/#webapp');
   assert.ok(webAppNode, 'Expected WebApplication node (#webapp) on homepage');
-  assert.ok(typeof webAppNode!['screenshot'] === 'string' && !(webAppNode!['screenshot'] as string).endsWith('.svg'));
-  assert.ok(Array.isArray(webAppNode!['featureList']) && (webAppNode!['featureList'] as unknown[]).length >= 3);
   const orgNode = homeGraph.find((n) => n['@type'] === 'Organization');
+  const orgImage = orgNode?.['image'] as Record<string, unknown> | undefined;
+  assert.deepEqual(webAppNode!['screenshot'], { '@id': 'https://www.legalbates.com/#organization-image' });
+  assert.equal(orgImage?.['@type'], 'ImageObject');
+  assert.ok(typeof orgImage?.['url'] === 'string' && !(orgImage['url'] as string).endsWith('.svg'));
+  assert.ok(Array.isArray(webAppNode!['featureList']) && (webAppNode!['featureList'] as unknown[]).length >= 3);
   assert.equal((orgNode?.['address'] as Record<string, unknown>)?.['postalCode'], '190001');
 
   // 3. Guide speakable/lastReviewed & Company/Utility routes enrichment

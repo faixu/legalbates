@@ -91,8 +91,40 @@
             "@id": "https://www.legalbates.com/#organization",
             "name": "LegalBates",
             "url": "https://www.legalbates.com/",
-            "logo": "https://www.legalbates.com/favicon.svg",
-            "image": "https://www.legalbates.com/assets/aistudio/bates_494dd382.png",
+            "logo": {
+              "@type": "ImageObject",
+              "@id": "https://www.legalbates.com/#logo",
+              "url": "https://www.legalbates.com/favicon.svg",
+              "contentUrl": "https://www.legalbates.com/favicon.svg",
+              "width": 512,
+              "height": 512,
+              "caption": "LegalBates brand logo",
+              "license": "https://www.legalbates.com/terms",
+              "acquireLicensePage": "https://www.legalbates.com/contact",
+              "creditText": "LegalBates",
+              "copyrightNotice": "© 2026 LegalBates. All rights reserved.",
+              "creator": {
+                "@type": "Organization",
+                "name": "LegalBates"
+              }
+            },
+            "image": {
+              "@type": "ImageObject",
+              "@id": "https://www.legalbates.com/#organization-image",
+              "url": "https://www.legalbates.com/assets/aistudio/bates_494dd382.png",
+              "contentUrl": "https://www.legalbates.com/assets/aistudio/bates_494dd382.png",
+              "width": 1896,
+              "height": 820,
+              "caption": "LegalBates — Client-side browser Bates numbering, permanent PDF redaction, and metadata sanitization workspace",
+              "license": "https://www.legalbates.com/terms",
+              "acquireLicensePage": "https://www.legalbates.com/contact",
+              "creditText": "LegalBates",
+              "copyrightNotice": "© 2026 LegalBates. All rights reserved.",
+              "creator": {
+                "@type": "Organization",
+                "name": "LegalBates"
+              }
+            },
             "email": "contact@legalbates.com",
             "telephone": "+91 6006580370",
             "address": {
@@ -161,12 +193,11 @@
             "height": 630,
             "caption": "Before and after visual comparison showing sequential Bates numbering applied cleanly in safe 32pt margins.",
             "license": "https://www.legalbates.com/terms",
-            "acquireLicensePage": "https://www.legalbates.com/terms",
+            "acquireLicensePage": "https://www.legalbates.com/contact",
             "creditText": "LegalBates",
             "copyrightNotice": "© 2026 LegalBates. All rights reserved.",
             "creator": {
               "@type": "Organization",
-              "@id": "https://www.legalbates.com/#organization",
               "name": "LegalBates"
             }
           },
@@ -254,7 +285,12 @@
             "operatingSystem": "All",
             "browserRequirements": "Requires JavaScript, HTML5 Canvas, and WebAssembly-capable browser",
             "isAccessibleForFree": true,
-            "screenshot": "https://www.legalbates.com/assets/aistudio/bates_494dd382.png",
+            "image": {
+              "@id": "https://www.legalbates.com/#primaryimage"
+            },
+            "screenshot": {
+              "@id": "https://www.legalbates.com/#organization-image"
+            },
             "featureList": [
               "Zero-upload browser-native PDF Bates numbering and bate stamping with custom prefix, suffix, and 3-8 digit zero padding",
               "Continuous multi-file eDiscovery batch sequencing and Chain-of-Custody Certificate PDF export",

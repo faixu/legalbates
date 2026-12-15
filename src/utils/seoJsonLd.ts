@@ -105,13 +105,72 @@ export const LEGALBATES_WEBSITE_SCHEMA: Record<string, unknown> = {
   },
 };
 
+export const LEGALBATES_IMAGE_LICENSE_URL = 'https://www.legalbates.com/terms';
+export const LEGALBATES_IMAGE_ACQUIRE_LICENSE_URL = 'https://www.legalbates.com/contact';
+export const LEGALBATES_IMAGE_CREDIT_TEXT = 'LegalBates';
+export const LEGALBATES_IMAGE_COPYRIGHT_NOTICE = '© 2026 LegalBates. All rights reserved.';
+export const LEGALBATES_LOGO_IMAGE_URL = 'https://www.legalbates.com/favicon.svg';
+export const LEGALBATES_WORKSPACE_IMAGE_URL =
+  'https://www.legalbates.com/assets/aistudio/bates_494dd382.png';
+
+export interface BuildImageObjectOptions {
+  id?: string;
+  url: string;
+  width?: number;
+  height?: number;
+  caption?: string;
+}
+
+export function buildImageObjectSchema(
+  options: BuildImageObjectOptions
+): Record<string, unknown> {
+  const absoluteUrl = options.url.startsWith('http')
+    ? options.url
+    : `https://www.legalbates.com${options.url.startsWith('/') ? options.url : `/${options.url}`}`;
+
+  return {
+    '@type': 'ImageObject',
+    ...(options.id ? { '@id': options.id } : {}),
+    url: absoluteUrl,
+    contentUrl: absoluteUrl,
+    ...(typeof options.width === 'number' ? { width: options.width } : {}),
+    ...(typeof options.height === 'number' ? { height: options.height } : {}),
+    ...(options.caption ? { caption: options.caption } : {}),
+    license: LEGALBATES_IMAGE_LICENSE_URL,
+    acquireLicensePage: LEGALBATES_IMAGE_ACQUIRE_LICENSE_URL,
+    creditText: LEGALBATES_IMAGE_CREDIT_TEXT,
+    copyrightNotice: LEGALBATES_IMAGE_COPYRIGHT_NOTICE,
+    creator: {
+      '@type': 'Organization',
+      name: 'LegalBates',
+    },
+  };
+}
+
+export const LEGALBATES_LOGO_IMAGE_SCHEMA: Record<string, unknown> = buildImageObjectSchema({
+  id: 'https://www.legalbates.com/#logo',
+  url: LEGALBATES_LOGO_IMAGE_URL,
+  width: 512,
+  height: 512,
+  caption: 'LegalBates brand logo',
+});
+
+export const LEGALBATES_WORKSPACE_IMAGE_SCHEMA: Record<string, unknown> = buildImageObjectSchema({
+  id: 'https://www.legalbates.com/#organization-image',
+  url: LEGALBATES_WORKSPACE_IMAGE_URL,
+  width: 1896,
+  height: 820,
+  caption:
+    'LegalBates — Client-side browser Bates numbering, permanent PDF redaction, and metadata sanitization workspace',
+});
+
 export const LEGALBATES_ORGANIZATION_SCHEMA: Record<string, unknown> = {
   '@type': 'Organization',
   '@id': 'https://www.legalbates.com/#organization',
   name: 'LegalBates',
   url: 'https://www.legalbates.com/',
-  logo: 'https://www.legalbates.com/favicon.svg',
-  image: 'https://www.legalbates.com/assets/aistudio/bates_494dd382.png',
+  logo: LEGALBATES_LOGO_IMAGE_SCHEMA,
+  image: LEGALBATES_WORKSPACE_IMAGE_SCHEMA,
   email: 'contact@legalbates.com',
   telephone: '+91 6006580370',
   description:
@@ -452,24 +511,15 @@ export function buildAsymmetricJsonLdGraph(
 
   graph.push(LEGALBATES_AUTHOR_PERSON_SCHEMA);
   graph.push(LEGALBATES_REVIEWER_PERSON_SCHEMA);
-  graph.push({
-    '@type': 'ImageObject',
-    '@id': `${canonicalUrl}#primaryimage`,
-    url: absoluteImageUrl,
-    contentUrl: absoluteImageUrl,
-    width: 1200,
-    height: 630,
-    caption: options.articleImageAlt || `${options.h1} — technical workflow diagram`,
-    license: 'https://www.legalbates.com/terms',
-    acquireLicensePage: 'https://www.legalbates.com/terms',
-    creditText: 'LegalBates',
-    copyrightNotice: '© 2026 LegalBates. All rights reserved.',
-    creator: {
-      '@type': 'Organization',
-      '@id': 'https://www.legalbates.com/#organization',
-      name: 'LegalBates',
-    },
-  });
+  graph.push(
+    buildImageObjectSchema({
+      id: `${canonicalUrl}#primaryimage`,
+      url: absoluteImageUrl,
+      width: 1200,
+      height: 630,
+      caption: options.articleImageAlt || `${options.h1} — technical workflow diagram`,
+    })
+  );
 
   if (options.isGuideArticle || isEditorialComparisonOrHub) {
     const resolvedArticleType =
@@ -529,6 +579,9 @@ export function buildAsymmetricJsonLdGraph(
             brand: {
               '@type': 'Brand',
               name: 'LegalBates',
+            },
+            image: {
+              '@id': `${canonicalUrl}#primaryimage`,
             },
             url: 'https://www.legalbates.com/',
             offers: freeOffer,
@@ -612,6 +665,12 @@ export function buildAsymmetricJsonLdGraph(
       dateCreated: publishedDateTime,
       dateModified: modifiedDateTime,
       mainEntity: profilePersonEntity,
+      primaryImageOfPage: {
+        '@id': `${canonicalUrl}#primaryimage`,
+      },
+      image: {
+        '@id': `${canonicalUrl}#primaryimage`,
+      },
       isPartOf: {
         '@id': 'https://www.legalbates.com/#website',
       },
@@ -662,6 +721,12 @@ export function buildAsymmetricJsonLdGraph(
       isPartOf: {
         '@id': 'https://www.legalbates.com/#website',
       },
+      primaryImageOfPage: {
+        '@id': `${canonicalUrl}#primaryimage`,
+      },
+      image: {
+        '@id': `${canonicalUrl}#primaryimage`,
+      },
       publisher: {
         '@id': 'https://www.legalbates.com/#organization',
       },
@@ -675,8 +740,18 @@ export function buildAsymmetricJsonLdGraph(
     graph.push(softwareApplicationNode);
   } else {
     const safeScreenshotUrl = /\.svg(?:[?#].*)?$/i.test(absoluteImageUrl)
-      ? 'https://www.legalbates.com/assets/aistudio/bates_494dd382.png'
+      ? LEGALBATES_WORKSPACE_IMAGE_URL
       : absoluteImageUrl;
+    const screenshotValue =
+      safeScreenshotUrl === LEGALBATES_WORKSPACE_IMAGE_URL
+        ? { '@id': 'https://www.legalbates.com/#organization-image' }
+        : buildImageObjectSchema({
+            id: `${canonicalUrl}#screenshot`,
+            url: safeScreenshotUrl,
+            width: 1200,
+            height: 630,
+            caption: options.articleImageAlt || `${options.h1} — application screenshot`,
+          });
     const webAppNode: Record<string, unknown> = {
       '@type': 'WebApplication',
       '@id': cleanRoute === '/' ? 'https://www.legalbates.com/#webapp' : `${canonicalUrl}#webapplication`,
@@ -689,7 +764,10 @@ export function buildAsymmetricJsonLdGraph(
       operatingSystem: 'Any (Web Browser)',
       browserRequirements: 'Requires JavaScript, HTML5 Canvas, and WebAssembly-capable browser',
       isAccessibleForFree: true,
-      screenshot: safeScreenshotUrl,
+      image: {
+        '@id': `${canonicalUrl}#primaryimage`,
+      },
+      screenshot: screenshotValue,
       featureList: resolvedFeatures,
       offers: freeOffer,
       publisher: {
