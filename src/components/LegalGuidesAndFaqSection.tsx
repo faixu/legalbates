@@ -14,9 +14,9 @@ const SEO_FAQ_ITEMS: FaqItem[] = [
     answer:
       'LegalBates executes PDF parsing, Bates stamping, and raster redaction directly inside your browser memory using WebAssembly and HTML5 Canvas. Confidential court exhibits, discovery productions, and medical records are never stored on external servers.',
     relatedLink: {
-      label: 'Open Bates Numbering & Stamping Suite →',
-      route: '/bates-stamp-pdf',
-      title: 'Bates Stamp PDF Tool',
+      label: 'Open Bates Numbering & Stamping Tool →',
+      route: '/bates-numbering',
+      title: 'Free Bates Numbering Tool',
     },
   },
   {
@@ -164,9 +164,9 @@ export const LegalGuidesAndFaqSection: React.FC<LegalGuidesAndFaqSectionProps> =
               </p>
             </div>
             <a
-              href="/bates-stamp-pdf"
-              title="Bates Stamp PDF Tool"
-              onClick={(e) => handleInternalLinkClick(e, '/bates-stamp-pdf')}
+              href="/bates-numbering"
+              title="Free Bates Numbering Tool"
+              onClick={(e) => handleInternalLinkClick(e, '/bates-numbering')}
               className="text-xs font-semibold text-[#2563EB] hover:underline"
             >
               Open Bates Numbering Workspace →

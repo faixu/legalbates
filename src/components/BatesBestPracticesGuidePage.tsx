@@ -223,12 +223,12 @@ export const BatesBestPracticesGuidePage: React.FC<BatesBestPracticesGuidePagePr
 
         <div className="flex flex-wrap items-center gap-4 pt-2">
           <a
-            href="/bates-stamp-pdf"
-            title="Bates Stamp PDF Tool"
-            onClick={(e) => handleNav(e, '/bates-stamp-pdf')}
+            href="/bates-numbering"
+            title={getDescriptiveLinkTitle('/bates-numbering', 'Open Bates Numbering Tool')}
+            onClick={(e) => handleNav(e, '/bates-numbering')}
             className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#1D4ED8] hover:bg-blue-800 text-white text-sm font-semibold transition-colors whitespace-nowrap"
           >
-            <span>Open Free Browser Bates Stamper</span>
+            <span>Open Bates Numbering Tool</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>
           <a
@@ -259,6 +259,33 @@ export const BatesBestPracticesGuidePage: React.FC<BatesBestPracticesGuidePagePr
           onNavigateToRoute={onNavigateToRoute}
         />
       </header>
+
+      <section
+        data-testid="bates-best-practices-top-callout"
+        aria-label="Canonical Bates Numbering Tool Callout"
+        className="bg-blue-50/70 border border-blue-200 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+      >
+        <div className="space-y-1">
+          <div className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+            Canonical Bates Numbering Tool
+          </div>
+          <h2 className="text-lg font-bold text-[#0F172A]">
+            Apply Sequential Bates Labels &amp; 36pt Safe Margins Locally
+          </h2>
+          <p className="text-sm text-slate-700 leading-relaxed">
+            Ready to stamp discovery PDFs? Open our primary Bates Numbering Tool directly in browser RAM with zero server uploads.
+          </p>
+        </div>
+        <a
+          href="/bates-numbering"
+          title={getDescriptiveLinkTitle('/bates-numbering', 'Open Bates Numbering Tool')}
+          onClick={(e) => handleNav(e, '/bates-numbering')}
+          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+        >
+          <span>Open Bates Numbering Tool</span>
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </a>
+      </section>
 
       {/* Why Standardized Bates Numbering Prevents Discovery Disputes */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6">

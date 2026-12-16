@@ -42,7 +42,7 @@ export const DEFAULT_METADATA_STRIP_OPTIONS: MetadataStripOptions = {
   stripAttachments: true,
 };
 
-export type WorkspaceToolMode = 'bates' | 'redact' | 'metadata';
+export type WorkspaceToolMode = 'bates' | 'redact' | 'metadata' | 'exhibit-sticker';
 
 export type RedactionCategory = 'ssn_pii' | 'financial' | 'hipaa' | 'custom';
 

@@ -389,10 +389,10 @@ export const GENERIC_PDF_TOOLS_CATALOG: readonly GenericPdfToolDefinition[] = [
     label: 'Repair PDF',
     shortLabel: 'Repair PDF',
     category: 'Optimize & Repair',
-    title: 'Repair Corrupted & Malformed PDF Structure Online — Free Local Tool | LegalBates',
+    title: 'Repair Corrupted PDF & Fix EOF Marker Errors Online',
     description:
-      'Fix broken xref tables, missing %%EOF markers, and malformed PDF streams locally in your browser using pdf-lib re-serialization with zero uploads.',
-    h1: 'Repair Corrupted & Malformed PDF Files Locally',
+      'Fix malformed PDF structures, invalid XRef tables, and missing End-of-File (EOF) markers directly in your browser without uploading private files.',
+    h1: 'Repair Corrupted PDF & Fix EOF Marker Errors Locally',
     heroBadge: 'Local PDF Recovery · Clean Xref Rebuild',
     subtitle:
       'Attempt resilient client-side recovery on damaged PDFs by tolerating broken objects, reconstructing a fresh cross-reference table, and saving a clean PDF.',
@@ -913,22 +913,22 @@ export const GENERIC_PDF_TOOLS_CATALOG: readonly GenericPdfToolDefinition[] = [
     category: 'Convert from PDF',
     title: 'PDF to Markdown Free — Clean .md Locally | LegalBates',
     description:
-      'Convert PDF documents into clean, structured Markdown (.md) with headings, paragraphs, and page breaks locally in your browser with zero uploads.',
+      'Export PDFs to clean Markdown preserving tables and headings for LLMs, RAG pipelines, and NotebookLM locally in your browser without cloud uploads.',
     h1: 'Convert PDF to Clean Markdown (.md) Locally',
-    heroBadge: 'Local PDF to Markdown · RAG & Docs Ready',
+    heroBadge: 'Local PDF to Markdown · LLMs, RAG & NotebookLM',
     subtitle:
-      'Extract structured headings, bullet lists, and paragraphs from any PDF into clean `.md` Markdown with live preview, one-click copy, and `.md` download.',
+      'Extract structured headings, tables, bullet lists, and paragraphs from any PDF into clean `.md` Markdown for LLMs, RAG pipelines, and NotebookLM—100% locally in your browser.',
     primaryKeyword: 'pdf to markdown',
-    secondaryKeywords: ['convert pdf to md online free', 'pdf to markdown for llm rag', 'extract markdown from pdf'],
+    secondaryKeywords: ['convert pdf to md online free', 'pdf to markdown for llm rag notebooklm', 'extract markdown from pdf'],
     ctaLabel: 'Download Markdown (.md)',
     acceptedFiles: 'application/pdf,.pdf',
     acceptLabel: 'PDF file',
     introParagraphs: [
-      'PDF to Markdown analyzes font sizes and line spacing from pdfjs-dist text items to automatically infer `#` / `##` headings, bullet points, and clean paragraph breaks—producing ready-to-commit `.md` documentation or LLM/RAG-ready text.',
-      'Preview and edit the generated Markdown right inside the browser, copy to clipboard in one click, or save a `.md` file with zero cloud transmission.',
+      'PDF to Markdown analyzes font sizes and line spacing from pdfjs-dist text items to automatically infer `#` / `##` headings, tables, bullet points, and clean paragraph breaks—producing ready-to-ingest `.md` output for LLMs, RAG pipelines, and NotebookLM.',
+      'Preview and edit the generated Markdown right inside the browser, copy to clipboard in one click, or save a `.md` file locally without cloud leaks.',
     ],
     examples: [
-      { label: 'Documentation Export', codeSample: 'Spec.pdf -> Structured Headings & Bullet Lists (.md)', useCase: 'Migrate PDF manuals into GitHub, Notion, Obsidian, or wikis.' },
+      { label: 'LLM, RAG & NotebookLM Ingestion', codeSample: 'Brief.pdf -> Clean Headings & Tables (.md)', useCase: 'Preserve structure for LLMs, RAG vector pipelines, and NotebookLM with zero cloud uploads.' },
       { label: 'Clean Text for Pipelines', codeSample: 'Optional Page Dividers (---) + Clean UTF-8 Markdown', useCase: 'Prepare clean structured documents without server uploads.' },
     ],
     relatedRoutes: ['/pdf-to-word', '/ocr', '/html-to-pdf', '/pdf-to-excel'],

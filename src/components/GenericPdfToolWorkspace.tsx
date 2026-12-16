@@ -2130,7 +2130,7 @@ export const GenericPdfToolWorkspace: React.FC<GenericPdfToolWorkspaceProps> = (
               </span>
               <button
                 type="button"
-                onClick={() => onNavigateToRoute('/bates-stamp-pdf')}
+                onClick={() => onNavigateToRoute('/bates-numbering')}
                 className="inline-flex items-center gap-1 font-medium text-blue-700 hover:underline cursor-pointer"
               >
                 <Layers className="w-3 h-3" aria-hidden="true" />

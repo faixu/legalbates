@@ -179,13 +179,13 @@ export const ADDITIONAL_PEOPLE_FIRST_GUIDES: GuideArticleDefinition[] = [
       eyebrow: 'Re-Stamp Clean Source Originals Locally',
       description:
         'Fixing a prefix or sequence mistake on an unproduced draft? Always return to the clean un-stamped source files and run a fresh sequential batch with live page-1 margin preview and an automatic Chain-of-Custody log.',
-      ctaLabel: 'Open Bates Stamping Workspace',
-      ctaRoute: '/bates-stamp-pdf',
+      ctaLabel: 'Open Bates Numbering Tool',
+      ctaRoute: '/bates-numbering',
       trustLine: 'Keep untouched originals • Preview prefix & padding live • 100% browser-native',
     },
     primaryToolLink: {
-      anchorText: 'Open Bates Stamping Workspace (/bates-stamp-pdf)',
-      route: '/bates-stamp-pdf',
+      anchorText: 'Open Bates Numbering Tool (/bates-numbering)',
+      route: '/bates-numbering',
     },
     secondaryLinks: [
       {
@@ -253,8 +253,8 @@ export const ADDITIONAL_PEOPLE_FIRST_GUIDES: GuideArticleDefinition[] = [
         ],
         inlineLinks: [
           {
-            label: 'Stamp Clean Source Files Locally (/bates-stamp-pdf)',
-            route: '/bates-stamp-pdf',
+            label: 'Add Bates Labels & Re-Stamp Clean Source PDFs (/bates-numbering)',
+            route: '/bates-numbering',
             context: 'Preview prefixes, zero-padding, and corner clearance live before exporting.',
           },
           {
@@ -1463,8 +1463,8 @@ export const ADDITIONAL_GUIDE_WORKFLOW_LINK_PATHS: Record<string, GuideWorkflowL
   'can-you-remove-bates-numbers-from-pdf': {
     matchingTool: {
       role: 'Matching Tool',
-      anchorText: 're-stamp clean source PDFs with Bates numbers',
-      route: '/bates-stamp-pdf',
+      anchorText: 'Add Bates Labels & re-stamp clean source PDFs',
+      route: '/bates-numbering',
       description: 'Preview prefix, zero-padding, and safe margins live on untouched originals before exporting.',
     },
     checklistGuide: {
@@ -1615,8 +1615,8 @@ export const ADDITIONAL_GUIDE_WORKFLOW_LINK_PATHS: Record<string, GuideWorkflowL
     },
     nextWorkflow: {
       role: 'Next Related Workflow',
-      anchorText: 'stamp free sequential Bates numbers locally',
-      route: '/bates-stamp-pdf',
+      anchorText: 'Add Bates Labels & sequential numbers locally',
+      route: '/bates-numbering',
       description: 'Pair zero-cost permanent redaction with continuous vector Bates numbering up to 50 MB.',
     },
   },

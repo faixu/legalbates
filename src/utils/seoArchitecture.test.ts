@@ -145,8 +145,8 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
     },
     {
       route: '/bates-numbering',
-      title: 'Automatic Bates Numbering Online — Free Client-Side PDF Tool | LegalBates',
-      h1: 'Free Bates Numbering Tool — Sequential Discovery & Index Logs',
+      title: 'Free Bates Stamping & PDF Bates Numbering Tool (Offline)',
+      h1: 'Free Bates Stamping & PDF Bates Numbering Tool — Sequential Discovery',
       primaryKeyword: 'bates numbering',
     },
     {
@@ -157,8 +157,8 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
     },
     {
       route: '/exhibit-sticker-pdf',
-      title: 'Free PDF Exhibit Sticker & Court Stamp Tool | LegalBates',
-      h1: 'Add Court Exhibit Stickers & Sequential Exhibit Stamps to PDFs',
+      title: 'Free Digital Exhibit Stickers for PDF (Exhibit A, B, C)',
+      h1: 'Free Digital Exhibit Stickers & Court Stamps for PDF',
       primaryKeyword: 'exhibit sticker pdf',
     },
     {
@@ -778,9 +778,9 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
   const EXPECTED_HIGH_INTENT_TITLES: Record<string, string> = {
     '/redact-pdf': 'Permanent PDF Redaction Online — 300-DPI Flattened & Zero Upload | LegalBates',
     '/redact-text-in-pdf': 'Redact Text in PDF — Search & Black Out SSN/PII | LegalBates',
-    '/bates-numbering': 'Automatic Bates Numbering Online — Free Client-Side PDF Tool | LegalBates',
+    '/bates-numbering': 'Free Bates Stamping & PDF Bates Numbering Tool (Offline)',
     '/sanitize-pdf-metadata': 'Remove PDF Metadata & XMP Streams Online — Free Local Scrubber | LegalBates',
-    '/exhibit-sticker-pdf': 'Free PDF Exhibit Sticker & Court Stamp Tool | LegalBates',
+    '/exhibit-sticker-pdf': 'Free Digital Exhibit Stickers for PDF (Exhibit A, B, C)',
     '/guides/bates-number-examples': 'Bates Number Examples & Legal Format Guide | LegalBates',
     '/guides/bates-numbering-machine-history':
       'Bates Numbering Machine History & Modern Tool | LegalBates',
@@ -794,7 +794,6 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
   assert.ok(sitemapXmlText.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'));
   assert.ok(sitemapXmlText.includes('hreflang="x-default"'));
   const consolidatedHighIntentSet = new Set<string>([
-    '/exhibit-sticker-pdf',
     '/guides/adobe-acrobat-redaction-bates-alternative',
   ]);
   for (const [route, expectedTitle] of Object.entries(EXPECTED_HIGH_INTENT_TITLES)) {
@@ -1251,7 +1250,7 @@ test('URL structure best practices: lowercase hyphenated paths, zero fragments/u
     { route: '/redact-pdf', anchorText: 'Permanent PDF redaction' },
     { route: '/merge-court-exhibits', anchorText: 'Merge court exhibits' },
     { route: '/privilege-watermark-pdf', anchorText: 'Privilege watermark PDF' },
-    { route: '/bates-stamp-pdf', anchorText: 'Bates stamp PDF' },
+    { route: '/bates-numbering', anchorText: 'Bates Numbering Tool' },
   ];
   for (const hubRoute of ['/', '/guides']) {
     const hubDef = getRouteSeoPageDefinition(hubRoute);
@@ -1367,8 +1366,8 @@ test('SEO Audit Priority Fixes 1-6: sitemap reconciliation, Guides/Home demand c
     'Expected prominent Bates numbering best practices link on /guides'
   );
   assert.ok(
-    guidesHtml.includes('href="/bates-stamp-pdf"') && guidesHtml.includes('stamp Bates numbers on a PDF'),
-    'Expected stamp Bates numbers on a PDF link to /bates-stamp-pdf on /guides'
+    guidesHtml.includes('href="/bates-numbering"') && guidesHtml.includes('stamp Bates numbers on a PDF'),
+    'Expected stamp Bates numbers on a PDF link to /bates-numbering on /guides'
   );
 
   const homeDef = getRouteSeoPageDefinition('/');
@@ -2256,9 +2255,9 @@ test('GSC CTR Optimization Audit: exact sharpened metadata, duplicate-intent can
         'Add Plaintiff and Defendant exhibit stickers, sequential exhibit numbers, and cover slip-sheets to PDFs in browser RAM with zero server uploads.',
     },
     '/bates-numbering': {
-      title: 'Automatic Bates Numbering Online — Free Client-Side PDF Tool | LegalBates',
+      title: 'Free Bates Stamping & PDF Bates Numbering Tool (Offline)',
       description:
-        'Generate zero-padded Bates numbering across multi-file litigation productions locally in your browser. Fast, private, and free with zero server uploads.',
+        'Apply custom prefixes, sequential Bates numbers, and stamps to discovery PDFs in your browser. Zero server uploads, instant local processing.',
     },
     '/redact-pdf': {
       title: 'Permanent PDF Redaction Online — 300-DPI Flattened & Zero Upload | LegalBates',
@@ -2350,7 +2349,7 @@ test('GSC CTR Optimization Audit: exact sharpened metadata, duplicate-intent can
       '/guides/how-client-side-redaction-works',
     ],
     '/guides/how-to-bates-stamp-a-pdf-for-court-exhibits': [
-      '/bates-stamp-pdf',
+      '/bates-numbering',
       '/court-exhibits',
       '/merge-court-exhibits',
     ],
@@ -2635,15 +2634,15 @@ test('Striking-Distance GSC CTR & AEO Optimization (/court-exhibits, /financial-
       requiredFaqTokens: ['Plaintiff', 'Defendant', 'EXH-A-001', 'margin'],
     },
     '/financial-redaction': {
-      title: 'Redact Bank Statements & Financial PDFs — 300-DPI Permanent | LegalBates',
+      title: 'PDF Redaction for Accountants & CPAs — Bank & Tax Docs',
       description:
-        'Permanently black out account numbers, routing codes, and SSNs in bank statements using 300-DPI canvas burn-in. Runs locally in your browser.',
+        'Permanently black out SSNs, EINs, and account numbers on tax returns, audit workpapers, and bank statements locally in your browser.',
       requiredFaqTokens: ['routing', 'account', 'subpoena', 'selectable'],
     },
     '/repair-pdf': {
-      title: 'Repair Corrupted & Malformed PDF Structure Online — Free Local Tool | LegalBates',
+      title: 'Repair Corrupted PDF & Fix EOF Marker Errors Online',
       description:
-        'Fix broken xref tables, missing %%EOF markers, and malformed PDF streams locally in your browser using pdf-lib re-serialization with zero uploads.',
+        'Fix malformed PDF structures, invalid XRef tables, and missing End-of-File (EOF) markers directly in your browser without uploading private files.',
       requiredFaqTokens: ['malformed PDF structure', 'xref', 're-serialization', '%%EOF'],
     },
   };
@@ -2732,8 +2731,8 @@ test('People-First Content & E-E-A-T Audit: focused indexability, natural Quick 
   const sitemapXml = fs.readFileSync(path.resolve(process.cwd(), 'public/sitemap.xml'), 'utf-8');
   const llmsTxt = fs.readFileSync(path.resolve(process.cwd(), 'public/llms.txt'), 'utf-8');
 
-  // 1. All 22 consumer format converters stay live (HTTP 200) with noindex, follow and are excluded from sitemap.xml & llms.txt
-  assert.equal(NON_INDEXABLE_GENERIC_UTILITY_ROUTES.length, 22);
+  // 1. All 21 consumer format converters stay live (HTTP 200) with noindex, follow and are excluded from sitemap.xml & llms.txt
+  assert.equal(NON_INDEXABLE_GENERIC_UTILITY_ROUTES.length, 21);
   for (const route of NON_INDEXABLE_GENERIC_UTILITY_ROUTES) {
     assert.ok(ALL_PUBLISHED_SITEMAP_ROUTES.includes(route), `${route} must stay live in ALL_PUBLISHED_SITEMAP_ROUTES`);
     assert.ok(!INDEXABLE_CANONICAL_SITEMAP_ROUTES.includes(route), `${route} must be excluded from INDEXABLE_CANONICAL_SITEMAP_ROUTES`);
@@ -2744,7 +2743,7 @@ test('People-First Content & E-E-A-T Audit: focused indexability, natural Quick 
     assert.ok(!llmsTxt.includes(`https://www.legalbates.com${route})`), `${route} must not appear in public/llms.txt`);
   }
 
-  // 1b. All 11 legal-adjacent generic utilities remain indexed in sitemap.xml & llms.txt
+  // 1b. All 12 legal-adjacent generic utilities remain indexed in sitemap.xml & llms.txt
   const indexedLegalAdjacentUtilities = [
     '/merge-pdf',
     '/split-pdf',
@@ -2752,6 +2751,7 @@ test('People-First Content & E-E-A-T Audit: focused indexability, natural Quick 
     '/repair-pdf',
     '/ocr-pdf',
     '/pdf-to-pdfa',
+    '/pdf-to-markdown',
     '/add-page-numbers-pdf',
     '/watermark-pdf',
     '/unlock-pdf',
@@ -2823,7 +2823,6 @@ test('Google AI-Content Guidance Refinements: scaled-content consolidation, plai
     ['/compare/adobe-acrobat-bates-stamping-alternative', '/compare/legalbates-vs-adobe-acrobat'],
     ['/guides/adobe-acrobat-redaction-bates-alternative', '/guides/bates-numbering-without-adobe-acrobat'],
     ['/bates-stamp-court-exhibits', '/court-exhibits'],
-    ['/exhibit-sticker-pdf', '/court-exhibits'],
   ];
   for (const [variant, primary] of consolidatedPairs) {
     assert.equal(CONSOLIDATED_CANONICAL_MAP[variant], primary);
@@ -3269,4 +3268,129 @@ test('Consolidated people-first guides (10 new routes): Google AI-content E-E-A-
     assert.ok(staticHtml.includes('Faisal Hassan Dar'), `Expected human author byline on ${route}`);
   }
 });
+
+test('Request #10 GSC CTR, Keyword Cannibalization, Indexability & Structured Data Verification', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const {
+    INDEXABLE_CANONICAL_SITEMAP_ROUTES,
+    NON_INDEXABLE_GENERIC_UTILITY_ROUTES,
+    buildRouteJsonLdGraph,
+    getRouteIndexability,
+    getRouteSeoPageDefinition,
+    renderStaticRouteHtml,
+  } = await import('../data/seoRoutesRegistry');
+
+  const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
+  const sitemapXml = fs.readFileSync(path.resolve(process.cwd(), 'public/sitemap.xml'), 'utf-8');
+  const llmsTxt = fs.readFileSync(path.resolve(process.cwd(), 'public/llms.txt'), 'utf-8');
+
+  // 1. Exact CTR Titles (< 60 chars), Descriptions (< 155 chars), Aligned H1s & Schema Parity
+  const expectedCtrTargets: Record<string, { title: string; description: string; h1: string }> = {
+    '/tools/redact-medical-records-pdf': {
+      title: 'Redact Medical Records & SSNs in PDF (HIPAA Local Tool)',
+      description:
+        'Permanently redact PHI, medical records, and Social Security Numbers in PDFs using 300-DPI browser-RAM flattening. 100% offline—files never upload.',
+      h1: 'Redact Medical Records & SSNs in PDF — 100% Offline HIPAA Tool',
+    },
+    '/bates-numbering': {
+      title: 'Free Bates Stamping & PDF Bates Numbering Tool (Offline)',
+      description:
+        'Apply custom prefixes, sequential Bates numbers, and stamps to discovery PDFs in your browser. Zero server uploads, instant local processing.',
+      h1: 'Free Bates Stamping & PDF Bates Numbering Tool — Sequential Discovery',
+    },
+    '/exhibit-sticker-pdf': {
+      title: 'Free Digital Exhibit Stickers for PDF (Exhibit A, B, C)',
+      description:
+        'Add customizable court exhibit stickers and stamps to PDFs online without uploading sensitive legal files. Free, browser-based, and court-ready.',
+      h1: 'Free Digital Exhibit Stickers & Court Stamps for PDF',
+    },
+    '/financial-redaction': {
+      title: 'PDF Redaction for Accountants & CPAs — Bank & Tax Docs',
+      description:
+        'Permanently black out SSNs, EINs, and account numbers on tax returns, audit workpapers, and bank statements locally in your browser.',
+      h1: 'PDF Redaction for Accountants & CPAs — Bank, Tax & Audit Docs',
+    },
+    '/repair-pdf': {
+      title: 'Repair Corrupted PDF & Fix EOF Marker Errors Online',
+      description:
+        'Fix malformed PDF structures, invalid XRef tables, and missing End-of-File (EOF) markers directly in your browser without uploading private files.',
+      h1: 'Repair Corrupted PDF & Fix EOF Marker Errors Locally',
+    },
+    '/pdf-to-markdown': {
+      title: 'PDF to Markdown Free — Clean .md Locally | LegalBates',
+      description:
+        'Export PDFs to clean Markdown preserving tables and headings for LLMs, RAG pipelines, and NotebookLM locally in your browser without cloud uploads.',
+      h1: 'Convert PDF to Clean Markdown (.md) Locally',
+    },
+  };
+
+  for (const [route, expected] of Object.entries(expectedCtrTargets)) {
+    assert.ok(expected.title.length < 60, `Title for ${route} must be <60 chars, got ${expected.title.length}`);
+    assert.ok(expected.description.length < 155, `Description for ${route} must be <155 chars, got ${expected.description.length}`);
+
+    const def = getRouteSeoPageDefinition(route);
+    assert.equal(def.title, expected.title);
+    assert.equal(def.description, expected.description);
+    assert.equal(def.h1, expected.h1);
+
+    const idx = getRouteIndexability(route);
+    assert.equal(idx.indexable, true, `${route} must be indexable`);
+    assert.ok(idx.robotsContent.startsWith('index, follow'), `Expected index, follow robots directive on ${route}, got ${idx.robotsContent}`);
+    assert.equal(idx.canonicalUrl, `https://www.legalbates.com${route}`);
+    assert.ok(INDEXABLE_CANONICAL_SITEMAP_ROUTES.includes(route), `${route} must be in INDEXABLE_CANONICAL_SITEMAP_ROUTES`);
+    assert.ok(sitemapXml.includes(`<loc>https://www.legalbates.com${route}</loc>`), `${route} must be in public/sitemap.xml`);
+    assert.ok(llmsTxt.includes(`https://www.legalbates.com${route}`), `${route} must be in public/llms.txt`);
+
+    const html = renderStaticRouteHtml(route, indexHtml);
+    assert.ok(html.includes(`<link rel="canonical" id="canonical-url-link" href="https://www.legalbates.com${route}" />`));
+    assert.ok(html.includes('<meta name="robots" content="index, follow'));
+
+    const graph = buildRouteJsonLdGraph(route)['@graph'] as Array<Record<string, unknown>>;
+    const webAppNodes = graph.filter((n) => n['@type'] === 'WebApplication');
+    const legacySoftwareNodes = graph.filter((n) => n['@type'] === 'SoftwareApplication');
+    assert.equal(webAppNodes.length, 1, `${route} must emit 1 consolidated WebApplication JSON-LD node`);
+    assert.equal(legacySoftwareNodes.length, 0, `${route} must not emit duplicate SoftwareApplication node`);
+    assert.ok(graph.some((n) => n['@type'] === 'FAQPage'), `${route} must emit FAQPage JSON-LD`);
+    assert.ok(graph.some((n) => n['@type'] === 'BreadcrumbList'), `${route} must emit BreadcrumbList JSON-LD`);
+  }
+
+  // 2. Keyword Cannibalization Callouts & Direct Hub Links
+  const batesGuideHtml = renderStaticRouteHtml('/bates-numbering-guide', indexHtml);
+  assert.ok(batesGuideHtml.includes('data-testid="bates-hub-top-callout"'));
+  assert.ok(batesGuideHtml.includes('href="/bates-numbering"'));
+
+  const batesBestPracticesHtml = renderStaticRouteHtml('/guides/bates-numbering-best-practices', indexHtml);
+  assert.ok(batesBestPracticesHtml.includes('data-testid="bates-best-practices-top-callout"'));
+  assert.ok(batesBestPracticesHtml.includes('href="/bates-numbering"'));
+
+  const redactPdfHtml = renderStaticRouteHtml('/redact-pdf', indexHtml);
+  assert.ok(redactPdfHtml.includes('href="/tools/redact-medical-records-pdf"'));
+
+  const phiGuideHtml = renderStaticRouteHtml('/guides/how-to-permanently-redact-ssns-and-phi-in-a-pdf', indexHtml);
+  assert.ok(phiGuideHtml.includes('href="/tools/redact-medical-records-pdf"'));
+
+  const malformedHtml = renderStaticRouteHtml('/guides/malformed-pdf-structure', indexHtml);
+  assert.ok(malformedHtml.includes('data-testid="malformed-pdf-repair-widget"'));
+  assert.ok(malformedHtml.includes('href="/repair-pdf"'));
+  assert.ok(malformedHtml.includes('Fix EOF Marker &amp; Invalid PDF Structure Locally'));
+
+  // 3. Content Additions: CPA section, Exhibit Stickers presets + court FAQ, Markdown LLM/RAG indexability
+  const financialHtml = renderStaticRouteHtml('/financial-redaction', indexHtml);
+  assert.ok(financialHtml.includes('data-testid="financial-cpa-section"'));
+  assert.ok(financialHtml.includes('Why Accountants &amp; CPAs Use Flattened Redaction for Tax &amp; Audit Files'));
+  for (const term of ['1040s', 'K-1s', 'audit workpapers', 'bank statements']) {
+    assert.ok(financialHtml.toLowerCase().includes(term.toLowerCase()), `Expected CPA term ${term} on /financial-redaction`);
+  }
+
+  const exhibitHtml = renderStaticRouteHtml('/exhibit-sticker-pdf', indexHtml);
+  assert.ok(exhibitHtml.includes('data-testid="exhibit-sticker-presets-preview"'));
+  assert.ok(exhibitHtml.includes('Are digital exhibit stickers accepted in court?'));
+
+  assert.ok(!NON_INDEXABLE_GENERIC_UTILITY_ROUTES.includes('/pdf-to-markdown'));
+  const markdownHtml = renderStaticRouteHtml('/pdf-to-markdown', indexHtml);
+  assert.ok(markdownHtml.includes('data-testid="markdown-llm-rag-section"'));
+  assert.ok(markdownHtml.includes('Export PDFs to Clean Markdown for LLMs, RAG Pipelines &amp; NotebookLM'));
+});
+
 

@@ -122,7 +122,7 @@ export const SampleDiscoveryBatchGuideWidget: React.FC<SampleDiscoveryBatchGuide
       if (onLoadSampleBatchInWorkspace) {
         await onLoadSampleBatchInWorkspace(batch);
       } else {
-        onNavigateToRoute('/bates-stamp-pdf');
+        onNavigateToRoute('/bates-numbering');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     } finally {
@@ -377,12 +377,12 @@ export const SampleDiscoveryBatchGuideWidget: React.FC<SampleDiscoveryBatchGuide
               </a>
               <span className="text-slate-300" aria-hidden="true">|</span>
               <a
-                href="/bates-stamp-pdf"
-                title="Bates Stamp PDF Tool"
-                onClick={(e) => handleNav(e, '/bates-stamp-pdf')}
+                href="/bates-numbering"
+                title="Free Bates Numbering Tool"
+                onClick={(e) => handleNav(e, '/bates-numbering')}
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F172A] hover:text-[#2563EB]"
               >
-                <span>Open Bates Stamper</span>
+                <span>Open Bates Numbering Tool</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             </div>

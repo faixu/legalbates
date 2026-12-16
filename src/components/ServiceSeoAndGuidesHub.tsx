@@ -453,12 +453,12 @@ export const GuidesTopicalHubView: React.FC<GuidesTopicalHubViewProps> = ({
           </a>
           <span aria-hidden="true" className="text-slate-300">·</span>
           <a
-            href="/bates-stamp-pdf"
-            title="Bates Stamp PDF Tool"
-            onClick={(e) => navigateInternalLink(e, '/bates-stamp-pdf', onNavigateToRoute)}
+            href="/bates-numbering"
+            title="Free Bates Numbering Tool"
+            onClick={(e) => navigateInternalLink(e, '/bates-numbering', onNavigateToRoute)}
             className="font-semibold text-[#2563EB] hover:underline"
           >
-            Bates stamp PDF
+            Bates Numbering Tool
           </a>
           <span aria-hidden="true" className="text-slate-300">·</span>
           <a
@@ -504,9 +504,9 @@ export const GuidesTopicalHubView: React.FC<GuidesTopicalHubViewProps> = ({
               attorneys, witnesses, and judges cite the exact page without ambiguity. Ready to prepare a
               filing? You can{' '}
               <a
-                href="/bates-stamp-pdf"
-                title="Bates Stamp PDF Tool"
-                onClick={(e) => navigateInternalLink(e, '/bates-stamp-pdf', onNavigateToRoute)}
+                href="/bates-numbering"
+                title="Free Bates Numbering Tool"
+                onClick={(e) => navigateInternalLink(e, '/bates-numbering', onNavigateToRoute)}
                 className="font-semibold text-[#1D4ED8] underline underline-offset-2 hover:text-blue-900"
               >
                 stamp Bates numbers on a PDF
@@ -814,7 +814,11 @@ export const GuideArticlePageView: React.FC<GuideArticlePageViewProps> = ({
         {/* Top Callout Card (#F8FAFC) with Direct Royal-Blue CTA Button */}
         {article.topCallout ? (
           <div
-            data-testid="guide-top-callout-card"
+            data-testid={
+              article.slug === 'malformed-pdf-structure'
+                ? 'malformed-pdf-repair-widget'
+                : 'guide-top-callout-card'
+            }
             className="mt-6 p-5 sm:p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-5"
           >
             <div className="space-y-1.5">
@@ -1501,6 +1505,41 @@ export const ServiceRouteSeoSection: React.FC<ServiceRouteSeoSectionProps> = ({
                 </div>
               ))}
             </div>
+          </div>
+        )}
+        {/* Dedicated CPA / Accountant H2 section on /financial-redaction */}
+        {route === '/financial-redaction' && (
+          <div
+            data-testid="financial-cpa-section"
+            className="mt-6 pt-6 border-t border-slate-100 space-y-2.5"
+          >
+            <h2 className="text-lg sm:text-xl font-bold text-[#0F172A]">
+              Why Accountants &amp; CPAs Use Flattened Redaction for Tax &amp; Audit Files
+            </h2>
+            <p className="text-xs sm:text-sm text-[#334155] leading-relaxed">
+              When sharing Form 1040s, Schedule K-1s, audit workpapers, and multi-page bank statements
+              with lenders or opposing counsel, cosmetic black boxes leave SSNs, EINs, and ABA routing
+              numbers selectable underneath. Flattening redacted pages at 300 DPI inside local browser
+              RAM destroys underlying text streams so client records stay completely offline.
+            </p>
+          </div>
+        )}
+
+        {/* Dedicated LLM / RAG / NotebookLM H2 section on /pdf-to-markdown */}
+        {route === '/pdf-to-markdown' && (
+          <div
+            data-testid="markdown-llm-rag-section"
+            className="mt-6 pt-6 border-t border-slate-100 space-y-2.5"
+          >
+            <h2 className="text-lg sm:text-xl font-bold text-[#0F172A]">
+              Export PDFs to Clean Markdown for LLMs, RAG Pipelines &amp; NotebookLM
+            </h2>
+            <p className="text-xs sm:text-sm text-[#334155] leading-relaxed">
+              Extract structured{' '}
+              <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">.md</code> files
+              preserving tables and headings for LLMs, RAG pipelines, and NotebookLM—100% locally in
+              your browser without cloud leaks or third-party ingestion.
+            </p>
           </div>
         )}
       </div>

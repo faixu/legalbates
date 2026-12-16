@@ -28,6 +28,14 @@ import {
   type StampAlignment,
   type WorkspaceToolMode,
 } from '../utils/legalWorkflows';
+import {
+  formatExhibitStickerSummary,
+  getExhibitPartyStyle,
+  type ExhibitStickerConfig,
+  type ExhibitStickerCustomCoords,
+  type ExhibitStickerPosition,
+} from '../utils/exhibitSticker';
+import { ExhibitStickerBadge } from './ExhibitStickerBadge';
 
 interface PdfPreviewCanvasProps {
   pdfProxy: pdfjsLib.PDFDocumentProxy | null;
@@ -42,6 +50,8 @@ interface PdfPreviewCanvasProps {
   redactionBoxes: RedactionBox[];
   redactionOptions: RedactionExportOptions;
   metadataSnapshot: PdfMetadataSnapshot | null;
+  exhibitStickerConfig: ExhibitStickerConfig;
+  onUpdateExhibitStickerCoords?: (coords: ExhibitStickerCustomCoords | null) => void;
   isDragOver?: boolean;
   isProcessing?: boolean;
   onAddManualRedactionBox: (box: Omit<RedactionBox, 'id'>) => void;
@@ -90,6 +100,18 @@ function formatFileSize(bytes: number): string {
   return `${Math.max(0.1, bytes / 1024).toFixed(1)} KB`;
 }
 
+function getExhibitPositionClasses(position: ExhibitStickerPosition): string {
+  switch (position) {
+    case 'bottom-left':
+      return 'bottom-[4%] left-[4.5%]';
+    case 'top-right':
+      return 'top-[4%] right-[4.5%]';
+    case 'bottom-right':
+    default:
+      return 'bottom-[4%] right-[4.5%]';
+  }
+}
+
 export const PdfPreviewCanvas: React.FC<PdfPreviewCanvasProps> = ({
   pdfProxy,
   fileName,
@@ -103,6 +125,8 @@ export const PdfPreviewCanvas: React.FC<PdfPreviewCanvasProps> = ({
   redactionBoxes,
   redactionOptions,
   metadataSnapshot,
+  exhibitStickerConfig,
+  onUpdateExhibitStickerCoords,
   isDragOver = false,
   isProcessing = false,
   onAddManualRedactionBox,
@@ -116,7 +140,12 @@ export const PdfPreviewCanvas: React.FC<PdfPreviewCanvasProps> = ({
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const overlayRef = useRef<HTMLDivElement | null>(null);
-  const [zoomScale, setZoomScale] = useState<number>(1.0);
+  const samplePageRef = useRef<HTMLDivElement | null>(null);
+  const stageScrollRef = useRef<HTMLDivElement | null>(null);
+  const hasManualZoomRef = useRef<boolean>(false);
+  const [zoomScale, setZoomScale] = useState<number>(() =>
+    typeof window !== 'undefined' && window.innerWidth < 640 ? 0.52 : 1.0
+  );
   const [isRendering, setIsRendering] = useState<boolean>(false);
   const [renderError, setRenderError] = useState<string | null>(null);
   const [canvasSize, setCanvasSize] = useState<{ width: number; height: number }>({
@@ -128,6 +157,39 @@ export const PdfPreviewCanvas: React.FC<PdfPreviewCanvasProps> = ({
   // Mouse drag state for manual redaction bounding box selection
   const [dragStart, setDragStart] = useState<{ x: number; y: number } | null>(null);
   const [dragCurrent, setDragCurrent] = useState<{ x: number; y: number } | null>(null);
+
+  // Pointer drag state for live Exhibit Sticker repositioning
+  const [isDraggingSticker, setIsDraggingSticker] = useState<boolean>(false);
+  const stickerDragOffsetRef = useRef<{
+    containerRef: React.RefObject<HTMLDivElement | null>;
+    offsetX: number;
+    offsetY: number;
+    badgeW: number;
+    badgeH: number;
+  } | null>(null);
+
+  // Automatically fit PDF canvas width on narrow/mobile viewports unless user manually zoomed
+  useEffect(() => {
+    const el = stageScrollRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+
+    const updateFitZoom = () => {
+      if (hasManualZoomRef.current) return;
+      const availableWidth = el.clientWidth;
+      if (availableWidth <= 0) return;
+      if (availableWidth < 636) {
+        const fitted = Math.max(0.45, Math.min(1.0, Number(((availableWidth - 28) / 612).toFixed(2))));
+        setZoomScale(fitted);
+      } else {
+        setZoomScale(1.0);
+      }
+    };
+
+    updateFitZoom();
+    const observer = new ResizeObserver(updateFitZoom);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [pdfProxy]);
 
   useEffect(() => {
     let cancelled = false;
@@ -257,15 +319,70 @@ export const PdfPreviewCanvas: React.FC<PdfPreviewCanvasProps> = ({
     setDragCurrent(null);
   };
 
+  useEffect(() => {
+    if (!isDraggingSticker) return;
+
+    const handleWindowPointerMove = (e: PointerEvent) => {
+      const dragInfo = stickerDragOffsetRef.current;
+      const containerEl = dragInfo?.containerRef.current;
+      if (!dragInfo || !containerEl || !onUpdateExhibitStickerCoords) return;
+
+      const rect = containerEl.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+
+      const maxLeftPx = Math.max(8, rect.width - dragInfo.badgeW - 8);
+      const maxTopPx = Math.max(8, rect.height - dragInfo.badgeH - 8);
+      const nextLeftPx = Math.max(8, Math.min(maxLeftPx, e.clientX - rect.left - dragInfo.offsetX));
+      const nextTopPx = Math.max(8, Math.min(maxTopPx, e.clientY - rect.top - dragInfo.offsetY));
+
+      onUpdateExhibitStickerCoords({
+        xNorm: Number((nextLeftPx / rect.width).toFixed(4)),
+        yNorm: Number((nextTopPx / rect.height).toFixed(4)),
+      });
+    };
+
+    const handleWindowPointerUp = () => {
+      setIsDraggingSticker(false);
+      stickerDragOffsetRef.current = null;
+    };
+
+    window.addEventListener('pointermove', handleWindowPointerMove);
+    window.addEventListener('pointerup', handleWindowPointerUp);
+    return () => {
+      window.removeEventListener('pointermove', handleWindowPointerMove);
+      window.removeEventListener('pointerup', handleWindowPointerUp);
+    };
+  }, [isDraggingSticker, onUpdateExhibitStickerCoords]);
+
+  const startStickerDrag = (
+    e: React.PointerEvent<HTMLDivElement>,
+    containerRef: React.RefObject<HTMLDivElement | null>
+  ) => {
+    if (!onUpdateExhibitStickerCoords) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const badgeRect = e.currentTarget.getBoundingClientRect();
+    stickerDragOffsetRef.current = {
+      containerRef,
+      offsetX: e.clientX - badgeRect.left,
+      offsetY: e.clientY - badgeRect.top,
+      badgeW: badgeRect.width,
+      badgeH: badgeRect.height,
+    };
+    setIsDraggingSticker(true);
+  };
+
   const liveBatesStamp = formatBatesLabel(batesConfig, batchStartOffset + (currentPage - 1));
   const stampColorHex = getStampColorHex(batesConfig.textColor);
   const currentPageBoxes = redactionBoxes.filter((b) => b.page === currentPage && b.enabled);
   const forensicReport = metadataSnapshot ? evaluateForensicCompliance(metadataSnapshot) : null;
   const isWhiteout = redactionOptions.fillColor === '#FFFFFF';
+  const exhibitPartyStyle = getExhibitPartyStyle(exhibitStickerConfig.party);
+  const liveExhibitSummary = formatExhibitStickerSummary(exhibitStickerConfig);
 
   if (!pdfProxy) {
     return (
-      <div className="flex flex-col h-full min-h-[540px] lg:min-h-[640px] bg-white">
+      <div className="flex flex-col h-full min-w-0 w-full min-h-[520px] lg:min-h-[610px] bg-white">
         {/* Top Stage Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-zinc-200 bg-white">
           <div className="flex items-center gap-2 text-xs font-medium text-zinc-700">
@@ -274,19 +391,163 @@ export const PdfPreviewCanvas: React.FC<PdfPreviewCanvasProps> = ({
             <span aria-hidden="true" className="text-zinc-500">·</span>
             <span className="font-mono text-zinc-600">Max 50 MB PDF</span>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="text-[11px] font-medium text-zinc-600">Live Stamp:</span>
-            <span
-              data-testid="active-bates-output"
-              className="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-md border border-zinc-200 bg-zinc-50 tabular-nums"
-              style={{ color: stampColorHex }}
-            >
-              {liveBatesStamp}
-            </span>
-          </div>
+          {toolMode === 'exhibit-sticker' ? (
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-medium text-zinc-600">Live Sticker:</span>
+              <span
+                data-testid="active-exhibit-sticker-output"
+                className="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-md border tabular-nums"
+                style={{
+                  borderColor: exhibitPartyStyle.borderHex,
+                  backgroundColor: exhibitPartyStyle.bodyHex,
+                  color: '#0F172A',
+                }}
+              >
+                {liveExhibitSummary}
+              </span>
+            </div>
+          ) : (
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-medium text-zinc-600">Live Stamp:</span>
+              <span
+                data-testid="active-bates-output"
+                className="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-md border border-zinc-200 bg-zinc-50 tabular-nums"
+                style={{ color: stampColorHex }}
+              >
+                {liveBatesStamp}
+              </span>
+            </div>
+          )}
         </div>
 
-        {/* Prominent Drag-and-Drop Empty State */}
+        {/* Interactive Sample Legal Contract Preview when Exhibit Sticker Tab is Active without an Uploaded PDF */}
+        {toolMode === 'exhibit-sticker' ? (
+          <div className="flex-1 flex flex-col bg-zinc-100/80">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-zinc-50 border-b border-zinc-200 text-xs">
+              <span className="font-medium text-zinc-700">
+                Interactive Contract Preview · Drag sticker or upload your PDF
+              </span>
+              <div className="flex items-center gap-2">
+                {exhibitStickerConfig.customCoords && onUpdateExhibitStickerCoords && (
+                  <button
+                    type="button"
+                    onClick={() => onUpdateExhibitStickerCoords(null)}
+                    className="px-2.5 py-1 text-[11px] font-medium border border-zinc-300 rounded-lg bg-white text-zinc-800 hover:bg-zinc-100 transition-colors"
+                  >
+                    Snap to Corner
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={onTriggerFileUpload}
+                  disabled={isProcessing}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-zinc-950 hover:bg-zinc-900 rounded-lg transition-colors disabled:opacity-60 whitespace-nowrap"
+                >
+                  <FileUp className="w-3.5 h-3.5" />
+                  <span>Select PDF File</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={onLoadSamplePdf}
+                  disabled={isProcessing}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-zinc-800 bg-white border border-zinc-300 hover:bg-zinc-100 rounded-lg transition-colors disabled:opacity-60 whitespace-nowrap"
+                >
+                  <FileText className="w-3.5 h-3.5" />
+                  <span>Load Sample PDF</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="flex-1 flex items-start sm:items-center justify-center p-3.5 sm:p-5 overflow-auto">
+              <div
+                ref={samplePageRef}
+                data-testid="sample-contract-preview"
+                className="relative w-full max-w-[500px] min-h-[430px] sm:min-h-[455px] bg-white border border-zinc-300 shadow-sm p-5 sm:p-6 flex flex-col justify-between select-none"
+              >
+                <div className="space-y-2.5 text-left">
+                  <div className="border-b border-zinc-200 pb-2 space-y-0.5">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">
+                      Confidential Commercial Record · Client-Side Preview
+                    </div>
+                    <h3 className="text-sm sm:text-[15px] font-bold tracking-tight text-zinc-950">
+                      EXECUTED MASTER SERVICES AGREEMENT &mdash; PAGE 1 OF 18
+                    </h3>
+                    <p className="font-mono text-[11px] text-zinc-600">
+                      Effective Date: January 15, 2026 &middot; Counterparties: Northstar Logistics Corp. &amp; Meridian Cloud Systems, Inc.
+                    </p>
+                  </div>
+
+                  <div className="space-y-1.5 text-[11px] leading-[1.45] text-zinc-700 font-serif">
+                    <p className="font-sans font-semibold text-zinc-900 text-[10px] uppercase tracking-wider">
+                      1. Scope of Engagement &amp; Deliverables
+                    </p>
+                    <p>
+                      This Master Services Agreement (&ldquo;Agreement&rdquo;) sets forth the governing terms pursuant to which Provider delivers enterprise document processing infrastructure, audit trail verification, and quarterly compliance certifications to Client in accordance with Schedule A hereto.
+                    </p>
+
+                    <p className="font-sans font-semibold text-zinc-900 text-[10px] uppercase tracking-wider pt-0.5">
+                      2. Confidentiality &amp; Custodial Data Handling
+                    </p>
+                    <p>
+                      Each party acknowledges that litigation filings, financial schedules, and personal records disclosed under this Agreement constitute Confidential Information under protective court order and shall remain strictly segregated within authorized client memory environments.
+                    </p>
+
+                    <p className="font-sans font-semibold text-zinc-900 text-[10px] uppercase tracking-wider pt-0.5">
+                      3. Governing Law &amp; Court Venue
+                    </p>
+                    <p>
+                      Any dispute arising out of or relating to the performance or enforcement of this Agreement shall be adjudicated exclusively in the United States District Court referenced in the attached court docket caption.
+                    </p>
+                  </div>
+
+                  <div className="pt-2.5 border-t border-zinc-200 grid grid-cols-2 gap-4 text-[11px] text-zinc-700 max-w-[300px] sm:max-w-[270px]">
+                    <div className="space-y-0.5">
+                      <div className="border-b border-zinc-300 pb-0.5 font-serif italic text-zinc-900">
+                        /s/ Elena Rostova
+                      </div>
+                      <div className="font-mono text-[9px] text-zinc-500">Northstar Corp.</div>
+                    </div>
+                    <div className="space-y-0.5">
+                      <div className="border-b border-zinc-300 pb-0.5 font-serif italic text-zinc-900">
+                        /s/ Marcus Vance
+                      </div>
+                      <div className="font-mono text-[9px] text-zinc-500">Meridian Systems</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-4 text-[10px] font-mono text-zinc-400">
+                  MSA-2026-EXEC &middot; Page 1 of 18
+                </div>
+
+                {/* Live Interactive Court Exhibit Sticker Card */}
+                <div
+                  className={`absolute z-10 ${
+                    exhibitStickerConfig.customCoords
+                      ? ''
+                      : getExhibitPositionClasses(exhibitStickerConfig.position)
+                  }`}
+                  style={
+                    exhibitStickerConfig.customCoords
+                      ? {
+                          left: `${exhibitStickerConfig.customCoords.xNorm * 100}%`,
+                          top: `${exhibitStickerConfig.customCoords.yNorm * 100}%`,
+                        }
+                      : undefined
+                  }
+                >
+                  <ExhibitStickerBadge
+                    config={exhibitStickerConfig}
+                    draggable={Boolean(onUpdateExhibitStickerCoords)}
+                    isDragging={isDraggingSticker}
+                    onPointerDown={(e) => startStickerDrag(e, samplePageRef)}
+                    testId="sample-exhibit-sticker-card"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : (
         <div className="flex-1 flex flex-col items-center justify-center p-4 sm:p-10 bg-zinc-50/40">
           <div
             role="button"
@@ -371,12 +632,13 @@ export const PdfPreviewCanvas: React.FC<PdfPreviewCanvasProps> = ({
             </div>
           </div>
         </div>
+        )}
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col h-full bg-white">
+    <div className="flex flex-col h-full min-w-0 w-full bg-white">
       {/* Top Document Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-zinc-200 bg-white">
         <div className="min-w-0 flex-1">
@@ -419,7 +681,10 @@ export const PdfPreviewCanvas: React.FC<PdfPreviewCanvasProps> = ({
           <div className="inline-flex items-center border border-zinc-200 rounded-lg bg-zinc-50">
             <button
               type="button"
-              onClick={() => setZoomScale((s) => Math.max(0.7, Number((s - 0.15).toFixed(2))))}
+              onClick={() => {
+                hasManualZoomRef.current = true;
+                setZoomScale((s) => Math.max(0.45, Number((s - 0.15).toFixed(2))));
+              }}
               aria-label="Zoom Out PDF"
               className="p-1.5 text-zinc-700 hover:bg-zinc-200/70 transition-colors rounded-l-lg"
             >
@@ -430,7 +695,10 @@ export const PdfPreviewCanvas: React.FC<PdfPreviewCanvasProps> = ({
             </span>
             <button
               type="button"
-              onClick={() => setZoomScale((s) => Math.min(1.6, Number((s + 0.15).toFixed(2))))}
+              onClick={() => {
+                hasManualZoomRef.current = true;
+                setZoomScale((s) => Math.min(1.6, Number((s + 0.15).toFixed(2))));
+              }}
               aria-label="Zoom In PDF"
               className="p-1.5 text-zinc-700 hover:bg-zinc-200/70 transition-colors rounded-r-lg"
             >
@@ -540,10 +808,50 @@ export const PdfPreviewCanvas: React.FC<PdfPreviewCanvasProps> = ({
             )}
           </div>
         )}
+
+        {toolMode === 'exhibit-sticker' && (
+          <div className="flex flex-wrap items-center justify-between gap-2 w-full">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-medium text-zinc-900">Live Exhibit Sticker:</span>
+              <span
+                data-testid="active-exhibit-sticker-output"
+                className="font-mono font-semibold px-2 py-0.5 rounded border tabular-nums"
+                style={{
+                  borderColor: exhibitPartyStyle.borderHex,
+                  backgroundColor: exhibitPartyStyle.bodyHex,
+                  color: '#0F172A',
+                }}
+              >
+                {liveExhibitSummary}
+              </span>
+              <span aria-hidden="true" className="text-zinc-300">·</span>
+              <span className="text-zinc-600">
+                {exhibitStickerConfig.customCoords
+                  ? 'Custom Dragged Position'
+                  : exhibitStickerConfig.position.replace('-', ' ')}
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] text-zinc-600">Drag sticker on page to adjust</span>
+              {exhibitStickerConfig.customCoords && onUpdateExhibitStickerCoords && (
+                <button
+                  type="button"
+                  onClick={() => onUpdateExhibitStickerCoords(null)}
+                  className="px-2 py-0.5 text-[11px] font-medium border border-zinc-300 rounded bg-white text-zinc-800 hover:bg-zinc-100 transition-colors"
+                >
+                  Reset Corner
+                </button>
+              )}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Interactive Page Preview Canvas */}
-      <div className="relative flex-1 flex flex-col items-center justify-start p-5 sm:p-6 bg-zinc-100/80 border-t border-zinc-200 min-h-[540px] max-h-[760px] overflow-auto">
+      <div
+        ref={stageScrollRef}
+        className="relative flex-1 w-full max-w-full flex flex-col items-start md:items-center justify-start p-3 sm:p-6 bg-zinc-100/80 border-t border-zinc-200 min-h-[420px] sm:min-h-[540px] max-h-[760px] overflow-auto"
+      >
         {/* Metadata Mode Summary Banner Overlay */}
         {toolMode === 'metadata' && metadataSnapshot && forensicReport && (
           <div
@@ -572,7 +880,7 @@ export const PdfPreviewCanvas: React.FC<PdfPreviewCanvasProps> = ({
         )}
 
         <div
-          className="relative bg-white shadow-sm border border-zinc-300 select-none"
+          className="relative mx-auto shrink-0 bg-white shadow-sm border border-zinc-300 select-none"
           style={{ width: `${canvasSize.width}px`, height: `${canvasSize.height}px` }}
         >
           <canvas
@@ -608,6 +916,35 @@ export const PdfPreviewCanvas: React.FC<PdfPreviewCanvasProps> = ({
                 {liveBatesStamp}
               </div>
             )}
+
+            {/* Live Draggable & Positioned Court Exhibit Sticker Card Overlay */}
+            {toolMode === 'exhibit-sticker' &&
+              (exhibitStickerConfig.applyToAllPages || currentPage === 1) && (
+                <div
+                  className={`absolute pointer-events-auto z-10 ${
+                    exhibitStickerConfig.customCoords
+                      ? ''
+                      : getExhibitPositionClasses(exhibitStickerConfig.position)
+                  }`}
+                  style={
+                    exhibitStickerConfig.customCoords
+                      ? {
+                          left: `${exhibitStickerConfig.customCoords.xNorm * 100}%`,
+                          top: `${exhibitStickerConfig.customCoords.yNorm * 100}%`,
+                        }
+                      : undefined
+                  }
+                >
+                  <ExhibitStickerBadge
+                    config={exhibitStickerConfig}
+                    scale={zoomScale}
+                    draggable={Boolean(onUpdateExhibitStickerCoords)}
+                    isDragging={isDraggingSticker}
+                    onPointerDown={(e) => startStickerDrag(e, overlayRef)}
+                    testId="live-exhibit-sticker-overlay"
+                  />
+                </div>
+              )}
 
             {/* Staged Redaction Boxes on Current Page (visible only in Permanent Redact mode) */}
             {toolMode === 'redact' &&

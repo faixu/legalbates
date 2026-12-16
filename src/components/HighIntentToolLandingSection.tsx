@@ -182,21 +182,21 @@ const HIGH_INTENT_CONTENT_BY_ROUTE: Record<HighIntentToolRoute, HighIntentLandin
     ],
     relatedGuides: [
       {
+        route: '/tools/redact-medical-records-pdf',
+        title: 'Redact Medical Records & SSNs in PDF (HIPAA Local Tool)',
+        anchorText: 'Redact Medical Records, HIPAA PHI & SSNs (100% Offline)',
+        summary: 'Dedicated local workspace for 18 HIPAA Safe Harbor PHI identifiers, medical charts, and SSNs.',
+      },
+      {
         route: '/guides/how-to-check-if-pdf-is-properly-redacted',
         title: 'How to Verify PDF Redaction',
         anchorText: 'How to Verify a PDF Is Permanently Redacted (4-Step Checklist)',
         summary: 'Run the 4-step verification protocol before e-filing or serving discovery.',
       },
       {
-        route: '/strip-pdf-metadata',
-        title: 'Strip PDF Metadata',
-        anchorText: 'Strip PDF Metadata & XMP Data Locally',
-        summary: 'Purge hidden /Author, /Creator, timestamps, and Adobe XMP packets from legal PDFs.',
-      },
-      {
-        route: '/bates-stamp-pdf',
-        title: 'Bates Stamp PDF Tool',
-        anchorText: 'Bates Stamp Redacted Discovery PDFs',
+        route: '/bates-numbering',
+        title: 'Free Bates Numbering Tool',
+        anchorText: 'Bates Number & Stamp Redacted Discovery PDFs',
         summary: 'Apply sequential Bates numbering to your permanently redacted production before service.',
       },
     ],
@@ -538,7 +538,7 @@ const HIGH_INTENT_CONTENT_BY_ROUTE: Record<HighIntentToolRoute, HighIntentLandin
     eyebrow: 'Digital Court Exhibit Sticker & Label Stamper · pdf-lib Local Engine',
     howToHeading: 'How to Add Digital Court Exhibit Stickers & Labels to a PDF Locally',
     howToIntro:
-      'Pre-configured with classic court EXHIBIT A-0001 top-right margin labeling, Times-Roman 11pt typography, and automatic metadata sanitization—100% locally in your browser via pdf-lib.',
+      'One-click quick-select presets for Plaintiff Exhibit (PLF-EXH-), Defense Exhibit (DEF-EXH-), and Exhibit A–Z with Times-Roman 11pt typography and automatic metadata sanitization—100% locally in your browser via pdf-lib.',
     howToSteps: [
       {
         stepTitle: '1. Drop Your Court Exhibit PDF into Browser Memory',
@@ -546,9 +546,9 @@ const HIGH_INTENT_CONTENT_BY_ROUTE: Record<HighIntentToolRoute, HighIntentLandin
           'Load any contract, email printout, deposition attachment, or invoice up to 50MB locally. Zero document data is ever uploaded to external servers.',
       },
       {
-        stepTitle: '2. Customize Exhibit Letter, Party Prefix & Starting Page',
+        stepTitle: '2. Click Plaintiff Exhibit, Defense Exhibit, or Exhibit A–Z',
         detail:
-          'Start with the pre-loaded EXHIBIT A-0001 label or edit the prefix to PLAINTIFF EXH. 1-, DEF. EXHIBIT B-, or JOINT EXH. 12- with 3 to 6 digits of zero-padding.',
+          'Use the Quick Preset buttons directly inside the workspace to load Plaintiff Exhibit (PLF-EXH-), Defense Exhibit (DEF-EXH-), or any Exhibit A–Z letter with 3 to 6 digits of zero-padding.',
       },
       {
         stepTitle: '3. Select Margin Corner, Font & White-Backing Contrast',
@@ -562,26 +562,26 @@ const HIGH_INTENT_CONTENT_BY_ROUTE: Record<HighIntentToolRoute, HighIntentLandin
       },
     ],
     visualMode: 'spec-grid',
-    specEyebrow: 'Court Filing Exhibit Conventions · Top-Right & Bottom-Right Anchors',
-    specHeading: 'Pre-Configured for Depositions, Motions & Trial Exhibit Binders',
+    specEyebrow: 'Interactive Exhibit Presets · Plaintiff, Defense & Exhibit A–Z',
+    specHeading: 'Pre-Configured Quick-Select Exhibit Sticker Presets for Motions & Trials',
     specCards: [
       {
-        title: 'Pre-Loaded Sticker Format',
-        metric: 'EXHIBIT A-0001',
+        title: 'Plaintiff Exhibit Preset',
+        metric: 'PLF-EXH-0001',
         detail:
-          'Pre-set with Times-Roman 11pt, 4-digit padding, and crisp top-right placement so motion attachments are court-ready immediately.',
+          'One-click Plaintiff Exhibit sticker layout formatted cleanly in Times-Roman 11pt inside 32pt safe margins.',
       },
       {
-        title: 'Zero Clipping Margin Inset',
-        metric: '32pt Safe Margin · 6 Zones',
+        title: 'Defense Exhibit Preset',
+        metric: 'DEF-EXH-0001',
         detail:
-          'Keeps exhibit stickers clear of court clerk e-filing header banners and prevents text overlap on dense scanned contracts.',
+          'One-click Defense Exhibit label preset ready for opposition briefs, depositions, and trial binders.',
       },
       {
-        title: 'Consistent Vector Output',
-        metric: 'pdf-lib Type 1 Embedding',
+        title: 'Exhibit A–Z Quick Selector',
+        metric: 'EXHIBIT A- .. EXHIBIT Z-',
         detail:
-          'Draws crisp, selectable vector exhibit labels without re-compressing or blurring the original document pages.',
+          'Instant alphabetic Exhibit A through Exhibit Z selector generating crisp vector Type 1 labels via pdf-lib.',
       },
     ],
     comparisonHeading: 'Physical Paper Stickers / Image Stamps vs. Digital Vector Exhibit Stickers',

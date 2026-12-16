@@ -597,13 +597,13 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
       eyebrow: 'Zero-Upload Alternative for Small Firms',
       description:
         'Need Bates stamping software for law firms without paying monthly per-GB cloud hosting fees? Stamp sequential Bates numbers, flatten 300-DPI redactions, and strip XMP metadata locally in your browser.',
-      ctaLabel: 'Launch Free Zero-Upload Bates & Redaction Suite',
-      ctaRoute: '/bates-stamp-pdf',
+      ctaLabel: 'Open Canonical Bates Numbering Tool',
+      ctaRoute: '/bates-numbering',
       trustLine: 'Up to 50MB • Free browser-based • Local browser processing',
     },
     primaryToolLink: {
-      anchorText: 'Open Bates Stamp PDF Workspace',
-      route: '/bates-stamp-pdf',
+      anchorText: 'Open Bates Numbering Tool',
+      route: '/bates-numbering',
     },
     secondaryLinks: [
       {
@@ -727,8 +727,8 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
               'Resize mixed receipts and scans to uniform US Letter (8.5 × 11 in) with reserved 32pt safe margins.',
           },
           {
-            label: '4. Bates Stamp PDF & Multi-File Batching',
-            route: '/bates-stamp-pdf',
+            label: '4. Bates Numbering Tool & Multi-File Batching',
+            route: '/bates-numbering',
             context:
               'Apply continuous sequential Bates numbers (e.g., DEF-000001) across single or multi-PDF productions and download a Chain-of-Custody Certificate.',
           },
@@ -780,8 +780,8 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
       'Learn how litigation teams format sequential exhibit prefixes (EXHIBIT-A-0001), reserve safe margin zones, insert US Letter slip-sheets, and stamp PDFs locally in the browser.',
     readingTime: '5 min read',
     primaryToolLink: {
-      anchorText: 'Bates stamp a PDF',
-      route: '/bates-stamp-pdf',
+      anchorText: 'Bates Numbering Tool',
+      route: '/bates-numbering',
     },
     secondaryLinks: [
       {
@@ -832,8 +832,8 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
         'Apply sequential EXHIBIT-A-0001 prefixes, insert US Letter divider slip-sheets, and assemble court-ready PDF packets with zero file uploads or watermarks.',
       links: [
         {
-          label: 'Bates Stamp PDF Online',
-          route: '/bates-stamp-pdf',
+          label: 'Bates Numbering Tool',
+          route: '/bates-numbering',
           primary: true,
         },
         {
@@ -871,8 +871,8 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
         route: '/redact-ssn-pii',
       },
       {
-        anchorText: 'HIPAA Medical Records',
-        route: '/hipaa-medical-records',
+        anchorText: 'Redact Medical Records, HIPAA PHI & SSNs',
+        route: '/tools/redact-medical-records-pdf',
       },
       {
         anchorText: 'Financial Redaction workflow',
@@ -1775,21 +1775,21 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
       'Diagnose why Adobe Acrobat, Chrome, and federal CM/ECF portals reject documents with a malformed PDF structure—from corrupted cross-reference (xref) tables and missing %%EOF markers to broken object streams—and learn how to fix a malformed PDF structure locally in your browser with zero server uploads.',
     readingTime: '9 min read',
     topCallout: {
-      eyebrow: '100% Local PDF Structural Re-Serialization',
+      eyebrow: '100% Local PDF Structural Repair & EOF Recovery',
       description:
-        'Need to fix a malformed PDF structure before court e-filing? Re-serialize corrupted xref byte-offset tables, incremental trailer appendages, and broken XMP streams directly in your browser memory via LegalBates’s local metadata sanitizer without uploading confidential files.',
-      ctaLabel: 'Sanitize & Rebuild PDF Locally',
-      ctaRoute: '/sanitize-pdf-metadata',
+        'Seeing a "Malformed PDF structure", broken xref table, or missing %%EOF error? Re-serialize damaged objects, rebuild a valid cross-reference index, and restore a clean terminating %%EOF marker directly in browser RAM with zero server uploads.',
+      ctaLabel: 'Fix EOF Marker & Invalid PDF Structure Locally',
+      ctaRoute: '/repair-pdf',
       trustLine: 'Runs 100% client-side via pdf-lib & pdfjs-dist • Zero server uploads • Up to 50 MB',
     },
     primaryToolLink: {
-      anchorText: 'Sanitize & Rebuild PDF Locally (/sanitize-pdf-metadata)',
-      route: '/sanitize-pdf-metadata',
+      anchorText: 'Fix EOF Marker & Invalid PDF Structure Locally',
+      route: '/repair-pdf',
     },
     secondaryLinks: [
       {
-        anchorText: 'Bates Stamp PDF Locally (/bates-stamp-pdf)',
-        route: '/bates-stamp-pdf',
+        anchorText: 'Sanitize & Clean XMP Metadata (/sanitize-pdf-metadata)',
+        route: '/sanitize-pdf-metadata',
       },
       {
         anchorText: 'Normalize PDF Margins for E-Filing (/normalize-pdf-margins)',
@@ -1840,22 +1840,22 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
         },
       },
       {
-        heading: '2. Step-by-Step Client-Side Recovery Workflow Using /sanitize-pdf-metadata',
+        heading: '2. Step-by-Step Client-Side Recovery Workflow Using /repair-pdf',
         paragraphs: [
           'Uploading a damaged court exhibit, medical chart, or financial closing binder to a random cloud "PDF repair" website exposes privileged client records to external servers. Because structural PDF re-serialization only requires parsing surviving page objects and re-indexing the object tree, the entire recovery workflow can execute 100% locally inside your browser tab.',
-          'Follow these four steps to fix a malformed PDF structure locally using LegalBates’s zero-upload client-side pdf-lib sanitizer and court-filing engine:',
+          'Follow these four steps to fix a malformed PDF structure locally using LegalBates’s zero-upload client-side PDF repair engine (/repair-pdf):',
         ],
         checklist: [
-          'Step 1 — Load the Damaged PDF Locally (/sanitize-pdf-metadata): Open the PDF Metadata Sanitizer and drop your file into the browser workspace. The file is read into a local ArrayBuffer with zero bytes transmitted over the network.',
-          'Step 2 — Parse Surviving Page Objects & Strip Broken Dictionaries: LegalBates inspects the %PDF-1.x header, strips malformed /PieceInfo dictionaries and broken XMP XML streams, and reads surviving page trees via permissive local parsing.',
-          'Step 3 — Re-Serialize a Clean Object Tree, xref Table & %%EOF Trailer: Export the sanitized PDF so pdf-lib allocates a clean single-trailer document with freshly calculated xref byte offsets and a valid terminating %%EOF marker.',
-          'Step 4 — Verify Page Count & Standardize Margins for E-Filing: Open the rebuilt output to confirm all pages render cleanly without warnings, then standardize page boxes via /normalize-pdf-margins or apply Bates numbers via /bates-stamp-pdf before court e-filing.',
+          'Step 1 — Load the Damaged PDF Locally (/repair-pdf): Open the Repair PDF tool and drop your damaged file into the browser workspace. The file is read into a local ArrayBuffer with zero bytes transmitted over the network.',
+          'Step 2 — Parse Surviving Page Objects & Strip Broken Dictionaries: LegalBates inspects the %PDF-1.x header, flags missing %%EOF markers, strips malformed /PieceInfo dictionaries, and reads surviving page trees via permissive local parsing.',
+          'Step 3 — Re-Serialize a Clean Object Tree, xref Table & %%EOF Trailer: Click Repair & Rebuild Clean PDF so pdf-lib allocates a clean single-trailer document with freshly calculated xref byte offsets and a valid terminating %%EOF marker.',
+          'Step 4 — Verify Page Count & Standardize Margins for E-Filing: Open the rebuilt output to confirm all pages render cleanly without warnings, then standardize page boxes via /normalize-pdf-margins or add Bates labels via /bates-numbering before court e-filing.',
         ],
         inlineLinks: [
           {
-            label: 'Launch PDF Metadata Sanitizer (/sanitize-pdf-metadata)',
-            route: '/sanitize-pdf-metadata',
-            context: 'Re-serialize broken xref trailers, strip malformed /PieceInfo dictionaries, and clean XMP streams locally.',
+            label: 'Fix EOF Marker & Invalid PDF Structure Locally',
+            route: '/repair-pdf',
+            context: 'Rebuild corrupted xref tables, missing %%EOF markers, and broken object streams in browser RAM.',
           },
           {
             label: 'Normalize PDF Margins for CM/ECF (/normalize-pdf-margins)',
@@ -1868,22 +1868,22 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
         heading: '3. How to Prevent Malformed PDF Rejections on Court E-Filing Portals',
         paragraphs: [
           'Federal CM/ECF, PACER, and state e-filing gateways run automated structural linters (such as JHOVE or qpdf pre-flight checks) that reject PDFs with orphan objects, multiple unmerged incremental trailers, or non-standard XMP packets—even if the file opens visually in Chrome.',
-          'To eliminate last-minute filing rejections, always pass scanned productions or multi-source exhibit packets through a clean client-side re-serialization pass (/sanitize-pdf-metadata or /normalize-pdf-margins) before applying final sequential Bates numbers.',
+          'To eliminate last-minute filing rejections, always pass scanned productions or multi-source exhibit packets through a clean client-side re-serialization pass (/repair-pdf or /sanitize-pdf-metadata) before applying final sequential Bates numbers.',
         ],
         checklist: [
           'Confirm the file begins with "%PDF-1." within the first 8 bytes and ends with "%%EOF" on the final line.',
-          'Flatten incremental revision appendages into a single clean cross-reference table via /sanitize-pdf-metadata.',
+          'Flatten incremental revision appendages into a single clean cross-reference table via /repair-pdf.',
           'Strip malformed third-party /PieceInfo dictionaries and broken XMP XML streams before CM/ECF upload.',
         ],
       },
     ],
     keyTakeaway:
-      'Most "Malformed PDF structure" errors stem from corrupted xref byte-offset tables, incremental save trailers, or malformed XMP dictionaries rather than lost page content—and can be re-serialized 100% locally in your browser via /sanitize-pdf-metadata without uploading confidential documents.',
+      'Most "Malformed PDF structure" errors stem from corrupted xref byte-offset tables, incremental save trailers, or missing %%EOF markers rather than lost page content—and can be fixed 100% locally in your browser via /repair-pdf without uploading confidential documents.',
     faqs: [
       {
         question: 'Why does Adobe Acrobat say "The file is damaged and could not be repaired" when Chrome opens it?',
         answer:
-          'Adobe Acrobat enforces strict ISO 32000 cross-reference (xref) offset validation and rejects files with shifted byte offsets or malformed /PieceInfo dictionaries, whereas Chrome’s PDFium engine falls back to a linear object scan. Re-serializing the file locally via /sanitize-pdf-metadata writes a clean single-trailer xref table that satisfies Adobe Acrobat.',
+          'Adobe Acrobat enforces strict ISO 32000 cross-reference (xref) offset validation and rejects files with shifted byte offsets or malformed /PieceInfo dictionaries, whereas Chrome’s PDFium engine falls back to a linear object scan. Re-serializing the file locally via /repair-pdf writes a clean single-trailer xref table that satisfies Adobe Acrobat.',
       },
       {
         question: 'What does a "Malformed PDF structure" rejection mean on CM/ECF or state court e-filing portals?',
@@ -1898,7 +1898,7 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
       {
         question: 'Can I fix a malformed PDF structure without uploading confidential legal or medical files to a server?',
         answer:
-          'Yes. LegalBates’s local PDF Metadata Sanitizer (/sanitize-pdf-metadata) and court-filing tools parse surviving page objects and re-serialize a clean single-trailer xref table and %%EOF marker 100% locally inside your browser RAM using pdf-lib with zero server uploads.',
+          'Yes. LegalBates’s local Repair PDF tool (/repair-pdf) parses surviving page objects and re-serializes a clean single-trailer xref table and %%EOF marker 100% locally inside your browser RAM using pdf-lib with zero server uploads.',
       },
     ],
   },
@@ -1954,7 +1954,7 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
           caption: 'Summary of the 4 Legal PDF How-To Question Clusters',
           headers: ['Workflow Cluster', 'Questions Covered', 'Core Technical Standards', 'Primary Browser Tool'],
           rows: [
-            ['Bates Numbering', '11 Questions', 'PLTF-/EXH- prefixes, 6-digit padding, bottom-right 32pt margins, removal rules', '/bates-stamp-pdf'],
+            ['Bates Numbering', '11 Questions', 'PLTF-/EXH- prefixes, 6-digit padding, bottom-right 32pt margins, removal rules', '/bates-numbering'],
             ['Permanent Redaction', '9 Questions', '300-DPI Canvas burn-in, FRCP 5.2, HIPAA 18 PHI, Ctrl+F 0 hits', '/redact-pdf'],
             ['Metadata & Security', '8 Questions', '/Info keys, XMP /Metadata, comments & tracked changes, EXIF GPS, ABA Rule 1.6', '/sanitize-pdf-metadata'],
             ['Court Exhibits & Filing', '8 Questions', 'US Letter slip-sheets, bookmarks, split sizes, searchable OCR', '/merge-court-exhibits'],
@@ -2014,7 +2014,7 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       'Core legal PDF tools (Bates Stamping, Permanent Redaction, Metadata Removal, Merge & Exhibit Stickers) run locally in your browser via pdf-lib, pdfjs-dist, and HTML5 Canvas—files never leave your device. Because redacted pages are flattened into high-DPI images to permanently destroy underlying text streams, redacted PDFs intentionally become non-searchable so hidden text cannot be copied or extracted.',
     ],
     primaryActionLabel: 'Stamp & Download PDF',
-    primaryActionRoute: '/bates-stamp-pdf',
+    primaryActionRoute: '/bates-numbering',
     examples: [
       {
         label: 'Court Exhibit Bates Stamp',
@@ -2053,8 +2053,8 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       },
       {
         roleLabel: 'Priority Bates Tool',
-        anchorText: 'Bates stamp PDF',
-        route: '/bates-stamp-pdf',
+        anchorText: 'Bates Numbering Tool',
+        route: '/bates-numbering',
         description: 'Apply sequential Bates numbers, custom prefixes, and 3–8 digit zero-padding offline.',
       },
       {
@@ -2252,10 +2252,10 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
         description: 'Open the pre-configured FRCP Rule 5.2 privacy preset for federal and state court dockets.',
       },
       {
-        roleLabel: 'HIPAA Safe Harbor Preset',
-        anchorText: 'de-identify medical charts under HIPAA Safe Harbor (45 CFR § 164.514(b))',
-        route: '/hipaa-compliant-pdf-redaction',
-        description: 'Auto-scan all 18 Protected Health Information (PHI) identifiers in clinical PDFs offline.',
+        roleLabel: 'HIPAA & Medical Records',
+        anchorText: 'redact medical records, HIPAA PHI, and SSNs offline at 300 DPI',
+        route: '/tools/redact-medical-records-pdf',
+        description: 'Dedicated workspace for 18 HIPAA Safe Harbor PHI identifiers, medical charts, and SSNs.',
       },
       {
         roleLabel: 'Deep XMP Sanitization',
@@ -2293,9 +2293,9 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
           'Replacing the vector text stream with a flattened 300-DPI bitmap image guarantees that zero hidden characters remain underneath redacted regions, preventing copy-paste or Ctrl+F un-redaction leaks before filing.',
       },
       {
-        question: 'How do I choose between /redact-pdf, /redact-ssn-pii-pdf, and /hipaa-compliant-pdf-redaction?',
+        question: 'How do I choose between /redact-pdf, /redact-ssn-pii-pdf, and /tools/redact-medical-records-pdf?',
         answer:
-          'Use /redact-pdf for general mixed-document redaction (contracts, board minutes, custom keywords, and visual tables). Use /redact-ssn-pii-pdf when preparing FRCP Rule 5.2 court filings focused on SSNs and financial accounts, and use /hipaa-compliant-pdf-redaction when de-identifying medical records across the 18 HIPAA Safe Harbor PHI categories.',
+          'Use /redact-pdf for general mixed-document redaction (contracts, board minutes, custom keywords, and visual tables). Use /redact-ssn-pii-pdf when preparing FRCP Rule 5.2 court filings focused on SSNs and financial accounts, and use /tools/redact-medical-records-pdf for HIPAA medical records and patient PHI across all 18 Safe Harbor categories.',
       },
     ],
     schemaCategory: 'PDF Redaction & PII Removal Software',
@@ -2415,13 +2415,13 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
 
   '/bates-numbering': {
     route: '/bates-numbering',
-    title: 'Automatic Bates Numbering Online — Free Client-Side PDF Tool | LegalBates',
+    title: 'Free Bates Stamping & PDF Bates Numbering Tool (Offline)',
     description:
-      'Generate zero-padded Bates numbering across multi-file litigation productions locally in your browser. Fast, private, and free with zero server uploads.',
-    h1: 'Free Bates Numbering Tool — Sequential Discovery & Index Logs',
-    heroBadge: 'Sequential Discovery Numbering · No Watermarks · PLTF-000001 Preset',
+      'Apply custom prefixes, sequential Bates numbers, and stamps to discovery PDFs in your browser. Zero server uploads, instant local processing.',
+    h1: 'Free Bates Stamping & PDF Bates Numbering Tool — Sequential Discovery',
+    heroBadge: 'Canonical Bates Hub · No Watermarks · PLTF-000001 Preset',
     subtitle:
-      'Run continuous sequential Bates numbering across multi-PDF discovery batches with PLTF-000001 prefixes, 32pt safe margins, and Chain-of-Custody logs locally. No watermarks, no daily limits, free forever.',
+      'Run continuous sequential Bates numbering and Bates stamping across single files or multi-PDF discovery batches with PLTF-000001 prefixes, 32pt safe margins, and Chain-of-Custody logs locally. No watermarks, no daily limits, free forever.',
     primaryKeyword: 'bates numbering',
     secondaryKeywords: [
       'bates stamp',
@@ -2627,13 +2627,13 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
 
   '/exhibit-sticker-pdf': {
     route: '/exhibit-sticker-pdf',
-    title: 'Free PDF Exhibit Sticker & Court Stamp Tool | LegalBates',
+    title: 'Free Digital Exhibit Stickers for PDF (Exhibit A, B, C)',
     description:
-      'Add court exhibit stickers and EXHIBIT-A-0001 stamps to PDFs locally with no watermarks. Customize corners, fonts, and strip XMP metadata free.',
-    h1: 'Add Court Exhibit Stickers & Sequential Exhibit Stamps to PDFs',
-    heroBadge: 'Court Exhibit Stamping · No Watermarks · EXHIBIT-A-0001 Preset',
+      'Add customizable court exhibit stickers and stamps to PDFs online without uploading sensitive legal files. Free, browser-based, and court-ready.',
+    h1: 'Free Digital Exhibit Stickers & Court Stamps for PDF',
+    heroBadge: 'Court Exhibit Stamping · No Watermarks · Plaintiff, Defense & Exhibit A–Z',
     subtitle:
-      'Stamp court exhibit stickers and sequential exhibit labels (EXHIBIT A-0001, PLTF EXH 1, DEF EXH B) onto motion appendices and trial exhibits locally. No watermarks, no daily limits, and zero server uploads.',
+      'Stamp court exhibit stickers and sequential exhibit labels (Plaintiff Exhibit, Defense Exhibit, Exhibit A–Z) onto motion appendices and trial exhibits locally. No watermarks, no daily limits, and zero server uploads.',
     primaryKeyword: 'exhibit sticker pdf',
     secondaryKeywords: [
       'digital exhibit sticker pdf free',
@@ -2644,25 +2644,25 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
     ],
     introParagraphs: [
       'Litigation paralegals and trial attorneys preparing depositions, motions for summary judgment, and bench books need crisp, legible exhibit stickers and sequential exhibit stamps on every page without printing, applying physical adhesive labels, and re-scanning.',
-      'LegalBates opens pre-configured with the EXHIBIT A- top-right Times-Roman 11pt court exhibit layout, running 100% locally in your browser via pdf-lib and pdfjs-dist so you can customize exhibit designations, preview exact 32pt safe margin placement, and scrub hidden XMP metadata before e-filing.',
+      'LegalBates provides one-click Plaintiff Exhibit, Defense Exhibit, and Exhibit A–Z quick-select presets running 100% locally in your browser via pdf-lib and pdfjs-dist so you can customize exhibit designations, preview exact 32pt safe margin placement, and scrub hidden XMP metadata before e-filing.',
     ],
     primaryActionLabel: 'Apply Exhibit Sticker & Download PDF',
     primaryActionRoute: '/exhibit-sticker-pdf',
     examples: [
       {
-        label: 'Motion & Declaration Exhibit Stamp',
-        codeSample: 'EXHIBIT A-0001 .. EXHIBIT A-0024',
-        useCase: 'Top-right or bottom-right Times-Roman 11pt court exhibit stamp with 4-digit zero-padding.',
+        label: 'Plaintiff Exhibit Preset',
+        codeSample: 'PLF-EXH-0001 .. PLF-EXH-0024',
+        useCase: 'One-click Plaintiff Exhibit top-right or bottom-right sticker layout for motions and trials.',
       },
       {
-        label: 'Deposition Witness Exhibit Sticker',
-        codeSample: 'DEP-EXH-01-0001 .. DEP-EXH-01-0015',
-        useCase: 'Clear electronic exhibit labeling for Zoom/remote depositions and court reporter packets.',
+        label: 'Defense Exhibit Preset',
+        codeSample: 'DEF-EXH-0001 .. DEF-EXH-0018',
+        useCase: 'One-click Defense Exhibit designation with clean 32pt margin clearance.',
       },
       {
-        label: 'Trial Exhibit Binder Labeling',
-        codeSample: 'PLTF-EXH-101 .. PLTF-EXH-145',
-        useCase: 'Pairs directly with Court Exhibit Merger to insert full-page US Letter slip-sheets and bookmarks.',
+        label: 'Exhibit A–Z Alphabetic Presets',
+        codeSample: 'EXHIBIT A-0001 .. EXHIBIT Z-0012',
+        useCase: 'Instant alphabetic Exhibit A through Exhibit Z letter selector for binders and depositions.',
       },
     ],
     contextualLinks: [
@@ -2687,9 +2687,14 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
     ],
     faqs: [
       {
+        question: 'Are digital exhibit stickers accepted in court?',
+        answer:
+          'Yes. Federal CM/ECF courts, state e-filing portals, and remote deposition reporters routinely accept digital exhibit stickers (Plaintiff Exhibit, Defense Exhibit, and Exhibit A–Z) as long as labels sit inside safe 32pt margins without obscuring court docket headers or selectable OCR text.',
+      },
+      {
         question: 'How do I add a digital exhibit sticker or Exhibit A stamp to a PDF without Adobe Acrobat?',
         answer:
-          'Drop your exhibit PDF into the workspace above, customize the pre-loaded EXHIBIT A- label, select your preferred corner placement (top-right or bottom-right) and font, verify alignment on the live preview, and download the stamped PDF locally.',
+          'Drop your exhibit PDF into the workspace above, click Plaintiff Exhibit, Defense Exhibit, or Exhibit A–Z (or type a custom label), select your preferred corner placement and font, verify alignment on the live preview, and download the stamped PDF locally.',
       },
       {
         question: 'Where should court exhibit stickers be placed so they do not overlap CM/ECF headers?',
@@ -2764,8 +2769,8 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       },
       {
         roleLabel: 'Main Tool',
-        anchorText: 'Bates stamp a PDF',
-        route: '/bates-stamp-pdf',
+        anchorText: 'Bates Numbering Tool',
+        route: '/bates-numbering',
         description: 'Customize any Bates prefix, suffix, font family, and zero-padding sequence.',
       },
     ],
@@ -2843,9 +2848,9 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       },
       {
         roleLabel: 'Main Tool',
-        anchorText: 'Bates stamp a PDF',
-        route: '/bates-stamp-pdf',
-        description: 'Open the full Bates numbering workspace for custom prefixes and margin controls.',
+        anchorText: 'Bates Numbering Tool',
+        route: '/bates-numbering',
+        description: 'Open the canonical Bates numbering workspace for custom prefixes and margin controls.',
       },
     ],
     faqs: [
@@ -3109,8 +3114,8 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       },
       {
         roleLabel: 'Main Tool',
-        anchorText: 'Bates stamp a PDF',
-        route: '/bates-stamp-pdf',
+        anchorText: 'Bates Numbering Tool',
+        route: '/bates-numbering',
         description: 'Configure custom prefixes, suffixes, fonts, and margin alignments.',
       },
     ],
@@ -3141,38 +3146,43 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
 
   '/financial-redaction': {
     route: '/financial-redaction',
-    title: 'Redact Bank Statements & Financial PDFs — 300-DPI Permanent | LegalBates',
+    title: 'PDF Redaction for Accountants & CPAs — Bank & Tax Docs',
     description:
-      'Permanently black out account numbers, routing codes, and SSNs in bank statements using 300-DPI canvas burn-in. Runs locally in your browser.',
-    h1: 'Financial PDF Redaction — Bank Accounts, ABA Routing & Wire Ledgers',
-    heroBadge: 'Financial Discovery Privacy • 300-DPI Flattened Redaction',
+      'Permanently black out SSNs, EINs, and account numbers on tax returns, audit workpapers, and bank statements locally in your browser.',
+    h1: 'PDF Redaction for Accountants & CPAs — Bank, Tax & Audit Docs',
+    heroBadge: 'CPA, Tax & Financial Privacy • 300-DPI Flattened Redaction',
     subtitle:
-      'Auto-detect bank account numbers, 9-digit ABA routing numbers, SWIFT/BIC codes, IBANs, and payment card numbers and permanently flatten PDF pages at 300 DPI.',
-    primaryKeyword: 'financial pdf redaction online',
-    secondaryKeywords: ['redact bank account numbers pdf', 'redact aba routing iban swift pdf'],
+      'Auto-detect SSNs, EINs, bank account numbers, 9-digit ABA routing codes, and IBANs on 1040s, K-1s, audit workpapers, and bank statements and flatten pages at 300 DPI.',
+    primaryKeyword: 'pdf redaction for accountants',
+    secondaryKeywords: ['redact bank statements and tax returns pdf', 'cpa audit workpaper redaction tool'],
     introParagraphs: [
-      'Commercial litigation, bankruptcy schedules, and family law discovery routinely involve bank statements, escrow ledgers, and wire confirmations that must have account numbers redacted prior to filing.',
-      'Our Financial Redaction workflow automatically highlights financial account patterns across all pages and burns 300-DPI raster redactions with complete text-layer removal.',
+      'CPA firms, tax preparers, and financial advisors routinely share Form 1040s, Schedule K-1s, audit workpapers, payroll ledgers, and bank statements with lenders, underwriters, and opposing counsel—files that expose client SSNs, EINs, and routing digits unless flattened at 300 DPI.',
+      'Our Accountant & CPA Financial Redaction workflow automatically flags tax IDs and financial account patterns across bank statements, 1040s, and K-1s, then burns opaque 300-DPI raster redactions locally in browser RAM so zero underlying digits remain copyable.',
     ],
     primaryActionLabel: 'Scan & Redact Financial Account Numbers',
     primaryActionRoute: '/financial-redaction',
     examples: [
       {
-        label: 'Wire Transfer & Escrow Ledgers',
+        label: 'Form 1040 & Schedule K-1 Tax Returns',
+        codeSample: 'Taxpayer SSN / Partner EIN → [300-DPI FLATTENED]',
+        useCase: 'Mask taxpayer SSNs, EINs, and spousal IDs on 1040s and K-1s before third-party loan verification.',
+      },
+      {
+        label: 'Bank Statements & Audit Workpapers',
         codeSample: 'ABA Routing: [REDACTED] • Acct: [REDACTED]',
-        useCase: 'Detects 9-digit ABA routing numbers, SWIFT codes, and account sequences.',
+        useCase: 'Detects 9-digit ABA routing numbers, SWIFT codes, and checking account sequences.',
       },
       {
         label: 'International IBAN & Card Numbers',
         codeSample: 'IBAN DE89... → [300-DPI OPAQUE REDACTION]',
-        useCase: 'Strips international bank identifiers and 16-digit card numbers.',
+        useCase: 'Strips international bank identifiers and 16-digit card numbers across client ledgers.',
       },
     ],
     contextualLinks: [
       {
         roleLabel: 'Related Workflow',
         anchorText: 'Redact SSN and PII',
-        route: '/redact-ssn-pii',
+        route: '/redact-ssn-pii-pdf',
         description: 'Also scan financial exhibits for taxpayer SSNs, email addresses, and phone numbers.',
       },
       {
@@ -3190,24 +3200,24 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
     ],
     faqs: [
       {
-        question: 'How do I permanently redact bank routing and account numbers for discovery or subpoena responses?',
+        question: 'How do CPAs permanently redact SSNs, EINs, and account numbers on 1040s, K-1s, and bank statements?',
         answer:
-          'Drop your bank statement into LegalBates, run the automated Financial scanner to flag ABA routing codes, IBANs, SWIFT codes, SSNs, and account numbers, add any manual boxes on the canvas, and export. LegalBates flattens each redacted page at 300 DPI and rebuilds a clean PDF via pdf-lib so zero underlying text remains selectable.',
+          'Drop your 1040 tax return, Schedule K-1, audit workpaper, or bank statement into LegalBates, run the automated Financial & SSN/EIN scanner to flag ABA routing codes, IBANs, SSNs, and account numbers, add manual boxes on the canvas for lender or subpoena responses, and export. LegalBates flattens each redacted page at 300 DPI and rebuilds a clean PDF via pdf-lib so zero underlying text remains selectable.',
       },
       {
-        question: 'Why do black boxes fail when redacting bank statements under FRCP Rule 5.2?',
+        question: 'Why do black boxes fail when redacting bank statements and tax returns under FRCP Rule 5.2?',
         answer:
-          'Drawing a black rectangle or highlighter overlay in standard PDF viewers leaves the underlying vector text operators intact, allowing opposing counsel to recover concealed account digits with Ctrl+A or Ctrl+F. True 300-DPI raster burn-in destroys the text layer completely to protect financial identifiers under FRCP Rule 5.2.',
+          'Drawing a black rectangle or highlighter overlay in standard PDF viewers leaves the underlying vector text operators intact, allowing anyone to recover concealed SSNs or account digits with Ctrl+A or Ctrl+F. True 300-DPI raster burn-in destroys the text layer completely under FRCP Rule 5.2.',
       },
       {
         question: 'Can I manually redact custom balance figures, account headers, or check signatures?',
         answer:
-          'Yes. After reviewing automated financial pattern matches for routing numbers and account digits, click and drag directly on the live page canvas to draw additional opaque blackout boxes over scanned check signatures, addresses, or ledger totals.',
+          'Yes. After reviewing automated pattern matches for routing numbers and account digits, click and drag directly on the live page canvas to draw additional opaque blackout boxes over scanned check signatures, addresses, or ledger totals.',
       },
       {
-        question: 'Do confidential bank statements or subpoena packets ever get uploaded to a server?',
+        question: 'Do confidential client tax returns, audit workpapers, or bank statements ever get uploaded to a server?',
         answer:
-          'Never. All financial pattern detection, 300-DPI canvas burn-in, pdf-lib stream reconstruction, and Document Info/XMP metadata scrubbing execute 100% inside local browser RAM with zero server uploads.',
+          'Never. All SSN/EIN and financial pattern detection, 300-DPI canvas burn-in, pdf-lib stream reconstruction, and Document Info/XMP metadata scrubbing execute 100% inside local browser RAM with zero server uploads.',
       },
     ],
     schemaCategory: 'Financial PDF Redaction & Account Number Removal Tool',
@@ -3332,8 +3342,8 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       },
       {
         roleLabel: 'Main Tool',
-        anchorText: 'Bates stamp a PDF',
-        route: '/bates-stamp-pdf',
+        anchorText: 'Bates Numbering Tool',
+        route: '/bates-numbering',
         description: 'Open the core sequential Bates numbering workspace.',
       },
     ],
@@ -3410,9 +3420,9 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       },
       {
         roleLabel: 'Main Tool',
-        anchorText: 'Bates stamp a PDF',
-        route: '/bates-stamp-pdf',
-        description: 'Send your generated Evidence Photo PDF directly into the Bates Stamper.',
+        anchorText: 'Bates Numbering Tool',
+        route: '/bates-numbering',
+        description: 'Send your generated Evidence Photo PDF directly into the Bates Numbering tool.',
       },
     ],
     faqs: [
@@ -3725,8 +3735,8 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       },
       {
         roleLabel: 'Priority Tool',
-        anchorText: 'Bates stamp PDF',
-        route: '/bates-stamp-pdf',
+        anchorText: 'Bates Numbering Tool',
+        route: '/bates-numbering',
         description: 'Apply sequential Bates numbers and custom prefixes to court exhibits and productions.',
       },
       {
@@ -4266,8 +4276,8 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       'Standardized Bates numbering prevents discovery disputes by ensuring every produced page carries one unique, chronologically sortable identifier across depositions, summary judgment briefs, and trial exhibits.',
       'Follow five core conventions before exporting production PDFs: clean uppercase party prefixes (such as SMITH-000001), 6-to-8 digit zero padding, high-contrast 9pt–11pt fonts, bottom-right margin placement clear of native footers, and opposing-corner Confidential or Attorneys’ Eyes Only legends.',
     ],
-    primaryActionLabel: 'Stamp your PDFs locally in your browser—zero uploads',
-    primaryActionRoute: '/bates-stamp-pdf',
+    primaryActionLabel: 'Open Bates Numbering Tool (/bates-numbering)',
+    primaryActionRoute: '/bates-numbering',
     examples: [
       {
         label: 'Plaintiff Civil Discovery (6-Digit Standard)',
@@ -4287,9 +4297,9 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
     ],
     contextualLinks: [
       {
-        roleLabel: 'Free Browser Tool',
-        anchorText: 'Stamp your PDFs locally in your browser—zero uploads',
-        route: '/bates-stamp-pdf',
+        roleLabel: 'Canonical Bates Hub',
+        anchorText: 'Add Bates Labels & Sequential Numbers',
+        route: '/bates-numbering',
         description:
           'Apply custom prefixes, 3–8 digit zero padding, safe margins, and metadata scrubbing offline.',
       },
@@ -4340,10 +4350,10 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
 
   '/tools/redact-medical-records-pdf': {
     route: '/tools/redact-medical-records-pdf',
-    title: 'Redact Medical Records in PDF Offline Free | LegalBates',
+    title: 'Redact Medical Records & SSNs in PDF (HIPAA Local Tool)',
     description:
-      'Permanently burn in redactions and strip metadata from medical PDFs directly in your browser. Zero file uploads—patient records never leave your PC.',
-    h1: 'Redact Medical Records in PDF — 100% Offline & Private',
+      'Permanently redact PHI, medical records, and Social Security Numbers in PDFs using 300-DPI browser-RAM flattening. 100% offline—files never upload.',
+    h1: 'Redact Medical Records & SSNs in PDF — 100% Offline HIPAA Tool',
     heroBadge: 'HIPAA Safe Harbor Workflow · Client-Side Browser Execution',
     subtitle:
       'Permanently burn in black redactions, flatten pages at 300 DPI, and strip hidden metadata from clinical charts, discharge summaries, and billing PDFs directly inside your browser. Patient records never leave your device.',
@@ -4458,8 +4468,8 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       'Litigation teams use Bates numbering across very different stages: fast single-document motion exhibits, multi-custodian FRCP Rule 34 productions carrying continuous ranges across dozens of PDFs, and standardized 36pt safe-margin firm templates.',
       'This canonical Pillar Hub organizes all seven LegalBates Bates-numbering spoke pages by exact practitioner intent so every tool, preset, and instructional walkthrough stays focused and distinct.',
     ],
-    primaryActionLabel: 'Open Bates Stamp PDF Workspace',
-    primaryActionRoute: '/bates-stamp-pdf',
+    primaryActionLabel: 'Open Bates Numbering Tool',
+    primaryActionRoute: '/bates-numbering',
     examples: [
       {
         label: 'Sequential Civil Discovery Spoke (/bates-numbering)',
@@ -4479,10 +4489,10 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
     ],
     contextualLinks: [
       {
-        roleLabel: 'Core Utility Spoke',
-        anchorText: 'Bates Stamp PDF Tool',
-        route: '/bates-stamp-pdf',
-        description: 'Apply custom prefixes, suffixes, 6 corners, and white backing pills locally.',
+        roleLabel: 'Canonical Bates Hub',
+        anchorText: 'Bates Numbering Tool',
+        route: '/bates-numbering',
+        description: 'Apply custom prefixes, sequential discovery numbers, 6 corners, and white backing locally.',
       },
       {
         roleLabel: 'Interactive Batch Tutorial',
@@ -4798,8 +4808,8 @@ export function getGuideThreeLinkPath(slugOrRoute: string): GuideWorkflowLinkPat
     'client-side-bates-stamping-vs-cloud-ediscovery': {
       matchingTool: {
         role: 'Matching Tool',
-        anchorText: 'stamp Bates numbers on a PDF',
-        route: '/bates-stamp-pdf',
+        anchorText: 'Add Bates Labels & Sequential Numbers',
+        route: '/bates-numbering',
         description: 'Process discovery productions up to 50 MB locally in your browser with zero hosting fees.',
       },
       checklistGuide: {
@@ -4870,9 +4880,9 @@ export function getGuideThreeLinkPath(slugOrRoute: string): GuideWorkflowLinkPat
       },
       nextWorkflow: {
         role: 'Next Related Workflow',
-        anchorText: 'stamp Bates numbers on a PDF',
-        route: '/bates-stamp-pdf',
-        description: 'Apply sequential discovery Bates numbers onto your verified redacted production.',
+        anchorText: 'Redact Medical Records & SSNs in PDF (HIPAA Local Tool)',
+        route: '/tools/redact-medical-records-pdf',
+        description: 'De-identify clinical charts and 18 HIPAA Safe Harbor PHI fields 100% offline.',
       },
     },
     'how-client-side-redaction-works': {
@@ -4938,9 +4948,9 @@ export function getGuideThreeLinkPath(slugOrRoute: string): GuideWorkflowLinkPat
     'malformed-pdf-structure': {
       matchingTool: {
         role: 'Matching Tool',
-        anchorText: 'sanitize and rebuild PDF structure locally',
-        route: '/sanitize-pdf-metadata',
-        description: 'Re-serialize broken xref tables, incremental trailers, and malformed XMP streams via pdf-lib.',
+        anchorText: 'Fix EOF Marker & Invalid PDF Structure Locally',
+        route: '/repair-pdf',
+        description: 'Rebuild broken xref tables, missing %%EOF markers, and malformed PDF streams via pdf-lib.',
       },
       checklistGuide: {
         role: 'Checklist & Verification Guide',
@@ -4958,8 +4968,8 @@ export function getGuideThreeLinkPath(slugOrRoute: string): GuideWorkflowLinkPat
     'legal-pdf-how-to-questions': {
       matchingTool: {
         role: 'Matching Tool',
-        anchorText: 'stamp Bates numbers on a PDF',
-        route: '/bates-stamp-pdf',
+        anchorText: 'Add Bates Labels & Sequential Numbers',
+        route: '/bates-numbering',
         description: 'Run zero-upload Bates numbering, batch ranges, and Chain-of-Custody logs in browser.',
       },
       checklistGuide: {
@@ -4982,8 +4992,8 @@ export function getGuideThreeLinkPath(slugOrRoute: string): GuideWorkflowLinkPat
     MAP[cleanSlug] || {
       matchingTool: {
         role: 'Matching Tool',
-        anchorText: 'stamp Bates numbers on a PDF',
-        route: '/bates-stamp-pdf',
+        anchorText: 'Bates Numbering Tool',
+        route: '/bates-numbering',
         description: 'Apply sequential Bates numbers and custom prefixes locally inside your browser.',
       },
       checklistGuide: {
@@ -6340,7 +6350,6 @@ export const CONSOLIDATED_CANONICAL_MAP: Record<string, string> = {
   '/compare/adobe-acrobat-bates-stamping-alternative': '/compare/legalbates-vs-adobe-acrobat',
   '/guides/adobe-acrobat-redaction-bates-alternative': '/guides/bates-numbering-without-adobe-acrobat',
   '/bates-stamp-court-exhibits': '/court-exhibits',
-  '/exhibit-sticker-pdf': '/court-exhibits',
 };
 
 /**
@@ -6374,8 +6383,8 @@ const ALL_PUBLISHED_ROUTE_SET = new Set<string>(ALL_PUBLISHED_SITEMAP_ROUTES);
  * for visitors via the PDF Tools dropdown and /tools directory, but marked `noindex, follow`
  * and excluded from sitemap.xml so Google evaluates LegalBates strictly on its core
  * legal eDiscovery, redaction, Bates stamping, and court-filing topical focus.
- * Legal-adjacent utilities (/repair-pdf, /ocr-pdf, /merge-pdf, /split-pdf, /compress-pdf,
- * /pdf-to-pdfa, /protect-pdf, /unlock-pdf, /compare-pdf, /add-page-numbers-pdf, /watermark-pdf)
+ * Legal-adjacent and AI-workflow utilities (/repair-pdf, /ocr-pdf, /merge-pdf, /split-pdf, /compress-pdf,
+ * /pdf-to-pdfa, /pdf-to-markdown, /protect-pdf, /unlock-pdf, /compare-pdf, /add-page-numbers-pdf, /watermark-pdf)
  * remain indexed.
  */
 export const NON_INDEXABLE_GENERIC_UTILITY_ROUTES: readonly string[] = [
@@ -6396,7 +6405,6 @@ export const NON_INDEXABLE_GENERIC_UTILITY_ROUTES: readonly string[] = [
   '/pdf-to-word',
   '/pdf-to-powerpoint',
   '/pdf-to-excel',
-  '/pdf-to-markdown',
   '/edit-pdf',
   '/pdf-forms',
   '/sign-pdf',
@@ -6968,6 +6976,18 @@ export function renderStaticRouteHtml(
 
   const topicClusterHubHtml = matchedHub
     ? `<section data-testid="spoke-differentiation-matrix" aria-label="Workflow Comparison Matrix" class="mt-10 space-y-6">
+        ${
+          matchedHub.route === '/bates-numbering-guide'
+            ? `<div data-testid="bates-hub-top-callout" class="p-6 bg-blue-50/70 rounded-2xl border border-blue-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="space-y-1">
+            <div class="text-xs font-semibold uppercase tracking-wider text-blue-700">Canonical Bates Numbering Tool</div>
+            <h2 class="text-lg font-bold text-slate-900">Ready to Add Bates Labels &amp; Sequential Discovery Numbers?</h2>
+            <p class="text-sm text-slate-700">Launch our primary client-side Bates Numbering Tool directly in browser RAM with zero uploads.</p>
+          </div>
+          <a href="/bates-numbering" title="Open Bates Numbering Tool" class="inline-flex items-center justify-center px-5 py-2.5 bg-blue-600 text-white text-sm font-semibold rounded-xl shrink-0">Open Bates Numbering Tool</a>
+        </div>`
+            : ''
+        }
         <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200">
           <h2 class="text-xl font-bold text-slate-900">How to Choose the Right Workflow</h2>
           <p class="text-sm text-slate-700 mt-2 leading-relaxed">${escapeHtml(matchedHub.architectureSummary)}</p>
@@ -7010,7 +7030,7 @@ export function renderStaticRouteHtml(
           </div>
           <div class="p-6 bg-white rounded-2xl border border-slate-200">
             <h2 class="text-xl font-bold text-slate-900">What are Bates-stamped documents?</h2>
-            <p class="text-sm text-slate-700 mt-2 leading-relaxed">Bates-stamped documents are legal records, discovery productions, or court exhibits that carry a unique sequential alphanumeric identifier (such as PLTF-000001 or EXH-A-0001) on every page. Unlike ordinary page numbers that restart at Page 1 on each new contract or email, Bates identifiers run continuously across a production so attorneys, witnesses, and judges can reference an exact page with zero ambiguity. Ready to prepare a filing? You can <a href="/bates-stamp-pdf" title="Bates Stamp PDF Tool" class="font-semibold text-blue-700 underline">stamp Bates numbers on a PDF</a> or apply <a href="/redact-pdf" title="Redact PDF Client-Side" class="font-semibold text-blue-700 underline">permanent PDF redaction</a> locally in your browser with zero file uploads.</p>
+            <p class="text-sm text-slate-700 mt-2 leading-relaxed">Bates-stamped documents are legal records, discovery productions, or court exhibits that carry a unique sequential alphanumeric identifier (such as PLTF-000001 or EXH-A-0001) on every page. Unlike ordinary page numbers that restart at Page 1 on each new contract or email, Bates identifiers run continuously across a production so attorneys, witnesses, and judges can reference an exact page with zero ambiguity. Ready to prepare a filing? You can <a href="/bates-numbering" title="Free Bates Numbering Tool" class="font-semibold text-blue-700 underline">stamp Bates numbers on a PDF</a> or apply <a href="/redact-pdf" title="Redact PDF Client-Side" class="font-semibold text-blue-700 underline">permanent PDF redaction</a> locally in your browser with zero file uploads.</p>
           </div>
         </section>
         <section aria-label="Featured Legal PDF Practice Guides Directory" class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -7032,6 +7052,18 @@ export function renderStaticRouteHtml(
         </section>`
       : matchedGuide
       ? `<section aria-label="${escapeHtml(matchedGuide.title)}" class="mt-10 space-y-6">
+          ${
+            matchedGuide.slug === 'malformed-pdf-structure'
+              ? `<div data-testid="malformed-pdf-repair-widget" class="p-6 bg-blue-50/70 rounded-2xl border border-blue-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div class="space-y-1">
+                <div class="text-xs font-semibold uppercase tracking-wider text-blue-700">Instant Browser Repair Tool</div>
+                <h2 class="text-lg font-bold text-slate-900">Fix EOF Marker &amp; Invalid PDF Structure Locally</h2>
+                <p class="text-sm text-slate-700">Re-serialize damaged xref byte offsets, missing %%EOF markers, and malformed PDF containers directly in browser RAM.</p>
+              </div>
+              <a href="/repair-pdf" title="Repair Corrupted PDF & Fix EOF Marker Errors" class="inline-flex items-center justify-center px-5 py-2.5 bg-blue-600 text-white text-sm font-semibold rounded-xl shrink-0">Fix EOF Marker &amp; Invalid PDF Structure Locally</a>
+            </div>`
+              : ''
+          }
           ${
             matchedGuide.slug === 'legal-pdf-how-to-questions'
               ? `<div data-testid="how-to-questions-explorer" class="p-6 bg-white rounded-2xl border border-slate-200 space-y-4">
@@ -7057,7 +7089,16 @@ export function renderStaticRouteHtml(
       : def.route === '/guides/bates-numbering-best-practices'
       ? (() => {
           const path3 = getGuideThreeLinkPath('bates-numbering-best-practices');
-          return `<section aria-label="Recommended Next Steps for Bates Numbering" class="mt-10 p-6 bg-white rounded-2xl border border-slate-200">
+          return `<section aria-label="Recommended Next Steps for Bates Numbering" class="mt-10 space-y-6">
+            <div data-testid="bates-best-practices-top-callout" class="p-6 bg-blue-50/70 rounded-2xl border border-blue-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div class="space-y-1">
+                <div class="text-xs font-semibold uppercase tracking-wider text-blue-700">Canonical Bates Numbering Tool</div>
+                <h2 class="text-lg font-bold text-slate-900">Apply Discovery Bates Numbering &amp; Stamps Locally</h2>
+                <p class="text-sm text-slate-700">Stamp sequential prefixes, 6-to-8 digit zero-padding, and safe margins in browser RAM via our primary Bates Numbering Tool.</p>
+              </div>
+              <a href="/bates-numbering" title="Open Bates Numbering Tool" class="inline-flex items-center justify-center px-5 py-2.5 bg-blue-600 text-white text-sm font-semibold rounded-xl shrink-0">Open Bates Numbering Tool</a>
+            </div>
+            <div class="p-6 bg-white rounded-2xl border border-slate-200">
             <h2 class="text-xl font-bold text-slate-900">Recommended Next Steps</h2>
             <ul class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
               <li class="p-4 bg-slate-50 rounded-xl border border-slate-200">
@@ -7076,6 +7117,7 @@ export function renderStaticRouteHtml(
                 <p class="text-xs text-slate-600 mt-1">${escapeHtml(path3.nextWorkflow.description)}</p>
               </li>
             </ul>
+            </div>
           </section>`;
         })()
       : '';
@@ -7511,7 +7553,7 @@ export function renderStaticRouteHtml(
                 ${def.introParagraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n                ')}
               </div>
               <div class="pt-2 flex flex-wrap items-center gap-3 text-sm font-semibold text-blue-700">
-                <a href="/bates-stamp-pdf" title="Bates Stamp PDF Tool">Bates stamp PDF</a>
+                <a href="/bates-numbering" title="Free Bates Numbering Tool">Bates Numbering Tool</a>
                 <a href="/redact-pdf" title="Redact PDF Client-Side">Permanent PDF redaction</a>
                 <a href="/sanitize-pdf-metadata" title="Sanitize PDF Metadata">Metadata Sanitization</a>
                 <a href="/merge-court-exhibits" title="Merge Court Exhibits">Merge court exhibits</a>
@@ -7532,6 +7574,30 @@ export function renderStaticRouteHtml(
     : `<section id="workspace" aria-label="Service Overview" class="max-w-4xl mx-auto space-y-4 text-sm text-slate-700 leading-relaxed">
           ${whenToUseHtml}
           ${def.introParagraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n          ')}
+          ${
+            def.route === '/financial-redaction'
+              ? `<div data-testid="financial-cpa-section" class="mt-4 p-5 rounded-xl bg-white border border-slate-200 space-y-2">
+            <h2 class="text-lg font-bold text-slate-900">Why Accountants &amp; CPAs Use Flattened Redaction for Tax &amp; Audit Files</h2>
+            <p class="text-sm text-slate-700 leading-relaxed">When preparing Form 1040s, Schedule K-1s, audit workpapers, and multi-page bank statements for underwriters or subpoena production, drawing black annotation boxes leaves taxpayer SSNs, EINs, and routing numbers selectable underneath. Flattening each redacted page at 300 DPI inside local browser RAM permanently destroys underlying text operators so zero sensitive financial data leaves your firm or survives copy-paste.</p>
+          </div>`
+              : ''
+          }
+          ${
+            def.route === '/exhibit-sticker-pdf'
+              ? `<div data-testid="exhibit-sticker-presets-preview" class="mt-4 p-5 rounded-xl bg-white border border-slate-200 space-y-2">
+            <h2 class="text-lg font-bold text-slate-900">One-Click Exhibit Sticker Presets: Plaintiff Exhibit, Defense Exhibit &amp; Exhibit A–Z</h2>
+            <p class="text-sm text-slate-700 leading-relaxed">Switch instantly between <strong>Plaintiff Exhibit</strong> (<code>PLF-EXH-</code>), <strong>Defense Exhibit</strong> (<code>DEF-EXH-</code>), and <strong>Exhibit A–Z</strong> (<code>EXHIBIT A-</code> through <code>EXHIBIT Z-</code>) stickers positioned safely inside 32pt margins.</p>
+          </div>`
+              : ''
+          }
+          ${
+            def.route === '/pdf-to-markdown'
+              ? `<div data-testid="markdown-llm-rag-section" class="mt-4 p-5 rounded-xl bg-white border border-slate-200 space-y-2">
+            <h2 class="text-lg font-bold text-slate-900">Export PDFs to Clean Markdown for LLMs, RAG Pipelines &amp; NotebookLM</h2>
+            <p class="text-sm text-slate-700 leading-relaxed">Convert multi-page filings, technical manuals, and financial briefs into structured Markdown while preserving tables and headings for LLMs, RAG pipelines, and NotebookLM—running 100% locally in your browser without cloud leaks or remote document ingestion.</p>
+          </div>`
+              : ''
+          }
           ${uniqueWorkflowExampleHtml}
           <div class="pt-2">
             <a href="${escapeHtml(def.primaryActionRoute)}" title="${escapeHtml(getDescriptiveLinkTitle(def.primaryActionRoute, def.primaryActionLabel))}" class="inline-block px-5 py-2.5 bg-blue-600 text-white font-semibold rounded-lg">${escapeHtml(def.primaryActionLabel)}</a>
@@ -7571,7 +7637,7 @@ export function renderStaticRouteHtml(
               <span>LegalBates</span>
             </a>
             <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 text-sm font-medium text-zinc-700">
-              <a href="/bates-stamp-pdf" title="Bates Stamp PDF Tool" class="px-3 py-2 rounded-lg whitespace-nowrap shrink-0">Legal Tools</a>
+              <a href="/bates-numbering" title="Free Bates Numbering Tool" class="px-3 py-2 rounded-lg whitespace-nowrap shrink-0">Legal Tools</a>
               <a href="/merge-pdf" title="Merge PDF Files Online Free" class="px-3 py-2 rounded-lg whitespace-nowrap shrink-0">PDF Tools</a>
               <a href="/guides" title="Legal PDF Guides" class="px-3 py-2 rounded-lg whitespace-nowrap shrink-0">Guides</a>
             </nav>
@@ -7642,8 +7708,8 @@ export function renderStaticRouteHtml(
             <div>
               <h2 class="text-[11px] font-semibold uppercase tracking-wider text-slate-900 mb-3">Core Legal Tools</h2>
               <ul class="space-y-2">
-                <li><a href="/bates-numbering" title="Free Bates Numbering Tool">Free Bates Numbering &amp; Bates Stamping Tool</a></li>
-                <li><a href="/bates-stamp-pdf" title="Bates Stamp PDF Tool">Bates Stamp PDF Online</a></li>
+                <li><a href="/bates-numbering" title="Free Bates Numbering Tool">Bates Numbering Tool &amp; Bates Stamp PDF</a></li>
+                <li><a href="/bates-stamp-pdf" title="Single-File Corner Bates Stamper">Single-File Corner Bates Stamper</a></li>
                 <li><a href="/redact-pdf" title="Redact PDF Client-Side">Redact PDF Free Online (Permanent Burn-In)</a></li>
                 <li><a href="/redact-text-in-pdf" title="Redact Text in PDF">Redact Text in PDF Permanently (SSNs &amp; PII)</a></li>
                 <li><a href="/strip-pdf-metadata" title="Strip PDF Metadata">Strip PDF Metadata &amp; XMP Data</a></li>

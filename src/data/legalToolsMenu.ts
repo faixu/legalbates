@@ -47,12 +47,12 @@ export const LEGAL_MEGA_MENU_COLUMNS: readonly LegalMegaMenuColumn[] = [
     items: [
       {
         id: 'bates-stamping',
-        title: 'Bates Numbering & Stamping',
-        shortLabel: 'Bates Stamping',
+        title: 'Bates Numbering & Bates Stamp PDF',
+        shortLabel: 'Bates Numbering',
         description: 'Sequential Bates prefixes & page stamps',
-        route: '/bates-stamp-pdf',
+        route: '/bates-numbering',
         icon: 'hash',
-        activeRoutes: ['/bates-stamp-pdf', '/bates-numbering', '/bates-stamp-court-exhibits'],
+        activeRoutes: ['/bates-numbering', '/bates-stamp-pdf', '/bates-stamp-court-exhibits'],
         homeToolMode: 'bates',
       },
       {

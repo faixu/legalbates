@@ -64,6 +64,7 @@ import {
 } from './utils/appRatings';
 import {
   exportBatesStampedPdf,
+  exportExhibitStickerPdf,
   exportPermanentlyRedactedPdf,
   exportSanitizedMetadataOnlyPdf,
   extractPdfMetadata,
@@ -74,6 +75,15 @@ import {
   loadPdfJsDocument,
   verifySearchableTextInPdfBytes,
 } from './utils/pdfEngine';
+import {
+  DEFAULT_EXHIBIT_STICKER_CONFIG,
+  EXHIBIT_ID_PRESETS,
+  EXHIBIT_PARTY_OPTIONS,
+  EXHIBIT_STICKER_POSITIONS,
+  getExhibitPartyStyle,
+  type ExhibitPartyType,
+  type ExhibitStickerConfig,
+} from './utils/exhibitSticker';
 import {
   generateDefDiscoverySampleBatch,
   generateSampleDraftBriefPdf,
@@ -272,12 +282,16 @@ export default function App() {
   // Shared parent workspace state (preserved across tab switches)
   const [toolMode, setToolMode] = useState<WorkspaceToolMode>('bates');
   const [activePresetId, setActivePresetId] = useState<WorkflowPresetId | null>(null);
+  const [exhibitAlphaLetter, setExhibitAlphaLetter] = useState<string>('A');
   const [batesConfig, setBatesConfig] = useState<BatesConfig>(INITIAL_NORDIC_BATES_CONFIG);
   const [redactionOptions, setRedactionOptions] = useState<RedactionExportOptions>(
     DEFAULT_REDACTION_EXPORT_OPTIONS
   );
   const [metadataOptions, setMetadataOptions] = useState<MetadataStripOptions>(
     DEFAULT_METADATA_STRIP_OPTIONS
+  );
+  const [exhibitStickerConfig, setExhibitStickerConfig] = useState<ExhibitStickerConfig>(
+    DEFAULT_EXHIBIT_STICKER_CONFIG
   );
   const [isDragOver, setIsDragOver] = useState<boolean>(false);
   const [infoModal, setInfoModal] = useState<'privacy' | 'terms' | 'about' | 'contact' | null>(null);
@@ -1324,6 +1338,24 @@ export default function App() {
         setStatusMessage(
           `Downloaded permanently redacted PDF (${result.appliedCount} boxes burned at ${redactionOptions.dpi} DPI; text layer & XMP stripped).`
         );
+      } else if (toolMode === 'exhibit-sticker') {
+        setProgressText('Burning vector court exhibit sticker via pdf-lib...');
+        const result = await exportExhibitStickerPdf(activeDoc.bytes, exhibitStickerConfig);
+        const slugId = (exhibitStickerConfig.exhibitId || 'exhibit')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '_')
+          .replace(/^_+|_+$/g, '');
+        const outName = `exhibit_${slugId || 'sticker'}_${activeDoc.name}`;
+        triggerBrowserDownload(result.bytes, outName);
+
+        const postMeta = await extractPdfMetadata(result.bytes);
+        setMetadataSnapshot(postMeta);
+
+        setStatusMessage(
+          `Downloaded "${outName}" with ${result.stickerSummary} (${result.stampedPages} page${
+            result.stampedPages === 1 ? '' : 's'
+          } stamped locally).`
+        );
       } else {
         setProgressText('Sanitizing selected PDF metadata streams...');
         const sanitizedBytes = await exportSanitizedMetadataOnlyPdf(
@@ -1732,10 +1764,10 @@ export default function App() {
                               href={lastDownloadUrl}
                               download={lastDownloadFilename}
                               title={`Download ${lastDownloadFilename}`}
-                              className="inline-flex items-center gap-1.5 font-semibold text-zinc-950 underline underline-offset-2 whitespace-nowrap"
+                              className="inline-flex items-center gap-1.5 font-semibold text-zinc-950 underline underline-offset-2 max-w-full min-w-0"
                             >
-                              <Download className="w-3.5 h-3.5" />
-                              <span>Download {lastDownloadFilename}</span>
+                              <Download className="w-3.5 h-3.5 shrink-0" />
+                              <span className="truncate">Download {lastDownloadFilename}</span>
                             </a>
                           )}
                         </div>
@@ -1797,6 +1829,13 @@ export default function App() {
                       redactionBoxes={redactionBoxes}
                       redactionOptions={redactionOptions}
                       metadataSnapshot={metadataSnapshot}
+                      exhibitStickerConfig={exhibitStickerConfig}
+                      onUpdateExhibitStickerCoords={(coords) =>
+                        setExhibitStickerConfig((prev) => ({
+                          ...prev,
+                          customCoords: coords,
+                        }))
+                      }
                       isDragOver={isDragOver}
                       isProcessing={isProcessing}
                       onAddManualRedactionBox={(newBox) => {
@@ -1827,19 +1866,19 @@ export default function App() {
 
                   {/* RIGHT COLUMN (5/12): Segmented Mode Panel */}
                   <div className="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-zinc-200 bg-zinc-50/50 flex flex-col justify-between min-w-0">
-                    <div className="p-5 sm:p-6 space-y-5 flex-1">
+                    <div className="p-5 sm:p-6 space-y-5 flex-1 min-w-0">
                       {/* Top Segmented Tabs */}
                       <div
                         role="tablist"
                         aria-label="Legal PDF Processing Mode"
-                        className="grid grid-cols-3 items-stretch p-1 bg-zinc-200/70 rounded-xl gap-1"
+                        className="grid grid-cols-4 items-stretch p-1 bg-zinc-200/70 rounded-xl gap-1"
                       >
                         <button
                           type="button"
                           role="tab"
                           aria-selected={toolMode === 'bates'}
                           onClick={() => setToolMode('bates')}
-                          className={`min-w-0 flex items-center justify-center text-center px-1.5 sm:px-2.5 py-2 text-[11px] sm:text-xs leading-tight font-semibold rounded-lg transition-all whitespace-normal sm:whitespace-nowrap ${
+                          className={`min-w-0 flex items-center justify-center text-center px-1.5 sm:px-2 py-2 text-[11px] sm:text-xs leading-tight font-semibold rounded-lg transition-colors duration-100 whitespace-normal sm:whitespace-nowrap ${
                             toolMode === 'bates'
                               ? 'bg-white text-zinc-950 shadow-2xs'
                               : 'text-zinc-700 hover:text-zinc-950'
@@ -1852,7 +1891,7 @@ export default function App() {
                           role="tab"
                           aria-selected={toolMode === 'redact'}
                           onClick={() => setToolMode('redact')}
-                          className={`min-w-0 flex items-center justify-center text-center px-1.5 sm:px-2.5 py-2 text-[11px] sm:text-xs leading-tight font-semibold rounded-lg transition-all whitespace-normal sm:whitespace-nowrap ${
+                          className={`min-w-0 flex items-center justify-center text-center px-1.5 sm:px-2 py-2 text-[11px] sm:text-xs leading-tight font-semibold rounded-lg transition-colors duration-100 whitespace-normal sm:whitespace-nowrap ${
                             toolMode === 'redact'
                               ? 'bg-white text-zinc-950 shadow-2xs'
                               : 'text-zinc-700 hover:text-zinc-950'
@@ -1865,7 +1904,7 @@ export default function App() {
                           role="tab"
                           aria-selected={toolMode === 'metadata'}
                           onClick={() => setToolMode('metadata')}
-                          className={`min-w-0 flex items-center justify-center text-center px-1.5 sm:px-2.5 py-2 text-[11px] sm:text-xs leading-tight font-semibold rounded-lg transition-all whitespace-normal sm:whitespace-nowrap ${
+                          className={`min-w-0 flex items-center justify-center text-center px-1.5 sm:px-2 py-2 text-[11px] sm:text-xs leading-tight font-semibold rounded-lg transition-colors duration-100 whitespace-normal sm:whitespace-nowrap ${
                             toolMode === 'metadata'
                               ? 'bg-white text-zinc-950 shadow-2xs'
                               : 'text-zinc-700 hover:text-zinc-950'
@@ -1873,24 +1912,39 @@ export default function App() {
                         >
                           Strip Metadata
                         </button>
+                        <button
+                          type="button"
+                          role="tab"
+                          data-testid="tab-exhibit-sticker"
+                          aria-selected={toolMode === 'exhibit-sticker'}
+                          onClick={() => setToolMode('exhibit-sticker')}
+                          className={`min-w-0 flex items-center justify-center text-center px-1.5 sm:px-2 py-2 text-[11px] sm:text-xs leading-tight font-semibold rounded-lg transition-colors duration-100 whitespace-normal sm:whitespace-nowrap ${
+                            toolMode === 'exhibit-sticker'
+                              ? 'bg-white text-zinc-950 shadow-2xs'
+                              : 'text-zinc-700 hover:text-zinc-950'
+                          }`}
+                        >
+                          Exhibit Sticker
+                        </button>
                       </div>
 
                       {/* TAB 1: BATES STAMP CONTROLS ONLY */}
                       {toolMode === 'bates' && (
                         <div className="space-y-5" role="tabpanel" aria-label="Bates Stamp Controls">
-                          {/* Quick Preset Selector Pills */}
-                          <div>
-                            <span className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-2">
+                          {/* Quick Preset Selector */}
+                          <div data-testid="workspace-quick-presets" className="space-y-2.5">
+                            <span className="block text-xs font-semibold uppercase tracking-wider text-zinc-600">
                               Quick Presets
                             </span>
                             <div className="flex flex-wrap gap-2">
                               <button
                                 type="button"
+                                data-testid="preset-plaintiff-exhibit"
                                 onClick={() => {
                                   setActivePresetId('court-exhibits');
                                   setBatesConfig((prev) => ({
                                     ...prev,
-                                    prefix: 'EXHIBIT-A-',
+                                    prefix: 'PLF-EXH-',
                                     suffix: '',
                                     startNumber: 1,
                                     padding: 4,
@@ -1899,15 +1953,68 @@ export default function App() {
                                     textColor: 'black',
                                     batchMode: false,
                                   }));
-                                  setStatusMessage('Applied Court Exhibit preset (EXHIBIT-A-0001).');
+                                  setStatusMessage('Applied Plaintiff Exhibit sticker preset (PLF-EXH-0001).');
                                 }}
-                                className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
-                                  activePresetId === 'court-exhibits'
+                                className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                                  batesConfig.prefix === 'PLF-EXH-'
                                     ? 'bg-zinc-950 text-white border-zinc-950'
                                     : 'bg-white text-zinc-800 border-zinc-200 hover:border-zinc-400'
                                 }`}
                               >
-                                Court Exhibit
+                                Plaintiff Exhibit
+                              </button>
+                              <button
+                                type="button"
+                                data-testid="preset-defense-exhibit"
+                                onClick={() => {
+                                  setActivePresetId('court-exhibits');
+                                  setBatesConfig((prev) => ({
+                                    ...prev,
+                                    prefix: 'DEF-EXH-',
+                                    suffix: '',
+                                    startNumber: 1,
+                                    padding: 4,
+                                    alignment: 'top-right',
+                                    fontFamily: 'Times-Roman',
+                                    textColor: 'black',
+                                    batchMode: false,
+                                  }));
+                                  setStatusMessage('Applied Defense Exhibit sticker preset (DEF-EXH-0001).');
+                                }}
+                                className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                                  batesConfig.prefix === 'DEF-EXH-'
+                                    ? 'bg-zinc-950 text-white border-zinc-950'
+                                    : 'bg-white text-zinc-800 border-zinc-200 hover:border-zinc-400'
+                                }`}
+                              >
+                                Defense Exhibit
+                              </button>
+                              <button
+                                type="button"
+                                data-testid="preset-exhibit-az"
+                                onClick={() => {
+                                  const letter = exhibitAlphaLetter || 'A';
+                                  setActivePresetId('court-exhibits');
+                                  setBatesConfig((prev) => ({
+                                    ...prev,
+                                    prefix: `EXHIBIT ${letter}-`,
+                                    suffix: '',
+                                    startNumber: 1,
+                                    padding: 4,
+                                    alignment: 'top-right',
+                                    fontFamily: 'Times-Roman',
+                                    textColor: 'black',
+                                    batchMode: false,
+                                  }));
+                                  setStatusMessage(`Applied Exhibit ${letter} sticker preset (EXHIBIT ${letter}-0001).`);
+                                }}
+                                className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                                  /^EXHIBIT [A-Z]-$/i.test(batesConfig.prefix.trim())
+                                    ? 'bg-zinc-950 text-white border-zinc-950'
+                                    : 'bg-white text-zinc-800 border-zinc-200 hover:border-zinc-400'
+                                }`}
+                              >
+                                Exhibit A–Z
                               </button>
                               <button
                                 type="button"
@@ -1926,7 +2033,7 @@ export default function App() {
                                   }));
                                   setStatusMessage('Applied Discovery Production preset (PROD-0000001).');
                                 }}
-                                className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+                                className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                                   activePresetId === 'discovery-productions'
                                     ? 'bg-zinc-950 text-white border-zinc-950'
                                     : 'bg-white text-zinc-800 border-zinc-200 hover:border-zinc-400'
@@ -1941,7 +2048,7 @@ export default function App() {
                                     keepCurrentRoute: true,
                                   })
                                 }
-                                className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+                                className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                                   activePresetId === 'hipaa-medical'
                                     ? 'bg-zinc-950 text-white border-zinc-950'
                                     : 'bg-white text-zinc-800 border-zinc-200 hover:border-zinc-400'
@@ -1950,6 +2057,53 @@ export default function App() {
                                 HIPAA PHI
                               </button>
                             </div>
+                            {(/^EXHIBIT [A-Z]-$/i.test(batesConfig.prefix.trim()) ||
+                              currentRoutePath === '/exhibit-sticker-pdf') && (
+                              <div className="flex items-center gap-2 pt-1">
+                                <label
+                                  htmlFor="exhibit-alpha-select"
+                                  className="text-[11px] font-medium text-zinc-600"
+                                >
+                                  Exhibit A–Z Letter:
+                                </label>
+                                <select
+                                  id="exhibit-alpha-select"
+                                  data-testid="exhibit-alpha-select"
+                                  value={
+                                    /^EXHIBIT ([A-Z])-$/i.exec(batesConfig.prefix.trim())?.[1]?.toUpperCase() ||
+                                    exhibitAlphaLetter
+                                  }
+                                  onChange={(e) => {
+                                    const nextLetter = e.target.value;
+                                    setExhibitAlphaLetter(nextLetter);
+                                    setActivePresetId('court-exhibits');
+                                    setBatesConfig((prev) => ({
+                                      ...prev,
+                                      prefix: `EXHIBIT ${nextLetter}-`,
+                                      suffix: '',
+                                      startNumber: 1,
+                                      padding: 4,
+                                      alignment: 'top-right',
+                                      fontFamily: 'Times-Roman',
+                                      textColor: 'black',
+                                      batchMode: false,
+                                    }));
+                                    setStatusMessage(
+                                      `Applied Exhibit ${nextLetter} sticker preset (EXHIBIT ${nextLetter}-0001).`
+                                    );
+                                  }}
+                                  className="px-2.5 py-1 text-xs font-medium bg-white border border-zinc-300 rounded-lg text-zinc-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                                >
+                                  {Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i)).map(
+                                    (letter) => (
+                                      <option key={letter} value={letter}>
+                                        Exhibit {letter}
+                                      </option>
+                                    )
+                                  )}
+                                </select>
+                              </div>
+                            )}
                           </div>
 
                           {/* Try 3-PDF DEF- Batch Sample + Text Searchability Check */}
@@ -2703,6 +2857,245 @@ export default function App() {
                         </div>
                       )}
 
+                      {/* TAB 4: EXHIBIT STICKER CONTROLS ONLY */}
+                      {toolMode === 'exhibit-sticker' && (
+                        <div
+                          className="space-y-5"
+                          role="tabpanel"
+                          aria-label="Exhibit Sticker Controls"
+                          data-testid="exhibit-sticker-controls-panel"
+                        >
+                          {/* a) PARTY LABEL dropdown */}
+                          <div>
+                            <label
+                              htmlFor="exhibit-party-select"
+                              className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-1.5"
+                            >
+                              <span>Party Label</span>
+                              <span
+                                className="inline-flex items-center gap-1.5 font-mono text-[11px] normal-case text-zinc-700"
+                              >
+                                <span
+                                  className="w-2.5 h-2.5 rounded-xs inline-block"
+                                  style={{
+                                    backgroundColor: getExhibitPartyStyle(exhibitStickerConfig.party)
+                                      .headerHex,
+                                  }}
+                                  aria-hidden="true"
+                                />
+                                {getExhibitPartyStyle(exhibitStickerConfig.party).headerHex}
+                              </span>
+                            </label>
+                            <select
+                              id="exhibit-party-select"
+                              data-testid="exhibit-party-select"
+                              value={exhibitStickerConfig.party}
+                              onChange={(e) =>
+                                setExhibitStickerConfig((prev) => ({
+                                  ...prev,
+                                  party: e.target.value as ExhibitPartyType,
+                                }))
+                              }
+                              className="w-full px-3 py-2 text-sm font-medium bg-white border border-zinc-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-zinc-950/15 focus:border-zinc-950"
+                            >
+                              {EXHIBIT_PARTY_OPTIONS.map((opt) => (
+                                <option key={opt.id} value={opt.id}>
+                                  {opt.dropdownLabel}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+
+                          {/* b) EXHIBIT ID dropdown / custom input */}
+                          <div className="space-y-2">
+                            <label
+                              htmlFor="exhibit-id-select"
+                              className="block text-xs font-semibold uppercase tracking-wider text-zinc-600"
+                            >
+                              Exhibit ID
+                            </label>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                              <select
+                                id="exhibit-id-select"
+                                data-testid="exhibit-id-select"
+                                aria-label="Exhibit ID Preset"
+                                value={
+                                  (EXHIBIT_ID_PRESETS as readonly string[]).includes(
+                                    exhibitStickerConfig.exhibitId
+                                  )
+                                    ? exhibitStickerConfig.exhibitId
+                                    : '__custom__'
+                                }
+                                onChange={(e) => {
+                                  const val = e.target.value;
+                                  if (val !== '__custom__') {
+                                    setExhibitStickerConfig((prev) => ({
+                                      ...prev,
+                                      exhibitId: val,
+                                    }));
+                                  }
+                                }}
+                                className="min-w-0 w-full px-3 py-2 text-sm font-medium bg-white border border-zinc-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-zinc-950/15 focus:border-zinc-950"
+                              >
+                                {EXHIBIT_ID_PRESETS.map((presetLabel) => (
+                                  <option key={presetLabel} value={presetLabel}>
+                                    {presetLabel}
+                                  </option>
+                                ))}
+                                <option value="__custom__">Custom text...</option>
+                              </select>
+
+                              <input
+                                id="exhibit-id-input"
+                                data-testid="exhibit-id-input"
+                                type="text"
+                                aria-label="Custom Exhibit ID Text"
+                                value={exhibitStickerConfig.exhibitId}
+                                onChange={(e) =>
+                                  setExhibitStickerConfig((prev) => ({
+                                    ...prev,
+                                    exhibitId: e.target.value,
+                                  }))
+                                }
+                                placeholder="e.g. EXHIBIT A"
+                                maxLength={28}
+                                className="min-w-0 w-full px-3 py-2 font-mono text-sm font-semibold bg-white border border-zinc-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-zinc-950/15 focus:border-zinc-950"
+                              />
+                            </div>
+                          </div>
+
+                          {/* c) DOCKET NO. text input + optional toggle */}
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between gap-2">
+                              <label
+                                htmlFor="exhibit-docket-input"
+                                className="block text-xs font-semibold uppercase tracking-wider text-zinc-600"
+                              >
+                                Docket No.
+                              </label>
+                              <label className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-700 cursor-pointer">
+                                <input
+                                  type="checkbox"
+                                  data-testid="exhibit-docket-toggle"
+                                  checked={exhibitStickerConfig.showDocketNo}
+                                  onChange={(e) =>
+                                    setExhibitStickerConfig((prev) => ({
+                                      ...prev,
+                                      showDocketNo: e.target.checked,
+                                    }))
+                                  }
+                                  className="rounded border-zinc-300 text-zinc-950 focus:ring-zinc-950"
+                                />
+                                <span>Include on sticker</span>
+                              </label>
+                            </div>
+                            <input
+                              id="exhibit-docket-input"
+                              data-testid="exhibit-docket-input"
+                              type="text"
+                              value={exhibitStickerConfig.docketNo}
+                              disabled={!exhibitStickerConfig.showDocketNo}
+                              onChange={(e) =>
+                                setExhibitStickerConfig((prev) => ({
+                                  ...prev,
+                                  docketNo: e.target.value,
+                                }))
+                              }
+                              placeholder="Case No. 2:26-cv-01489"
+                              maxLength={44}
+                              className="w-full px-3 py-2 font-mono text-xs bg-white border border-zinc-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-zinc-950/15 focus:border-zinc-950 disabled:bg-zinc-100 disabled:text-zinc-500"
+                            />
+                          </div>
+
+                          {/* Sticker Position selector */}
+                          <div className="space-y-2">
+                            <span className="block text-xs font-semibold uppercase tracking-wider text-zinc-600">
+                              Sticker Position
+                            </span>
+                            <div
+                              role="radiogroup"
+                              aria-label="Sticker Position"
+                              className="grid grid-cols-3 gap-2"
+                            >
+                              {EXHIBIT_STICKER_POSITIONS.map((posOpt) => {
+                                const isActive =
+                                  !exhibitStickerConfig.customCoords &&
+                                  exhibitStickerConfig.position === posOpt.id;
+                                return (
+                                  <button
+                                    key={posOpt.id}
+                                    type="button"
+                                    role="radio"
+                                    aria-checked={isActive}
+                                    data-testid={`exhibit-pos-${posOpt.id}`}
+                                    onClick={() =>
+                                      setExhibitStickerConfig((prev) => ({
+                                        ...prev,
+                                        position: posOpt.id,
+                                        customCoords: null,
+                                      }))
+                                    }
+                                    className={`px-1.5 sm:px-2.5 py-2 text-[11px] sm:text-xs font-semibold rounded-xl border transition-colors whitespace-nowrap ${
+                                      isActive
+                                        ? 'bg-zinc-950 text-white border-zinc-950'
+                                        : 'bg-white text-zinc-700 border-zinc-300 hover:border-zinc-500'
+                                    }`}
+                                  >
+                                    {posOpt.label}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+
+                          {/* Page scope option */}
+                          <label className="flex items-start gap-2.5 p-3 rounded-xl border border-zinc-200 bg-white cursor-pointer">
+                            <input
+                              type="checkbox"
+                              data-testid="exhibit-all-pages-toggle"
+                              checked={exhibitStickerConfig.applyToAllPages}
+                              onChange={(e) =>
+                                setExhibitStickerConfig((prev) => ({
+                                  ...prev,
+                                  applyToAllPages: e.target.checked,
+                                }))
+                              }
+                              className="mt-0.5 rounded border-zinc-300 text-zinc-950 focus:ring-zinc-950"
+                            />
+                            <div className="text-xs leading-snug">
+                              <span className="font-semibold text-zinc-900 block">
+                                Apply sticker to all pages
+                              </span>
+                              <span className="text-zinc-600">
+                                Uncheck to stamp Page 1 cover page only.
+                              </span>
+                            </div>
+                          </label>
+
+                          {/* Subtle SEO Internal Link */}
+                          <div className="pt-1">
+                            <a
+                              href="/exhibit-sticker-pdf"
+                              title={getDescriptiveLinkTitle(
+                                '/exhibit-sticker-pdf',
+                                'Open Full Exhibit Sticker Tool'
+                              )}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                navigateToPath('/exhibit-sticker-pdf');
+                                window.scrollTo({ top: 0, behavior: 'smooth' });
+                              }}
+                              data-testid="exhibit-sticker-full-tool-link"
+                              className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:text-blue-900 underline underline-offset-2 transition-colors"
+                            >
+                              <span>
+                                Need batch multi-exhibit stamping? Open Full Exhibit Sticker Tool &rarr;
+                              </span>
+                            </a>
+                          </div>
+                        </div>
+                      )}
+
                       {/* Quick Links to Dedicated Legal Tool Routes */}
                       {!isRedactPdfRoute && (
                         <div className="pt-4 border-t border-zinc-200">
@@ -2781,6 +3174,11 @@ export default function App() {
                               <Download className="w-4 h-4" />
                               <span>Burn-In Redactions &amp; Download PDF</span>
                             </>
+                          ) : toolMode === 'exhibit-sticker' ? (
+                            <>
+                              <Download className="w-4 h-4" />
+                              <span>Apply Exhibit Sticker &amp; Download PDF</span>
+                            </>
                           ) : (
                             <>
                               <Download className="w-4 h-4" />
@@ -2788,6 +3186,20 @@ export default function App() {
                             </>
                           )}
                         </button>
+
+                        {toolMode === 'exhibit-sticker' && !activeDoc && (
+                          <p className="text-[11px] text-center text-zinc-600">
+                            Select a PDF or click{' '}
+                            <button
+                              type="button"
+                              onClick={() => handleLoadSamplePdf('ssn_pii')}
+                              className="font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-900"
+                            >
+                              Load Sample PDF
+                            </button>{' '}
+                            to download with your sticker burned in.
+                          </p>
+                        )}
 
                         <div className="flex items-center justify-center gap-1.5 text-[11px] text-zinc-600">
                           <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
@@ -3030,8 +3442,8 @@ export default function App() {
               </h2>
               <ul className="space-y-2.5">
                 {[
-                  { label: 'Bates Stamping', route: '/bates-stamp-pdf', title: 'Bates Stamp PDF Tool' },
-                  { label: 'Sequential Bates Numbering', route: '/bates-numbering', title: 'Free Bates Numbering Tool' },
+                  { label: 'Bates Numbering & Bates Stamp PDF', route: '/bates-numbering', title: 'Free Bates Numbering Tool' },
+                  { label: 'Single-File Corner Bates Stamper', route: '/bates-stamp-pdf', title: 'Single-File Corner Bates Stamper' },
                   { label: 'Permanent PDF Redact (300 DPI)', route: '/redact-pdf', title: 'Redact PDF Client-Side' },
                   { label: 'Strip PDF Metadata & XMP', route: '/sanitize-pdf-metadata', title: 'Sanitize PDF Metadata' },
                   { label: 'Court Exhibit Merger', route: '/merge-court-exhibits', title: 'Merge Court Exhibits' },
@@ -3065,7 +3477,7 @@ export default function App() {
                   { label: 'All Utilities Directory', route: '/tools', title: 'All Legal PDF Tools' },
                   { label: 'Court Exhibits Preset', route: '/court-exhibits', title: 'Court Exhibits Preparation' },
                   { label: 'Discovery Productions Batch', route: '/discovery-productions', title: 'Discovery Productions' },
-                  { label: 'HIPAA PHI Redaction', route: '/hipaa-medical-records', title: 'HIPAA Medical Records Redaction' },
+                  { label: 'HIPAA Medical Records & PHI Redaction', route: '/tools/redact-medical-records-pdf', title: 'Redact Medical Records & SSNs in PDF' },
                   { label: 'Privilege & Confidentiality Stamps', route: '/privilege-watermark-pdf', title: 'Privilege Watermark PDF' },
                   { label: 'Legal PDF Practice Guides', route: '/guides', title: 'Legal PDF Guides' },
                   {

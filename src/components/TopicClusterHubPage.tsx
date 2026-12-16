@@ -103,6 +103,35 @@ export const TopicClusterHubPage: React.FC<TopicClusterHubPageProps> = ({
         />
       </header>
 
+      {hub.route === '/bates-numbering-guide' && (
+        <section
+          data-testid="bates-hub-top-callout"
+          aria-label="Canonical Bates Numbering Tool Callout"
+          className="bg-blue-50/70 border border-blue-200 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+        >
+          <div className="space-y-1">
+            <div className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+              Canonical Bates Numbering Tool
+            </div>
+            <h2 className="text-lg font-bold text-[#0F172A]">
+              Ready to Add Bates Labels &amp; Sequential Discovery Numbers?
+            </h2>
+            <p className="text-sm text-slate-700 leading-relaxed">
+              Launch the primary LegalBates tool in browser RAM with continuous multi-file numbering and zero uploads.
+            </p>
+          </div>
+          <a
+            href="/bates-numbering"
+            title={getDescriptiveLinkTitle('/bates-numbering', 'Open Bates Numbering Tool')}
+            onClick={(e) => handleNav(e, '/bates-numbering')}
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+          >
+            <span>Open Bates Numbering Tool</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </a>
+        </section>
+      )}
+
       {/* Workflow Selection Summary */}
       <section className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-6 sm:p-7 space-y-2.5">
         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">

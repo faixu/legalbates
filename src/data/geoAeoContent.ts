@@ -75,7 +75,7 @@ export const QUICK_ANSWER_CAPSULES: Record<string, QuickAnswerCapsule> = {
   '/financial-redaction': {
     label: 'Quick Answer',
     answer:
-      'Automatically flag bank account numbers, 9-digit ABA routing codes, IBANs, and SSNs on bank statements, draw manual boxes over check signatures, and permanently burn redactions at 300 DPI in local browser RAM so no hidden digits remain copyable under FRCP Rule 5.2.',
+      'Accountants and CPAs can automatically flag SSNs, EINs, bank account numbers, 9-digit ABA routing codes, and IBANs on 1040s, K-1s, audit workpapers, and bank statements, burning 300 DPI redactions in browser RAM so zero copyable digits survive under FRCP Rule 5.2.',
   },
   '/repair-pdf': {
     label: 'Quick Answer',

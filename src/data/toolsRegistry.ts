@@ -89,8 +89,8 @@ export const ROUTE_SEO_KEYWORD_MAP: Record<string, RouteSeoKeywordEntry> = {
   },
   '/bates-numbering': {
     route: '/bates-numbering',
-    title: 'Automatic Bates Numbering Online — Free Client-Side PDF Tool | LegalBates',
-    h1: 'Free Bates Numbering Tool — Sequential Discovery & Index Logs',
+    title: 'Free Bates Stamping & PDF Bates Numbering Tool (Offline)',
+    h1: 'Free Bates Stamping & PDF Bates Numbering Tool — Sequential Discovery',
     primaryKeyword: 'bates numbering',
     secondaryKeywords: [
       'bates stamp',
@@ -113,8 +113,8 @@ export const ROUTE_SEO_KEYWORD_MAP: Record<string, RouteSeoKeywordEntry> = {
   },
   '/exhibit-sticker-pdf': {
     route: '/exhibit-sticker-pdf',
-    title: 'Free PDF Exhibit Sticker & Court Stamp Tool | LegalBates',
-    h1: 'Add Court Exhibit Stickers & Sequential Exhibit Stamps to PDFs',
+    title: 'Free Digital Exhibit Stickers for PDF (Exhibit A, B, C)',
+    h1: 'Free Digital Exhibit Stickers & Court Stamps for PDF',
     primaryKeyword: 'exhibit sticker pdf',
     secondaryKeywords: [
       'digital exhibit sticker pdf',
@@ -241,9 +241,9 @@ export function getSeoKeywordClusterForRoute(route: string): RouteSeoKeywordEntr
 
 export const CORE_LEGAL_TOOL_LINKS: RelatedToolLink[] = [
   {
-    label: 'Bates Numbering & Stamping',
-    title: 'Bates Stamp PDF Tool',
-    route: '/bates-stamp-pdf',
+    label: 'Bates Numbering & Bates Stamp PDF',
+    title: 'Free Bates Numbering Tool',
+    route: '/bates-numbering',
     subtext: 'Sequential Bates prefixes, custom zero-padding & live margin preview',
     category: 'Discovery & Redaction',
   },
@@ -318,7 +318,7 @@ export const CORE_LEGAL_TOOL_LINKS: RelatedToolLink[] = [
 export const FULL_INTERNAL_LINK_DIRECTORY: CategorizedInternalDirectoryGroup[] = [
   {
     category: 'DISCOVERY & REDACTION',
-    hubRoute: '/bates-stamp-pdf',
+    hubRoute: '/bates-numbering',
     items: CORE_LEGAL_TOOL_LINKS.filter((t) => t.category === 'Discovery & Redaction'),
   },
   {
@@ -344,7 +344,7 @@ const ALL_TOOLS_FLAT_MAP: Map<string, RelatedToolLink> = (() => {
  * Curated contextual internal links map so every route links to its most relevant sibling and next-step tools.
  */
 const CURATED_RELATED_ROUTES_BY_PATH: Record<string, string[]> = {
-  '/': ['/redact-pdf', '/bates-stamp-pdf', '/merge-court-exhibits', '/sanitize-pdf-metadata'],
+  '/': ['/redact-pdf', '/bates-numbering', '/merge-court-exhibits', '/sanitize-pdf-metadata'],
   '/bates-stamp-pdf': [
     '/merge-court-exhibits',
     '/normalize-pdf-margins',
@@ -401,26 +401,26 @@ const CURATED_RELATED_ROUTES_BY_PATH: Record<string, string[]> = {
   ],
   '/split-discovery-pdf': [
     '/merge-court-exhibits',
-    '/bates-stamp-pdf',
+    '/bates-numbering',
     '/normalize-pdf-margins',
     '/sanitize-pdf-metadata',
   ],
   '/normalize-pdf-margins': [
-    '/bates-stamp-pdf',
+    '/bates-numbering',
     '/merge-court-exhibits',
     '/exhibit-sticker-pdf',
     '/sanitize-pdf-metadata',
   ],
   '/evidence-photo-prep': [
-    '/bates-stamp-pdf',
+    '/bates-numbering',
     '/sanitize-pdf-metadata',
     '/merge-court-exhibits',
     '/exhibit-sticker-pdf',
   ],
   '/bates-stamp-court-exhibits': ['/merge-court-exhibits', '/redact-pdf', '/sanitize-pdf-metadata', '/normalize-pdf-margins'],
-  '/redact-ssn-pii-pdf': ['/sanitize-pdf-metadata', '/bates-stamp-pdf', '/privilege-watermark-pdf', '/merge-court-exhibits'],
-  '/hipaa-compliant-pdf-redaction': ['/sanitize-pdf-metadata', '/redact-pdf', '/bates-stamp-pdf', '/privilege-watermark-pdf'],
-  '/remove-pdf-metadata-before-filing': ['/redact-pdf', '/bates-stamp-pdf', '/evidence-photo-prep', '/merge-court-exhibits'],
+  '/redact-ssn-pii-pdf': ['/sanitize-pdf-metadata', '/bates-numbering', '/privilege-watermark-pdf', '/merge-court-exhibits'],
+  '/hipaa-compliant-pdf-redaction': ['/sanitize-pdf-metadata', '/redact-pdf', '/bates-numbering', '/privilege-watermark-pdf'],
+  '/remove-pdf-metadata-before-filing': ['/redact-pdf', '/bates-numbering', '/evidence-photo-prep', '/merge-court-exhibits'],
 };
 
 /**
@@ -539,8 +539,8 @@ export function getWorkflowHandoffForRoute(route: string): WorkflowHandoffLink {
     },
     '/sanitize-pdf-metadata': {
       label: 'Next Step: Apply Sequential Bates Numbering →',
-      title: 'Bates Stamp PDF Tool',
-      route: '/bates-stamp-pdf',
+      title: 'Free Bates Numbering Tool',
+      route: '/bates-numbering',
     },
     '/privilege-watermark-pdf': {
       label: 'Next Step: Strip Hidden PDF Metadata Before Filing →',
@@ -549,13 +549,13 @@ export function getWorkflowHandoffForRoute(route: string): WorkflowHandoffLink {
     },
     '/split-discovery-pdf': {
       label: 'Next Step: Apply Sequential Bates Numbering →',
-      title: 'Bates Stamp PDF Tool',
-      route: '/bates-stamp-pdf',
+      title: 'Free Bates Numbering Tool',
+      route: '/bates-numbering',
     },
     '/normalize-pdf-margins': {
       label: 'Next Step: Apply Sequential Bates Numbering →',
-      title: 'Bates Stamp PDF Tool',
-      route: '/bates-stamp-pdf',
+      title: 'Free Bates Numbering Tool',
+      route: '/bates-numbering',
     },
     '/evidence-photo-prep': {
       label: 'Next Step: Merge Court Exhibits with Slip-Sheets →',
@@ -598,7 +598,7 @@ export function getBreadcrumbsForRoute(route: string): BreadcrumbItem[] {
       (g) => g.items.some((i) => i.route === cleanRoute)
     );
     const categoryHubRoute =
-      group && group.hubRoute !== cleanRoute ? group.hubRoute : '/bates-stamp-pdf';
+      group && group.hubRoute !== cleanRoute ? group.hubRoute : '/bates-numbering';
     return [
       homeCrumb,
       {
@@ -740,7 +740,7 @@ export function getBreadcrumbsForRoute(route: string): BreadcrumbItem[] {
       label: '2026 Client-Side PDF Security Report',
     },
     '/bates-numbering-guide': {
-      category: { label: 'Legal PDF Tools', route: '/bates-stamp-pdf' },
+      category: { label: 'Legal PDF Tools', route: '/bates-numbering' },
       label: 'Bates Numbering Pillar Hub',
     },
     '/pdf-redaction-guide': {
@@ -748,7 +748,7 @@ export function getBreadcrumbsForRoute(route: string): BreadcrumbItem[] {
       label: 'PDF Redaction Pillar Hub',
     },
     '/bates-numbering': {
-      category: { label: 'Legal PDF Tools', route: '/bates-stamp-pdf' },
+      category: { label: 'Legal PDF Tools', route: '/bates-numbering-guide' },
       label: 'Free Bates Numbering & Bates Stamping Tool',
     },
     '/redact-text-in-pdf': {
@@ -768,7 +768,7 @@ export function getBreadcrumbsForRoute(route: string): BreadcrumbItem[] {
       label: 'Redact medical records in PDF',
     },
     '/bates-stamp-court-exhibits': {
-      category: { label: 'Legal PDF Tools', route: '/bates-stamp-pdf' },
+      category: { label: 'Legal PDF Tools', route: '/bates-numbering' },
       label: 'Bates Stamp Court Exhibits (EXH-0001)',
     },
     '/redact-ssn-pii-pdf': {
@@ -820,7 +820,7 @@ export function getBreadcrumbsForRoute(route: string): BreadcrumbItem[] {
       label: 'Court Exhibit PDF Preparation',
     },
     '/discovery-productions': {
-      category: { label: 'Legal PDF Tools', route: '/bates-stamp-pdf' },
+      category: { label: 'Legal PDF Tools', route: '/bates-numbering' },
       label: 'Discovery Production Bates Numbering',
     },
     '/redact-ssn-pii': {

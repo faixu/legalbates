@@ -45,32 +45,32 @@ export const TOPIC_CLUSTER_HUBS: Record<TopicClusterHubRoute, TopicClusterHubDef
     eyebrow: 'Bates Numbering Practice Hub · Complete Workflow Guide',
     architectureSummary:
       'Every Bates numbering tool and guide on LegalBates is tailored to a specific litigation stage—from quick single-file stamping and court exhibit presets to multi-document Rule 34 discovery batches. Use the workflow matrix below to open the tool or reference guide that matches your filing.',
-    ctaLabel: 'Open Bates Stamp PDF Workspace',
-    ctaRoute: '/bates-stamp-pdf',
+    ctaLabel: 'Open Bates Numbering Tool',
+    ctaRoute: '/bates-numbering',
     secondaryCtaLabel: 'Open 3-PDF Sample Batch Guide',
     secondaryCtaRoute: '/guides/how-to-add-bates-numbers-to-pdf',
     sisterHubLabel: 'Explore PDF Redaction Practice Hub',
     sisterHubRoute: '/pdf-redaction-guide',
     spokes: [
       {
-        route: '/bates-stamp-pdf',
-        anchorLabel: 'Bates Stamp PDF Tool',
-        intentTier: 'Interactive Tool',
-        targetIntent: 'Custom Bates stamping & styling',
+        route: '/bates-numbering',
+        anchorLabel: 'Bates Numbering Tool & Bates Stamp PDF',
+        intentTier: 'Canonical Hub Tool',
+        targetIntent: '6-digit sequential discovery & Bates stamping',
         differentiationRole:
-          'Primary browser Bates stamper with custom prefix, suffix, any corner anchor, and white backing pill.',
+          'Canonical LegalBates Bates stamping and sequential discovery workspace with PLTF-000001 defaults, continuous multi-file batching, and Chain-of-Custody logs.',
         whenToUse:
-          'You need immediate single- or multi-file stamping with custom styling and fonts.',
+          'You want to add Bates labels, apply sequential discovery numbering, or stamp any single or multi-PDF production.',
       },
       {
-        route: '/bates-numbering',
-        anchorLabel: 'Sequential Bates Numbering Tool',
+        route: '/bates-stamp-pdf',
+        anchorLabel: 'Single-File Corner Bates Stamper',
         intentTier: 'Interactive Tool',
-        targetIntent: '6-digit sequential discovery numbering',
+        targetIntent: 'Custom corner styling & white backing pill',
         differentiationRole:
-          'Pre-configured with PLTF-000001 six-digit sequential discovery numbering and index logging.',
+          'Focused browser Bates stamper with custom prefix, suffix, any corner anchor, and white backing pill.',
         whenToUse:
-          'You want standard 6-digit zero-padded plaintiff or defendant discovery numbering out of the box.',
+          'You want custom corner placement or white-backing contrast styling on an exhibit PDF.',
       },
       {
         route: '/bates-stamp-court-exhibits',

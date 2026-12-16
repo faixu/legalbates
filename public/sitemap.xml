@@ -91,6 +91,17 @@
     </image:image>
   </url>
   <url>
+    <loc>https://www.legalbates.com/exhibit-sticker-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/exhibit-sticker-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/exhibit-sticker-pdf" />
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.legalbates.com/privilege-watermark-pdf</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/privilege-watermark-pdf" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/privilege-watermark-pdf" />
@@ -401,9 +412,116 @@
     <loc>https://www.legalbates.com/guides/legal-pdf-how-to-questions</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/guides/legal-pdf-how-to-questions" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/legal-pdf-how-to-questions" />
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/guides/how-to-redact-bank-statements-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/guides/how-to-redact-bank-statements-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/how-to-redact-bank-statements-pdf" />
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/guides/can-you-remove-bates-numbers-from-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/guides/can-you-remove-bates-numbers-from-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/can-you-remove-bates-numbers-from-pdf" />
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/guides/remove-comments-and-tracked-changes-from-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/guides/remove-comments-and-tracked-changes-from-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/remove-comments-and-tracked-changes-from-pdf" />
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/guides/redacting-pdfs-for-government-contracts-foia</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/guides/redacting-pdfs-for-government-contracts-foia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/redacting-pdfs-for-government-contracts-foia" />
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/guides/how-to-redact-a-pdf-on-mac-or-windows</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/guides/how-to-redact-a-pdf-on-mac-or-windows" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/how-to-redact-a-pdf-on-mac-or-windows" />
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/guides/batch-redact-pdfs-and-reduce-file-size</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/guides/batch-redact-pdfs-and-reduce-file-size" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/batch-redact-pdfs-and-reduce-file-size" />
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/guides/what-information-should-be-redacted-from-documents</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/guides/what-information-should-be-redacted-from-documents" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/what-information-should-be-redacted-from-documents" />
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/guides/what-happens-if-pdf-is-not-redacted-properly</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/guides/what-happens-if-pdf-is-not-redacted-properly" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/what-happens-if-pdf-is-not-redacted-properly" />
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/guides/free-vs-paid-pdf-redaction-software</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/guides/free-vs-paid-pdf-redaction-software" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/free-vs-paid-pdf-redaction-software" />
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/guides/bates-numbering-requirements-for-legal-discovery</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/guides/bates-numbering-requirements-for-legal-discovery" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/bates-numbering-requirements-for-legal-discovery" />
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.legalbates.com/redact-text-in-pdf</loc>
@@ -489,6 +607,14 @@
     <priority>0.65</priority>
   </url>
   <url>
+    <loc>https://www.legalbates.com/pdf-to-markdown</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/pdf-to-markdown" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/pdf-to-markdown" />
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
     <loc>https://www.legalbates.com/add-page-numbers-pdf</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/add-page-numbers-pdf" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/add-page-numbers-pdf" />
@@ -548,7 +674,7 @@
     <loc>https://www.legalbates.com/author/faisal-hassan-dar</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/author/faisal-hassan-dar" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/author/faisal-hassan-dar" />
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

@@ -15,6 +15,13 @@ import {
   type RedactionExportOptions,
   type StampFontFamily,
 } from './legalWorkflows';
+import {
+  calculateExhibitStickerPdfRect,
+  formatExhibitStickerSummary,
+  getExhibitPartyStyle,
+  resolveExhibitStickerDimensionsPt,
+  type ExhibitStickerConfig,
+} from './exhibitSticker';
 
 let pdfJsLoaderPromise: Promise<typeof PdfJsNamespace> | null = null;
 let pdfLibLoaderPromise: Promise<typeof PdfLibNamespace> | null = null;
@@ -364,6 +371,121 @@ export async function exportBatesStampedPdf(
     bytes,
     firstStamp,
     lastStamp,
+    pageCount: pages.length,
+  };
+}
+
+function toSafeWinAnsiText(value: string): string {
+  return value
+    .replace(/[\u2013\u2014]/g, '-')
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/[^\x20-\xFF]/g, '');
+}
+
+export async function exportExhibitStickerPdf(
+  sourceBytes: Uint8Array,
+  config: ExhibitStickerConfig
+): Promise<{ bytes: Uint8Array; stickerSummary: string; stampedPages: number; pageCount: number }> {
+  const { PDFDocument, PDFName, StandardFonts, rgb } = await getPdfLib();
+  const pdfDoc = await PDFDocument.load(sourceBytes);
+  const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+  const monoFont = await pdfDoc.embedFont(StandardFonts.Courier);
+  const pages = pdfDoc.getPages();
+
+  const partyStyle = getExhibitPartyStyle(config.party);
+  const { width: stickerW, height: stickerH } = resolveExhibitStickerDimensionsPt(config);
+  const headerBarHeight = 17;
+  const headerLabel = toSafeWinAnsiText(partyStyle.headerText);
+  const exhibitTitle = toSafeWinAnsiText((config.exhibitId || 'EXHIBIT A').trim() || 'EXHIBIT A');
+  const docketCaption =
+    config.showDocketNo && config.docketNo.trim()
+      ? toSafeWinAnsiText(config.docketNo.trim())
+      : '';
+
+  const targetPages = config.applyToAllPages ? pages : pages.slice(0, 1);
+
+  for (const page of targetPages) {
+    const { width: pageW, height: pageH } = page.getSize();
+    const { x, y } = calculateExhibitStickerPdfRect(
+      pageW,
+      pageH,
+      stickerW,
+      stickerH,
+      config.position,
+      28,
+      config.customCoords
+    );
+
+    // Card fill & crisp 2pt border matching party color
+    page.drawRectangle({
+      x,
+      y,
+      width: stickerW,
+      height: stickerH,
+      color: rgb(partyStyle.rgbBody.r, partyStyle.rgbBody.g, partyStyle.rgbBody.b),
+      borderColor: rgb(partyStyle.rgbHeader.r, partyStyle.rgbHeader.g, partyStyle.rgbHeader.b),
+      borderWidth: 2,
+    });
+
+    // Top solid party header bar
+    const headerY = y + stickerH - headerBarHeight;
+    page.drawRectangle({
+      x,
+      y: headerY,
+      width: stickerW,
+      height: headerBarHeight,
+      color: rgb(partyStyle.rgbHeader.r, partyStyle.rgbHeader.g, partyStyle.rgbHeader.b),
+    });
+
+    const headerFontSize = 8.5;
+    const headerTextW = boldFont.widthOfTextAtSize(headerLabel, headerFontSize);
+    page.drawText(headerLabel, {
+      x: x + (stickerW - headerTextW) / 2,
+      y: headerY + 5,
+      size: headerFontSize,
+      font: boldFont,
+      color: rgb(1, 1, 1),
+    });
+
+    // Center bold black title (#0F172A)
+    let titleFontSize = 15;
+    while (titleFontSize > 9 && boldFont.widthOfTextAtSize(exhibitTitle, titleFontSize) > stickerW - 18) {
+      titleFontSize -= 0.5;
+    }
+    const titleW = boldFont.widthOfTextAtSize(exhibitTitle, titleFontSize);
+    const titleY = docketCaption ? y + 23 : y + 14;
+    page.drawText(exhibitTitle, {
+      x: x + (stickerW - titleW) / 2,
+      y: titleY,
+      size: titleFontSize,
+      font: boldFont,
+      color: rgb(15 / 255, 23 / 255, 42 / 255),
+    });
+
+    // Bottom subtle monospace caption (#475569)
+    if (docketCaption) {
+      let docketFontSize = 8;
+      while (docketFontSize > 6 && monoFont.widthOfTextAtSize(docketCaption, docketFontSize) > stickerW - 14) {
+        docketFontSize -= 0.5;
+      }
+      const docketW = monoFont.widthOfTextAtSize(docketCaption, docketFontSize);
+      page.drawText(docketCaption, {
+        x: x + (stickerW - docketW) / 2,
+        y: y + 8,
+        size: docketFontSize,
+        font: monoFont,
+        color: rgb(71 / 255, 85 / 255, 105 / 255),
+      });
+    }
+  }
+
+  sanitizePdfLibDocumentMetadata(pdfDoc, PDFName);
+  const bytes = await pdfDoc.save({ useObjectStreams: true });
+  return {
+    bytes,
+    stickerSummary: formatExhibitStickerSummary(config),
+    stampedPages: targetPages.length,
     pageCount: pages.length,
   };
 }

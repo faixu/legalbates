@@ -55,7 +55,7 @@ export const MedicalRecordsRedactionHero: React.FC<MedicalRecordsRedactionHeroPr
       </div>
 
       <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#0F172A] tracking-tight leading-[1.12] max-w-4xl mx-auto [text-wrap:balance]">
-        Redact Medical Records in PDF — 100% Offline &amp; Private
+        Redact Medical Records &amp; SSNs in PDF — 100% Offline HIPAA Tool
       </h1>
 
       <p className="text-base sm:text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">

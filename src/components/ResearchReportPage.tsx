@@ -97,12 +97,12 @@ export const ResearchReportPage: React.FC<ResearchReportPageProps> = ({
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>
           <a
-            href="/bates-stamp-pdf"
-            title={getDescriptiveLinkTitle('/bates-stamp-pdf', 'Open Bates Stamp PDF Tool')}
-            onClick={(e) => handleInternalClick(e, '/bates-stamp-pdf')}
+            href="/bates-numbering"
+            title={getDescriptiveLinkTitle('/bates-numbering', 'Open Bates Numbering Tool')}
+            onClick={(e) => handleInternalClick(e, '/bates-numbering')}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-zinc-50 border border-zinc-300 text-zinc-800 text-sm font-semibold transition-colors"
           >
-            <span>Open Client-Side Bates Stamper</span>
+            <span>Open Client-Side Bates Numbering Tool</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>
         </div>

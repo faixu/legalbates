@@ -9,7 +9,6 @@
 /compare/adobe-acrobat-bates-stamping-alternative /compare/legalbates-vs-adobe-acrobat 301
 /guides/adobe-acrobat-redaction-bates-alternative /guides/bates-numbering-without-adobe-acrobat 301
 /bates-stamp-court-exhibits /court-exhibits 301
-/exhibit-sticker-pdf /court-exhibits 301
 /image-resizer /410.html 410
 /png-to-jpg /410.html 410
 /compress-image /410.html 410
@@ -107,6 +106,16 @@
 /guides/bates-numbering-machine-history /guides/bates-numbering-machine-history/index.html 200
 /guides/malformed-pdf-structure /guides/malformed-pdf-structure/index.html 200
 /guides/legal-pdf-how-to-questions /guides/legal-pdf-how-to-questions/index.html 200
+/guides/how-to-redact-bank-statements-pdf /guides/how-to-redact-bank-statements-pdf/index.html 200
+/guides/can-you-remove-bates-numbers-from-pdf /guides/can-you-remove-bates-numbers-from-pdf/index.html 200
+/guides/remove-comments-and-tracked-changes-from-pdf /guides/remove-comments-and-tracked-changes-from-pdf/index.html 200
+/guides/redacting-pdfs-for-government-contracts-foia /guides/redacting-pdfs-for-government-contracts-foia/index.html 200
+/guides/how-to-redact-a-pdf-on-mac-or-windows /guides/how-to-redact-a-pdf-on-mac-or-windows/index.html 200
+/guides/batch-redact-pdfs-and-reduce-file-size /guides/batch-redact-pdfs-and-reduce-file-size/index.html 200
+/guides/what-information-should-be-redacted-from-documents /guides/what-information-should-be-redacted-from-documents/index.html 200
+/guides/what-happens-if-pdf-is-not-redacted-properly /guides/what-happens-if-pdf-is-not-redacted-properly/index.html 200
+/guides/free-vs-paid-pdf-redaction-software /guides/free-vs-paid-pdf-redaction-software/index.html 200
+/guides/bates-numbering-requirements-for-legal-discovery /guides/bates-numbering-requirements-for-legal-discovery/index.html 200
 /research/state-of-client-side-pdf-security-2026 /research/state-of-client-side-pdf-security-2026/index.html 200
 /tools/redact-medical-records-pdf /tools/redact-medical-records-pdf/index.html 200
 /tools /tools/index.html 200
