@@ -21,7 +21,8 @@ export type MegaMenuIconKey =
   | 'scissors'
   | 'expand'
   | 'camera'
-  | 'sparkles';
+  | 'sparkles'
+  | 'stamp';
 
 export interface LegalMegaMenuItem {
   id: string;
@@ -101,13 +102,23 @@ export const LEGAL_MEGA_MENU_COLUMNS: readonly LegalMegaMenuColumn[] = [
     heading: 'COURT FILING & EXHIBITS',
     items: [
       {
+        id: 'exhibit-sticker',
+        title: 'Court Exhibit Stickers (PDF)',
+        shortLabel: 'Exhibit Sticker',
+        description: 'Color-coded Plaintiff, Defendant, Joint & Court badges',
+        route: '/exhibit-sticker-pdf',
+        icon: 'stamp',
+        activeRoutes: ['/exhibit-sticker-pdf'],
+        homeToolMode: 'exhibit-sticker',
+      },
+      {
         id: 'exhibit-merger',
         title: 'Exhibit Merger & Slip-Sheets',
         shortLabel: 'Exhibit Merger',
         description: 'Combine exhibits with divider pages & TOC',
         route: '/merge-court-exhibits',
         icon: 'folder',
-        activeRoutes: ['/merge-court-exhibits', '/exhibit-sticker-pdf'],
+        activeRoutes: ['/merge-court-exhibits'],
       },
       {
         id: 'split-production',

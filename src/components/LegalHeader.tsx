@@ -82,6 +82,8 @@ export function renderMegaMenuIcon(icon: MegaMenuIconKey, className = 'w-4 h-4')
       return <Camera className={className} aria-hidden="true" />;
     case 'sparkles':
       return <Sparkles className={className} aria-hidden="true" />;
+    case 'stamp':
+      return <Stamp className={className} aria-hidden="true" />;
   }
 }
 
@@ -486,7 +488,7 @@ export const LegalHeader: React.FC<LegalHeaderProps> = ({
                         </span>
                       </div>
                       <span className="text-xs text-zinc-400 tabular-nums whitespace-nowrap shrink-0">
-                        9 tools
+                        {LEGAL_MEGA_MENU_COLUMNS.reduce((sum, col) => sum + col.items.length, 0)} tools
                       </span>
                     </div>
 

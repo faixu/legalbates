@@ -3,6 +3,7 @@ import { ArrowRight, ChevronDown, Cpu, Layers, ShieldCheck } from 'lucide-react'
 import { LEGAL_MEGA_MENU_COLUMNS } from '../data/legalToolsMenu';
 import { renderMegaMenuIcon } from './LegalHeader';
 import { AppRatingSection } from './AppRatingSection';
+import { BrowserRamTrustSection } from './BrowserRamTrustSection';
 import type { AppRatingSummary, StarRating } from '../utils/appRatings';
 
 interface NordicEditorialHomeSectionsProps {
@@ -79,6 +80,9 @@ export const NordicEditorialHomeSections: React.FC<NordicEditorialHomeSectionsPr
 
   return (
     <div className="space-y-16">
+      {/* Directly Below the Main Document Stage Workbench: Browser-RAM Trust & Comparison Section */}
+      <BrowserRamTrustSection onNavigateToRoute={onNavigateToRoute} />
+
       {/* Ad-Safe Reservation Slot — Strictly Below the Workspace Fold (Zero CLS) */}
       <aside
         aria-label="Reserved Advertisement Slot"

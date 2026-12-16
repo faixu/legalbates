@@ -654,20 +654,9 @@ export default function App() {
         );
       } else if (cleanPath === '/exhibit-sticker-pdf') {
         setActivePresetId(null);
-        setToolMode('bates');
-        setBatesConfig({
-          ...INITIAL_NORDIC_BATES_CONFIG,
-          prefix: 'EXHIBIT A-',
-          suffix: '',
-          startNumber: 1,
-          padding: 4,
-          alignment: 'top-right',
-          fontFamily: 'Times-Roman',
-          fontSize: 11,
-          sanitizeMetadataOnExport: true,
-        });
+        setToolMode('exhibit-sticker');
         setStatusMessage(
-          'Court Exhibit Sticker preset ready — EXHIBIT A-0001 (top-right, Times Roman).'
+          'Court Exhibit Sticker mode active — customize Plaintiff, Defendant, Joint, or Court labels and drag to position.'
         );
       } else if (cleanPath === '/strip-pdf-metadata' || cleanPath === '/sanitize-pdf-metadata') {
         setActivePresetId(null);
