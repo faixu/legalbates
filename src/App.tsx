@@ -3697,7 +3697,7 @@ export default function App() {
             <div className="text-zinc-600">
               <span className="font-semibold text-zinc-950">LegalBates</span>
               <span className="mx-2 text-zinc-500" aria-hidden="true">·</span>
-              <span>2026</span>
+              <span>© 2026 LegalBates Document Systems.</span>
             </div>
             <div className="flex flex-wrap items-center gap-5">
               <span className="font-mono text-[11px] text-zinc-600">legalbates.com</span>
