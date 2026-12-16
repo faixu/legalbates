@@ -38,6 +38,7 @@ export default defineConfig(() => {
           '404.css',
           'assets/js/deferred-init.js',
           'eea65bbeb9624deda5ad030d24b70ed8.txt',
+          '3f444b0ab88046d5921eb5e25cdb37be.txt',
           '.well-known/mcp/server-card.json',
           '.well-known/ard.json',
           '.well-known/ai-catalog.json',
@@ -127,6 +128,7 @@ export default defineConfig(() => {
             /^\/robots\.txt$/i,
             /^\/ads\.txt$/i,
             /^\/eea65bbeb9624deda5ad030d24b70ed8\.txt$/i,
+            /^\/3f444b0ab88046d5921eb5e25cdb37be\.txt$/i,
           ],
           runtimeCaching: [
             {

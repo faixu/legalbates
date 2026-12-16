@@ -295,6 +295,16 @@ async function startServer() {
     res.send(activeIndexNowKey);
   });
 
+  app.get('/3f444b0ab88046d5921eb5e25cdb37be.txt', (_req: Request, res: Response) => {
+    const keyPath = path.join(__dirname, 'public', '3f444b0ab88046d5921eb5e25cdb37be.txt');
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    if (fs.existsSync(keyPath)) {
+      res.sendFile(keyPath);
+      return;
+    }
+    res.send('3f444b0ab88046d5921eb5e25cdb37be');
+  });
+
   // llms.txt & llms-full.txt served as plain text
   app.get('/llms.txt', (_req: Request, res: Response) => {
     const llmsPath = path.join(__dirname, 'public', 'llms.txt');

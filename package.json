@@ -12,7 +12,9 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "test": "tsx --test src/utils/*.test.ts",
-    "indexnow": "tsx scripts/submit-indexnow.ts"
+    "indexnow": "tsx scripts/submit-indexnow.ts",
+    "submit:indexnow": "node scripts/submit-indexnow.mjs --force",
+    "postbuild": "node scripts/submit-indexnow.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
