@@ -2,6 +2,8 @@ export type ExhibitPartyType = 'PLAINTIFF' | 'DEFENDANT' | 'JOINT' | 'COURT';
 
 export type ExhibitStickerPosition = 'bottom-right' | 'bottom-left' | 'top-right';
 
+export type ExhibitStampStyle = 'classic-box' | 'clean-vector';
+
 export interface ExhibitStickerCustomCoords {
   /** Normalized top-left X coordinate (0..1 across page width) */
   xNorm: number;
@@ -15,6 +17,7 @@ export interface ExhibitStickerConfig {
   docketNo: string;
   showDocketNo: boolean;
   position: ExhibitStickerPosition;
+  stampStyle?: ExhibitStampStyle;
   applyToAllPages: boolean;
   customCoords: ExhibitStickerCustomCoords | null;
 }
@@ -80,6 +83,75 @@ export const EXHIBIT_PARTY_OPTIONS: ExhibitPartyStyle[] = [
   EXHIBIT_PARTY_STYLES.COURT,
 ];
 
+export interface ExhibitPartyPreset {
+  id: string;
+  label: string;
+  shortBadgeText: string;
+  party: ExhibitPartyType;
+  exhibitId: string;
+  headerHex: string;
+  bodyHex: string;
+}
+
+export const EXHIBIT_PARTY_PRESETS: readonly ExhibitPartyPreset[] = [
+  {
+    id: 'plaintiff-exhibit-sticker',
+    label: "Plaintiff's Exhibit Sticker",
+    shortBadgeText: "PLAINTIFF'S EXHIBIT A",
+    party: 'PLAINTIFF',
+    exhibitId: 'EXHIBIT A',
+    headerHex: '#D97706',
+    bodyHex: '#FFFBEB',
+  },
+  {
+    id: 'defendant-exhibit-sticker',
+    label: "Defendant's Exhibit Sticker",
+    shortBadgeText: "DEFENDANT'S EXHIBIT 1",
+    party: 'DEFENDANT',
+    exhibitId: 'EXHIBIT 1',
+    headerHex: '#1E3A8A',
+    bodyHex: '#EFF6FF',
+  },
+  {
+    id: 'joint-exhibit-sticker',
+    label: 'Joint Exhibit Sticker',
+    shortBadgeText: 'JOINT EXHIBIT A',
+    party: 'JOINT',
+    exhibitId: 'EXHIBIT A',
+    headerHex: '#047857',
+    bodyHex: '#ECFDF5',
+  },
+  {
+    id: 'court-petitioner-stamp',
+    label: 'Court / Petitioner Exhibit Stamp',
+    shortBadgeText: 'COURT EXHIBIT A',
+    party: 'COURT',
+    exhibitId: 'EXHIBIT A',
+    headerHex: '#0F172A',
+    bodyHex: '#F8FAFC',
+  },
+];
+
+export const EXHIBIT_STAMP_STYLE_OPTIONS: ReadonlyArray<{
+  id: ExhibitStampStyle;
+  label: string;
+  shortLabel: string;
+  description: string;
+}> = [
+  {
+    id: 'classic-box',
+    label: 'Classic Bordered Sticker (Amber/Blue Box)',
+    shortLabel: 'Classic Bordered Sticker',
+    description: 'Solid party header bar with tinted sticker background box.',
+  },
+  {
+    id: 'clean-vector',
+    label: 'Clean Vector Exhibit Stamp (Transparent Background)',
+    shortLabel: 'Clean Vector Exhibit Stamp',
+    description: 'Double-rule vector court stamp with transparent background.',
+  },
+];
+
 export const EXHIBIT_ID_PRESETS = [
   'EXHIBIT A',
   'EXHIBIT B',
@@ -103,6 +175,7 @@ export const DEFAULT_EXHIBIT_STICKER_CONFIG: ExhibitStickerConfig = {
   docketNo: 'Case No. 2:26-cv-01489',
   showDocketNo: true,
   position: 'bottom-right',
+  stampStyle: 'classic-box',
   applyToAllPages: true,
   customCoords: null,
 };
@@ -113,6 +186,10 @@ export const EXHIBIT_STICKER_PDF_HEIGHT_COMPACT_PT = 54;
 
 export function getExhibitPartyStyle(party: ExhibitPartyType): ExhibitPartyStyle {
   return EXHIBIT_PARTY_STYLES[party] || EXHIBIT_PARTY_STYLES.PLAINTIFF;
+}
+
+export function resolveExhibitStampStyle(config: ExhibitStickerConfig): ExhibitStampStyle {
+  return config.stampStyle === 'clean-vector' ? 'clean-vector' : 'classic-box';
 }
 
 export function resolveExhibitStickerDimensionsPt(config: ExhibitStickerConfig): {

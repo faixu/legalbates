@@ -50,6 +50,7 @@ export interface ExhibitMergerOptions {
   customPrefix: string;
   slipSheetLayout: SlipSheetLayout;
   caseCaptionHeader: string;
+  docketNo?: string;
   prependExhibitIndex: boolean;
   applyContinuousBates: boolean;
   batesPrefix: string;
@@ -66,6 +67,7 @@ export const DEFAULT_EXHIBIT_MERGER_OPTIONS: ExhibitMergerOptions = {
   customPrefix: 'EXH-',
   slipSheetLayout: 'classic-centered',
   caseCaptionHeader: '',
+  docketNo: '',
   prependExhibitIndex: true,
   applyContinuousBates: false,
   batesPrefix: 'EXH-',
@@ -649,7 +651,15 @@ function drawExhibitSlipSheetPage(
     return page;
   }
 
-  // Default: Classic Centered Layout on US Letter (612 x 792 pt)
+  // Default: Classic Centered Layout on US Letter (612 x 792 pt) on clean white background
+  page.drawRectangle({
+    x: 0,
+    y: 0,
+    width: 612,
+    height: 792,
+    color: rgb(1, 1, 1),
+  });
+
   if (options.caseCaptionHeader.trim()) {
     const cap = truncateTextToWidth(
       options.caseCaptionHeader.trim().toUpperCase(),
@@ -664,6 +674,18 @@ function drawExhibitSlipSheetPage(
       size: 10.5,
       font: helveticaBold,
       color: rgb(0.28, 0.32, 0.4),
+    });
+  }
+
+  if (options.docketNo && options.docketNo.trim()) {
+    const docketText = truncateTextToWidth(options.docketNo.trim(), helvetica, 10, 480);
+    const docketWidth = helvetica.widthOfTextAtSize(docketText, 10);
+    page.drawText(docketText, {
+      x: (width - docketWidth) / 2,
+      y: options.caseCaptionHeader.trim() ? 676 : 696,
+      size: 10,
+      font: helvetica,
+      color: rgb(0.32, 0.36, 0.44),
     });
   }
 

@@ -2627,50 +2627,56 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
 
   '/exhibit-sticker-pdf': {
     route: '/exhibit-sticker-pdf',
-    title: 'Free Digital Exhibit Stickers for PDF (Exhibit A, B, C)',
+    title: 'Free Legal Exhibit Stickers & Stamps for PDF (Offline)',
     description:
-      'Add customizable court exhibit stickers and stamps to PDFs online without uploading sensitive legal files. Free, browser-based, and court-ready.',
-    h1: 'Free Digital Exhibit Stickers & Court Stamps for PDF',
-    heroBadge: 'Court Exhibit Stamping · No Watermarks · Plaintiff, Defense & Exhibit A–Z',
+      'Add Plaintiff, Defendant, and Joint court exhibit stickers and Exhibit A stamps to PDFs in your browser. 100% local RAM—files never upload to a server.',
+    h1: 'Legal Exhibit Stickers & PDF Exhibit Stamps — 100% Client-Side',
+    heroBadge: 'Court Exhibit Stickers & Stamps · Plaintiff, Defendant & Joint Presets · Zero Upload',
     subtitle:
-      'Stamp court exhibit stickers and sequential exhibit labels (Plaintiff Exhibit, Defense Exhibit, Exhibit A–Z) onto motion appendices and trial exhibits locally. No watermarks, no daily limits, and zero server uploads.',
-    primaryKeyword: 'exhibit sticker pdf',
+      'Apply color-coded Plaintiff, Defendant, and Joint legal exhibit stickers or clean vector Exhibit A stamps to discovery PDFs locally in browser RAM. Switch between Classic Bordered Stickers and Transparent Vector Stamps with no watermarks and zero server uploads.',
+    primaryKeyword: 'legal exhibit stickers',
     secondaryKeywords: [
-      'digital exhibit sticker pdf free',
-      'add exhibit stamp to pdf online',
-      'court exhibit label generator pdf',
-      'electronic exhibit sticker deposition pdf',
-      'stamp exhibit a on pdf locally',
+      'defendant exhibit stickers',
+      'pdf exhibit stickers',
+      'pdf exhibit stamp',
+      'exhibit a stamp',
+      'exhibit stickers in pdf',
     ],
     introParagraphs: [
-      'Litigation paralegals and trial attorneys preparing depositions, motions for summary judgment, and bench books need crisp, legible exhibit stickers and sequential exhibit stamps on every page without printing, applying physical adhesive labels, and re-scanning.',
-      'LegalBates provides one-click Plaintiff Exhibit, Defense Exhibit, and Exhibit A–Z quick-select presets running 100% locally in your browser via pdf-lib and pdfjs-dist so you can customize exhibit designations, preview exact 32pt safe margin placement, and scrub hidden XMP metadata before e-filing.',
+      'Litigation paralegals and trial attorneys preparing depositions, motions for summary judgment, and trial binders need crisp legal exhibit stickers and Exhibit A stamps on every PDF without printing, applying physical adhesive labels, and re-scanning.',
+      'LegalBates provides one-click Plaintiff, Defendant, Joint, and Court exhibit presets plus a Stamp Style Toggle (Classic Bordered Sticker vs. Clean Vector Exhibit Stamp) running 100% locally in browser RAM via pdf-lib and pdfjs-dist with zero server uploads.',
     ],
     primaryActionLabel: 'Apply Exhibit Sticker & Download PDF',
     primaryActionRoute: '/exhibit-sticker-pdf',
     examples: [
       {
-        label: 'Plaintiff Exhibit Preset',
-        codeSample: 'PLF-EXH-0001 .. PLF-EXH-0024',
-        useCase: 'One-click Plaintiff Exhibit top-right or bottom-right sticker layout for motions and trials.',
+        label: "Plaintiff's Exhibit Sticker",
+        codeSample: "PLAINTIFF'S EXHIBIT A (Amber #D97706)",
+        useCase: 'Standard amber/orange header Plaintiff exhibit sticker placed cleanly inside 32pt safe margins.',
       },
       {
-        label: 'Defense Exhibit Preset',
-        codeSample: 'DEF-EXH-0001 .. DEF-EXH-0018',
-        useCase: 'One-click Defense Exhibit designation with clean 32pt margin clearance.',
+        label: "Defendant's Exhibit Sticker",
+        codeSample: "DEFENDANT'S EXHIBIT 1 (Navy #1E3A8A)",
+        useCase: 'Color-coded deep navy Defendant exhibit sticker with custom exhibit ID and Case Docket No.',
       },
       {
-        label: 'Exhibit A–Z Alphabetic Presets',
-        codeSample: 'EXHIBIT A-0001 .. EXHIBIT Z-0012',
-        useCase: 'Instant alphabetic Exhibit A through Exhibit Z letter selector for binders and depositions.',
+        label: 'Clean Vector Exhibit A Stamp',
+        codeSample: 'JOINT EXHIBIT A / COURT EXHIBIT A (Transparent)',
+        useCase: 'Transparent double-rule vector PDF exhibit stamp that never obscures nearby margins or borders.',
       },
     ],
     contextualLinks: [
       {
-        roleLabel: 'Next Step in Workflow',
+        roleLabel: 'Full-Page Dividers',
+        anchorText: 'Generate Full-Page Court Exhibit Slip Sheets',
+        route: '/court-exhibits',
+        description: 'Generate 8.5" × 11" white Exhibit A, B, and C separator slip sheets and prepend them to uploaded PDFs.',
+      },
+      {
+        roleLabel: 'Exhibit Binder',
         anchorText: 'Merge Court Exhibits & Insert PDF Slip-Sheets',
         route: '/merge-court-exhibits',
-        description: 'Combine labeled exhibits into a single PDF binder with divider slip-sheets and clickable bookmarks.',
+        description: 'Combine multiple labeled exhibits into one bookmarked PDF packet with clickable outlines and CSV index.',
       },
       {
         roleLabel: 'Sequential Discovery',
@@ -2678,38 +2684,32 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
         route: '/bates-numbering',
         description: 'Apply continuous PLTF-000001 or DEF-000001 numbering across multi-exhibit productions.',
       },
-      {
-        roleLabel: 'Formatting Guide',
-        anchorText: 'How to Bates Stamp a PDF for Court Exhibits',
-        route: '/guides/how-to-bates-stamp-a-pdf-for-court-exhibits',
-        description: 'Learn court margin standards, exhibit prefixes, and slip-sheet conventions.',
-      },
     ],
     faqs: [
       {
+        question: 'How do I put Defendant or Plaintiff exhibit stickers on a PDF?',
+        answer:
+          "Drop your PDF into the workspace above, click Plaintiff's Exhibit Sticker (amber) or Defendant's Exhibit Sticker (deep navy) in the preset bar above the canvas, adjust the Exhibit ID (such as EXHIBIT A or EXHIBIT 1) and optional Case No., drag or pick a corner margin, and click Apply Exhibit Sticker & Download PDF—processed 100% locally in browser RAM.",
+      },
+      {
+        question: 'What is the difference between a PDF exhibit sticker and an exhibit stamp?',
+        answer:
+          'A Classic Bordered PDF Exhibit Sticker renders an opaque, color-coded rectangular court label box (amber for Plaintiff, navy for Defendant, emerald for Joint) mimicking physical adhesive tabs, whereas a Clean Vector Exhibit Stamp uses a transparent background with crisp double-rule borders so underlying lines or shading remain visible.',
+      },
+      {
+        question: 'When should I use an exhibit slip sheet instead of a corner exhibit sticker?',
+        answer:
+          'Use a full-page 8.5" × 11" exhibit slip sheet when a scanned document, dense spreadsheet, or full-bleed photograph has zero safe margin space for a corner sticker, or when local court rules require a dedicated divider cover page (EXHIBIT A, EXHIBIT B, EXHIBIT C) ahead of each multi-page exhibit.',
+      },
+      {
         question: 'Are digital exhibit stickers accepted in court?',
         answer:
-          'Yes. Federal CM/ECF courts, state e-filing portals, and remote deposition reporters routinely accept digital exhibit stickers (Plaintiff Exhibit, Defense Exhibit, and Exhibit A–Z) as long as labels sit inside safe 32pt margins without obscuring court docket headers or selectable OCR text.',
-      },
-      {
-        question: 'How do I add a digital exhibit sticker or Exhibit A stamp to a PDF without Adobe Acrobat?',
-        answer:
-          'Drop your exhibit PDF into the workspace above, click Plaintiff Exhibit, Defense Exhibit, or Exhibit A–Z (or type a custom label), select your preferred corner placement and font, verify alignment on the live preview, and download the stamped PDF locally.',
-      },
-      {
-        question: 'Where should court exhibit stickers be placed so they do not overlap CM/ECF headers?',
-        answer:
-          'Bottom-right placement inside a 32pt safe margin avoids federal CM/ECF top-of-page docketing headers, while top-right placement is standard for deposition exhibits and printed trial binders. You can switch between all 6 margin zones with live preview.',
+          'Yes. Federal CM/ECF courts, state e-filing portals, and remote deposition reporters routinely accept digital exhibit stickers (Plaintiff Exhibit, Defendant Exhibit, and Joint Exhibit) as long as labels sit inside safe margins without obscuring court docket headers or selectable OCR text.',
       },
       {
         question: 'Does adding an exhibit stamp preserve searchable OCR text for court e-filing?',
         answer:
-          'Yes. LegalBates writes sharp vector Type 1 text directly via pdf-lib without flattening or re-compressing unredacted pages, preserving selectable text layers required by federal and state e-filing portals.',
-      },
-      {
-        question: 'Can I combine my labeled exhibits with separator slip-sheets and a Table of Contents?',
-        answer:
-          'Yes. After applying exhibit stickers or stamps, open our Court Exhibit Merger (/merge-court-exhibits) to insert full-page US Letter exhibit divider slip-sheets, prepend an Exhibit Index cover page, and attach clickable PDF bookmarks.',
+          'Yes. LegalBates writes sharp vector Type 1 text and shapes directly via pdf-lib without flattening or re-compressing unredacted pages, preserving selectable text layers required by federal and state e-filing portals.',
       },
       {
         question: 'Are confidential trial exhibits uploaded to any server when applying exhibit stickers?',
@@ -2722,13 +2722,13 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
 
   '/court-exhibits': {
     route: '/court-exhibits',
-    title: 'Court Exhibit Stamp & Defendant Sticker PDF Tool — Free & Local | LegalBates',
+    title: 'Court Exhibit Slip Sheets & PDF Exhibit Assembler (Free)',
     description:
       'Add Plaintiff and Defendant exhibit stickers, sequential exhibit numbers, and cover slip-sheets to PDFs in browser RAM with zero server uploads.',
-    h1: 'Court Exhibit PDF Preparation — Bates Stamps and Slip Sheets',
-    heroBadge: 'Court Filing & Motion Practice • Zero-Upload Browser Engine',
+    h1: 'Court Exhibit Slip Sheets & Discovery Exhibit Binder',
+    heroBadge: 'Court Exhibit Slip Sheets & Filing Prep • Zero-Upload Browser Engine',
     subtitle:
-      'Pre-configured court exhibit workflow with EXHIBIT-A- top-right Times-Roman 11pt Bates stamps, separator slip-sheets, and sanitized e-filing metadata.',
+      'Generate full-page 8.5" × 11" Court Exhibit Slip Sheets (EXHIBIT A, B, C with optional Case Caption and Docket Number), prepend dividers to uploaded exhibits, or switch to EXHIBIT-A- Bates numbering locally in browser RAM.',
     primaryKeyword: 'court exhibit pdf preparation',
     secondaryKeywords: ['exhibit bates stamps and slip sheets', 'motion appendix exhibit numbering'],
     introParagraphs: [
@@ -7585,8 +7585,8 @@ export function renderStaticRouteHtml(
           ${
             def.route === '/exhibit-sticker-pdf'
               ? `<div data-testid="exhibit-sticker-presets-preview" class="mt-4 p-5 rounded-xl bg-white border border-slate-200 space-y-2">
-            <h2 class="text-lg font-bold text-slate-900">One-Click Exhibit Sticker Presets: Plaintiff Exhibit, Defense Exhibit &amp; Exhibit A–Z</h2>
-            <p class="text-sm text-slate-700 leading-relaxed">Switch instantly between <strong>Plaintiff Exhibit</strong> (<code>PLF-EXH-</code>), <strong>Defense Exhibit</strong> (<code>DEF-EXH-</code>), and <strong>Exhibit A–Z</strong> (<code>EXHIBIT A-</code> through <code>EXHIBIT Z-</code>) stickers positioned safely inside 32pt margins.</p>
+            <h2 class="text-lg font-bold text-slate-900">One-Click Party Presets: Plaintiff&apos;s, Defendant&apos;s, Joint &amp; Court Exhibit Stamps</h2>
+            <p class="text-sm text-slate-700 leading-relaxed">Switch instantly between <strong>Plaintiff&apos;s Exhibit Sticker</strong> (Amber <code>#D97706</code>), <strong>Defendant&apos;s Exhibit Sticker</strong> (Navy <code>#1E3A8A</code>), <strong>Joint Exhibit Sticker</strong> (Emerald <code>#047857</code>), and <strong>Court / Petitioner Exhibit Stamp</strong> (Slate <code>#0F172A</code>), or toggle between a Classic Bordered Sticker and a Clean Vector Exhibit Stamp. Need full-page divider pages instead? Open our <a href="/court-exhibits" title="Generate Court Exhibit Slip Sheets" class="font-semibold text-blue-700 underline">exhibit slip sheets generator</a>.</p>
           </div>`
               : ''
           }

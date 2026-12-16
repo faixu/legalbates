@@ -157,9 +157,9 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
     },
     {
       route: '/exhibit-sticker-pdf',
-      title: 'Free Digital Exhibit Stickers for PDF (Exhibit A, B, C)',
-      h1: 'Free Digital Exhibit Stickers & Court Stamps for PDF',
-      primaryKeyword: 'exhibit sticker pdf',
+      title: 'Free Legal Exhibit Stickers & Stamps for PDF (Offline)',
+      h1: 'Legal Exhibit Stickers & PDF Exhibit Stamps — 100% Client-Side',
+      primaryKeyword: 'legal exhibit stickers',
     },
     {
       route: '/sanitize-pdf-metadata',
@@ -780,7 +780,7 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
     '/redact-text-in-pdf': 'Redact Text in PDF — Search & Black Out SSN/PII | LegalBates',
     '/bates-numbering': 'Free Bates Stamping & PDF Bates Numbering Tool (Offline)',
     '/sanitize-pdf-metadata': 'Remove PDF Metadata & XMP Streams Online — Free Local Scrubber | LegalBates',
-    '/exhibit-sticker-pdf': 'Free Digital Exhibit Stickers for PDF (Exhibit A, B, C)',
+    '/exhibit-sticker-pdf': 'Free Legal Exhibit Stickers & Stamps for PDF (Offline)',
     '/guides/bates-number-examples': 'Bates Number Examples & Legal Format Guide | LegalBates',
     '/guides/bates-numbering-machine-history':
       'Bates Numbering Machine History & Modern Tool | LegalBates',
@@ -2250,7 +2250,7 @@ test('GSC CTR Optimization Audit: exact sharpened metadata, duplicate-intent can
         'Add sequential Bates numbers, custom prefixes, and exhibit stamps to PDFs locally in your browser. Zero file uploads, free forever, no signup required.',
     },
     '/court-exhibits': {
-      title: 'Court Exhibit Stamp & Defendant Sticker PDF Tool — Free & Local | LegalBates',
+      title: 'Court Exhibit Slip Sheets & PDF Exhibit Assembler (Free)',
       description:
         'Add Plaintiff and Defendant exhibit stickers, sequential exhibit numbers, and cover slip-sheets to PDFs in browser RAM with zero server uploads.',
     },
@@ -2628,7 +2628,7 @@ test('Striking-Distance GSC CTR & AEO Optimization (/court-exhibits, /financial-
     { title: string; description: string; requiredFaqTokens: string[] }
   > = {
     '/court-exhibits': {
-      title: 'Court Exhibit Stamp & Defendant Sticker PDF Tool — Free & Local | LegalBates',
+      title: 'Court Exhibit Slip Sheets & PDF Exhibit Assembler (Free)',
       description:
         'Add Plaintiff and Defendant exhibit stickers, sequential exhibit numbers, and cover slip-sheets to PDFs in browser RAM with zero server uploads.',
       requiredFaqTokens: ['Plaintiff', 'Defendant', 'EXH-A-001', 'margin'],
@@ -3300,10 +3300,10 @@ test('Request #10 GSC CTR, Keyword Cannibalization, Indexability & Structured Da
       h1: 'Free Bates Stamping & PDF Bates Numbering Tool — Sequential Discovery',
     },
     '/exhibit-sticker-pdf': {
-      title: 'Free Digital Exhibit Stickers for PDF (Exhibit A, B, C)',
+      title: 'Free Legal Exhibit Stickers & Stamps for PDF (Offline)',
       description:
-        'Add customizable court exhibit stickers and stamps to PDFs online without uploading sensitive legal files. Free, browser-based, and court-ready.',
-      h1: 'Free Digital Exhibit Stickers & Court Stamps for PDF',
+        'Add Plaintiff, Defendant, and Joint court exhibit stickers and Exhibit A stamps to PDFs in your browser. 100% local RAM—files never upload to a server.',
+      h1: 'Legal Exhibit Stickers & PDF Exhibit Stamps — 100% Client-Side',
     },
     '/financial-redaction': {
       title: 'PDF Redaction for Accountants & CPAs — Bank & Tax Docs',
@@ -3386,6 +3386,15 @@ test('Request #10 GSC CTR, Keyword Cannibalization, Indexability & Structured Da
   const exhibitHtml = renderStaticRouteHtml('/exhibit-sticker-pdf', indexHtml);
   assert.ok(exhibitHtml.includes('data-testid="exhibit-sticker-presets-preview"'));
   assert.ok(exhibitHtml.includes('Are digital exhibit stickers accepted in court?'));
+  assert.ok(exhibitHtml.includes('How do I put Defendant or Plaintiff exhibit stickers on a PDF?'));
+  assert.ok(exhibitHtml.includes('What is the difference between a PDF exhibit sticker and an exhibit stamp?'));
+  assert.ok(exhibitHtml.includes('When should I use an exhibit slip sheet instead of a corner exhibit sticker?'));
+  assert.ok(exhibitHtml.includes('https://schema.org/SoftwareApplication'));
+  assert.ok(exhibitHtml.includes('href="/court-exhibits"'));
+
+  const courtExhibitsDef = getRouteSeoPageDefinition('/court-exhibits');
+  assert.equal(courtExhibitsDef.title, 'Court Exhibit Slip Sheets & PDF Exhibit Assembler (Free)');
+  assert.equal(courtExhibitsDef.h1, 'Court Exhibit Slip Sheets & Discovery Exhibit Binder');
 
   assert.ok(!NON_INDEXABLE_GENERIC_UTILITY_ROUTES.includes('/pdf-to-markdown'));
   const markdownHtml = renderStaticRouteHtml('/pdf-to-markdown', indexHtml);

@@ -113,14 +113,15 @@ export const ROUTE_SEO_KEYWORD_MAP: Record<string, RouteSeoKeywordEntry> = {
   },
   '/exhibit-sticker-pdf': {
     route: '/exhibit-sticker-pdf',
-    title: 'Free Digital Exhibit Stickers for PDF (Exhibit A, B, C)',
-    h1: 'Free Digital Exhibit Stickers & Court Stamps for PDF',
-    primaryKeyword: 'exhibit sticker pdf',
+    title: 'Free Legal Exhibit Stickers & Stamps for PDF (Offline)',
+    h1: 'Legal Exhibit Stickers & PDF Exhibit Stamps — 100% Client-Side',
+    primaryKeyword: 'legal exhibit stickers',
     secondaryKeywords: [
-      'digital exhibit sticker pdf',
-      'add exhibit label to pdf',
-      'court exhibit stamp online free',
-      'plaintiff exhibit a stamp pdf',
+      'defendant exhibit stickers',
+      'pdf exhibit stickers',
+      'pdf exhibit stamp',
+      'exhibit a stamp',
+      'exhibit stickers in pdf',
     ],
   },
   '/sanitize-pdf-metadata': {

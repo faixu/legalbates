@@ -41,6 +41,7 @@ import {
   type ExhibitQueueItem,
   type SlipSheetLayout,
 } from '../utils/exhibitMerger';
+import { generateStandaloneSlipSheetsPdf } from '../utils/exhibitSlipSheets';
 import {
   RelatedToolsInternalLinks,
   ToolBreadcrumbs,
@@ -72,6 +73,8 @@ export const EXHIBIT_MERGER_FAQ_ITEMS = [
 interface ExhibitMergerWorkspaceProps {
   onAppendAuditLog: (entry: Omit<AuditLogEntry, 'id' | 'timestamp'>) => void;
   onNavigateToRoute?: (route: string) => void;
+  mode?: 'merger' | 'slip-sheets';
+  embedded?: boolean;
 }
 
 function formatFileSize(bytes: number): string {
@@ -84,6 +87,8 @@ function formatFileSize(bytes: number): string {
 export const ExhibitMergerWorkspace: React.FC<ExhibitMergerWorkspaceProps> = ({
   onAppendAuditLog,
   onNavigateToRoute,
+  mode = 'merger',
+  embedded = false,
 }) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const objectUrlsRef = useRef<string[]>([]);
@@ -99,6 +104,7 @@ export const ExhibitMergerWorkspace: React.FC<ExhibitMergerWorkspaceProps> = ({
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [lastPdfDownloadUrl, setLastPdfDownloadUrl] = useState<string | null>(null);
+  const [lastPdfDownloadName, setLastPdfDownloadName] = useState<string>('Court-Exhibit-Packet.pdf');
   const [lastCsvDownloadUrl, setLastCsvDownloadUrl] = useState<string | null>(null);
 
   const registerUrl = (url: string) => {
@@ -310,6 +316,7 @@ export const ExhibitMergerWorkspace: React.FC<ExhibitMergerWorkspaceProps> = ({
 
       const blob = new Blob([new Uint8Array(result.bytes)], { type: 'application/pdf' });
       const url = registerUrl(URL.createObjectURL(blob));
+      setLastPdfDownloadName('Court-Exhibit-Packet.pdf');
       setLastPdfDownloadUrl(url);
 
       const a = document.createElement('a');
@@ -380,6 +387,60 @@ export const ExhibitMergerWorkspace: React.FC<ExhibitMergerWorkspaceProps> = ({
     );
   };
 
+  const handleDownloadStandaloneSlipSheets = async () => {
+    if (queue.length === 0) {
+      setErrorMessage('Add at least one exhibit entry to generate standalone 8.5" x 11" slip sheets.');
+      return;
+    }
+
+    setIsProcessing(true);
+    setErrorMessage(null);
+    setProgressText('Generating 8.5" x 11" US Letter court exhibit slip sheets via pdf-lib...');
+
+    try {
+      const specs = queue.map((item) => ({
+        exhibitId: item.exhibitId || 'EXHIBIT A',
+        description: item.description,
+        caseCaption: options.caseCaptionHeader,
+        docketNo: options.docketNo,
+      }));
+      const result = await generateStandaloneSlipSheetsPdf(specs);
+      const blob = new Blob([new Uint8Array(result.bytes)], { type: 'application/pdf' });
+      const url = registerUrl(URL.createObjectURL(blob));
+      setLastPdfDownloadName('Court-Exhibit-Slip-Sheets.pdf');
+      setLastPdfDownloadUrl(url);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Court-Exhibit-Slip-Sheets.pdf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+
+      setStatusMessage(
+        `Generated ${result.pageCount} full-page 8.5" x 11" Court Exhibit Slip Sheets (Court-Exhibit-Slip-Sheets.pdf) locally.`
+      );
+
+      onAppendAuditLog({
+        operation: 'Exhibit Merger',
+        fileName: `Court-Exhibit-Slip-Sheets.pdf (${result.pageCount} Slip Sheets)`,
+        pageCount: result.pageCount,
+        summary: `Generated ${result.pageCount} centered 8.5" x 11" exhibit slip sheets (${specs
+          .map((s) => s.exhibitId)
+          .join(', ')}).`,
+        metadataStripped: true,
+        executionMode: 'Zero-Upload Browser (WASM)',
+      });
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error ? err.message : 'Unable to generate standalone exhibit slip sheets.'
+      );
+    } finally {
+      setIsProcessing(false);
+      setProgressText(null);
+    }
+  };
+
   return (
     <div
       onDragOver={(e) => {
@@ -408,94 +469,98 @@ export const ExhibitMergerWorkspace: React.FC<ExhibitMergerWorkspaceProps> = ({
         aria-label="Upload Multiple Exhibit PDFs"
       />
 
-      <div className="mb-6">
-        <ToolBreadcrumbs route="/merge-court-exhibits" onNavigate={onNavigateToRoute} />
-      </div>
-
-      {/* Centered Hero Section */}
-      <section className="text-center max-w-5xl mx-auto mb-11">
-        <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-[#1D4ED8] bg-blue-50 border border-blue-200 px-3 py-1 rounded-md mb-3">
-          <FolderKanban className="w-3.5 h-3.5" />
-          <span>Exhibit Merger &amp; Slip-Sheet Inserter</span>
-        </div>
-        <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-slate-900 tracking-tight">
-          Merge Court Exhibits &amp; Insert PDF Slip-Sheets Locally
-        </h1>
-        <p className="text-base sm:text-lg text-slate-600 mt-4 leading-relaxed">
-          Combine multiple exhibit PDFs, insert separator slip-sheets, prepend an Exhibit Index cover
-          page, and attach clickable PDF bookmarks in your browser. Zero server retention.
-        </p>
-
-        {/* Status, Progress & Error Notification Banner */}
-        {(errorMessage || progressText || statusMessage) && (
-          <div className="mt-6 max-w-3xl mx-auto space-y-2 text-left">
-            {errorMessage && (
-              <div
-                role="alert"
-                className="flex items-center justify-between gap-3 px-4 py-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-900"
-              >
-                <div className="flex items-center gap-2">
-                  <AlertTriangle className="w-4 h-4 text-red-700 shrink-0" />
-                  <span className="font-medium">{errorMessage}</span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setErrorMessage(null)}
-                  className="text-xs font-semibold underline hover:text-red-700 whitespace-nowrap"
-                >
-                  Dismiss
-                </button>
-              </div>
-            )}
-
-            {progressText && (
-              <div
-                role="status"
-                className="flex items-center gap-2.5 px-4 py-2.5 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-900 font-medium"
-              >
-                <span className="font-mono uppercase tracking-wider text-[#1D4ED8]">Processing:</span>
-                <span>{progressText}</span>
-              </div>
-            )}
-
-            {statusMessage && (
-              <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs text-slate-700 shadow-2xs">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#1D4ED8] shrink-0" />
-                  <span data-testid="exhibit-merger-status" className="font-medium text-slate-800">
-                    {statusMessage}
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-4">
-                  {lastPdfDownloadUrl && (
-                    <a
-                      href={lastPdfDownloadUrl}
-                      download="Court-Exhibit-Packet.pdf"
-                      title="Download Court Exhibit Packet PDF"
-                      className="inline-flex items-center gap-1.5 font-semibold text-[#1D4ED8] hover:underline whitespace-nowrap"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      <span>Download Court-Exhibit-Packet.pdf</span>
-                    </a>
-                  )}
-                  {lastCsvDownloadUrl && (
-                    <a
-                      href={lastCsvDownloadUrl}
-                      download="Exhibit-Index.csv"
-                      title="Download Exhibit Index CSV"
-                      className="inline-flex items-center gap-1.5 font-semibold text-slate-700 hover:text-[#1D4ED8] hover:underline whitespace-nowrap"
-                    >
-                      <FileSpreadsheet className="w-3.5 h-3.5" />
-                      <span>Download Exhibit-Index.csv</span>
-                    </a>
-                  )}
-                </div>
-              </div>
-            )}
+      {!embedded && (
+        <>
+          <div className="mb-6">
+            <ToolBreadcrumbs route="/merge-court-exhibits" onNavigate={onNavigateToRoute} />
           </div>
-        )}
-      </section>
+
+          {/* Centered Hero Section */}
+          <section className="text-center max-w-5xl mx-auto mb-11">
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-[#1D4ED8] bg-blue-50 border border-blue-200 px-3 py-1 rounded-md mb-3">
+              <FolderKanban className="w-3.5 h-3.5" />
+              <span>Exhibit Merger &amp; Slip-Sheet Inserter</span>
+            </div>
+            <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-slate-900 tracking-tight">
+              Merge Court Exhibits &amp; Insert PDF Slip-Sheets Locally
+            </h1>
+            <p className="text-base sm:text-lg text-slate-600 mt-4 leading-relaxed">
+              Combine multiple exhibit PDFs, insert separator slip-sheets, prepend an Exhibit Index cover
+              page, and attach clickable PDF bookmarks in your browser. Zero server retention.
+            </p>
+          </section>
+        </>
+      )}
+
+      {/* Status, Progress & Error Notification Banner */}
+      {(errorMessage || progressText || statusMessage) && (
+        <div className="mb-6 max-w-3xl mx-auto space-y-2 text-left">
+          {errorMessage && (
+            <div
+              role="alert"
+              className="flex items-center justify-between gap-3 px-4 py-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-900"
+            >
+              <div className="flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4 text-red-700 shrink-0" />
+                <span className="font-medium">{errorMessage}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setErrorMessage(null)}
+                className="text-xs font-semibold underline hover:text-red-700 whitespace-nowrap"
+              >
+                Dismiss
+              </button>
+            </div>
+          )}
+
+          {progressText && (
+            <div
+              role="status"
+              className="flex items-center gap-2.5 px-4 py-2.5 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-900 font-medium"
+            >
+              <span className="font-mono uppercase tracking-wider text-[#1D4ED8]">Processing:</span>
+              <span>{progressText}</span>
+            </div>
+          )}
+
+          {statusMessage && (
+            <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs text-slate-700 shadow-2xs">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#1D4ED8] shrink-0" />
+                <span data-testid="exhibit-merger-status" className="font-medium text-slate-800">
+                  {statusMessage}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-4">
+                {lastPdfDownloadUrl && (
+                  <a
+                    href={lastPdfDownloadUrl}
+                    download={lastPdfDownloadName}
+                    title={`Download ${lastPdfDownloadName}`}
+                    className="inline-flex items-center gap-1.5 font-semibold text-[#1D4ED8] hover:underline whitespace-nowrap"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Download {lastPdfDownloadName}</span>
+                  </a>
+                )}
+                {lastCsvDownloadUrl && (
+                  <a
+                    href={lastCsvDownloadUrl}
+                    download="Exhibit-Index.csv"
+                    title="Download Exhibit Index CSV"
+                    className="inline-flex items-center gap-1.5 font-semibold text-slate-700 hover:text-[#1D4ED8] hover:underline whitespace-nowrap"
+                  >
+                    <FileSpreadsheet className="w-3.5 h-3.5" />
+                    <span>Download Exhibit-Index.csv</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Two-Column Tool Workspace (/merge-court-exhibits) */}
       <section
@@ -954,28 +1019,90 @@ export const ExhibitMergerWorkspace: React.FC<ExhibitMergerWorkspaceProps> = ({
                     </div>
                   </div>
 
-                  {/* Optional Case Caption Header */}
-                  <div>
-                    <label
-                      htmlFor="case-caption-header"
-                      className="block text-sm font-medium text-slate-700 mb-1.5"
-                    >
-                      Optional Case Caption Header
-                    </label>
-                    <input
-                      id="case-caption-header"
-                      type="text"
-                      value={options.caseCaptionHeader}
-                      onChange={(e) =>
-                        setOptions((prev) => ({
-                          ...prev,
-                          caseCaptionHeader: e.target.value,
-                        }))
-                      }
-                      placeholder="Smith v. Acme Corp | Case No. 2026-CV-0142"
-                      className="w-full px-4 py-2.5 text-sm bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-[#1D4ED8]"
-                    />
+                  {/* Optional Case Caption Header & Docket Number */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label
+                        htmlFor="case-caption-header"
+                        className="block text-sm font-medium text-slate-700 mb-1.5"
+                      >
+                        Optional Case Caption
+                      </label>
+                      <input
+                        id="case-caption-header"
+                        data-testid="slip-sheet-case-caption"
+                        type="text"
+                        value={options.caseCaptionHeader}
+                        onChange={(e) =>
+                          setOptions((prev) => ({
+                            ...prev,
+                            caseCaptionHeader: e.target.value,
+                          }))
+                        }
+                        placeholder="Smith v. Acme Corp."
+                        className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-[#1D4ED8]"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="case-docket-number"
+                        className="block text-sm font-medium text-slate-700 mb-1.5"
+                      >
+                        Optional Docket Number
+                      </label>
+                      <input
+                        id="case-docket-number"
+                        data-testid="slip-sheet-docket-number"
+                        type="text"
+                        value={options.docketNo || ''}
+                        onChange={(e) =>
+                          setOptions((prev) => ({
+                            ...prev,
+                            docketNo: e.target.value,
+                          }))
+                        }
+                        placeholder="Case No. 2:26-cv-01489"
+                        className="w-full px-3.5 py-2.5 text-sm font-mono bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-[#1D4ED8]"
+                      />
+                    </div>
                   </div>
+
+                  {/* Centered 8.5" x 11" Court Exhibit Slip Sheet Live Preview */}
+                  {queue.length > 0 && (
+                    <div
+                      data-testid="slip-sheet-live-preview"
+                      className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2"
+                    >
+                      <div className="flex items-center justify-between text-[11px] font-mono text-slate-600">
+                        <span className="uppercase tracking-wider font-semibold text-slate-700">
+                          8.5&quot; &times; 11&quot; Slip Sheet Preview (Page 1 Divider)
+                        </span>
+                        <span>612 &times; 792 pt · White</span>
+                      </div>
+                      <div className="bg-white border border-slate-300 rounded-lg px-6 py-6 text-center shadow-2xs space-y-2">
+                        {options.caseCaptionHeader.trim() && (
+                          <div className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                            {options.caseCaptionHeader.trim()}
+                          </div>
+                        )}
+                        {options.docketNo && options.docketNo.trim() && (
+                          <div className="text-[10px] font-mono text-slate-500">
+                            {options.docketNo.trim()}
+                          </div>
+                        )}
+                        <div className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#1E3A8A] pt-1">
+                          Court Exhibit Slip Sheet
+                        </div>
+                        <div className="text-2xl font-bold text-slate-950 tracking-tight uppercase">
+                          {queue[0].exhibitId || 'EXHIBIT A'}
+                        </div>
+                        <div className="w-24 h-0.5 bg-[#1E3A8A] mx-auto" />
+                        <div className="text-xs font-medium text-slate-700">
+                          {queue[0].description || 'Exhibit Document'}
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             ) : (
@@ -1249,23 +1376,41 @@ export const ExhibitMergerWorkspace: React.FC<ExhibitMergerWorkspaceProps> = ({
               )}
             </div>
 
-            {/* Dual Download Action Buttons */}
-            <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <button
-                type="button"
-                onClick={handleMergeAndDownloadPdf}
-                disabled={queue.length === 0 || isProcessing}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#1D4ED8] rounded-xl hover:bg-blue-800 disabled:bg-slate-200 disabled:text-slate-600 disabled:border disabled:border-slate-300 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
-              >
-                <Download className="w-4 h-4" />
-                <span>Merge &amp; Download Court PDF</span>
-              </button>
+            {/* Action Buttons: Insert Slip-Sheets + Binder, Standalone Slip-Sheets Only, & CSV Index */}
+            <div className="pt-4 border-t border-slate-100 space-y-2.5">
+              <div className="flex flex-col items-stretch gap-2.5">
+                <button
+                  type="button"
+                  data-testid="insert-slip-sheets-merge-btn"
+                  onClick={handleMergeAndDownloadPdf}
+                  disabled={queue.length === 0 || isProcessing}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#1D4ED8] rounded-xl hover:bg-blue-800 disabled:bg-slate-200 disabled:text-slate-600 disabled:border disabled:border-slate-300 disabled:cursor-not-allowed transition-colors"
+                >
+                  <Download className="w-4 h-4 shrink-0" />
+                  <span>
+                    {mode === 'slip-sheets'
+                      ? 'Insert Slip-Sheets & Download Court PDF'
+                      : 'Merge & Download Court PDF'}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  data-testid="download-standalone-slip-sheets-btn"
+                  onClick={handleDownloadStandaloneSlipSheets}
+                  disabled={queue.length === 0 || isProcessing}
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#1E3A8A] bg-blue-50/70 border border-blue-200 rounded-xl hover:bg-blue-100/70 disabled:bg-slate-100 disabled:text-slate-600 disabled:border-slate-300 disabled:cursor-not-allowed transition-colors"
+                >
+                  <FileText className="w-4 h-4 shrink-0" />
+                  <span>Download Slip Sheets Only (.PDF)</span>
+                </button>
+              </div>
 
               <button
                 type="button"
                 onClick={handleDownloadCsvIndex}
                 disabled={queue.length === 0 || isProcessing}
-                className="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-slate-800 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 disabled:bg-slate-100 disabled:text-slate-600 disabled:border-slate-300 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 disabled:bg-slate-100 disabled:text-slate-600 disabled:border-slate-300 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
               >
                 <FileSpreadsheet className="w-4 h-4 text-[#1D4ED8]" />
                 <span>Download Exhibit Index (.CSV)</span>
@@ -1276,7 +1421,8 @@ export const ExhibitMergerWorkspace: React.FC<ExhibitMergerWorkspaceProps> = ({
       </section>
 
       {/* Below-the-Fold SEO Content: 3-Card "How It Works" & Paralegal FAQ */}
-      <section
+      {!embedded && (
+        <section
         aria-labelledby="exhibit-merger-how-it-works"
         className="py-12 border-t border-slate-200 space-y-12"
       >
@@ -1397,6 +1543,7 @@ export const ExhibitMergerWorkspace: React.FC<ExhibitMergerWorkspaceProps> = ({
           heading="Related Court Filing & Discovery Tools"
         />
       </section>
+      )}
     </div>
   );
 };

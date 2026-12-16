@@ -29,8 +29,10 @@ import {
   type WorkspaceToolMode,
 } from '../utils/legalWorkflows';
 import {
+  EXHIBIT_PARTY_PRESETS,
   formatExhibitStickerSummary,
   getExhibitPartyStyle,
+  type ExhibitPartyPreset,
   type ExhibitStickerConfig,
   type ExhibitStickerCustomCoords,
   type ExhibitStickerPosition,
@@ -52,6 +54,7 @@ interface PdfPreviewCanvasProps {
   metadataSnapshot: PdfMetadataSnapshot | null;
   exhibitStickerConfig: ExhibitStickerConfig;
   onUpdateExhibitStickerCoords?: (coords: ExhibitStickerCustomCoords | null) => void;
+  onSelectExhibitPartyPreset?: (preset: ExhibitPartyPreset) => void;
   isDragOver?: boolean;
   isProcessing?: boolean;
   onAddManualRedactionBox: (box: Omit<RedactionBox, 'id'>) => void;
@@ -127,6 +130,7 @@ export const PdfPreviewCanvas: React.FC<PdfPreviewCanvasProps> = ({
   metadataSnapshot,
   exhibitStickerConfig,
   onUpdateExhibitStickerCoords,
+  onSelectExhibitPartyPreset,
   isDragOver = false,
   isProcessing = false,
   onAddManualRedactionBox,
@@ -457,6 +461,48 @@ export const PdfPreviewCanvas: React.FC<PdfPreviewCanvasProps> = ({
                 </button>
               </div>
             </div>
+
+            {onSelectExhibitPartyPreset && (
+              <div
+                data-testid="exhibit-party-presets-bar"
+                aria-label="One-Click Party Exhibit Sticker Presets"
+                className="flex flex-wrap items-center gap-2 px-4 py-2.5 bg-white border-b border-zinc-200"
+              >
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 mr-1">
+                  Quick Presets:
+                </span>
+                {EXHIBIT_PARTY_PRESETS.map((preset) => {
+                  const isActive =
+                    exhibitStickerConfig.party === preset.party &&
+                    exhibitStickerConfig.exhibitId.trim().toUpperCase() === preset.exhibitId;
+                  return (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      data-testid={`quick-preset-${preset.id}`}
+                      onClick={() => onSelectExhibitPartyPreset(preset)}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors ${
+                        isActive
+                          ? 'bg-slate-50 text-slate-900 shadow-2xs'
+                          : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400 hover:bg-slate-50'
+                      }`}
+                      style={
+                        isActive
+                          ? { borderColor: preset.headerHex, backgroundColor: preset.bodyHex }
+                          : undefined
+                      }
+                    >
+                      <span
+                        className="w-2.5 h-2.5 rounded-full shrink-0"
+                        style={{ backgroundColor: preset.headerHex }}
+                        aria-hidden="true"
+                      />
+                      <span>{preset.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
             <div className="flex-1 flex items-start sm:items-center justify-center p-3.5 sm:p-5 overflow-auto">
               <div
@@ -843,6 +889,47 @@ export const PdfPreviewCanvas: React.FC<PdfPreviewCanvasProps> = ({
                 </button>
               )}
             </div>
+          </div>
+        )}
+        {toolMode === 'exhibit-sticker' && onSelectExhibitPartyPreset && (
+          <div
+            data-testid="exhibit-party-presets-bar"
+            aria-label="One-Click Party Exhibit Sticker Presets"
+            className="flex flex-wrap items-center gap-2 px-4 py-2.5 bg-white border-t border-zinc-200"
+          >
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 mr-1">
+              Quick Presets:
+            </span>
+            {EXHIBIT_PARTY_PRESETS.map((preset) => {
+              const isActive =
+                exhibitStickerConfig.party === preset.party &&
+                exhibitStickerConfig.exhibitId.trim().toUpperCase() === preset.exhibitId;
+              return (
+                <button
+                  key={preset.id}
+                  type="button"
+                  data-testid={`quick-preset-${preset.id}`}
+                  onClick={() => onSelectExhibitPartyPreset(preset)}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors ${
+                    isActive
+                      ? 'bg-slate-50 text-slate-900 shadow-2xs'
+                      : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400 hover:bg-slate-50'
+                  }`}
+                  style={
+                    isActive
+                      ? { borderColor: preset.headerHex, backgroundColor: preset.bodyHex }
+                      : undefined
+                  }
+                >
+                  <span
+                    className="w-2.5 h-2.5 rounded-full shrink-0"
+                    style={{ backgroundColor: preset.headerHex }}
+                    aria-hidden="true"
+                  />
+                  <span>{preset.label}</span>
+                </button>
+              );
+            })}
           </div>
         )}
       </div>

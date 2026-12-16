@@ -611,26 +611,32 @@ const HIGH_INTENT_CONTENT_BY_ROUTE: Record<HighIntentToolRoute, HighIntentLandin
     ],
     editorialSections: [
       {
-        heading: 'Standard Courtroom Exhibit Labeling Conventions for E-Filing & Depositions',
+        heading: 'Plaintiff vs. Defendant Exhibit Stickers: Standard Court Color Conventions',
         paragraphs: [
-          'Clear, uniform exhibit labels help judges, court reporters, and opposing counsel jump straight to the right page during hearings, summary judgment arguments, and remote Zoom depositions. While local court rules vary, federal and state civil courts widely expect plaintiffs to use numeric or alphabetic exhibit identifiers (for example, "PLAINTIFF EXH. 1" or "EXHIBIT A-0001") and defendants to use a distinct matching convention (such as "DEF. EXHIBIT A-0001").',
-          'Placing a sequential digital exhibit sticker in the top-right or bottom-right 32pt safe margin ensures every single page of a multi-page attachment remains identifiable even if printed or excerpted out of context. Whenever a court’s CM-ECF system stamps its own filing header across the very top edge of each page, switching the LegalBates anchor to bottom-right or bottom-center keeps your exhibit label completely unobstructed.',
+          'Trial courts, deposition reporters, and arbitration panels rely on color-coded exhibit stickers so judges and counsel can tell at a glance which side introduced a document. By convention across federal and state civil litigation, Plaintiff’s exhibit stickers use a high-visibility amber or yellow header (PLAINTIFF’S EXHIBIT A), Defendant exhibit stickers use deep navy or blue (DEFENDANT’S EXHIBIT 1), Joint exhibits use emerald green (JOINT EXHIBIT A), and Court or Petitioner exhibits use neutral slate or white.',
+          'LegalBates burns each color-coded sticker or clean vector exhibit stamp directly onto your PDF pages locally via pdf-lib—locking labels inside a 32pt safe margin so they never obscure docket headers or searchable OCR text.',
         ],
       },
       {
-        heading: 'Combining Exhibit Stickers with Slip-Sheets, Bates Numbers & Redaction',
+        heading: 'How to Add Exhibit A Stamps & Stickers in PDFs Without Uploading Discovery Files',
         paragraphs: [
-          'In modern e-filing workflows, labeling individual exhibits is usually step one of a five-stage preparation pipeline. After applying EXHIBIT A-0001 labels with pdf-lib on /exhibit-sticker-pdf, paralegals routinely move to /merge-court-exhibits to insert clean US Letter divider slip-sheets and clickable bookmarks between Exhibit A, Exhibit B, and Exhibit C.',
-          'Because every LegalBates tool runs strictly inside local browser memory via pdfjs-dist and pdf-lib, you can label exhibits, merge court binders, apply sequential discovery Bates numbers, burn in permanent FRCP Rule 5.2 redactions, and strip hidden XMP metadata without ever uploading privileged files or paying per-seat desktop subscription fees.',
+          'Uploading confidential settlement agreements, client emails, or medical exhibits to cloud PDF editors exposes privileged discovery material to third-party servers. In LegalBates, you can apply a Classic Bordered Sticker (amber/blue box) or switch to a Clean Vector Exhibit Stamp (transparent background) for an authentic Exhibit A stamp—running 100% locally inside browser RAM via pdf-lib and pdfjs-dist.',
+          'Once individual PDF exhibits are labeled on /exhibit-sticker-pdf, you can move straight to /court-exhibits to generate full-page 8.5" x 11" exhibit slip sheets (EXHIBIT A, EXHIBIT B, EXHIBIT C) and insert them directly before each uploaded exhibit PDF.',
         ],
         bullets: [
-          'Instant live preview lets you verify label legibility against dense headers, letterheads, and scanned borders before exporting.',
-          'Supports single-file exhibit labeling or continuous multi-file batch sequencing with automatic metadata scrubbing.',
+          'One-click Plaintiff’s Exhibit Sticker (amber), Defendant’s Exhibit Sticker (navy), Joint Exhibit Sticker (emerald), and Court Exhibit Stamp (slate).',
+          'Switch live between Classic Bordered Sticker cards and Clean Vector Exhibit Stamps with transparent backgrounds.',
           'Zero watermarks, zero signups, and 50MB local file support right inside Chrome, Edge, Firefox, or Safari.',
         ],
       },
     ],
     relatedGuides: [
+      {
+        route: '/court-exhibits',
+        title: 'Court Exhibit Slip Sheets & Discovery Exhibit Binder',
+        anchorText: 'Court Exhibit Slip Sheets & PDF Exhibit Assembler',
+        summary: 'Generate 8.5" x 11" exhibit slip sheets and insert them before each exhibit PDF.',
+      },
       {
         route: '/merge-court-exhibits',
         title: 'Merge Court Exhibits',
@@ -642,12 +648,6 @@ const HIGH_INTENT_CONTENT_BY_ROUTE: Record<HighIntentToolRoute, HighIntentLandin
         title: 'How to Bates Stamp Court Exhibits',
         anchorText: 'How to Bates Stamp a PDF for Court Exhibits (Step-by-Step)',
         summary: 'Learn exhibit prefix conventions, margin placement, and binder assembly standards.',
-      },
-      {
-        route: '/bates-numbering',
-        title: 'Free Bates Numbering Tool',
-        anchorText: 'Free Bates Numbering & Bates Stamping Tool for PDFs',
-        summary: 'Apply sequential PLTF-000001 discovery numbering across multi-file batches.',
       },
     ],
   },

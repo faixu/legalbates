@@ -79,9 +79,12 @@ import {
   DEFAULT_EXHIBIT_STICKER_CONFIG,
   EXHIBIT_ID_PRESETS,
   EXHIBIT_PARTY_OPTIONS,
+  EXHIBIT_STAMP_STYLE_OPTIONS,
   EXHIBIT_STICKER_POSITIONS,
   getExhibitPartyStyle,
+  type ExhibitPartyPreset,
   type ExhibitPartyType,
+  type ExhibitStampStyle,
   type ExhibitStickerConfig,
 } from './utils/exhibitSticker';
 import {
@@ -292,6 +295,9 @@ export default function App() {
   );
   const [exhibitStickerConfig, setExhibitStickerConfig] = useState<ExhibitStickerConfig>(
     DEFAULT_EXHIBIT_STICKER_CONFIG
+  );
+  const [courtExhibitsSubMode, setCourtExhibitsSubMode] = useState<'slip-sheets' | 'bates-stamp'>(
+    'slip-sheets'
   );
   const [isDragOver, setIsDragOver] = useState<boolean>(false);
   const [infoModal, setInfoModal] = useState<'privacy' | 'terms' | 'about' | 'contact' | null>(null);
@@ -669,6 +675,9 @@ export default function App() {
         setActivePresetId(null);
         setToolMode('bates');
       } else if (presetMap[cleanPath]) {
+        if (cleanPath === '/court-exhibits') {
+          setCourtExhibitsSubMode('slip-sheets');
+        }
         const activation = applyWorkflowPreset(presetMap[cleanPath], currentBates);
         setToolMode(activation.mode);
         setBatesConfig(activation.batesConfig);
@@ -1772,6 +1781,62 @@ export default function App() {
                 aria-label="PDF Processing Workspace"
                 className="scroll-mt-20 space-y-3"
               >
+                {currentRoutePath === '/court-exhibits' && (
+                  <div
+                    data-testid="court-exhibits-mode-switcher"
+                    className="bg-white border border-slate-200 rounded-2xl p-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs"
+                  >
+                    <div
+                      role="tablist"
+                      aria-label="Court Exhibit Preparation Mode"
+                      className="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl w-full sm:w-auto"
+                    >
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={courtExhibitsSubMode === 'slip-sheets'}
+                        data-testid="court-exhibits-tab-slip-sheets"
+                        onClick={() => setCourtExhibitsSubMode('slip-sheets')}
+                        className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
+                          courtExhibitsSubMode === 'slip-sheets'
+                            ? 'bg-white text-slate-900 shadow-2xs border border-slate-200'
+                            : 'text-slate-600 hover:text-slate-900'
+                        }`}
+                      >
+                        Generate Exhibit Slip Sheets
+                      </button>
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={courtExhibitsSubMode === 'bates-stamp'}
+                        data-testid="court-exhibits-tab-bates-stamp"
+                        onClick={() => setCourtExhibitsSubMode('bates-stamp')}
+                        className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
+                          courtExhibitsSubMode === 'bates-stamp'
+                            ? 'bg-white text-slate-900 shadow-2xs border border-slate-200'
+                            : 'text-slate-600 hover:text-slate-900'
+                        }`}
+                      >
+                        Stamp Exhibit Bates Numbers
+                      </button>
+                    </div>
+                    <p className="text-xs text-slate-600 px-2">
+                      {courtExhibitsSubMode === 'slip-sheets'
+                        ? 'Create full-page 8.5" × 11" Court Exhibit Slip Sheets (EXHIBIT A, B, C) or prepend them to PDFs.'
+                        : 'Apply EXHIBIT-A- sequential Bates numbering and corner stickers locally in browser RAM.'}
+                    </p>
+                  </div>
+                )}
+
+                {currentRoutePath === '/court-exhibits' && courtExhibitsSubMode === 'slip-sheets' ? (
+                  <ExhibitMergerWorkspace
+                    mode="slip-sheets"
+                    embedded
+                    onAppendAuditLog={appendAuditLog}
+                    onNavigateToRoute={navigateToPath}
+                  />
+                ) : (
+                  <>
                 {toolMode === 'redact' && !isRedactPdfRoute && (
                   <div
                     data-testid="redactor-top-warning-banner"
@@ -1825,6 +1890,17 @@ export default function App() {
                           customCoords: coords,
                         }))
                       }
+                      onSelectExhibitPartyPreset={(preset: ExhibitPartyPreset) => {
+                        setExhibitStickerConfig((prev) => ({
+                          ...prev,
+                          party: preset.party,
+                          exhibitId: preset.exhibitId,
+                          customCoords: null,
+                        }));
+                        setStatusMessage(
+                          `Selected ${preset.label} (${preset.shortBadgeText}) preset.`
+                        );
+                      }}
                       isDragOver={isDragOver}
                       isProcessing={isProcessing}
                       onAddManualRedactionBox={(newBox) => {
@@ -2854,6 +2930,52 @@ export default function App() {
                           aria-label="Exhibit Sticker Controls"
                           data-testid="exhibit-sticker-controls-panel"
                         >
+                          {/* Stamp Style Toggle */}
+                          <div className="space-y-2">
+                            <span className="block text-xs font-semibold uppercase tracking-wider text-zinc-600">
+                              Stamp Style
+                            </span>
+                            <div
+                              role="radiogroup"
+                              aria-label="Exhibit Stamp Style"
+                              data-testid="exhibit-stamp-style-toggle"
+                              className="grid grid-cols-1 gap-2"
+                            >
+                              {EXHIBIT_STAMP_STYLE_OPTIONS.map((styleOpt) => {
+                                const currentStyle: ExhibitStampStyle =
+                                  exhibitStickerConfig.stampStyle || 'classic-box';
+                                const isSelected = currentStyle === styleOpt.id;
+                                return (
+                                  <button
+                                    key={styleOpt.id}
+                                    type="button"
+                                    role="radio"
+                                    aria-checked={isSelected}
+                                    data-testid={`exhibit-stamp-style-${styleOpt.id}`}
+                                    onClick={() =>
+                                      setExhibitStickerConfig((prev) => ({
+                                        ...prev,
+                                        stampStyle: styleOpt.id,
+                                      }))
+                                    }
+                                    className={`text-left px-3 py-2 rounded-xl border transition-colors ${
+                                      isSelected
+                                        ? 'bg-[#EFF6FF] border-[#1E3A8A] text-[#0F172A]'
+                                        : 'bg-white border-slate-200 text-slate-700 hover:border-slate-400'
+                                    }`}
+                                  >
+                                    <span className="block text-xs font-semibold">
+                                      {styleOpt.label}
+                                    </span>
+                                    <span className="block text-[11px] text-slate-600 mt-0.5">
+                                      {styleOpt.description}
+                                    </span>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+
                           {/* a) PARTY LABEL dropdown */}
                           <div>
                             <label
@@ -3198,6 +3320,40 @@ export default function App() {
                     </div>
                   </div>
                 </div>
+                  </>
+                )}
+
+                {currentRoutePath === '/exhibit-sticker-pdf' && (
+                  <aside
+                    data-testid="exhibit-slip-sheets-banner"
+                    aria-label="Full-Page Court Exhibit Slip Sheets"
+                    className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  >
+                    <div className="space-y-1">
+                      <span className="inline-block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1E3A8A]">
+                        Need Full-Page Divider Pages Instead of Corner Stickers?
+                      </span>
+                      <p className="text-sm text-[#475569] leading-relaxed">
+                        Generate full-page US Letter (8.5&quot; &times; 11&quot;) court{' '}
+                        <strong className="font-semibold text-[#0F172A]">exhibit slip sheets</strong>{' '}
+                        centered with Exhibit A, B, or C labels, case caption, and docket number, or prepend them automatically to uploaded exhibits.
+                      </p>
+                    </div>
+                    <a
+                      href="/court-exhibits"
+                      title={getDescriptiveLinkTitle('/court-exhibits', 'Generate Court Exhibit Slip Sheets')}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigateToPath('/court-exhibits');
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#1E3A8A] hover:bg-blue-900 rounded-xl transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <span>Open Exhibit Slip Sheet Generator</span>
+                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                    </a>
+                  </aside>
+                )}
               </section>
 
               {/* BELOW-THE-FOLD EDITORIAL SECTIONS */}

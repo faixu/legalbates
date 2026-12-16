@@ -3,16 +3,18 @@ import assert from 'node:assert/strict';
 import { PDFDocument } from 'pdf-lib';
 import {
   DEFAULT_EXHIBIT_STICKER_CONFIG,
+  EXHIBIT_PARTY_PRESETS,
   EXHIBIT_PARTY_STYLES,
   calculateExhibitStickerPdfRect,
   formatExhibitStickerSummary,
   getExhibitPartyStyle,
+  resolveExhibitStampStyle,
   resolveExhibitStickerDimensionsPt,
   type ExhibitStickerConfig,
 } from './exhibitSticker';
 import { exportExhibitStickerPdf } from './pdfEngine';
 
-test('Exhibit Sticker party palettes match Nordic court color tokens', () => {
+test('Exhibit Sticker party palettes & One-Click Presets match Nordic court color tokens', () => {
   assert.equal(EXHIBIT_PARTY_STYLES.PLAINTIFF.dropdownLabel, "PLAINTIFF'S");
   assert.equal(EXHIBIT_PARTY_STYLES.PLAINTIFF.headerHex, '#D97706');
   assert.equal(EXHIBIT_PARTY_STYLES.PLAINTIFF.bodyHex, '#FFFBEB');
@@ -27,6 +29,13 @@ test('Exhibit Sticker party palettes match Nordic court color tokens', () => {
   assert.equal(EXHIBIT_PARTY_STYLES.COURT.headerHex, '#0F172A');
 
   assert.equal(getExhibitPartyStyle('COURT').headerText, 'COURT');
+
+  assert.equal(EXHIBIT_PARTY_PRESETS.length, 4);
+  const defendantPreset = EXHIBIT_PARTY_PRESETS.find((p) => p.party === 'DEFENDANT');
+  assert.ok(defendantPreset);
+  assert.equal(defendantPreset.exhibitId, 'EXHIBIT 1');
+  assert.equal(defendantPreset.headerHex, '#1E3A8A');
+  assert.equal(resolveExhibitStampStyle(DEFAULT_EXHIBIT_STICKER_CONFIG), 'classic-box');
 });
 
 test('calculateExhibitStickerPdfRect positions Bottom Right, Bottom Left, Top Right and custom dragged coords safely', () => {
@@ -81,7 +90,7 @@ test('resolveExhibitStickerDimensionsPt & formatExhibitStickerSummary reflect op
   );
 });
 
-test('exportExhibitStickerPdf burns vector exhibit sticker onto PDF pages cleanly with pdf-lib', async () => {
+test('exportExhibitStickerPdf burns both classic-box and clean-vector exhibit stamps onto PDF pages with pdf-lib', async () => {
   const doc = await PDFDocument.create();
   doc.addPage([612, 792]);
   doc.addPage([612, 792]);
@@ -89,10 +98,11 @@ test('exportExhibitStickerPdf burns vector exhibit sticker onto PDF pages cleanl
 
   const configAll: ExhibitStickerConfig = {
     party: 'DEFENDANT',
-    exhibitId: 'EXHIBIT C',
+    exhibitId: 'EXHIBIT 1',
     docketNo: 'Case No. 2:26-cv-01489',
     showDocketNo: true,
     position: 'bottom-left',
+    stampStyle: 'classic-box',
     applyToAllPages: true,
     customCoords: null,
   };
@@ -103,6 +113,16 @@ test('exportExhibitStickerPdf burns vector exhibit sticker onto PDF pages cleanl
 
   const loadedAll = await PDFDocument.load(resultAll.bytes);
   assert.equal(loadedAll.getPageCount(), 2);
+
+  // Clean vector transparent stamp style
+  const resultCleanVector = await exportExhibitStickerPdf(srcBytes, {
+    ...configAll,
+    stampStyle: 'clean-vector',
+  });
+  assert.equal(resultCleanVector.stampedPages, 2);
+  assert.equal(resultCleanVector.pageCount, 2);
+  const loadedClean = await PDFDocument.load(resultCleanVector.bytes);
+  assert.equal(loadedClean.getPageCount(), 2);
 
   // Page 1 only mode
   const resultPageOne = await exportExhibitStickerPdf(srcBytes, {

@@ -758,6 +758,7 @@ export function buildAsymmetricJsonLdGraph(
       cleanRoute === '/' ? buildAggregateRatingSchema(options.ratingSummary) : undefined;
     const webAppNode: Record<string, unknown> = {
       '@type': 'WebApplication',
+      additionalType: 'https://schema.org/SoftwareApplication',
       '@id': cleanRoute === '/' ? 'https://www.legalbates.com/#webapp' : `${canonicalUrl}#webapplication`,
       name: options.title,
       headline: options.h1,

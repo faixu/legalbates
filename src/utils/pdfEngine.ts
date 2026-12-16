@@ -394,6 +394,7 @@ export async function exportExhibitStickerPdf(
   const pages = pdfDoc.getPages();
 
   const partyStyle = getExhibitPartyStyle(config.party);
+  const stampStyle = config.stampStyle === 'clean-vector' ? 'clean-vector' : 'classic-box';
   const { width: stickerW, height: stickerH } = resolveExhibitStickerDimensionsPt(config);
   const headerBarHeight = 17;
   const headerLabel = toSafeWinAnsiText(partyStyle.headerText);
@@ -417,66 +418,135 @@ export async function exportExhibitStickerPdf(
       config.customCoords
     );
 
-    // Card fill & crisp 2pt border matching party color
-    page.drawRectangle({
-      x,
-      y,
-      width: stickerW,
-      height: stickerH,
-      color: rgb(partyStyle.rgbBody.r, partyStyle.rgbBody.g, partyStyle.rgbBody.b),
-      borderColor: rgb(partyStyle.rgbHeader.r, partyStyle.rgbHeader.g, partyStyle.rgbHeader.b),
-      borderWidth: 2,
-    });
+    const accentColor = rgb(partyStyle.rgbHeader.r, partyStyle.rgbHeader.g, partyStyle.rgbHeader.b);
 
-    // Top solid party header bar
-    const headerY = y + stickerH - headerBarHeight;
-    page.drawRectangle({
-      x,
-      y: headerY,
-      width: stickerW,
-      height: headerBarHeight,
-      color: rgb(partyStyle.rgbHeader.r, partyStyle.rgbHeader.g, partyStyle.rgbHeader.b),
-    });
-
-    const headerFontSize = 8.5;
-    const headerTextW = boldFont.widthOfTextAtSize(headerLabel, headerFontSize);
-    page.drawText(headerLabel, {
-      x: x + (stickerW - headerTextW) / 2,
-      y: headerY + 5,
-      size: headerFontSize,
-      font: boldFont,
-      color: rgb(1, 1, 1),
-    });
-
-    // Center bold black title (#0F172A)
-    let titleFontSize = 15;
-    while (titleFontSize > 9 && boldFont.widthOfTextAtSize(exhibitTitle, titleFontSize) > stickerW - 18) {
-      titleFontSize -= 0.5;
-    }
-    const titleW = boldFont.widthOfTextAtSize(exhibitTitle, titleFontSize);
-    const titleY = docketCaption ? y + 23 : y + 14;
-    page.drawText(exhibitTitle, {
-      x: x + (stickerW - titleW) / 2,
-      y: titleY,
-      size: titleFontSize,
-      font: boldFont,
-      color: rgb(15 / 255, 23 / 255, 42 / 255),
-    });
-
-    // Bottom subtle monospace caption (#475569)
-    if (docketCaption) {
-      let docketFontSize = 8;
-      while (docketFontSize > 6 && monoFont.widthOfTextAtSize(docketCaption, docketFontSize) > stickerW - 14) {
-        docketFontSize -= 0.5;
-      }
-      const docketW = monoFont.widthOfTextAtSize(docketCaption, docketFontSize);
-      page.drawText(docketCaption, {
-        x: x + (stickerW - docketW) / 2,
-        y: y + 8,
-        size: docketFontSize,
-        font: monoFont,
-        color: rgb(71 / 255, 85 / 255, 105 / 255),
+    if (stampStyle === 'clean-vector') {
+      // Clean Vector Exhibit Stamp: transparent background + double-rule court stamp frame
+      page.drawRectangle({
+        x,
+        y,
+        width: stickerW,
+        height: stickerH,
+        borderColor: accentColor,
+        borderWidth: 1.75,
       });
+      page.drawRectangle({
+        x: x + 3,
+        y: y + 3,
+        width: stickerW - 6,
+        height: stickerH - 6,
+        borderColor: accentColor,
+        borderWidth: 0.6,
+      });
+
+      const headerY = y + stickerH - headerBarHeight;
+      const headerFontSize = 8;
+      const headerTextW = boldFont.widthOfTextAtSize(headerLabel, headerFontSize);
+      page.drawText(headerLabel, {
+        x: x + (stickerW - headerTextW) / 2,
+        y: headerY + 4.5,
+        size: headerFontSize,
+        font: boldFont,
+        color: accentColor,
+      });
+
+      page.drawLine({
+        start: { x: x + 8, y: headerY },
+        end: { x: x + stickerW - 8, y: headerY },
+        thickness: 0.75,
+        color: accentColor,
+      });
+
+      let titleFontSize = 15;
+      while (titleFontSize > 9 && boldFont.widthOfTextAtSize(exhibitTitle, titleFontSize) > stickerW - 18) {
+        titleFontSize -= 0.5;
+      }
+      const titleW = boldFont.widthOfTextAtSize(exhibitTitle, titleFontSize);
+      const titleY = docketCaption ? y + 23 : y + 14;
+      page.drawText(exhibitTitle, {
+        x: x + (stickerW - titleW) / 2,
+        y: titleY,
+        size: titleFontSize,
+        font: boldFont,
+        color: accentColor,
+      });
+
+      if (docketCaption) {
+        let docketFontSize = 8;
+        while (docketFontSize > 6 && monoFont.widthOfTextAtSize(docketCaption, docketFontSize) > stickerW - 16) {
+          docketFontSize -= 0.5;
+        }
+        const docketW = monoFont.widthOfTextAtSize(docketCaption, docketFontSize);
+        page.drawText(docketCaption, {
+          x: x + (stickerW - docketW) / 2,
+          y: y + 8,
+          size: docketFontSize,
+          font: monoFont,
+          color: rgb(71 / 255, 85 / 255, 105 / 255),
+        });
+      }
+    } else {
+      // Classic Bordered Sticker: tinted card fill & crisp 2pt border matching party color
+      page.drawRectangle({
+        x,
+        y,
+        width: stickerW,
+        height: stickerH,
+        color: rgb(partyStyle.rgbBody.r, partyStyle.rgbBody.g, partyStyle.rgbBody.b),
+        borderColor: accentColor,
+        borderWidth: 2,
+      });
+
+      // Top solid party header bar
+      const headerY = y + stickerH - headerBarHeight;
+      page.drawRectangle({
+        x,
+        y: headerY,
+        width: stickerW,
+        height: headerBarHeight,
+        color: accentColor,
+      });
+
+      const headerFontSize = 8.5;
+      const headerTextW = boldFont.widthOfTextAtSize(headerLabel, headerFontSize);
+      page.drawText(headerLabel, {
+        x: x + (stickerW - headerTextW) / 2,
+        y: headerY + 5,
+        size: headerFontSize,
+        font: boldFont,
+        color: rgb(1, 1, 1),
+      });
+
+      // Center bold black title (#0F172A)
+      let titleFontSize = 15;
+      while (titleFontSize > 9 && boldFont.widthOfTextAtSize(exhibitTitle, titleFontSize) > stickerW - 18) {
+        titleFontSize -= 0.5;
+      }
+      const titleW = boldFont.widthOfTextAtSize(exhibitTitle, titleFontSize);
+      const titleY = docketCaption ? y + 23 : y + 14;
+      page.drawText(exhibitTitle, {
+        x: x + (stickerW - titleW) / 2,
+        y: titleY,
+        size: titleFontSize,
+        font: boldFont,
+        color: rgb(15 / 255, 23 / 255, 42 / 255),
+      });
+
+      // Bottom subtle monospace caption (#475569)
+      if (docketCaption) {
+        let docketFontSize = 8;
+        while (docketFontSize > 6 && monoFont.widthOfTextAtSize(docketCaption, docketFontSize) > stickerW - 14) {
+          docketFontSize -= 0.5;
+        }
+        const docketW = monoFont.widthOfTextAtSize(docketCaption, docketFontSize);
+        page.drawText(docketCaption, {
+          x: x + (stickerW - docketW) / 2,
+          y: y + 8,
+          size: docketFontSize,
+          font: monoFont,
+          color: rgb(71 / 255, 85 / 255, 105 / 255),
+        });
+      }
     }
   }
 
