@@ -1658,13 +1658,13 @@ export default function App() {
                     <>
                       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-medium mb-3">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
-                        <span>100% Client-Side Execution · No Files Leave Your Device</span>
+                        <span>100% Free · Client-Side Execution · No Files Leave Your Device</span>
                       </div>
                       <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-zinc-950 tracking-tight leading-[1.12]">
                         Bates Stamp, Redact &amp; Sanitize Legal PDFs in Your Browser.
                       </h1>
                       <p className="text-sm sm:text-base text-zinc-600 mt-2.5 max-w-3xl mx-auto leading-relaxed">
-                        Court-ready Bates numbering, permanent 300-DPI burn-in redaction, and deep metadata removal powered locally via pdf-lib and HTML5 Canvas.
+                        Free court-ready Bates numbering, digital exhibit stickers, permanent 300-DPI burn-in redaction, and deep metadata removal powered locally via pdf-lib and HTML5 Canvas.
                       </p>
                     </>
                   ) : (
@@ -3192,7 +3192,7 @@ export default function App() {
 
                         <div className="flex items-center justify-center gap-1.5 text-[11px] text-zinc-600">
                           <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
-                          <span>Processed 100% in browser RAM · Zero watermarks</span>
+                          <span>100% Free · Processed in browser RAM · Zero watermarks</span>
                         </div>
                       </div>
                     </div>
@@ -3367,7 +3367,7 @@ export default function App() {
                 <span>LegalBates</span>
               </a>
               <p className="text-xs text-zinc-600 leading-relaxed max-w-xs">
-                Client-side legal PDF Bates stamping, permanent 300-DPI burn-in redaction, and metadata sanitization built for zero-upload litigation workflows.
+                Free client-side legal PDF Bates stamping, exhibit stickers, permanent 300-DPI burn-in redaction, and metadata sanitization built for zero-upload litigation workflows.
               </p>
               <div
                 aria-label="LegalBates Social Media Profiles"

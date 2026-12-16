@@ -574,7 +574,7 @@ export const PdfPreviewCanvas: React.FC<PdfPreviewCanvasProps> = ({
               Drop a legal PDF here to begin
             </h2>
             <p className="text-sm text-zinc-600 mt-2 max-w-md mx-auto leading-relaxed">
-              Supports single filings or discovery bundles up to <span className="font-mono font-medium text-zinc-900">50 MB</span>. Files stay strictly in your browser&apos;s local RAM.
+              Supports single filings or discovery bundles up to <span className="font-mono font-medium text-zinc-900">50 MB</span>. Free to use&mdash;files stay strictly in your browser&apos;s local RAM.
             </p>
 
             <div
@@ -625,7 +625,7 @@ export const PdfPreviewCanvas: React.FC<PdfPreviewCanvasProps> = ({
             <div className="mt-5 pt-4 border-t border-zinc-100 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-zinc-600">
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
-                <span>Zero Server Uploads</span>
+                <span>Free · Zero Server Uploads</span>
               </span>
               <span className="font-mono text-zinc-700">pdf-lib + HTML5 Canvas</span>
               <span className="font-mono text-zinc-700">{redactionOptions.dpi} DPI Burn-In</span>

@@ -32,7 +32,7 @@ const PROCESSING_STEPS = [
     number: '03',
     title: 'Post-Export Verification & Zero Uploads',
     icon: ShieldCheck,
-    body: 'Built-in checks verify searchable text preservation after Bates stamping and confirm /Author and XMP metadata scrubbing—all strictly offline with zero server uploads.',
+    body: 'Built-in checks verify searchable text preservation after Bates stamping and confirm /Author and XMP metadata scrubbing—all strictly free and offline with zero server uploads.',
   },
 ] as const;
 

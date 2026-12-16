@@ -26,14 +26,14 @@ export const BROWSER_RAM_TITLE =
   'Why Litigation Teams & CPAs Choose Browser-RAM Processing';
 
 export const BROWSER_RAM_SUBTITLE =
-  "Traditional online PDF editors upload client tax returns, medical records, and discovery exhibits to third-party cloud servers. LegalBates executes pdf-lib and HTML5 Canvas operations locally inside your browser tab's isolated memory.";
+  "Traditional online PDF editors upload client tax returns, medical records, and discovery exhibits to third-party cloud servers. LegalBates executes free pdf-lib and HTML5 Canvas operations locally inside your browser tab's isolated memory—with no accounts or paywalls.";
 
 export const BROWSER_RAM_VALUE_CARDS: readonly BrowserRamValueCard[] = [
   {
     id: 'legal-privilege',
     audienceLabel: 'For Law Firms & Paralegals',
     title: 'Preserve Attorney-Client Privilege & HIPAA Safe Harbor',
-    body: 'Uploading unredacted discovery files or Protected Health Information (PHI) to public cloud converters risks third-party data exposure and BAAs. With local browser-RAM execution, 0 bytes of client files leave your workstation.',
+    body: 'Uploading unredacted discovery files or Protected Health Information (PHI) to public cloud converters risks third-party data exposure and BAAs. With free local browser-RAM execution, 0 bytes of client files leave your workstation.',
     linkLabel: 'Read how client-side redaction works →',
     route: '/guides/how-client-side-redaction-works',
   },

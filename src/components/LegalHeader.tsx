@@ -571,7 +571,7 @@ export const LegalHeader: React.FC<LegalHeaderProps> = ({
                       <div className="flex items-center gap-2 text-zinc-500 min-w-0">
                         <Lock className="w-3.5 h-3.5 text-zinc-400 shrink-0" aria-hidden="true" />
                         <span className="truncate">
-                          Zero-upload local processing · Built for court &amp; e-discovery compliance
+                          Free zero-upload local processing · Built for court &amp; e-discovery compliance
                         </span>
                       </div>
                       <button
@@ -841,7 +841,7 @@ export const LegalHeader: React.FC<LegalHeaderProps> = ({
                       <div className="flex items-center gap-2 text-zinc-500 min-w-0">
                         <Lock className="w-3.5 h-3.5 text-zinc-400 shrink-0" aria-hidden="true" />
                         <span className="truncate">
-                          Zero-upload local processing · Files stay strictly in browser RAM
+                          Free zero-upload local processing · Files stay strictly in browser RAM
                         </span>
                       </div>
 
