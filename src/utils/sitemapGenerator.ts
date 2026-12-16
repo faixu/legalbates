@@ -25,6 +25,8 @@ const CORE_LEGAL_TIER_1_ROUTES = new Set<string>([
   '/court-exhibits',
   '/discovery-productions',
   '/bates-numbering',
+  '/free-pdf-redaction-tool',
+  '/bates-numbering-software',
 ]);
 
 const CORE_LEGAL_TIER_2_ROUTES = new Set<string>([

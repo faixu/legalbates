@@ -258,6 +258,24 @@ export const BatesBestPracticesGuidePage: React.FC<BatesBestPracticesGuidePagePr
           route="/guides/bates-numbering-best-practices"
           onNavigateToRoute={onNavigateToRoute}
         />
+
+        <aside
+          data-testid="guide-tldr-box"
+          aria-label="TL;DR — Key Takeaways"
+          className="mt-4 p-4 sm:p-5 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2"
+        >
+          <h2 className="text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">
+            TL;DR — Key Takeaways
+          </h2>
+          <p className="text-sm font-medium text-[#0F172A] leading-relaxed">
+            Standardize every discovery production with a consistent party prefix, 6 to 8 zero-padded digits, opaque white-backed contrast over dark scans, and 32pt–36pt safe corner margins so citations never break across Rule 34 productions.
+          </p>
+          <ul className="list-disc pl-5 text-xs text-slate-700 space-y-1">
+            <li>Use 6 to 8 digits of zero-padding (for example PLTF-000001) so Bates ranges sort cleanly across e-discovery indexes.</li>
+            <li>Place stamps in bottom-right 32pt–36pt safe margins and avoid stamped numbers on original unproduced court pleadings.</li>
+            <li>Preserve searchable vector text via client-side pdf-lib and strip hidden Document Info and XMP metadata on export.</li>
+          </ul>
+        </aside>
       </header>
 
       <section

@@ -1,4 +1,3 @@
-import JSZip from 'jszip';
 import type * as PdfLibNamespace from 'pdf-lib';
 import {
   clampPaddingDigits,
@@ -53,6 +52,10 @@ export interface MetadataFilingCheckReport {
 
 async function getPdfLib() {
   return await import('pdf-lib');
+}
+
+async function getJSZip() {
+  return (await import('jszip')).default;
 }
 
 /**
@@ -478,6 +481,7 @@ export async function generateDefDiscoverySampleBatchZip(): Promise<{
     { prefix: 'DEF-', suffix: '', startNumber: 1, padding: 6 }
   );
 
+  const JSZip = await getJSZip();
   const zip = new JSZip();
   for (const item of batch) {
     zip.file(item.fileName, item.bytes);

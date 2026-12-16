@@ -850,6 +850,14 @@ export function getBreadcrumbsForRoute(route: string): BreadcrumbItem[] {
     '/contact': { label: 'Contact Support' },
     '/tools': { label: 'All Legal PDF Tools Directory' },
     '/sitemap': { label: 'HTML Sitemap' },
+    '/free-pdf-redaction-tool': {
+      category: { label: 'PDF Redaction', route: '/redact-pdf' },
+      label: 'Free PDF Redaction Tool',
+    },
+    '/bates-numbering-software': {
+      category: { label: 'Bates Numbering', route: '/bates-numbering' },
+      label: 'Bates Numbering Software',
+    },
   };
 
   if (SPECIAL_BREADCRUMB_LABELS[cleanRoute]) {

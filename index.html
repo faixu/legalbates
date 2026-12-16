@@ -136,7 +136,8 @@
             },
             "sameAs": [
               "https://github.com/faixu/legal-pdf-tools",
-              "https://indiehackers.com/product/legalpdf-tools"
+              "https://indiehackers.com/product/legalpdf-tools",
+              "https://x.com/legalbates"
             ],
             "contactPoint": {
               "@type": "ContactPoint",
@@ -300,26 +301,42 @@
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "What is Bates stamping and how do I Bates stamp a PDF online?",
+                "name": "Do my legal PDFs ever leave my computer or get uploaded to a cloud server?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Bates stamping (sometimes spelled 'Bate stamp') adds a unique sequential alphanumeric identifier—such as PLTF-000001 or EXH-A-0001—to every page of a legal PDF so attorneys and courts can cite exact pages during discovery or trial. LegalBates is a free browser-based Bates stamp PDF tool (not a paid vendor stamping service) that stamps single or multi-file PDFs locally inside your browser with zero uploads."
+                  "text": "No. Every core PDF operation in LegalBates, including sequential Bates numbering, 300-DPI burn-in redaction, exhibit sticker stamping, and metadata removal, executes 100% locally inside your browser tab memory using client-side pdf-lib, pdfjs-dist, and HTML5 Canvas. Unlike cloud PDF utilities that transmit sensitive discovery files up to 50 MB to remote third-party servers, zero document bytes ever leave your workstation. This zero-upload architecture helps attorneys uphold reasonable technological safeguards for client confidentiality under ABA Model Rule 1.6(c) and supports HIPAA Safe Harbor privacy workflows under 45 CFR § 164.514(b). You can independently verify zero network transmission in seconds: open your browser Developer Tools Network tab while processing a confidential brief and confirm zero outbound PDF payloads occur, or disconnect Wi-Fi after loading LegalBates as an offline Progressive Web App and continue stamping and redacting protected exhibits reliably."
                 }
               },
               {
                 "@type": "Question",
-                "name": "How does zero-upload browser Bates stamping protect client confidentiality?",
+                "name": "Why is permanent 300-DPI burn-in redaction required instead of black box overlays?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "LegalBates executes PDF parsing, Bates numbering, and permanent burn-in redaction 100% locally inside your browser using pdfjs-dist and pdf-lib with zero server uploads and zero file retention."
+                  "text": "Drawing a black rectangle or highlight over sensitive PDF text in a standard editor only places a cosmetic annotation shape above intact characters. Any opposing counsel or third party can reveal concealed Social Security numbers, bank accounts, or medical diagnoses in seconds using Ctrl+A copy-paste, Ctrl+F search, or command-line utilities like pdftotext. Under FRCP Rule 5.2 and HIPAA Safe Harbor 45 CFR § 164.514(b), recoverable overlay redactions risk court sanctions, confidentiality breaches, and mandatory breach notifications. LegalBates prevents text recovery completely by rendering redacted pages locally via pdfjs-dist onto an offscreen HTML5 Canvas at selectable 150, 300, or 600 DPI resolution, burning solid #000000 pixels directly over staged coordinates, stripping original text operators from the content stream, and rebuilding a clean raster PDF via pdf-lib with XMP streams deleted so no underlying characters survive extraction."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Why is permanent burn-in raster redaction required instead of a black box overlay?",
+                "name": "How does continuous Bates stamping work when I Bates stamp a PDF batch?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Drawing a black box overlay leaves underlying text selectable via Ctrl+A and searchable via Ctrl+F. LegalBates flattens redacted pages onto an HTML5 Canvas and rebuilds a text-free PDF via pdf-lib with XMP metadata stripped."
+                  "text": "LegalBates supports continuous sequential Bates stamping (frequently spelled Bate stamp) across multi-file discovery productions up to 50 MB per PDF without manual page counting or external desktop software. Inside the Discovery Productions batch workflow, upload multiple exhibits in sequence and configure any litigation prefix such as PROD-, PLTF-, DEF-, or EXH-A-, optional confidentiality suffixes, starting integers, and 3 to 8 digits of zero-padding (for example, PROD-0000001 through PROD-0002450). Vector stamps embed cleanly inside 32pt to 36pt safe margins using Times-Roman, Helvetica, or Courier typography while preserving 100% of original searchable PDF text and internal hyperlinks under FRCP Rule 34 civil discovery workflows. Optional opaque white-backing pills keep numbers legible on dark scanned receipts or fax headers. Upon completion, LegalBates exports all stamped PDFs alongside a downloadable Chain-of-Custody Production Certificate documenting filenames, page counts, and exact sequential Bates ranges stamped inside local browser RAM."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which hidden PDF metadata fields and XMP streams does LegalBates strip before court filing?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Word processors, scanners, and desktop PDF editors routinely embed hidden forensic properties inside court filings and opposing productions, exposing internal attorney names, firm software versions, workstation usernames, drafting timestamps, revision software identifiers, and Extensible Metadata Platform XML packets. LegalBates includes automated and standalone Document Info and XMP metadata scrubbing powered locally inside your browser by pdf-lib with zero server uploads. By default across exports and inside Strip Metadata mode, LegalBates wipes all eight Document Info dictionary keys (/Author, /Creator, /Producer, /Title, /Subject, /Keywords, /CreationDate, and /ModDate), deletes catalog /Metadata XMP XML streams completely, and removes proprietary /PieceInfo application dictionaries prior to federal CM/ECF or PACER submission. Practitioners can also inspect detected fields beforehand and selectively clear hidden page annotations, review comments, and embedded file attachments so opposing counsel receives clean files with zero hidden drafting history."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does client-side LegalBates compare to cloud e-discovery platforms and Adobe Acrobat Pro?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "LegalBates gives litigation teams, solo attorneys, paralegals, healthcare compliance officers, and CPAs core Bates stamping, 300-DPI permanent redaction, court exhibit stickers, and metadata sanitization for $0 free forever, without per-seat software licenses, per-gigabyte hosting fees, account registration, or page watermarks. Desktop Adobe Acrobat Pro charges $239.88 per year per user (roughly $720 per seat over three years, or $3,598 for a five-user firm) to unlock Bates numbering and permanent redaction, while cloud e-discovery vendors such as Logikcull and Everlaw require uploading client records to third-party servers under recurring monthly matter subscriptions. Because LegalBates runs natively inside Chrome, Edge, Safari, and Firefox via WebAssembly, HTML5 Canvas, and Progressive Web App offline caching, small firms process confidential PDFs up to 50 MB directly on workstation hardware with zero onboarding delays, zero vendor lock-in, and zero remote retention exposure."
                 }
               }
             ]
@@ -327,6 +344,7 @@
         ]
       }
     </script>
+    <style id="critical-above-fold-css">html,body{margin:0;padding:0;background-color:#FAFAFA;color:#09090B;font-family:'Inter','Inter Fallback',ui-sans-serif,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}header{min-height:64px;background-color:#FFF;border-bottom:1px solid #E4E4E7}main{max-width:1360px;margin:0 auto}h1{font-weight:600;color:#09090B;letter-spacing:-0.025em;line-height:1.12}.contain-layout{contain:layout}</style>
   </head>
   <body class="bg-[#FAFAFA] text-[#09090B] antialiased selection:bg-zinc-200 selection:text-zinc-950">
     <div id="root" class="min-h-screen flex flex-col bg-[#FAFAFA] text-[#09090B]">
@@ -396,6 +414,12 @@
               </div>
             </div>
           </div>
+        </section>
+        <section data-testid="what-is-legalbates-entity" aria-label="What is LegalBates?" class="mt-8 p-6 rounded-2xl border border-slate-200 bg-slate-50/80 space-y-2 text-left">
+          <h2 class="text-lg font-bold text-slate-900">What is LegalBates?</h2>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            LegalBates is a free, zero-upload browser-native legal PDF and eDiscovery workspace engineered for litigators, paralegals, healthcare compliance officers, and CPAs. Built on client-side pdf-lib, pdfjs-dist, and HTML5 Canvas, it executes sequential Bates stamping, destructive 300-DPI raster redaction, court exhibit stickers, and forensic Document Info and XMP metadata scrubbing strictly inside local browser RAM on documents up to 50 MB without sending a single byte to external servers. Unlike cosmetic overlay editors that leave selectable text behind, LegalBates flattens redacted pages into text-free raster bitmaps to support FRCP Rule 5.2 privacy filings and HIPAA Safe Harbor de-identification across all 18 Protected Health Information identifiers (45 CFR § 164.514(b)). Progressive Web App caching enables full offline operation on desktop and mobile browsers, with zero accounts, zero daily caps, and zero watermarks—remaining completely free forever for every legal production, tax workpaper, and trial exhibit binder, verifiable directly in browser DevTools Network logs.
+          </p>
         </section>
         <section aria-label="Common Legal Workflows" class="mt-12">
           <h2 class="text-2xl font-bold text-slate-900">Common Legal Workflows</h2>

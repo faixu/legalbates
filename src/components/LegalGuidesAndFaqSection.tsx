@@ -1,6 +1,7 @@
 import React from 'react';
 import { BookOpen, HelpCircle, Lock, ShieldCheck } from 'lucide-react';
 import { RelatedToolsInternalLinks } from './InternalLinkingSection';
+import { HOME_TOP_5_EXPANDED_FAQS } from '../data/geoAeoContent';
 
 interface FaqItem {
   question: string;
@@ -10,9 +11,8 @@ interface FaqItem {
 
 const SEO_FAQ_ITEMS: FaqItem[] = [
   {
-    question: 'How does zero-upload browser Bates stamping protect client confidentiality?',
-    answer:
-      'LegalBates executes PDF parsing, Bates stamping, and raster redaction directly inside your browser memory using WebAssembly and HTML5 Canvas. Confidential court exhibits, discovery productions, and medical records are never stored on external servers.',
+    question: HOME_TOP_5_EXPANDED_FAQS[0].question,
+    answer: HOME_TOP_5_EXPANDED_FAQS[0].answer,
     relatedLink: {
       label: 'Open Bates Numbering & Stamping Tool →',
       route: '/bates-numbering',
@@ -20,9 +20,8 @@ const SEO_FAQ_ITEMS: FaqItem[] = [
     },
   },
   {
-    question: 'Why is high-DPI raster flattening required for permanent PDF redaction?',
-    answer:
-      'Drawing a black rectangle over text in a standard PDF editor leaves the underlying text stream intact and copy-pasteable. LegalBates burns opaque black boxes into a high-DPI rasterized page image, completely deletes the underlying text layer, and purges XMP metadata so redacted content can never be recovered.',
+    question: HOME_TOP_5_EXPANDED_FAQS[1].question,
+    answer: HOME_TOP_5_EXPANDED_FAQS[1].answer,
     relatedLink: {
       label: 'Open Permanent PDF Redaction (300 DPI) →',
       route: '/redact-pdf',
@@ -30,19 +29,8 @@ const SEO_FAQ_ITEMS: FaqItem[] = [
     },
   },
   {
-    question: 'What patterns are detected in HIPAA Safe Harbor and PII redaction modes?',
-    answer:
-      'Automated pattern scanning detects US Social Security Numbers (SSNs), 12-digit Aadhaar numbers, email addresses, telephone numbers, bank account and ABA routing numbers, SWIFT/BIC codes, IBAN strings, Medical Record Numbers (MRNs), patient name headers, dates, and health plan beneficiary IDs.',
-    relatedLink: {
-      label: 'Prepare & Strip EXIF from Evidence Photos →',
-      route: '/evidence-photo-prep',
-      title: 'Evidence Photo Prep Tool',
-    },
-  },
-  {
-    question: 'Can I apply continuous Bates numbering across multiple discovery production PDFs?',
-    answer:
-      'Yes. Activate the Discovery Productions workflow, use the Exhibit Merger & Slip-Sheets builder to combine exhibits with Table of Contents bookmarks, or split multi-volume productions using the Bates Production Splitter.',
+    question: HOME_TOP_5_EXPANDED_FAQS[2].question,
+    answer: HOME_TOP_5_EXPANDED_FAQS[2].answer,
     relatedLink: {
       label: 'Open Court Exhibit Merger & Slip-Sheets →',
       route: '/merge-court-exhibits',
@@ -50,13 +38,21 @@ const SEO_FAQ_ITEMS: FaqItem[] = [
     },
   },
   {
-    question: 'What hidden metadata does LegalBates strip on export?',
-    answer:
-      'When metadata sanitization is enabled, LegalBates purges the PDF Document Info dictionary (Author, Creator, Producer, Title, Subject, Keywords, CreationDate, and ModDate) as well as embedded XMP XML catalog streams and PieceInfo dictionaries.',
+    question: HOME_TOP_5_EXPANDED_FAQS[3].question,
+    answer: HOME_TOP_5_EXPANDED_FAQS[3].answer,
     relatedLink: {
       label: 'Open Metadata & XMP Sanitization Tool →',
       route: '/sanitize-pdf-metadata',
       title: 'Sanitize PDF Metadata',
+    },
+  },
+  {
+    question: HOME_TOP_5_EXPANDED_FAQS[4].question,
+    answer: HOME_TOP_5_EXPANDED_FAQS[4].answer,
+    relatedLink: {
+      label: 'Compare LegalBates vs. Adobe Acrobat Pro →',
+      route: '/compare/legalbates-vs-adobe-acrobat',
+      title: 'Compare LegalBates vs Adobe Acrobat',
     },
   },
 ];

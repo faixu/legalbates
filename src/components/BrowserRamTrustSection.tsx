@@ -15,6 +15,7 @@ import {
   BROWSER_RAM_VALUE_CARDS,
   type BrowserRamValueCard,
 } from '../data/browserRamComparison';
+import { LEGALBATES_WHAT_IS_ENTITY_BLOCK } from '../data/geoAeoContent';
 import { getDescriptiveLinkTitle } from '../data/linkTitles';
 
 interface BrowserRamTrustSectionProps {
@@ -63,6 +64,29 @@ export const BrowserRamTrustSection: React.FC<BrowserRamTrustSectionProps> = ({
           {BROWSER_RAM_SUBTITLE}
         </p>
       </header>
+
+      {/* Standalone 150-word Brand Entity Summary Block */}
+      <div
+        data-testid="what-is-legalbates-entity"
+        className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 sm:p-6 space-y-2"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-base sm:text-lg font-bold text-[#0F172A] tracking-tight">
+            What is LegalBates?
+          </h3>
+          <a
+            href="/about"
+            title={getDescriptiveLinkTitle('/about', 'About LegalBates')}
+            onClick={(e) => handleRouteClick(e, '/about')}
+            className="text-xs font-semibold text-[#1E3A8A] hover:underline"
+          >
+            Architecture &amp; Editorial Standards →
+          </a>
+        </div>
+        <p className="text-sm text-[#334155] leading-relaxed">
+          {LEGALBATES_WHAT_IS_ENTITY_BLOCK}
+        </p>
+      </div>
 
       {/* 2. 3-Column Core Value Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">

@@ -255,6 +255,8 @@
     { "source": "/remove-pdf-metadata-before-filing", "destination": "/remove-pdf-metadata-before-filing/index.html" },
     { "source": "/bates-numbering-guide", "destination": "/bates-numbering-guide/index.html" },
     { "source": "/pdf-redaction-guide", "destination": "/pdf-redaction-guide/index.html" },
+    { "source": "/free-pdf-redaction-tool", "destination": "/free-pdf-redaction-tool/index.html" },
+    { "source": "/bates-numbering-software", "destination": "/bates-numbering-software/index.html" },
     { "source": "/compare/legalbates-vs-smallpdf-sejda", "destination": "/compare/legalbates-vs-smallpdf-sejda/index.html" },
     { "source": "/compare/adobe-acrobat-bates-stamping-alternative", "destination": "/compare/adobe-acrobat-bates-stamping-alternative/index.html" },
     { "source": "/compare/legalbates-vs-xodo-pdf-redaction", "destination": "/compare/legalbates-vs-xodo-pdf-redaction/index.html" },

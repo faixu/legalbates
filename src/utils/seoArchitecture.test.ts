@@ -509,14 +509,6 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
     assert.ok(vercelJsonContent.includes(`"${route}"`), `Expected ${route} rewrite in vercel.json`);
     assert.ok(serverTsContent.includes(`'${route}'`), `Expected ${route} allowlisted in server.ts`);
 
-    const CORE_HOWTO_ROUTES = new Set([
-      '/bates-stamp-pdf',
-      '/redact-pdf',
-      '/sanitize-pdf-metadata',
-      '/court-exhibits',
-      '/merge-court-exhibits',
-      '/tools/redact-medical-records-pdf',
-    ]);
     const graph = buildRouteJsonLdGraph(route)['@graph'] as Array<Record<string, unknown>>;
     const hasHowTo = graph.some((node) => node['@type'] === 'HowTo');
     const appNodes = graph.filter(
@@ -528,9 +520,8 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
       `Expected exactly 1 consolidated WebApplication/SoftwareApplication node on ${route}, got ${appNodes.length}`
     );
     assert.ok(
-      hasHowTo === CORE_HOWTO_ROUTES.has(route) &&
-        graph.some((node) => node['@type'] === 'FAQPage'),
-      `Expected consolidated app schema + FAQPage (and 3-step HowTo only on core legal tools) JSON-LD on ${route}`
+      !hasHowTo && graph.some((node) => node['@type'] === 'FAQPage'),
+      `Expected consolidated app schema + FAQPage (and zero deprecated HowTo) JSON-LD on ${route}`
     );
     if (!route.startsWith('/guides/')) {
       assert.ok(
@@ -544,10 +535,18 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
         ),
         `Expected WebApplication/SoftwareApplication JSON-LD with string price "0" on ${route}`
       );
-      if (!route.startsWith('/compare/')) {
+      if (
+        !route.startsWith('/compare/') &&
+        route !== '/bates-numbering-guide' &&
+        route !== '/pdf-redaction-guide'
+      ) {
+        const productNode = graph.find((node) => node['@type'] === 'Product');
         assert.ok(
-          !graph.some((node) => node['@type'] === 'Product'),
-          `Expected no e-commerce Product JSON-LD on software utility route ${route}`
+          productNode &&
+            (productNode['offers'] as Record<string, unknown> | undefined)?.['price'] === '0' &&
+            !('aggregateRating' in productNode) &&
+            !('review' in productNode),
+          `Expected free Product + Offer ($0, no fabricated rating) JSON-LD on tool route ${route}`
         );
       }
       assert.ok(
@@ -658,6 +657,7 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
     assert.deepEqual(orgNode['sameAs'], [
       'https://github.com/faixu/legal-pdf-tools',
       'https://indiehackers.com/product/legalpdf-tools',
+      'https://x.com/legalbates',
     ]);
     assert.ok(
       graph.some((n) => {
@@ -683,12 +683,15 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
         );
       })
     );
+    const toolProductNode = graph.find((n) => n['@type'] === 'Product');
     assert.ok(
-      !graph.some((n) => {
-        const t = n['@type'];
-        const isProduct = t === 'Product' || (Array.isArray(t) && t.includes('Product'));
-        return isProduct || 'aggregateRating' in n || 'review' in n;
-      })
+      toolProductNode &&
+        (toolProductNode['offers'] as Record<string, unknown> | undefined)?.['price'] === '0',
+      `Expected Product + Offer ($0) node on ${keyRoute}`
+    );
+    assert.ok(
+      !graph.some((n) => 'aggregateRating' in n || 'review' in n),
+      `Expected zero fabricated aggregateRating or review nodes on ${keyRoute}`
     );
     assert.ok(
       graph.some(
@@ -703,8 +706,7 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
       )
     );
     assert.ok(graph.some((n) => n['@type'] === 'Person'));
-    const expectsHowTo = keyRoute !== '/';
-    assert.ok(graph.some((n) => n['@type'] === 'HowTo') === expectsHowTo && graph.some((n) => n['@type'] === 'FAQPage'));
+    assert.ok(!graph.some((n) => n['@type'] === 'HowTo') && graph.some((n) => n['@type'] === 'FAQPage'));
     assert.ok(!graph.some((n) => n['@type'] === 'QAPage'));
     assert.ok(!graph.some((n) => n['@type'] === 'LocalBusiness'));
 
@@ -808,14 +810,6 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
     assert.ok(homeHtml.includes(`href="${route}"`));
     const graph = buildRouteJsonLdGraph(route)['@graph'] as Array<Record<string, unknown>>;
     const expectedRouteSchemaType = route.startsWith('/guides/') ? 'BreadcrumbList' : 'WebApplication';
-    const coreHowToSet = new Set([
-      '/bates-stamp-pdf',
-      '/redact-pdf',
-      '/sanitize-pdf-metadata',
-      '/court-exhibits',
-      '/merge-court-exhibits',
-      '/tools/redact-medical-records-pdf',
-    ]);
     const appSchemaNodes = graph.filter(
       (n) => n['@type'] === 'WebApplication' || n['@type'] === 'SoftwareApplication'
     );
@@ -823,7 +817,7 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
     assert.ok(
       graph.some((n) => n['@type'] === expectedRouteSchemaType) &&
         graph.some((n) => n['@type'] === 'FAQPage') &&
-        graph.some((n) => n['@type'] === 'HowTo') === coreHowToSet.has(route)
+        !graph.some((n) => n['@type'] === 'HowTo')
     );
   }
 
@@ -1869,22 +1863,14 @@ test('E-E-A-T Authorship, Zero HowTo Schema, FAQPage Schema, Official .gov Citat
   assert.ok(!indexHtml.includes('"HowTo"'), 'index.html must not emit deprecated HowTo schema');
   assert.ok(indexHtml.includes('"FAQPage"'), 'index.html must emit FAQPage schema');
 
-  // 1. Scoped 3-step HowTo on the 6 core legal tools only, and valid FAQPage across ALL published routes
-  const coreLegalHowToRoutes = new Set([
-    '/bates-stamp-pdf',
-    '/redact-pdf',
-    '/sanitize-pdf-metadata',
-    '/court-exhibits',
-    '/merge-court-exhibits',
-    '/tools/redact-medical-records-pdf',
-  ]);
+  // 1. Zero deprecated HowTo schema anywhere, and valid FAQPage across ALL published routes
   for (const route of ALL_PUBLISHED_SITEMAP_ROUTES) {
     const graphObj = buildRouteJsonLdGraph(route);
     const graph = graphObj['@graph'] as Array<Record<string, unknown>>;
     assert.equal(
       graph.some((n) => n['@type'] === 'HowTo'),
-      coreLegalHowToRoutes.has(route),
-      `Unexpected HowTo presence on ${route}`
+      false,
+      `Deprecated HowTo schema must not appear on ${route}`
     );
     assert.ok(graph.some((n) => n['@type'] === 'FAQPage'), `Expected FAQPage on ${route}`);
   }
@@ -2523,7 +2509,7 @@ test('AEO & GEO Audit: deduplicated llms.txt with Entity & Verification, Softwar
     'SSR homepage HTML must visibly display the exact ratingValue and ratingCount emitted in JSON-LD'
   );
 
-  // 3. Core Legal Tools emit consolidated WebApplication + 3-step HowTo + FAQPage
+  // 3. Core Legal Tools emit consolidated WebApplication + free Product/Offer + FAQPage (zero deprecated HowTo)
   const coreLegalTools = [
     '/bates-stamp-pdf',
     '/redact-pdf',
@@ -2539,17 +2525,14 @@ test('AEO & GEO Audit: deduplicated llms.txt with Entity & Verification, Softwar
     );
     assert.equal(toolAppNodes.length, 1, `Expected 1 consolidated WebApplication on ${toolRoute}`);
     const appNode = toolAppNodes[0];
-    const howToNode = graph.find((n) => n['@type'] === 'HowTo');
+    const productNode = graph.find((n) => n['@type'] === 'Product');
     const faqNode = graph.find((n) => n['@type'] === 'FAQPage');
     assert.equal(appNode['@type'], 'WebApplication', `Expected WebApplication on ${toolRoute}`);
-    assert.ok(howToNode, `Expected HowTo on ${toolRoute}`);
+    assert.equal(graph.some((n) => n['@type'] === 'HowTo'), false, `Unexpected HowTo on ${toolRoute}`);
+    assert.ok(productNode, `Expected Product on ${toolRoute}`);
+    assert.equal((productNode!['offers'] as Record<string, unknown>)['price'], '0');
+    assert.equal('aggregateRating' in productNode! || 'review' in productNode!, false);
     assert.ok(faqNode, `Expected FAQPage on ${toolRoute}`);
-    const steps = howToNode!['step'] as Array<Record<string, unknown>>;
-    assert.equal(steps.length, 3, `Expected exactly 3 HowTo steps on ${toolRoute}`);
-    assert.ok(
-      steps.every((s, idx) => s['@type'] === 'HowToStep' && s['position'] === idx + 1 && typeof s['text'] === 'string'),
-      `Expected valid 1..3 HowToStep items on ${toolRoute}`
-    );
   }
 
   // 4. All /guides/* and /research/state-of-client-side-pdf-security-2026 emit TechArticle + FAQPage authored by Faisal Hassan Dar

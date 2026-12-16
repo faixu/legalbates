@@ -81,6 +81,8 @@ For complete architecture specifications, comparison tables, FAQs, and technical
 - [LegalBates vs. iLovePDF](https://www.legalbates.com/compare/legalbates-vs-ilovepdf): Confidentiality, daily quota, and legal Bates comparison against remote iLovePDF cloud processing.
 - [LegalBates vs. Logikcull & Everlaw](https://www.legalbates.com/compare/legalbates-vs-logikcull-everlaw): Cost and cloud ingestion comparison for targeted Rule 34 productions vs. enterprise e-discovery.
 - [LegalBates vs. All Legal & Cloud PDF Tools (Matrix)](https://www.legalbates.com/compare/all-tools): Master 7-platform comparison matrix evaluating upload risk, pricing, redaction permanence, Bates logs, and XMP scrubbing.
+- [Free PDF Redaction Tool Guide & Benchmark](https://www.legalbates.com/free-pdf-redaction-tool): Category evaluation comparing client-side 300-DPI burn-in redaction against cloud PDF editors and Adobe Acrobat Pro across legal, HIPAA, CPA, and FOIA teams.
+- [Free Bates Numbering Software Comparison](https://www.legalbates.com/bates-numbering-software): Category comparison covering multi-file continuous Bates numbering, searchable vector output, Chain-of-Custody logs, and $0 browser-RAM pricing.
 
 ## Company & Machine-Readable Resources
 

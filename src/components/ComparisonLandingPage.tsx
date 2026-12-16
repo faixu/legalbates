@@ -25,6 +25,7 @@ import { ToolBreadcrumbs } from './InternalLinkingSection';
 import { ZeroUploadProofBadge } from './ZeroUploadProofBadge';
 import { RelatedLegalWorkflowsHub } from './RelatedLegalWorkflowsHub';
 import { AuthorBylineBanner } from './AuthorBylineBanner';
+import { AcrobatTcoCalculator } from './AcrobatTcoCalculator';
 
 interface ComparisonLandingPageProps {
   route: ComparisonRoute;
@@ -222,6 +223,8 @@ export const ComparisonLandingPage: React.FC<ComparisonLandingPageProps> = ({
           </table>
         </div>
       </section>
+
+      {route === '/compare/legalbates-vs-adobe-acrobat' && <AcrobatTcoCalculator />}
 
       {route === '/compare/all-tools' && (
         <section

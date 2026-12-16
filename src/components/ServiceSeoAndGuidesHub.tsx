@@ -155,15 +155,24 @@ export const ProofAndTrustSection: React.FC<ProofAndTrustSectionProps> = ({
           <figure className="mt-6 pt-6 border-t border-slate-100">
             <div className="rounded-xl overflow-hidden border border-slate-200 bg-[#F8FAFC] p-2">
               <div className="aspect-[920/360] w-full overflow-hidden rounded-lg">
-                <img
-                  src={proof.comparisonImage.src}
-                  alt={proof.comparisonImage.alt}
-                  width={proof.comparisonImage.width}
-                  height={proof.comparisonImage.height}
-                  loading="eager"
-                  fetchPriority="high"
-                  className="w-full h-full object-contain rounded-lg block"
-                />
+                <picture>
+                  {proof.comparisonImage.src.endsWith('.svg') && (
+                    <source
+                      type="image/webp"
+                      srcSet={`${proof.comparisonImage.src.replace(/\.svg$/i, '-600w.webp')} 600w, ${proof.comparisonImage.src.replace(/\.svg$/i, '-1200w.webp')} 1200w`}
+                      sizes="(max-width: 768px) 100vw, 920px"
+                    />
+                  )}
+                  <img
+                    src={proof.comparisonImage.src}
+                    alt={proof.comparisonImage.alt}
+                    width={proof.comparisonImage.width}
+                    height={proof.comparisonImage.height}
+                    loading="eager"
+                    fetchPriority="high"
+                    className="w-full h-full object-contain rounded-lg block"
+                  />
+                </picture>
               </div>
             </div>
             <figcaption className="mt-2.5 text-xs text-[#475569] leading-relaxed">
@@ -810,6 +819,26 @@ export const GuideArticlePageView: React.FC<GuideArticlePageViewProps> = ({
           onNavigateToRoute={onNavigateToRoute}
           className="mt-5"
         />
+
+        <aside
+          data-testid="guide-tldr-box"
+          aria-label="TL;DR — Key Takeaways"
+          className="mt-5 p-4 sm:p-5 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2"
+        >
+          <h2 className="text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">
+            TL;DR — Key Takeaways
+          </h2>
+          <p className="text-sm font-medium text-[#0F172A] leading-relaxed">
+            {article.keyTakeaway}
+          </p>
+          {article.sections.length > 0 && (
+            <ul className="list-disc pl-5 text-xs text-slate-700 space-y-1">
+              {article.sections.slice(0, 3).map((sec) => (
+                <li key={sec.heading}>{sec.heading}</li>
+              ))}
+            </ul>
+          )}
+        </aside>
 
         {/* Top Callout Card (#F8FAFC) with Direct Royal-Blue CTA Button */}
         {article.topCallout ? (

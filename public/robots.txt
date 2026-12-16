@@ -11,6 +11,7 @@ Allow: /assets/
 Allow: /.well-known/ard.json
 Allow: /.well-known/ai-catalog.json
 Allow: /.well-known/mcp/server-card.json
+Allow: /api/mcp
 Disallow: /api/
 Disallow: /*?*sessionid=
 Disallow: /*?*sid=
@@ -32,6 +33,7 @@ Allow: /
 Allow: /.well-known/ard.json
 Allow: /.well-known/ai-catalog.json
 Allow: /.well-known/mcp/server-card.json
+Allow: /api/mcp
 Disallow: /api/
 
 User-agent: *
@@ -40,6 +42,7 @@ Allow: /
 Allow: /.well-known/ard.json
 Allow: /.well-known/ai-catalog.json
 Allow: /.well-known/mcp/server-card.json
+Allow: /api/mcp
 Disallow: /api/
 Disallow: /*?*sessionid=
 Disallow: /*?*sid=

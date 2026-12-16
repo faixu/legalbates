@@ -69,6 +69,17 @@ const BATES_FORMAT_PRESETS: BatesFormatPreset[] = [
     whiteBacking: false,
   },
   {
+    id: 'production',
+    label: 'Production Batch',
+    useCase: 'Rule 34 continuous discovery (7-digit)',
+    prefix: 'PROD-',
+    suffix: '',
+    startNumber: 1,
+    padding: 7,
+    alignment: 'bottom-right',
+    whiteBacking: true,
+  },
+  {
     id: 'subpoena',
     label: 'Third-Party Subpoena',
     useCase: 'Rule 45 non-party records',
@@ -196,7 +207,7 @@ export const BatesFormatPreviewer: React.FC<BatesFormatPreviewerProps> = ({
         <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#475569] mb-2">
           Quick Litigation Presets
         </span>
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
           {BATES_FORMAT_PRESETS.map((preset) => {
             const isSelected = activePresetId === preset.id;
             return (
@@ -532,6 +543,64 @@ export const BatesFormatPreviewer: React.FC<BatesFormatPreviewerProps> = ({
             <span>Stamp PDFs with This Format Free</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>
+        </div>
+      </div>
+
+      {/* Bates Format Comparison Table (EXH-, PROD-, PLTF-, DEF-) */}
+      <div
+        data-testid="bates-format-comparison-table"
+        className="mt-8 pt-6 border-t border-[#E2E8F0] space-y-3"
+      >
+        <div>
+          <h3 className="text-base sm:text-lg font-bold text-[#0F172A]">
+            Bates Format Comparison Table (EXH-, PROD-, PLTF-, DEF-)
+          </h3>
+          <p className="text-xs text-[#475569] mt-0.5">
+            Select the right zero-padding width and corner anchor before launching multi-file litigation stamping.
+          </p>
+        </div>
+        <div className="overflow-x-auto rounded-xl border border-[#E2E8F0]">
+          <table className="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr className="bg-[#F8FAFC] border-b border-[#E2E8F0]">
+                <th scope="col" className="py-2.5 px-3.5 font-semibold text-[#0F172A]">Prefix Pattern</th>
+                <th scope="col" className="py-2.5 px-3.5 font-semibold text-[#0F172A]">Example Output</th>
+                <th scope="col" className="py-2.5 px-3.5 font-semibold text-[#475569]">Zero-Padding</th>
+                <th scope="col" className="py-2.5 px-3.5 font-semibold text-[#475569]">Recommended Anchor</th>
+                <th scope="col" className="py-2.5 px-3.5 font-semibold text-[#475569]">Litigation Use Case</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#E2E8F0] bg-white">
+              <tr>
+                <th scope="row" className="py-2.5 px-3.5 font-mono font-semibold text-[#0F172A]">EXH- / EXH-A-</th>
+                <td className="py-2.5 px-3.5 font-mono text-[#1D4ED8]">EXH-A-0001</td>
+                <td className="py-2.5 px-3.5 text-[#475569]">4 digits</td>
+                <td className="py-2.5 px-3.5 text-[#475569]">Top-Right (32pt)</td>
+                <td className="py-2.5 px-3.5 text-[#475569]">Trial exhibits, motion appendices, deposition binders</td>
+              </tr>
+              <tr>
+                <th scope="row" className="py-2.5 px-3.5 font-mono font-semibold text-[#0F172A]">PROD-</th>
+                <td className="py-2.5 px-3.5 font-mono text-[#1D4ED8]">PROD-0000001</td>
+                <td className="py-2.5 px-3.5 text-[#475569]">7 digits</td>
+                <td className="py-2.5 px-3.5 text-[#475569]">Bottom-Right + White Box</td>
+                <td className="py-2.5 px-3.5 text-[#475569]">High-volume FRCP Rule 34 multi-file productions</td>
+              </tr>
+              <tr>
+                <th scope="row" className="py-2.5 px-3.5 font-mono font-semibold text-[#0F172A]">PLTF-</th>
+                <td className="py-2.5 px-3.5 font-mono text-[#1D4ED8]">PLTF-000001</td>
+                <td className="py-2.5 px-3.5 text-[#475569]">6 digits</td>
+                <td className="py-2.5 px-3.5 text-[#475569]">Bottom-Right (32pt)</td>
+                <td className="py-2.5 px-3.5 text-[#475569]">Plaintiff initial &amp; supplemental civil discovery</td>
+              </tr>
+              <tr>
+                <th scope="row" className="py-2.5 px-3.5 font-mono font-semibold text-[#0F172A]">DEF-</th>
+                <td className="py-2.5 px-3.5 font-mono text-[#1D4ED8]">DEF-000001-CONFIDENTIAL</td>
+                <td className="py-2.5 px-3.5 text-[#475569]">6 digits + suffix</td>
+                <td className="py-2.5 px-3.5 text-[#475569]">Bottom-Center / Right</td>
+                <td className="py-2.5 px-3.5 text-[#475569]">Defendant productions under protective order</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>

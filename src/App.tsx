@@ -53,7 +53,10 @@ import {
   type WorkflowPresetId,
   type WorkspaceToolMode,
 } from './utils/legalWorkflows';
-import { getQuickAnswerCapsuleForRoute } from './data/geoAeoContent';
+import {
+  getQuickAnswerCapsuleForRoute,
+  LEGALBATES_WHAT_IS_ENTITY_BLOCK,
+} from './data/geoAeoContent';
 import {
   appendVoteToSummary,
   EMPTY_APP_RATING_SUMMARY,
@@ -97,9 +100,6 @@ import {
 import { PdfPreviewCanvas } from './components/PdfPreviewCanvas';
 import { BatesCtaDifferentiatorBar } from './components/BatesCtaDifferentiatorBar';
 import { LegalHeader, renderMegaMenuIcon } from './components/LegalHeader';
-import { NordicEditorialHomeSections } from './components/NordicEditorialHomeSections';
-import { CommonWorkflowsSection } from './components/CommonWorkflowsSection';
-import { LegalGuidesAndFaqSection } from './components/LegalGuidesAndFaqSection';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { WORKSPACE_DEDICATED_TOOL_LINKS } from './data/legalToolsMenu';
@@ -110,20 +110,10 @@ import {
   getGuideArticleByRoute,
   getRouteSeoPageDefinition,
 } from './data/seoRoutesRegistry';
-import {
-  GuideArticlePageView,
-  GuidesTopicalHubView,
-  ProofAndTrustSection,
-  ServiceRouteSeoSection,
-} from './components/ServiceSeoAndGuidesHub';
 import { ToolBreadcrumbs } from './components/InternalLinkingSection';
 import { SEOHead } from './components/SEOHead';
 import { ZeroUploadProofBadge } from './components/ZeroUploadProofBadge';
 import { AuthorBylineBanner } from './components/AuthorBylineBanner';
-import {
-  HighIntentPresetWorkflowSection,
-  RelatedLegalWorkflowsHub,
-} from './components/RelatedLegalWorkflowsHub';
 import type { HighIntentToolRoute } from './components/HighIntentToolLandingSection';
 import {
   HIGH_INTENT_PRESETS,
@@ -136,11 +126,60 @@ import {
   isTopicClusterHubRoute,
   type TopicClusterHubRoute,
 } from './data/topicClusterHubs';
+import {
+  isCategoryLandingRoute,
+  type CategoryLandingRoute,
+} from './data/categoryLandingPages';
 import { getGenericPdfToolByRoute } from './data/genericPdfToolsCatalog';
 
 const GenericPdfToolWorkspace = lazy(() =>
   import('./components/GenericPdfToolWorkspace').then((m) => ({
     default: m.GenericPdfToolWorkspace,
+  }))
+);
+const NordicEditorialHomeSections = lazy(() =>
+  import('./components/NordicEditorialHomeSections').then((m) => ({
+    default: m.NordicEditorialHomeSections,
+  }))
+);
+const CommonWorkflowsSection = lazy(() =>
+  import('./components/CommonWorkflowsSection').then((m) => ({
+    default: m.CommonWorkflowsSection,
+  }))
+);
+const LegalGuidesAndFaqSection = lazy(() =>
+  import('./components/LegalGuidesAndFaqSection').then((m) => ({
+    default: m.LegalGuidesAndFaqSection,
+  }))
+);
+const GuideArticlePageView = lazy(() =>
+  import('./components/ServiceSeoAndGuidesHub').then((m) => ({
+    default: m.GuideArticlePageView,
+  }))
+);
+const GuidesTopicalHubView = lazy(() =>
+  import('./components/ServiceSeoAndGuidesHub').then((m) => ({
+    default: m.GuidesTopicalHubView,
+  }))
+);
+const ProofAndTrustSection = lazy(() =>
+  import('./components/ServiceSeoAndGuidesHub').then((m) => ({
+    default: m.ProofAndTrustSection,
+  }))
+);
+const ServiceRouteSeoSection = lazy(() =>
+  import('./components/ServiceSeoAndGuidesHub').then((m) => ({
+    default: m.ServiceRouteSeoSection,
+  }))
+);
+const HighIntentPresetWorkflowSection = lazy(() =>
+  import('./components/RelatedLegalWorkflowsHub').then((m) => ({
+    default: m.HighIntentPresetWorkflowSection,
+  }))
+);
+const RelatedLegalWorkflowsHub = lazy(() =>
+  import('./components/RelatedLegalWorkflowsHub').then((m) => ({
+    default: m.RelatedLegalWorkflowsHub,
   }))
 );
 
@@ -202,6 +241,16 @@ const ResearchReportPage = lazy(() =>
 const AuthorProfilePage = lazy(() =>
   import('./components/AuthorProfilePage').then((m) => ({
     default: m.AuthorProfilePage,
+  }))
+);
+const CategoryLandingPage = lazy(() =>
+  import('./components/CategoryLandingPage').then((m) => ({
+    default: m.CategoryLandingPage,
+  }))
+);
+const Hipaa18PhiChecklist = lazy(() =>
+  import('./components/Hipaa18PhiChecklist').then((m) => ({
+    default: m.Hipaa18PhiChecklist,
   }))
 );
 
@@ -423,6 +472,11 @@ export default function App() {
       ? (currentRoutePath as SpecializedToolRoute)
       : null;
   const topicClusterHubRoute: TopicClusterHubRoute | null = isTopicClusterHubRoute(
+    currentRoutePath
+  )
+    ? currentRoutePath
+    : null;
+  const categoryLandingRoute: CategoryLandingRoute | null = isCategoryLandingRoute(
     currentRoutePath
   )
     ? currentRoutePath
@@ -1519,12 +1573,32 @@ export default function App() {
                 );
               })()}
               {currentRoutePath === '/about' && (
-                <AuthorBylineBanner
-                  variant="full"
-                  route={currentRoutePath}
-                  onNavigateToRoute={navigateToPath}
-                  className="mb-10"
-                />
+                <>
+                  <AuthorBylineBanner
+                    variant="full"
+                    route={currentRoutePath}
+                    onNavigateToRoute={navigateToPath}
+                    className="mb-8"
+                  />
+                  <section
+                    data-testid="what-is-legalbates-entity"
+                    aria-labelledby="about-what-is-legalbates-heading"
+                    className="max-w-4xl mx-auto mb-10 rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 sm:p-8 space-y-2.5"
+                  >
+                    <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1E3A8A]">
+                      Brand &amp; Architecture Summary
+                    </div>
+                    <h2
+                      id="about-what-is-legalbates-heading"
+                      className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight"
+                    >
+                      What is LegalBates?
+                    </h2>
+                    <p className="text-sm sm:text-base text-[#334155] leading-relaxed">
+                      {LEGALBATES_WHAT_IS_ENTITY_BLOCK}
+                    </p>
+                  </section>
+                </>
               )}
               <ServiceRouteSeoSection
                 route={currentRoutePath}
@@ -1548,6 +1622,11 @@ export default function App() {
           ) : topicClusterHubRoute ? (
             <TopicClusterHubPage
               route={topicClusterHubRoute}
+              onNavigateToRoute={navigateToPath}
+            />
+          ) : categoryLandingRoute ? (
+            <CategoryLandingPage
+              route={categoryLandingRoute}
               onNavigateToRoute={navigateToPath}
             />
           ) : comparisonRoute ? (
@@ -3396,6 +3475,12 @@ export default function App() {
 
                   {highIntentPresetRoute && (
                     <HighIntentPresetWorkflowSection route={highIntentPresetRoute} />
+                  )}
+
+                  {currentRoutePath === '/hipaa-medical-records' && (
+                    <div className="max-w-5xl mx-auto">
+                      <Hipaa18PhiChecklist />
+                    </div>
                   )}
 
                   {!isMedicalRedactionToolRoute && !highIntentToolRoute && (

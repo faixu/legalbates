@@ -4,6 +4,7 @@ import { LEGAL_MEGA_MENU_COLUMNS } from '../data/legalToolsMenu';
 import { renderMegaMenuIcon } from './LegalHeader';
 import { AppRatingSection } from './AppRatingSection';
 import { BrowserRamTrustSection } from './BrowserRamTrustSection';
+import { HOME_TOP_5_EXPANDED_FAQS } from '../data/geoAeoContent';
 import type { AppRatingSummary, StarRating } from '../utils/appRatings';
 
 interface NordicEditorialHomeSectionsProps {
@@ -36,33 +37,7 @@ const PROCESSING_STEPS = [
   },
 ] as const;
 
-const HOME_FAQS: Array<{ question: string; answer: string }> = [
-  {
-    question: 'Do my legal PDFs ever leave my computer or get uploaded to a server?',
-    answer:
-      'No. LegalBates executes PDF parsing, Bates stamping, 300-DPI HTML5 Canvas redaction, and metadata sanitization 100% locally inside your browser using pdf-lib and pdfjs-dist. You can verify zero outbound document traffic in your browser DevTools Network tab or disconnect from Wi-Fi after loading the page.',
-  },
-  {
-    question: 'Why does permanent burn-in redaction prevent text recovery compared to black boxes?',
-    answer:
-      'Standard PDF editors often draw a black rectangle annotation on top of text, leaving the underlying characters selectable via Ctrl+A or searchable via Ctrl+F. LegalBates flattens redacted pages into high-resolution raster bitmaps (150, 300, or 600 DPI) and rebuilds a clean PDF without the original text stream.',
-  },
-  {
-    question: 'What is the maximum file size supported in the browser workspace?',
-    answer:
-      'You can load individual legal PDFs up to 50 MB directly into browser memory. For multi-volume discovery productions, enable Discovery Productions batch sequencing to maintain continuous Bates ranges across multiple PDF files without manual renumbering.',
-  },
-  {
-    question: 'Which hidden PDF metadata fields does LegalBates strip before filing?',
-    answer:
-      'In Strip Metadata mode, you can selectively purge the Document Info Dictionary (Author, Title, Subject, Keywords, Creator, Producer, and timestamps), XMP XML Metadata Streams, hidden page annotations and comments, and embedded file attachments.',
-  },
-  {
-    question: 'Are Bates stamps and exhibit numbers applied without watermarks or accounts?',
-    answer:
-      'Yes. LegalBates is completely free with no account registration and adds zero watermarks or promotional footers to your stamped, redacted, or sanitized legal documents.',
-  },
-];
+const HOME_FAQS = HOME_TOP_5_EXPANDED_FAQS;
 
 export const NordicEditorialHomeSections: React.FC<NordicEditorialHomeSectionsProps> = ({
   onNavigateToRoute,

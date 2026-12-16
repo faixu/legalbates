@@ -66,6 +66,9 @@ const VALID_SPA_PATHS = new Set([
   // Topic-cluster Pillar Hubs
   '/bates-numbering-guide',
   '/pdf-redaction-guide',
+  // Category-intent commercial landing pages
+  '/free-pdf-redaction-tool',
+  '/bates-numbering-software',
   // Competitor & privacy comparison landing pages
   '/compare/legalbates-vs-smallpdf-sejda',
   '/compare/adobe-acrobat-bates-stamping-alternative',
@@ -525,6 +528,251 @@ async function startServer() {
       }
     }
   );
+
+  // Model Context Protocol (MCP) Streamable HTTP Discovery & JSON-RPC 2.0 Endpoint
+  const mcpServerCardPath = path.join(__dirname, 'public', '.well-known', 'mcp', 'server-card.json');
+  const readMcpServerCard = (): Record<string, unknown> => {
+    try {
+      const raw = fs.readFileSync(mcpServerCardPath, 'utf-8');
+      return JSON.parse(raw) as Record<string, unknown>;
+    } catch {
+      return {
+        schemaVersion: '2025-03-26',
+        mcpVersion: '2025-03-26',
+        name: 'legalbates',
+        title: 'LegalBates PDF Bates Stamping & Permanent Redaction Server',
+        version: '2.5.0',
+        url: 'https://www.legalbates.com/api/mcp',
+        tools: [],
+      };
+    }
+  };
+
+  app.get('/api/mcp', createRateLimiter(60), (_req: Request, res: Response) => {
+    const card = readMcpServerCard();
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.status(200).json({
+      ...card,
+      status: 'ready',
+      protocolVersion: '2025-03-26',
+      executionNote:
+        'Use POST /api/mcp with JSON-RPC 2.0 (initialize, tools/list, tools/call). Zero remote file retention.',
+    });
+  });
+
+  app.post('/api/mcp', createRateLimiter(30), async (req: Request, res: Response) => {
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    const rpc = req.body as
+      | { jsonrpc?: string; id?: string | number | null; method?: string; params?: Record<string, unknown> }
+      | undefined;
+    const rpcId = rpc?.id ?? null;
+
+    if (!rpc || rpc.jsonrpc !== '2.0' || typeof rpc.method !== 'string') {
+      res.status(400).json({
+        jsonrpc: '2.0',
+        id: rpcId,
+        error: { code: -32600, message: 'Invalid Request: expected JSON-RPC 2.0 payload with method.' },
+      });
+      return;
+    }
+
+    const card = readMcpServerCard();
+
+    if (rpc.method === 'initialize') {
+      res.status(200).json({
+        jsonrpc: '2.0',
+        id: rpcId,
+        result: {
+          protocolVersion: '2025-03-26',
+          capabilities: card.capabilities || { tools: { listChanged: false } },
+          serverInfo: {
+            name: String(card.name || 'legalbates'),
+            title: String(card.title || 'LegalBates MCP Server'),
+            version: String(card.version || '2.5.0'),
+          },
+          instructions:
+            'LegalBates is a zero-retention legal PDF suite. Use tools/list to inspect tools or execute in-browser via https://www.legalbates.com/.',
+        },
+      });
+      return;
+    }
+
+    if (rpc.method === 'notifications/initialized' || rpc.method === 'ping') {
+      res.status(200).json({ jsonrpc: '2.0', id: rpcId, result: {} });
+      return;
+    }
+
+    if (rpc.method === 'tools/list') {
+      res.status(200).json({
+        jsonrpc: '2.0',
+        id: rpcId,
+        result: {
+          tools: Array.isArray(card.tools) ? card.tools : [],
+        },
+      });
+      return;
+    }
+
+    if (rpc.method === 'tools/call') {
+      const toolName = typeof rpc.params?.name === 'string' ? rpc.params.name : '';
+      const args = (rpc.params?.arguments as Record<string, unknown>) || {};
+
+      if (
+        toolName !== 'bates_stamp_pdf' &&
+        toolName !== 'sanitize_pdf_metadata' &&
+        toolName !== 'permanently_redact_pdf'
+      ) {
+        res.status(404).json({
+          jsonrpc: '2.0',
+          id: rpcId,
+          error: { code: -32601, message: `Unknown MCP tool: ${toolName}` },
+        });
+        return;
+      }
+
+      if (toolName === 'permanently_redact_pdf') {
+        res.status(200).json({
+          jsonrpc: '2.0',
+          id: rpcId,
+          result: {
+            content: [
+              {
+                type: 'text',
+                text: JSON.stringify({
+                  status: 'client_side_required',
+                  tool: 'permanently_redact_pdf',
+                  message:
+                    '300-DPI HTML5 Canvas raster-flattened redaction requires browser canvas execution so confidential PHI/SSNs never leave the device. Open https://www.legalbates.com/redact-pdf or https://www.legalbates.com/tools/redact-medical-records-pdf.',
+                }),
+              },
+            ],
+            isError: false,
+          },
+        });
+        return;
+      }
+
+      const fileBase64 = typeof args.fileBase64 === 'string' ? args.fileBase64 : '';
+      if (!fileBase64) {
+        res.status(400).json({
+          jsonrpc: '2.0',
+          id: rpcId,
+          error: { code: -32602, message: 'Missing required argument: fileBase64' },
+        });
+        return;
+      }
+
+      try {
+        const cleanB64 = fileBase64.replace(/^data:application\/pdf;base64,/, '').trim();
+        const rawBytes = new Uint8Array(Buffer.from(cleanB64, 'base64'));
+        const fileName = typeof args.fileName === 'string' ? args.fileName : 'document.pdf';
+        const validation = validatePdfFile(fileName, rawBytes.length, rawBytes);
+        if (!validation.valid) {
+          res.status(400).json({
+            jsonrpc: '2.0',
+            id: rpcId,
+            error: { code: -32602, message: validation.error || 'Invalid PDF payload.' },
+          });
+          return;
+        }
+
+        const pdfDoc = await PDFDocument.load(rawBytes);
+
+        if (toolName === 'bates_stamp_pdf') {
+          const prefix = typeof args.prefix === 'string' ? args.prefix : 'EXHIBIT-A-';
+          const suffix = typeof args.suffix === 'string' ? args.suffix : '';
+          const startNum = typeof args.startNumber === 'number' ? Math.max(0, Math.floor(args.startNumber)) : 1;
+          const padding = clampPaddingDigits(typeof args.padding === 'number' ? args.padding : 5);
+          const fontFamily: StampFontFamily =
+            args.fontFamily === 'Helvetica' || args.fontFamily === 'Courier' ? args.fontFamily : 'Times-Roman';
+          const fontSize =
+            typeof args.fontSize === 'number' ? Math.min(24, Math.max(8, args.fontSize)) : 11;
+          const alignment: StampAlignment =
+            args.alignment === 'top-left' ||
+            args.alignment === 'top-center' ||
+            args.alignment === 'bottom-left' ||
+            args.alignment === 'bottom-center' ||
+            args.alignment === 'bottom-right'
+              ? args.alignment
+              : 'top-right';
+          const font = await pdfDoc.embedFont(
+            fontFamily === 'Helvetica'
+              ? StandardFonts.Helvetica
+              : fontFamily === 'Courier'
+              ? StandardFonts.Courier
+              : StandardFonts.TimesRoman
+          );
+          const pages = pdfDoc.getPages();
+          const batesCfg = { prefix, suffix, startNumber: startNum, padding };
+          pages.forEach((page, idx) => {
+            const label = formatBatesLabel(batesCfg, idx);
+            const { width, height } = page.getSize();
+            const textWidth = font.widthOfTextAtSize(label, fontSize);
+            const pos = calculateBatesPosition(width, height, textWidth, fontSize, alignment, 32);
+            page.drawText(label, { x: pos.x, y: pos.y, size: fontSize, font, color: rgb(0, 0, 0) });
+          });
+          if (args.sanitizeMetadata !== false) {
+            stripPdfMetadataServer(pdfDoc);
+          }
+          const outBytes = await pdfDoc.save({ useObjectStreams: true });
+          res.status(200).json({
+            jsonrpc: '2.0',
+            id: rpcId,
+            result: {
+              content: [
+                {
+                  type: 'text',
+                  text: JSON.stringify({
+                    operation: 'bates_stamping',
+                    pagesProcessed: pages.length,
+                    firstBates: formatBatesLabel(batesCfg, 0),
+                    lastBates: formatBatesLabel(batesCfg, Math.max(0, pages.length - 1)),
+                    fileBase64: Buffer.from(outBytes).toString('base64'),
+                  }),
+                },
+              ],
+            },
+          });
+          return;
+        }
+
+        stripPdfMetadataServer(pdfDoc);
+        const outBytes = await pdfDoc.save({ useObjectStreams: true });
+        res.status(200).json({
+          jsonrpc: '2.0',
+          id: rpcId,
+          result: {
+            content: [
+              {
+                type: 'text',
+                text: JSON.stringify({
+                  operation: 'metadata_sanitization',
+                  pagesProcessed: pdfDoc.getPageCount(),
+                  metadataSanitized: true,
+                  fileBase64: Buffer.from(outBytes).toString('base64'),
+                }),
+              },
+            ],
+          },
+        });
+        return;
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Unable to process PDF via MCP.';
+        res.status(400).json({
+          jsonrpc: '2.0',
+          id: rpcId,
+          error: { code: -32603, message: msg },
+        });
+        return;
+      }
+    }
+
+    res.status(400).json({
+      jsonrpc: '2.0',
+      id: rpcId,
+      error: { code: -32601, message: `Method not found: ${rpc.method}` },
+    });
+  });
 
   // Protected IndexNow ping endpoint for Bing, Yandex, Naver, Seznam, and Yep
   app.post(

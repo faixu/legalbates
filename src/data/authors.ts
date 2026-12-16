@@ -106,6 +106,8 @@ export const ROUTE_EDITORIAL_DATES: Record<string, { publishedIso: string; updat
   '/repair-pdf': { publishedIso: '2026-12-10', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
   '/merge-court-exhibits': { publishedIso: '2026-12-07', updatedIso: '2026-12-12', reviewedIso: '2026-12-12' },
   '/bates-numbering': { publishedIso: '2026-12-07', updatedIso: '2026-12-13', reviewedIso: '2026-12-13' },
+  '/free-pdf-redaction-tool': { publishedIso: '2026-12-16', updatedIso: '2026-12-16', reviewedIso: '2026-12-16' },
+  '/bates-numbering-software': { publishedIso: '2026-12-16', updatedIso: '2026-12-16', reviewedIso: '2026-12-16' },
   '/tools/redact-medical-records-pdf': { publishedIso: '2026-12-08', updatedIso: '2026-12-12', reviewedIso: '2026-12-12' },
   '/guides': { publishedIso: '2026-12-07', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
   '/guides/how-to-add-bates-numbers-to-pdf': { publishedIso: '2026-12-07', updatedIso: '2026-12-13', reviewedIso: '2026-12-13' },

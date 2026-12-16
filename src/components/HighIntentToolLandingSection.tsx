@@ -1026,14 +1026,23 @@ export const HighIntentToolLandingSection: React.FC<HighIntentToolLandingSection
         {/* Contextual Before-and-After UI Diagram with Descriptive Alt Text */}
         <figure className="mt-6 rounded-xl bg-[#F9F9F8] border border-[#E2E8F0] p-4 sm:p-5 space-y-2.5">
           <div className="aspect-[920/360] w-full overflow-hidden rounded-lg border border-[#E2E8F0] bg-white">
-            <img
-              src={proofAndTrust.comparisonImage.src}
-              alt={proofAndTrust.comparisonImage.alt}
-              loading="lazy"
-              width={proofAndTrust.comparisonImage.width}
-              height={proofAndTrust.comparisonImage.height}
-              className="w-full h-full object-contain block"
-            />
+            <picture>
+              {proofAndTrust.comparisonImage.src.endsWith('.svg') && (
+                <source
+                  type="image/webp"
+                  srcSet={`${proofAndTrust.comparisonImage.src.replace(/\.svg$/i, '-600w.webp')} 600w, ${proofAndTrust.comparisonImage.src.replace(/\.svg$/i, '-1200w.webp')} 1200w`}
+                  sizes="(max-width: 768px) 100vw, 920px"
+                />
+              )}
+              <img
+                src={proofAndTrust.comparisonImage.src}
+                alt={proofAndTrust.comparisonImage.alt}
+                loading="lazy"
+                width={proofAndTrust.comparisonImage.width}
+                height={proofAndTrust.comparisonImage.height}
+                className="w-full h-full object-contain block"
+              />
+            </picture>
           </div>
           <figcaption className="text-xs text-[#475569] leading-relaxed">
             <strong className="font-semibold text-[#0F172A]">Before &amp; After Verification:</strong>{' '}

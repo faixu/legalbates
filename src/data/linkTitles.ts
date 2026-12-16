@@ -69,6 +69,8 @@ export const ROUTE_LINK_TITLES: Record<string, string> = {
   '/compare/legalbates-vs-ilovepdf': 'LegalBates vs iLovePDF Cloud Upload Risks',
   '/compare/legalbates-vs-logikcull-everlaw': 'LegalBates vs Logikcull and Everlaw Comparison',
   '/compare/all-tools': 'Compare All PDF Competitors Matrix',
+  '/free-pdf-redaction-tool': 'Free PDF Redaction Tool Comparison & Guide',
+  '/bates-numbering-software': 'Free Bates Numbering Software Comparison & Guide',
   '/merge-pdf': 'Merge PDF Files Online Free',
   '/split-pdf': 'Split PDF Pages Online Free',
   '/remove-pdf-pages': 'Remove Pages from PDF Locally',

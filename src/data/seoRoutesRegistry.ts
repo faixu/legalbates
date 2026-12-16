@@ -18,6 +18,12 @@ import {
   isHighIntentPresetRoute,
 } from './asymmetricSeoData';
 import {
+  CATEGORY_LANDING_PAGES,
+  CATEGORY_LANDING_ROUTES,
+  isCategoryLandingRoute,
+} from './categoryLandingPages';
+import { HIPAA_SAFE_HARBOR_18_IDENTIFIERS } from './hipaa18Phi';
+import {
   buildAsymmetricJsonLdGraph,
   buildImageObjectSchema,
   LEGALBATES_ORGANIZATION_SCHEMA,
@@ -28,6 +34,8 @@ import { formatRatingValue, type AppRatingSummary } from '../utils/appRatings';
 import {
   getGeoAeoBundleForRoute,
   getQuickAnswerCapsuleForRoute,
+  HOME_TOP_5_EXPANDED_FAQS,
+  LEGALBATES_WHAT_IS_ENTITY_BLOCK,
   mergeDeduplicatedFaqs,
 } from './geoAeoContent';
 import { getDescriptiveLinkTitle } from './linkTitles';
@@ -2070,33 +2078,7 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
         description: 'Learn why cosmetic black rectangles leak hidden text and how 300-DPI raster flattening protects SSNs and HIPAA PHI.',
       },
     ],
-    faqs: [
-      {
-        question: 'What is Bates stamping and how do I Bates stamp a PDF online?',
-        answer:
-          'Bates stamping (sometimes searched as "Bate stamp") places a unique sequential alphanumeric identifier—such as PLTF-000001 or EXH-A-0001—on every page of a legal PDF so attorneys, witnesses, and judges can cite exact pages during discovery or trial. LegalBates is a free zero-upload browser Bates stamp PDF tool (not a paid vendor stamping service) that stamps single files or multi-PDF discovery batches locally inside your browser.',
-      },
-      {
-        question: 'How does zero-upload browser Bates stamping protect client confidentiality?',
-        answer:
-          'LegalBates executes PDF parsing, Bates numbering, Bates stamping, and 300-DPI raster redaction directly inside your browser memory using WebAssembly and HTML5 Canvas. Confidential court exhibits, discovery productions, and medical records are never stored on external servers.',
-      },
-      {
-        question: 'Why is high-DPI raster flattening required for permanent PDF redaction?',
-        answer:
-          'Drawing a black rectangle over text in a basic PDF editor leaves the underlying text stream intact and copy-pasteable. LegalBates burns opaque black boxes into a 300-DPI rasterized page image, removes the underlying text layer, and strips XMP metadata.',
-      },
-      {
-        question: 'Can I apply continuous Bates numbering across multiple discovery production PDFs without Adobe Acrobat?',
-        answer:
-          'Yes. Enable Discovery Productions batch mode to calculate continuous sequential Bates ranges across multiple PDFs directly in your browser and export a signed Chain-of-Custody Production Certificate PDF—no Adobe Acrobat license required.',
-      },
-      {
-        question: 'Does LegalBates also strip hidden author and XMP metadata before court filing?',
-        answer:
-          'Yes. Metadata sanitization is enabled by default on export, clearing /Author, /Creator, /Producer, /Title, timestamps, /PieceInfo, and XMP XML streams locally via pdf-lib.',
-      },
-    ],
+    faqs: HOME_TOP_5_EXPANDED_FAQS,
     schemaCategory: 'Legal Document Processing, Bates Numbering & eDiscovery Software',
   },
 
@@ -6158,6 +6140,51 @@ export function getRouteSeoPageDefinition(rawRoute: string): RouteSeoPageDefinit
     };
   }
 
+  if (isCategoryLandingRoute(cleanRoute)) {
+    const cat = CATEGORY_LANDING_PAGES[cleanRoute];
+    const siblingCatRoute = CATEGORY_LANDING_ROUTES.find((r) => r !== cleanRoute) || '/';
+    return {
+      route: cleanRoute,
+      title: cat.title,
+      description: cat.description,
+      h1: cat.h1,
+      heroBadge: cat.heroBadge,
+      subtitle: cat.subtitle,
+      primaryKeyword: cat.primaryKeyword,
+      secondaryKeywords: cat.secondaryKeywords,
+      introParagraphs: [cat.executiveSummary, cat.description],
+      primaryActionLabel: cat.primaryCtaLabel,
+      primaryActionRoute: cat.primaryCtaRoute,
+      examples: cat.comparisonRows.slice(0, 3).map((row) => ({
+        label: row.criterion,
+        codeSample: `LegalBates: ${row.legalBates}`,
+        useCase: `Alternatives: ${row.paidAndCloudTools}`,
+      })),
+      contextualLinks: [
+        {
+          roleLabel: 'Primary Local Workspace',
+          anchorText: cat.primaryCtaLabel,
+          route: cat.primaryCtaRoute,
+          description: 'Launch the zero-upload browser workspace in seconds with no account required.',
+        },
+        {
+          roleLabel: 'Companion Workflow',
+          anchorText: cat.secondaryCtaLabel,
+          route: cat.secondaryCtaRoute,
+          description: 'Run specialized compliance checks and PDF processing locally in browser RAM.',
+        },
+        {
+          roleLabel: 'Category Comparison',
+          anchorText: CATEGORY_LANDING_PAGES[siblingCatRoute as keyof typeof CATEGORY_LANDING_PAGES]?.h1.split('—')[0]?.trim() || 'Compare Legal PDF Software',
+          route: siblingCatRoute,
+          description: 'Compare client-side LegalBates tools against desktop and cloud PDF alternatives.',
+        },
+      ],
+      faqs: cat.faqs,
+      schemaCategory: cat.schemaCategory,
+    };
+  }
+
   const matchedGuide = getGuideArticleByRoute(cleanRoute);
   if (matchedGuide) {
     const guideTitleMap: Record<string, string> = {
@@ -6312,6 +6339,7 @@ export const ALL_PUBLISHED_SITEMAP_ROUTES: string[] = [
   ...GENERIC_PDF_TOOL_ROUTES,
   ...HIGH_INTENT_PRESET_ROUTES,
   ...TOPIC_CLUSTER_HUB_ROUTES,
+  ...CATEGORY_LANDING_ROUTES,
   ...COMPARISON_ROUTES,
   '/court-exhibits',
   '/discovery-productions',
@@ -6560,6 +6588,19 @@ export function buildRouteJsonLdGraph(
           },
         };
       }),
+      {
+        '@type': 'ItemList',
+        '@id': `${canonicalUrl}#itemlist`,
+        name: 'LegalBates Practice Guides Directory',
+        url: canonicalUrl,
+        numberOfItems: GUIDE_HUB_ARTICLES.length,
+        itemListElement: GUIDE_HUB_ARTICLES.map((article, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: article.title,
+          url: `https://www.legalbates.com/guides/${article.slug}`,
+        })),
+      },
     ];
     if (synchronizedFaqs.length > 0) {
       graph.push({
@@ -6686,6 +6727,20 @@ export function renderStaticRouteHtml(
           ? ''
           : `<h2 class="text-2xl font-bold text-slate-900 mt-1"><a href="/guides/${escapeHtml(art.slug)}" title="${escapeHtml(getDescriptiveLinkTitle(`/guides/${art.slug}`, art.title))}" class="hover:text-blue-600">${escapeHtml(art.title)}</a></h2>
       <p class="text-sm text-slate-600 mt-2">${escapeHtml(art.summary)}</p>`
+      }
+      ${
+        isStandalone
+          ? `<aside data-testid="guide-tldr-box" aria-label="TL;DR — Key Takeaways" class="mt-4 p-4 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-blue-700">TL;DR — Key Takeaways</h2>
+              <p class="text-sm font-medium text-slate-900 leading-relaxed">${escapeHtml(art.keyTakeaway)}</p>
+              <ul class="list-disc pl-5 text-xs text-slate-700 space-y-1">
+                ${art.sections
+                  .slice(0, 3)
+                  .map((sec) => `<li>${escapeHtml(sec.heading)}</li>`)
+                  .join('')}
+              </ul>
+            </aside>`
+          : ''
       }
       ${
         guideVideo
@@ -6930,6 +6985,29 @@ export function renderStaticRouteHtml(
             </tbody>
           </table>
         </div>
+        ${
+          matchedComparison.route === '/compare/legalbates-vs-adobe-acrobat'
+            ? `<div data-testid="acrobat-tco-calculator" class="p-6 bg-white rounded-2xl border border-slate-200 space-y-3 overflow-x-auto">
+          <h2 class="text-xl font-bold text-slate-900">3-Year TCO Calculator: LegalBates ($0) vs. Adobe Acrobat (~$720 / Seat)</h2>
+          <p class="text-xs sm:text-sm text-slate-600">Adobe Acrobat Pro costs $239.88/year per seat (roughly $720 over 3 years per user). LegalBates provides sequential Bates stamping, 300-DPI burn-in redaction, exhibit stickers, and XMP metadata scrubbing at $0 across unlimited seats.</p>
+          <table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200">
+                <th scope="col" class="px-4 py-2.5 font-semibold text-slate-900">Team Size</th>
+                <th scope="col" class="px-4 py-2.5 font-semibold text-slate-700">Acrobat Pro Year 1 ($239.88/seat)</th>
+                <th scope="col" class="px-4 py-2.5 font-semibold text-slate-700">Acrobat Pro 3-Year Spend</th>
+                <th scope="col" class="px-4 py-2.5 font-semibold text-blue-700">LegalBates 3-Year Spend</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-100"><th scope="row" class="px-4 py-2.5 font-semibold text-slate-900">1 Seat (Solo)</th><td class="px-4 py-2.5 text-slate-700">$239.88</td><td class="px-4 py-2.5 text-slate-700">$719.64 (~$720)</td><td class="px-4 py-2.5 font-bold text-emerald-700">$0 (Save $719.64)</td></tr>
+              <tr class="border-b border-slate-100"><th scope="row" class="px-4 py-2.5 font-semibold text-slate-900">5 Seats (Boutique)</th><td class="px-4 py-2.5 text-slate-700">$1,199.40</td><td class="px-4 py-2.5 text-slate-700">$3,598.20 (~$3,600)</td><td class="px-4 py-2.5 font-bold text-emerald-700">$0 (Save $3,598.20)</td></tr>
+              <tr><th scope="row" class="px-4 py-2.5 font-semibold text-slate-900">20 Seats (Litigation Group)</th><td class="px-4 py-2.5 text-slate-700">$4,797.60</td><td class="px-4 py-2.5 text-slate-700">$14,392.80 (~$14,400)</td><td class="px-4 py-2.5 font-bold text-emerald-700">$0 (Save $14,392.80)</td></tr>
+            </tbody>
+          </table>
+        </div>`
+            : ''
+        }
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="p-6 bg-white rounded-2xl border border-slate-200">
             <h2 class="text-xl font-bold text-slate-900">When to Choose LegalBates</h2>
@@ -6967,6 +7045,79 @@ export function renderStaticRouteHtml(
             </article>`
           )
           .join('\n')}
+      </section>`
+    : '';
+
+  const matchedCategory = isCategoryLandingRoute(def.route)
+    ? CATEGORY_LANDING_PAGES[def.route]
+    : null;
+
+  const categoryLandingHtml = matchedCategory
+    ? `<section aria-label="${escapeHtml(matchedCategory.comparisonTitle)}" class="mt-10 space-y-6">
+        <div data-testid="category-comparison-table" class="p-6 bg-white rounded-2xl border border-slate-200 overflow-x-auto">
+          <h2 class="text-2xl font-bold text-slate-900">${escapeHtml(matchedCategory.comparisonTitle)}</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">${escapeHtml(matchedCategory.comparisonSubtitle)}</p>
+          <table class="w-full mt-4 text-left border-collapse border border-slate-200 text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200">
+                <th scope="col" class="px-4 py-3 font-semibold text-slate-900">Evaluation Factor</th>
+                <th scope="col" class="px-4 py-3 font-semibold text-blue-700">LegalBates ($0 Browser RAM)</th>
+                <th scope="col" class="px-4 py-3 font-semibold text-slate-700">Cloud Web Editors &amp; Paid Desktop Suites</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${matchedCategory.comparisonRows
+                .map(
+                  (row) => `<tr class="border-b border-slate-100">
+                    <th scope="row" class="px-4 py-3 font-semibold text-slate-900">${escapeHtml(row.criterion)}</th>
+                    <td class="px-4 py-3 text-slate-800">${escapeHtml(row.legalBates)}</td>
+                    <td class="px-4 py-3 text-slate-600">${escapeHtml(row.paidAndCloudTools)}</td>
+                  </tr>`
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+        <div data-testid="category-feature-matrix" class="p-6 bg-white rounded-2xl border border-slate-200 overflow-x-auto">
+          <h2 class="text-xl font-bold text-slate-900">${escapeHtml(matchedCategory.featureMatrixTitle)}</h2>
+          <table class="w-full mt-4 text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200">
+                <th scope="col" class="px-4 py-3 font-semibold text-slate-600">Category</th>
+                <th scope="col" class="px-4 py-3 font-semibold text-slate-900">Technical Capability</th>
+                <th scope="col" class="px-4 py-3 font-semibold text-blue-700">LegalBates ($0)</th>
+                <th scope="col" class="px-4 py-3 font-semibold text-slate-700">Typical Paid / Cloud Alternative</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${matchedCategory.featureMatrixRows
+                .map(
+                  (row) => `<tr class="border-b border-slate-100">
+                    <td class="px-4 py-3 font-mono text-xs text-slate-600">${escapeHtml(row.category)}</td>
+                    <th scope="row" class="px-4 py-3 font-semibold text-slate-900">${escapeHtml(row.capability)}</th>
+                    <td class="px-4 py-3 text-slate-800">${escapeHtml(row.legalBatesSupport)}</td>
+                    <td class="px-4 py-3 text-slate-600">${escapeHtml(row.alternativeSupport)}</td>
+                  </tr>`
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+        <div data-testid="category-persona-ctas" class="space-y-4">
+          <h2 class="text-xl font-bold text-slate-900">${escapeHtml(matchedCategory.personaSectionTitle)}</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${matchedCategory.personas
+              .map(
+                (card) => `<div class="p-5 bg-white rounded-xl border border-slate-200 space-y-2">
+                  <h3 class="text-base font-bold text-slate-900">${escapeHtml(card.persona)}</h3>
+                  <p class="text-xs text-slate-700"><strong>Risk:</strong> ${escapeHtml(card.painPoint)}</p>
+                  <p class="text-xs text-slate-700"><strong>Browser-RAM Workflow:</strong> ${escapeHtml(card.solution)}</p>
+                  <p class="pt-1"><a href="${escapeHtml(card.ctaRoute)}" title="${escapeHtml(getDescriptiveLinkTitle(card.ctaRoute, card.ctaLabel))}" class="font-semibold text-blue-700 underline text-xs">${escapeHtml(card.ctaLabel)}</a></p>
+                </div>`
+              )
+              .join('')}
+          </div>
+        </div>
       </section>`
     : '';
 
@@ -7065,6 +7216,31 @@ export function renderStaticRouteHtml(
               : ''
           }
           ${
+            matchedGuide.slug === 'bates-number-examples'
+              ? `<div data-testid="bates-format-comparison-table" class="p-6 bg-white rounded-2xl border border-slate-200 space-y-3 overflow-x-auto">
+              <h2 class="text-xl font-bold text-slate-900">Bates Format Comparison Table (EXH-, PROD-, PLTF-, DEF-)</h2>
+              <p class="text-xs sm:text-sm text-slate-600">Standard litigation conventions comparing EXH-A-0001, PROD-0000001, PLTF-000001, and DEF-000001-CONFIDENTIAL formats.</p>
+              <table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200">
+                    <th scope="col" class="px-3.5 py-2.5 font-semibold text-slate-900">Prefix Pattern</th>
+                    <th scope="col" class="px-3.5 py-2.5 font-semibold text-slate-900">Example Output</th>
+                    <th scope="col" class="px-3.5 py-2.5 font-semibold text-slate-700">Zero-Padding</th>
+                    <th scope="col" class="px-3.5 py-2.5 font-semibold text-slate-700">Recommended Anchor</th>
+                    <th scope="col" class="px-3.5 py-2.5 font-semibold text-slate-700">Litigation Use Case</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-slate-100"><th scope="row" class="px-3.5 py-2.5 font-mono font-semibold text-slate-900">EXH- / EXH-A-</th><td class="px-3.5 py-2.5 font-mono text-blue-700">EXH-A-0001</td><td class="px-3.5 py-2.5 text-slate-700">4 digits</td><td class="px-3.5 py-2.5 text-slate-700">Top-Right (32pt)</td><td class="px-3.5 py-2.5 text-slate-700">Trial exhibits, motion appendices, deposition binders</td></tr>
+                  <tr class="border-b border-slate-100"><th scope="row" class="px-3.5 py-2.5 font-mono font-semibold text-slate-900">PROD-</th><td class="px-3.5 py-2.5 font-mono text-blue-700">PROD-0000001</td><td class="px-3.5 py-2.5 text-slate-700">7 digits</td><td class="px-3.5 py-2.5 text-slate-700">Bottom-Right + White Box</td><td class="px-3.5 py-2.5 text-slate-700">High-volume FRCP Rule 34 multi-file productions</td></tr>
+                  <tr class="border-b border-slate-100"><th scope="row" class="px-3.5 py-2.5 font-mono font-semibold text-slate-900">PLTF-</th><td class="px-3.5 py-2.5 font-mono text-blue-700">PLTF-000001</td><td class="px-3.5 py-2.5 text-slate-700">6 digits</td><td class="px-3.5 py-2.5 text-slate-700">Bottom-Right (32pt)</td><td class="px-3.5 py-2.5 text-slate-700">Plaintiff initial &amp; supplemental civil discovery</td></tr>
+                  <tr><th scope="row" class="px-3.5 py-2.5 font-mono font-semibold text-slate-900">DEF-</th><td class="px-3.5 py-2.5 font-mono text-blue-700">DEF-000001-CONFIDENTIAL</td><td class="px-3.5 py-2.5 text-slate-700">6 digits + suffix</td><td class="px-3.5 py-2.5 text-slate-700">Bottom-Center / Right</td><td class="px-3.5 py-2.5 text-slate-700">Defendant productions under protective order</td></tr>
+                </tbody>
+              </table>
+            </div>`
+              : ''
+          }
+          ${
             matchedGuide.slug === 'legal-pdf-how-to-questions'
               ? `<div data-testid="how-to-questions-explorer" class="p-6 bg-white rounded-2xl border border-slate-200 space-y-4">
               <h2 class="text-2xl font-bold text-slate-900">All ${HOW_TO_QUESTIONS_CATALOG.length} Legal PDF How-To Questions &amp; Step-by-Step Answers</h2>
@@ -7098,6 +7274,15 @@ export function renderStaticRouteHtml(
               </div>
               <a href="/bates-numbering" title="Open Bates Numbering Tool" class="inline-flex items-center justify-center px-5 py-2.5 bg-blue-600 text-white text-sm font-semibold rounded-xl shrink-0">Open Bates Numbering Tool</a>
             </div>
+            <aside data-testid="guide-tldr-box" aria-label="TL;DR — Key Takeaways" class="p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-blue-700">TL;DR — Key Takeaways</h2>
+              <p class="text-sm font-medium text-slate-900 leading-relaxed">Standardize every discovery production with a consistent party prefix, 6 to 8 zero-padded digits, opaque white-backed contrast over dark scans, and 32pt–36pt safe corner margins so citations never break across Rule 34 productions.</p>
+              <ul class="list-disc pl-5 text-xs text-slate-700 space-y-1">
+                <li>Use 6 to 8 digits of zero-padding (for example PLTF-000001) so Bates ranges sort cleanly across e-discovery indexes.</li>
+                <li>Place stamps in bottom-right 32pt–36pt safe margins and avoid stamped numbers on original unproduced court pleadings.</li>
+                <li>Preserve searchable vector text via client-side pdf-lib and strip hidden Document Info and XMP metadata on export.</li>
+              </ul>
+            </aside>
             <div class="p-6 bg-white rounded-2xl border border-slate-200">
             <h2 class="text-xl font-bold text-slate-900">Recommended Next Steps</h2>
             <ul class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
@@ -7148,6 +7333,7 @@ export function renderStaticRouteHtml(
     !isAuthorProfilePage &&
     (isStandaloneGuidePage ||
       Boolean(matchedHub) ||
+      Boolean(matchedCategory) ||
       Boolean(matchedComparison) ||
       def.route === '/guides' ||
       def.route === RESEARCH_REPORT_ROUTE ||
@@ -7319,7 +7505,14 @@ export function renderStaticRouteHtml(
             </ul>
             <figure class="mt-6">
               <div class="aspect-[920/360] w-full overflow-hidden rounded-xl border border-slate-200 bg-[#F8FAFC]">
-                <img src="${escapeHtml(proof.comparisonImage.src)}" alt="${escapeHtml(proof.comparisonImage.alt)}" width="${proof.comparisonImage.width}" height="${proof.comparisonImage.height}" loading="eager" fetchpriority="high" class="w-full h-full object-contain block" />
+                <picture>
+                  ${
+                    proof.comparisonImage.src.endsWith('.svg')
+                      ? `<source type="image/webp" srcset="${escapeHtml(proof.comparisonImage.src.replace(/\.svg$/i, '-600w.webp'))} 600w, ${escapeHtml(proof.comparisonImage.src.replace(/\.svg$/i, '-1200w.webp'))} 1200w" sizes="(max-width: 768px) 100vw, 920px" />`
+                      : ''
+                  }
+                  <img src="${escapeHtml(proof.comparisonImage.src)}" alt="${escapeHtml(proof.comparisonImage.alt)}" width="${proof.comparisonImage.width}" height="${proof.comparisonImage.height}" loading="eager" fetchpriority="high" class="w-full h-full object-contain block" />
+                </picture>
               </div>
               <figcaption class="text-xs text-slate-600 mt-2">${escapeHtml(proof.comparisonImage.caption)}</figcaption>
             </figure>
@@ -7591,6 +7784,19 @@ export function renderStaticRouteHtml(
               : ''
           }
           ${
+            def.route === '/hipaa-medical-records'
+              ? `<div data-testid="hipaa-18-phi-checklist" class="mt-4 p-5 rounded-xl bg-white border border-slate-200 space-y-3">
+            <h2 class="text-lg font-bold text-slate-900">HIPAA Safe Harbor 18-PHI Identifiers Checklist (45 CFR § 164.514(b)(2))</h2>
+            <p class="text-xs text-slate-600">Audit all 18 Protected Health Information identifiers locally before releasing de-identified clinical PDFs.</p>
+            <ol class="grid grid-cols-1 md:grid-cols-2 gap-2 list-decimal pl-5 text-xs text-slate-700">
+              ${HIPAA_SAFE_HARBOR_18_IDENTIFIERS.map(
+                (item) => `<li><strong>${escapeHtml(item.label)}:</strong> ${escapeHtml(item.examples)}</li>`
+              ).join('')}
+            </ol>
+          </div>`
+              : ''
+          }
+          ${
             def.route === '/pdf-to-markdown'
               ? `<div data-testid="markdown-llm-rag-section" class="mt-4 p-5 rounded-xl bg-white border border-slate-200 space-y-2">
             <h2 class="text-lg font-bold text-slate-900">Export PDFs to Clean Markdown for LLMs, RAG Pipelines &amp; NotebookLM</h2>
@@ -7672,10 +7878,22 @@ export function renderStaticRouteHtml(
         </section>
         ${editorialBylineHtml}
         ${authorProfileHtml}
+        ${
+          def.route === '/' || def.route === '/about'
+            ? `<section data-testid="what-is-legalbates-entity" aria-label="What is LegalBates?" class="mt-8 p-6 rounded-2xl border border-slate-200 bg-slate-50/80 space-y-2 text-left">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-lg font-bold text-slate-900">What is LegalBates?</h2>
+            <a href="/about" title="About LegalBates" class="text-xs font-semibold text-blue-700 hover:underline">Architecture &amp; Editorial Standards</a>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(LEGALBATES_WHAT_IS_ENTITY_BLOCK)}</p>
+        </section>`
+            : ''
+        }
         ${serviceOverviewHtml}
         ${aeoDirectAnswersHtml}
         ${presetWorkflowHtml}
         ${topicClusterHubHtml}
+        ${categoryLandingHtml}
         ${comparisonTableHtml}
         ${researchReportHtml}
         ${guidesArticlesHtml}
@@ -7718,6 +7936,8 @@ export function renderStaticRouteHtml(
                 <li><a href="/redact-ssn-pii-pdf" title="Redact SSN and PII PDF Tool">Permanent SSN &amp; PII Redaction Preset</a></li>
                 <li><a href="/hipaa-compliant-pdf-redaction" title="HIPAA Compliant PDF Redaction">HIPAA Safe Harbor PDF Redaction</a></li>
                 <li><a href="/remove-pdf-metadata-before-filing" title="Remove PDF Metadata Before Filing">Remove PDF Metadata Before Filing</a></li>
+                <li><a href="/free-pdf-redaction-tool" title="Free PDF Redaction Tool Comparison &amp; Guide">Free PDF Redaction Tool Guide</a></li>
+                <li><a href="/bates-numbering-software" title="Free Bates Numbering Software Comparison &amp; Guide">Free Bates Numbering Software</a></li>
               </ul>
             </div>
             <div>

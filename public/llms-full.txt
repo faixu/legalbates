@@ -157,6 +157,8 @@ Yes. LegalBates runs natively on desktop (macOS, Windows, Linux) and mobile brow
 - https://www.legalbates.com/compare/legalbates-vs-ilovepdf
 - https://www.legalbates.com/compare/legalbates-vs-logikcull-everlaw
 - https://www.legalbates.com/compare/all-tools
+- https://www.legalbates.com/free-pdf-redaction-tool
+- https://www.legalbates.com/bates-numbering-software
 
 ### Legal Practice Guides, Research & Dedicated Tools (28 Routes)
 - https://www.legalbates.com/research/state-of-client-side-pdf-security-2026
