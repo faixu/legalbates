@@ -11,8 +11,11 @@ import React from 'react';
 import {
   ArrowRight,
   Compass,
+  FlaskConical,
   HelpCircle,
   Layers,
+  MessageSquareText,
+  PlayCircle,
   Scale,
   ShieldCheck,
 } from 'lucide-react';
@@ -26,7 +29,12 @@ import { ToolBreadcrumbs } from './InternalLinkingSection';
 import { ZeroUploadProofBadge } from './ZeroUploadProofBadge';
 import { RelatedLegalWorkflowsHub } from './RelatedLegalWorkflowsHub';
 import { AuthorBylineBanner } from './AuthorBylineBanner';
-import { OFFICIAL_STATUTORY_URLS } from '../data/authors';
+import { GoogleFavoritesCard } from './GoogleFavoritesCard';
+import {
+  EDITORIAL_AI_DISCLOSURE,
+  OFFICIAL_STATUTORY_URLS,
+  getYmylReliabilityNoticeForRoute,
+} from '../data/authors';
 
 interface TopicClusterHubPageProps {
   route: TopicClusterHubRoute;
@@ -143,6 +151,52 @@ export const TopicClusterHubPage: React.FC<TopicClusterHubPageProps> = ({
         </p>
       </section>
 
+      {/* Multimodal Visual Reference & Walkthrough Link */}
+      <figure
+        data-testid="hub-multimodal-diagram"
+        className="bg-white border border-slate-200 rounded-2xl p-6 shadow-2xs space-y-3"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+            Multimodal Architecture Diagram
+          </div>
+          <a
+            href={hub.visualDiagram.walkthroughRoute}
+            title={getDescriptiveLinkTitle(
+              hub.visualDiagram.walkthroughRoute,
+              hub.visualDiagram.walkthroughLabel
+            )}
+            onClick={(e) => handleNav(e, hub.visualDiagram.walkthroughRoute)}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D4ED8] hover:underline"
+          >
+            <PlayCircle className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>{hub.visualDiagram.walkthroughLabel}</span>
+          </a>
+        </div>
+        <div className="rounded-xl overflow-hidden border border-slate-200 bg-[#F8FAFC] p-2">
+          <div className="aspect-[920/360] w-full overflow-hidden rounded-lg">
+            <picture>
+              <source
+                type="image/webp"
+                srcSet={`${hub.visualDiagram.src.replace(/\.svg$/i, '-600w.webp')} 600w, ${hub.visualDiagram.src.replace(/\.svg$/i, '-1200w.webp')} 1200w`}
+                sizes="(max-width: 768px) 100vw, 920px"
+              />
+              <img
+                src={hub.visualDiagram.src}
+                alt={hub.visualDiagram.alt}
+                width={hub.visualDiagram.width}
+                height={hub.visualDiagram.height}
+                loading="lazy"
+                className="w-full h-full object-contain rounded-lg block"
+              />
+            </picture>
+          </div>
+        </div>
+        <figcaption className="text-xs text-slate-600 leading-relaxed">
+          {hub.visualDiagram.caption}
+        </figcaption>
+      </figure>
+
       <ZeroUploadProofBadge onNavigateToRoute={onNavigateToRoute} />
 
       {/* Workflow Comparison Matrix */}
@@ -232,6 +286,75 @@ export const TopicClusterHubPage: React.FC<TopicClusterHubPageProps> = ({
         ))}
       </section>
 
+      {/* First-Hand Browser-RAM Lab Benchmarks */}
+      <section
+        data-testid="hub-lab-benchmark"
+        aria-label={hub.labBenchmark.heading}
+        className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xs"
+      >
+        <div className="px-6 py-5 border-b border-slate-200 bg-[#F8FAFC] space-y-1">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#047857]">
+            <FlaskConical className="w-4 h-4" aria-hidden="true" />
+            <span>First-Hand Engineering QA Notes</span>
+          </div>
+          <h2 className="text-lg sm:text-xl font-bold text-[#0F172A]">
+            {hub.labBenchmark.heading}
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600">{hub.labBenchmark.summary}</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200">
+          {hub.labBenchmark.measurements.map((m) => (
+            <div key={m.metric} className="p-5 space-y-1.5">
+              <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                {m.metric}
+              </div>
+              <div className="text-base font-bold text-[#0F172A]">{m.observed}</div>
+              <p className="text-xs text-slate-600 leading-relaxed">{m.method}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Conversational Practitioner Scenarios (Multi-Part Search Support) */}
+      <section
+        data-testid="hub-conversational-scenarios"
+        aria-label="Real Practitioner Scenarios"
+        className="space-y-4"
+      >
+        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+          <MessageSquareText className="w-4 h-4" aria-hidden="true" />
+          <span>Multi-Constraint Practitioner Scenarios</span>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {hub.conversationalScenarios.map((sc) => (
+            <div
+              key={sc.queryPrompt}
+              className="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-2xs"
+            >
+              <div className="space-y-2">
+                <h3 className="text-sm font-bold text-[#0F172A] leading-snug">
+                  {sc.queryPrompt}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {sc.directResolution}
+                </p>
+              </div>
+              <div>
+                <a
+                  href={sc.toolRoute}
+                  title={getDescriptiveLinkTitle(sc.toolRoute, sc.toolLabel)}
+                  onClick={(e) => handleNav(e, sc.toolRoute)}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:underline"
+                >
+                  <span>{sc.toolLabel}</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Visible Q&A Section (Synced with QAPage JSON-LD) */}
       <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-4 shadow-2xs">
         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
@@ -289,6 +412,37 @@ export const TopicClusterHubPage: React.FC<TopicClusterHubPageProps> = ({
           </a>
         </div>
       </section>
+
+      {/* Transparent AI & Verification Process Disclosure + YMYL Scope Notice */}
+      <div className="space-y-4">
+        <aside
+          data-testid="editorial-ai-disclosure"
+          aria-label={EDITORIAL_AI_DISCLOSURE.heading}
+          className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs text-slate-700 space-y-1"
+        >
+          <div className="font-semibold text-[#0F172A]">{EDITORIAL_AI_DISCLOSURE.heading}</div>
+          <p className="leading-relaxed">{EDITORIAL_AI_DISCLOSURE.body}</p>
+        </aside>
+        {(() => {
+          const ymylNotice = getYmylReliabilityNoticeForRoute(route);
+          if (!ymylNotice) return null;
+          return (
+            <aside
+              data-testid="ymyl-reliability-notice"
+              aria-label={ymylNotice.badge}
+              className="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 text-xs text-[#334155] space-y-1.5"
+            >
+              <div className="text-[11px] font-bold uppercase tracking-wider text-amber-900">
+                {ymylNotice.badge}
+              </div>
+              <div className="font-semibold text-[#0F172A]">{ymylNotice.heading}</div>
+              <p className="leading-relaxed">{ymylNotice.body}</p>
+            </aside>
+          );
+        })()}
+      </div>
+
+      <GoogleFavoritesCard onNavigateToRoute={onNavigateToRoute} />
 
       <RelatedLegalWorkflowsHub
         currentRoute={route}

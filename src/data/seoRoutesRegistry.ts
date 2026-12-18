@@ -58,6 +58,7 @@ import {
   OFFICIAL_STATUTORY_URLS,
   PRIMARY_AUTHOR,
   TECHNICAL_REVIEWER,
+  WHO_HOW_WHY_FRAMEWORK,
   getEditorialDatesForRoute,
   getYmylReliabilityNoticeForRoute,
 } from './authors';
@@ -7054,6 +7055,17 @@ export function renderStaticRouteHtml(
 
   const categoryLandingHtml = matchedCategory
     ? `<section aria-label="${escapeHtml(matchedCategory.comparisonTitle)}" class="mt-10 space-y-6">
+        <figure data-testid="category-multimodal-diagram" class="p-6 bg-white rounded-2xl border border-slate-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-blue-700">Multimodal Architecture Comparison</div>
+            <a href="${escapeHtml(matchedCategory.visualDiagram.walkthroughRoute)}" title="${escapeHtml(getDescriptiveLinkTitle(matchedCategory.visualDiagram.walkthroughRoute, matchedCategory.visualDiagram.walkthroughLabel))}" class="text-xs font-semibold text-blue-700 underline">${escapeHtml(matchedCategory.visualDiagram.walkthroughLabel)}</a>
+          </div>
+          <picture>
+            <source type="image/webp" srcset="${escapeHtml(matchedCategory.visualDiagram.src.replace(/\.svg$/i, '-600w.webp'))} 600w, ${escapeHtml(matchedCategory.visualDiagram.src.replace(/\.svg$/i, '-1200w.webp'))} 1200w" sizes="(max-width: 768px) 100vw, 920px" />
+            <img src="${escapeHtml(matchedCategory.visualDiagram.src)}" alt="${escapeHtml(matchedCategory.visualDiagram.alt)}" width="${matchedCategory.visualDiagram.width}" height="${matchedCategory.visualDiagram.height}" class="w-full h-auto rounded-lg border border-slate-200 bg-slate-50" />
+          </picture>
+          <figcaption class="text-xs text-slate-600">${escapeHtml(matchedCategory.visualDiagram.caption)}</figcaption>
+        </figure>
         <div data-testid="category-comparison-table" class="p-6 bg-white rounded-2xl border border-slate-200 overflow-x-auto">
           <h2 class="text-2xl font-bold text-slate-900">${escapeHtml(matchedCategory.comparisonTitle)}</h2>
           <p class="text-xs sm:text-sm text-slate-600 mt-1">${escapeHtml(matchedCategory.comparisonSubtitle)}</p>
@@ -7118,6 +7130,52 @@ export function renderStaticRouteHtml(
               .join('')}
           </div>
         </div>
+        <div data-testid="category-lab-benchmark" class="p-6 bg-white rounded-2xl border border-slate-200 space-y-3">
+          <div class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Verified Browser-RAM Lab Tests</div>
+          <h2 class="text-xl font-bold text-slate-900">${escapeHtml(matchedCategory.labBenchmark.heading)}</h2>
+          <p class="text-xs sm:text-sm text-slate-600">${escapeHtml(matchedCategory.labBenchmark.summary)}</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${matchedCategory.labBenchmark.findings
+              .map(
+                (item) => `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                  <div class="text-xs font-semibold uppercase text-slate-500">${escapeHtml(item.metric)}</div>
+                  <div class="text-base font-bold text-slate-900">${escapeHtml(item.observed)}</div>
+                  <p class="text-xs text-slate-600">${escapeHtml(item.verification)}</p>
+                </div>`
+              )
+              .join('')}
+          </div>
+        </div>
+        <div data-testid="category-conversational-scenarios" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${matchedCategory.conversationalScenarios
+            .map(
+              (sc) => `<div class="p-5 bg-white rounded-2xl border border-slate-200 space-y-2">
+                <h3 class="text-sm font-bold text-slate-900">${escapeHtml(sc.prompt)}</h3>
+                <p class="text-xs sm:text-sm text-slate-600">${escapeHtml(sc.answer)}</p>
+                <p class="pt-1"><a href="${escapeHtml(sc.ctaRoute)}" title="${escapeHtml(getDescriptiveLinkTitle(sc.ctaRoute, sc.ctaLabel))}" class="text-xs font-semibold text-blue-700 underline">${escapeHtml(sc.ctaLabel)}</a></p>
+              </div>`
+            )
+            .join('')}
+        </div>
+        <div data-testid="how-we-tested-disclosure" class="p-6 bg-slate-50 rounded-2xl border border-slate-200 space-y-3 text-sm text-slate-700">
+          <h2 class="text-lg font-bold text-slate-900">${escapeHtml(HOW_WE_TESTED_DISCLOSURE.heading)}</h2>
+          <p>${escapeHtml(HOW_WE_TESTED_DISCLOSURE.summary)}</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            ${HOW_WE_TESTED_DISCLOSURE.methodologyPoints.map((pt) => `<li><strong>${escapeHtml(pt.label)}:</strong> ${escapeHtml(pt.detail)}</li>`).join('')}
+          </ul>
+          <p class="text-xs text-slate-600">${escapeHtml(HOW_WE_TESTED_DISCLOSURE.automationDisclosure)}</p>
+        </div>
+        <aside data-testid="google-favorites-widget" aria-label="Save LegalBates as a Preferred Source in Google Search" class="p-5 bg-slate-50 rounded-2xl border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="text-xs font-bold uppercase tracking-wider text-blue-700">Preferred Source &amp; Channel Connections</div>
+            <div class="text-sm font-bold text-slate-900">Follow LegalBates in Google Search &amp; Channels</div>
+            <p class="text-xs text-slate-600">Save LegalBates in Google Favorites or watch our YouTube walkthroughs for FRCP &amp; HIPAA PDF updates.</p>
+          </div>
+          <div class="flex flex-col items-start sm:items-end gap-1">
+            <div google-favorites-btn data-theme="light" data-lang="en" data-label="source"></div>
+            <a href="https://youtube.com/shorts/How2JmGHaRA?feature=share" target="_blank" rel="noopener noreferrer" title="LegalBates on YouTube" aria-label="LegalBates on YouTube" class="text-xs font-semibold text-blue-700 underline">YouTube Walkthroughs</a>
+          </div>
+        </aside>
       </section>`
     : '';
 
@@ -7143,6 +7201,17 @@ export function renderStaticRouteHtml(
           <h2 class="text-xl font-bold text-slate-900">How to Choose the Right Workflow</h2>
           <p class="text-sm text-slate-700 mt-2 leading-relaxed">${escapeHtml(matchedHub.architectureSummary)}</p>
         </div>
+        <figure data-testid="hub-multimodal-diagram" class="p-6 bg-white rounded-2xl border border-slate-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-blue-700">Multimodal Architecture Diagram</div>
+            <a href="${escapeHtml(matchedHub.visualDiagram.walkthroughRoute)}" title="${escapeHtml(getDescriptiveLinkTitle(matchedHub.visualDiagram.walkthroughRoute, matchedHub.visualDiagram.walkthroughLabel))}" class="text-xs font-semibold text-blue-700 underline">${escapeHtml(matchedHub.visualDiagram.walkthroughLabel)}</a>
+          </div>
+          <picture>
+            <source type="image/webp" srcset="${escapeHtml(matchedHub.visualDiagram.src.replace(/\.svg$/i, '-600w.webp'))} 600w, ${escapeHtml(matchedHub.visualDiagram.src.replace(/\.svg$/i, '-1200w.webp'))} 1200w" sizes="(max-width: 768px) 100vw, 920px" />
+            <img src="${escapeHtml(matchedHub.visualDiagram.src)}" alt="${escapeHtml(matchedHub.visualDiagram.alt)}" width="${matchedHub.visualDiagram.width}" height="${matchedHub.visualDiagram.height}" class="w-full h-auto rounded-lg border border-slate-200 bg-slate-50" />
+          </picture>
+          <figcaption class="text-xs text-slate-600">${escapeHtml(matchedHub.visualDiagram.caption)}</figcaption>
+        </figure>
         <div class="p-6 bg-white rounded-2xl border border-slate-200 overflow-x-auto">
           <h2 class="text-2xl font-bold text-slate-900">Workflow Comparison Matrix (${matchedHub.spokes.length} Dedicated Tools &amp; Guides)</h2>
           <table class="w-full mt-4 text-left border-collapse border border-slate-200 text-sm">
@@ -7168,6 +7237,48 @@ export function renderStaticRouteHtml(
             </tbody>
           </table>
         </div>
+        <div data-testid="hub-lab-benchmark" class="p-6 bg-white rounded-2xl border border-slate-200 space-y-3">
+          <div class="text-xs font-semibold uppercase tracking-wider text-emerald-700">First-Hand Engineering QA Notes</div>
+          <h2 class="text-xl font-bold text-slate-900">${escapeHtml(matchedHub.labBenchmark.heading)}</h2>
+          <p class="text-xs sm:text-sm text-slate-600">${escapeHtml(matchedHub.labBenchmark.summary)}</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${matchedHub.labBenchmark.measurements
+              .map(
+                (m) => `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                  <div class="text-xs font-semibold uppercase text-slate-500">${escapeHtml(m.metric)}</div>
+                  <div class="text-base font-bold text-slate-900">${escapeHtml(m.observed)}</div>
+                  <p class="text-xs text-slate-600">${escapeHtml(m.method)}</p>
+                </div>`
+              )
+              .join('')}
+          </div>
+        </div>
+        <div data-testid="hub-conversational-scenarios" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${matchedHub.conversationalScenarios
+            .map(
+              (sc) => `<div class="p-5 bg-white rounded-2xl border border-slate-200 space-y-2">
+                <h3 class="text-sm font-bold text-slate-900">${escapeHtml(sc.queryPrompt)}</h3>
+                <p class="text-xs sm:text-sm text-slate-600">${escapeHtml(sc.directResolution)}</p>
+                <p class="pt-1"><a href="${escapeHtml(sc.toolRoute)}" title="${escapeHtml(getDescriptiveLinkTitle(sc.toolRoute, sc.toolLabel))}" class="text-xs font-semibold text-blue-700 underline">${escapeHtml(sc.toolLabel)}</a></p>
+              </div>`
+            )
+            .join('')}
+        </div>
+        <aside data-testid="editorial-ai-disclosure" aria-label="${escapeHtml(EDITORIAL_AI_DISCLOSURE.heading)}" class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1">
+          <p class="font-semibold text-slate-900">${escapeHtml(EDITORIAL_AI_DISCLOSURE.heading)}</p>
+          <p class="leading-relaxed">${escapeHtml(EDITORIAL_AI_DISCLOSURE.body)}</p>
+        </aside>
+        <aside data-testid="google-favorites-widget" aria-label="Save LegalBates as a Preferred Source in Google Search" class="p-5 bg-slate-50 rounded-2xl border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="text-xs font-bold uppercase tracking-wider text-blue-700">Preferred Source &amp; Channel Connections</div>
+            <div class="text-sm font-bold text-slate-900">Follow LegalBates in Google Search &amp; Channels</div>
+            <p class="text-xs text-slate-600">Save LegalBates in Google Favorites or explore our walkthrough videos on YouTube.</p>
+          </div>
+          <div class="flex flex-col items-start sm:items-end gap-1">
+            <div google-favorites-btn data-theme="light" data-lang="en" data-label="source"></div>
+            <a href="https://youtube.com/shorts/How2JmGHaRA?feature=share" target="_blank" rel="noopener noreferrer" title="LegalBates on YouTube" aria-label="LegalBates on YouTube" class="text-xs font-semibold text-blue-700 underline">YouTube Walkthroughs</a>
+          </div>
+        </aside>
       </section>`
     : '';
 
@@ -7183,6 +7294,17 @@ export function renderStaticRouteHtml(
             <h2 class="text-xl font-bold text-slate-900">What are Bates-stamped documents?</h2>
             <p class="text-sm text-slate-700 mt-2 leading-relaxed">Bates-stamped documents are legal records, discovery productions, or court exhibits that carry a unique sequential alphanumeric identifier (such as PLTF-000001 or EXH-A-0001) on every page. Unlike ordinary page numbers that restart at Page 1 on each new contract or email, Bates identifiers run continuously across a production so attorneys, witnesses, and judges can reference an exact page with zero ambiguity. Ready to prepare a filing? You can <a href="/bates-numbering" title="Free Bates Numbering Tool" class="font-semibold text-blue-700 underline">stamp Bates numbers on a PDF</a> or apply <a href="/redact-pdf" title="Redact PDF Client-Side" class="font-semibold text-blue-700 underline">permanent PDF redaction</a> locally in your browser with zero file uploads.</p>
           </div>
+          <aside data-testid="google-favorites-widget" aria-label="Save LegalBates as a Preferred Source in Google Search" class="p-5 bg-white rounded-2xl border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="text-xs font-bold uppercase tracking-wider text-blue-700">Preferred Source &amp; Channel Connections</div>
+              <div class="text-sm font-bold text-slate-900">Save LegalBates as a Preferred Source in Google Search</div>
+              <p class="text-xs text-slate-600">Add LegalBates to your Google Favorites or watch our step-by-step discovery walkthrough videos.</p>
+            </div>
+            <div class="flex flex-col items-start sm:items-end gap-1">
+              <div google-favorites-btn data-theme="light" data-lang="en" data-label="source"></div>
+              <a href="https://youtube.com/shorts/How2JmGHaRA?feature=share" target="_blank" rel="noopener noreferrer" title="LegalBates on YouTube" aria-label="LegalBates on YouTube" class="text-xs font-semibold text-blue-700 underline">YouTube Walkthroughs</a>
+            </div>
+          </aside>
         </section>
         <section aria-label="Featured Legal PDF Practice Guides Directory" class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4">
           ${GUIDE_HUB_ARTICLES.map(
@@ -7399,6 +7521,10 @@ export function renderStaticRouteHtml(
             <div class="flex flex-wrap gap-3 text-xs font-semibold">
               <a href="https://github.com/faixu" target="_blank" rel="noopener noreferrer" title="${escapeHtml(getDescriptiveLinkTitle('https://github.com/faixu'))}" class="text-blue-700 underline">GitHub (@faixu)</a>
               <a href="https://github.com/faixu/legal-pdf-tools" target="_blank" rel="noopener noreferrer" title="${escapeHtml(getDescriptiveLinkTitle('https://github.com/faixu/legal-pdf-tools'))}" class="text-blue-700 underline">LegalBates Repository</a>
+              <a href="https://youtube.com/shorts/How2JmGHaRA?feature=share" target="_blank" rel="noopener noreferrer" title="${escapeHtml(getDescriptiveLinkTitle('https://youtube.com/shorts/How2JmGHaRA?feature=share'))}" aria-label="${escapeHtml(getDescriptiveLinkTitle('https://youtube.com/shorts/How2JmGHaRA?feature=share'))}" class="text-blue-700 underline">YouTube</a>
+              <a href="https://x.com/legalbates" target="_blank" rel="noopener noreferrer" title="${escapeHtml(getDescriptiveLinkTitle('https://x.com/legalbates'))}" class="text-blue-700 underline">X (@legalbates)</a>
+              <a href="https://www.linkedin.com/company/legal-pdf-tools" target="_blank" rel="noopener noreferrer" title="${escapeHtml(getDescriptiveLinkTitle('https://www.linkedin.com/company/legal-pdf-tools'))}" aria-label="${escapeHtml(getDescriptiveLinkTitle('https://www.linkedin.com/company/legal-pdf-tools'))}" class="text-blue-700 underline">LinkedIn</a>
+              <a href="https://www.instagram.com/legalpdftools/" target="_blank" rel="noopener noreferrer" title="${escapeHtml(getDescriptiveLinkTitle('https://www.instagram.com/legalpdftools/'))}" aria-label="${escapeHtml(getDescriptiveLinkTitle('https://www.instagram.com/legalpdftools/'))}" class="text-blue-700 underline">Instagram</a>
             </div>
           </div>
           <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(PRIMARY_AUTHOR.bio)}</p>
@@ -7556,7 +7682,7 @@ export function renderStaticRouteHtml(
               </div>
               <div class="pt-3 border-t border-slate-100">
                 <p class="font-bold text-slate-900">${escapeHtml(proof.authorName)} — ${escapeHtml(proof.authorRole)}</p>
-                <p class="mt-1">${escapeHtml(proof.authorBio)} <a href="/about" title="About LegalBates" class="text-blue-600 font-semibold underline">About LegalBates &amp; Engineering Standards</a></p>
+                <p class="mt-1">${escapeHtml(proof.authorBio)} <a href="/about" title="About LegalBates" class="text-blue-600 font-semibold underline">About LegalBates &amp; Engineering Standards</a> · <a href="/about#who-how-why" title="About LegalBates Editorial &amp; AI Transparency" class="text-blue-600 font-semibold underline">Editorial &amp; AI Disclosure</a></p>
               </div>
             </div>
           </div>
@@ -7578,6 +7704,14 @@ export function renderStaticRouteHtml(
             <p class="font-bold text-slate-900">${escapeHtml(proof.authorName)} — ${escapeHtml(proof.authorRole)}</p>
             <p class="mt-1">${escapeHtml(proof.authorBio)} <a href="/about" title="About LegalBates" class="text-blue-600 font-semibold underline">About LegalBates</a></p>
           </div>
+          ${
+            def.route === '/guides'
+              ? `<aside data-testid="editorial-ai-disclosure" aria-label="${escapeHtml(EDITORIAL_AI_DISCLOSURE.heading)}" class="p-4 rounded-xl bg-white border border-slate-200 text-xs text-slate-700 space-y-1">
+                  <p class="font-semibold text-slate-900">${escapeHtml(EDITORIAL_AI_DISCLOSURE.heading)}</p>
+                  <p class="leading-relaxed">${escapeHtml(EDITORIAL_AI_DISCLOSURE.body)}</p>
+                </aside>`
+              : ''
+          }
         </section>`
     : `<aside aria-label="Local Browser Architecture Note" class="mt-8 p-5 bg-white rounded-xl border border-slate-200 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-3">
           <span><strong class="text-slate-900">${escapeHtml(def.h1)}</strong> — executes 100% locally in browser memory via pdf-lib &amp; pdfjs-dist (up to 50 MB per session, zero uploads).</span>
@@ -7887,6 +8021,38 @@ export function renderStaticRouteHtml(
           </div>
           <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(LEGALBATES_WHAT_IS_ENTITY_BLOCK)}</p>
         </section>`
+            : ''
+        }
+        ${
+          def.route === '/about'
+            ? `<section id="who-how-why" data-testid="editorial-who-how-why" aria-label="${escapeHtml(WHO_HOW_WHY_FRAMEWORK.heading)}" class="mt-6 p-6 rounded-2xl border border-slate-200 bg-white space-y-4 text-left">
+          <div class="space-y-1">
+            <div class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700">People-First &amp; AI Disclosure Standards</div>
+            <h2 class="text-xl font-bold text-slate-900">${escapeHtml(WHO_HOW_WHY_FRAMEWORK.heading)}</h2>
+            <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(WHO_HOW_WHY_FRAMEWORK.intro)}</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${WHO_HOW_WHY_FRAMEWORK.pillars
+              .map(
+                (pillar) => `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900">${escapeHtml(pillar.label)}</h3>
+              <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(pillar.detail)}</p>
+            </div>`
+              )
+              .join('')}
+          </div>
+        </section>
+        <aside data-testid="google-favorites-widget" aria-label="Save LegalBates as a Preferred Source in Google Search" class="mt-6 p-5 rounded-2xl border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-4 text-left">
+          <div class="space-y-1">
+            <div class="text-xs font-bold uppercase tracking-wider text-blue-700">Preferred Source &amp; Channel Connections</div>
+            <h2 class="text-base font-bold text-slate-900">Follow LegalBates in Google Search &amp; Channels</h2>
+            <p class="text-xs text-slate-600">Save LegalBates in Google Favorites or connect across GitHub, YouTube walkthroughs, X, LinkedIn, and Instagram.</p>
+          </div>
+          <div class="flex flex-col items-start sm:items-end gap-1">
+            <div google-favorites-btn data-theme="light" data-lang="en" data-label="source"></div>
+            <a href="https://youtube.com/shorts/How2JmGHaRA?feature=share" target="_blank" rel="noopener noreferrer" title="LegalBates on YouTube" aria-label="LegalBates on YouTube" class="text-xs font-semibold text-blue-700 underline">YouTube Walkthroughs</a>
+          </div>
+        </aside>`
             : ''
         }
         ${serviceOverviewHtml}

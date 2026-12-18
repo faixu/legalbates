@@ -125,6 +125,7 @@ export const ROUTE_LINK_TITLES: Record<string, string> = {
   'https://www.linkedin.com/company/legal-pdf-tools': 'LegalBates on LinkedIn',
   'https://www.facebook.com/profile.php?id=61597376314108': 'LegalBates on Facebook',
   'https://youtube.com/shorts/How2JmGHaRA?feature=share': 'LegalBates on YouTube',
+  'https://x.com/legalbates': 'LegalBates on X',
   'https://postyourstartup.com/startup/legalbates?ref=badge': 'LegalBates Featured on PostYourStartup',
   'https://www.uscourts.gov/rules-policies/current-rules-practice-procedure/federal-rules-civil-procedure':
     'U.S. Courts Federal Rules of Civil Procedure (FRCP)',

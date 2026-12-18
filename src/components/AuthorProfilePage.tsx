@@ -116,6 +116,49 @@ export const AuthorProfilePage: React.FC<AuthorProfilePageProps> = ({
               <span>LegalBates Repo</span>
               <ExternalLink className="w-3 h-3" aria-hidden="true" />
             </a>
+            <a
+              href="https://youtube.com/shorts/How2JmGHaRA?feature=share"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="LegalBates on YouTube"
+              aria-label="LegalBates on YouTube"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F8FAFC] border border-slate-200 hover:border-[#2563EB] text-xs font-semibold text-[#0F172A] hover:text-[#2563EB] transition-colors"
+            >
+              <span>YouTube</span>
+              <ExternalLink className="w-3 h-3" aria-hidden="true" />
+            </a>
+            <a
+              href="https://x.com/legalbates"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="LegalBates on X"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F8FAFC] border border-slate-200 hover:border-[#2563EB] text-xs font-semibold text-[#0F172A] hover:text-[#2563EB] transition-colors"
+            >
+              <span>X (@legalbates)</span>
+              <ExternalLink className="w-3 h-3" aria-hidden="true" />
+            </a>
+            <a
+              href="https://www.linkedin.com/company/legal-pdf-tools"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="LegalBates on LinkedIn"
+              aria-label="LegalBates on LinkedIn"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F8FAFC] border border-slate-200 hover:border-[#2563EB] text-xs font-semibold text-[#0F172A] hover:text-[#2563EB] transition-colors"
+            >
+              <span>LinkedIn</span>
+              <ExternalLink className="w-3 h-3" aria-hidden="true" />
+            </a>
+            <a
+              href="https://www.instagram.com/legalpdftools/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="LegalBates on Instagram"
+              aria-label="LegalBates on Instagram"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F8FAFC] border border-slate-200 hover:border-[#2563EB] text-xs font-semibold text-[#0F172A] hover:text-[#2563EB] transition-colors"
+            >
+              <span>Instagram</span>
+              <ExternalLink className="w-3 h-3" aria-hidden="true" />
+            </a>
           </div>
         </div>
 

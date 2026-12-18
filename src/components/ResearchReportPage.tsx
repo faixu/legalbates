@@ -18,7 +18,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { RESEARCH_REPORT_CONTENT } from '../data/researchReport';
-import { HOW_WE_TESTED_DISCLOSURE } from '../data/authors';
+import { HOW_WE_TESTED_DISCLOSURE, getYmylReliabilityNoticeForRoute } from '../data/authors';
 import { getDescriptiveLinkTitle } from '../data/linkTitles';
 import { ToolBreadcrumbs } from './InternalLinkingSection';
 import { AuthorBylineBanner } from './AuthorBylineBanner';
@@ -297,6 +297,24 @@ export const ResearchReportPage: React.FC<ResearchReportPageProps> = ({
           {HOW_WE_TESTED_DISCLOSURE.automationDisclosure}
         </p>
       </section>
+
+      {(() => {
+        const ymylNotice = getYmylReliabilityNoticeForRoute(report.route);
+        if (!ymylNotice) return null;
+        return (
+          <aside
+            data-testid="ymyl-reliability-notice"
+            aria-label={ymylNotice.badge}
+            className="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 text-xs text-zinc-700 space-y-1"
+          >
+            <div className="text-[11px] font-bold uppercase tracking-wider text-amber-900">
+              {ymylNotice.badge}
+            </div>
+            <div className="font-semibold text-zinc-950">{ymylNotice.heading}</div>
+            <p className="leading-relaxed">{ymylNotice.body}</p>
+          </aside>
+        );
+      })()}
 
       {/* Interactive Cite This Report Widget (APA & BibTeX) */}
       <section

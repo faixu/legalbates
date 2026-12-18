@@ -397,7 +397,36 @@ export const ProofAndTrustSection: React.FC<ProofAndTrustSectionProps> = ({
             </button>
           </div>
         </div>
+        <div className="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs text-[#475569]">
+          <span>Authored by Faisal Hassan Dar · Tested against local PDF fixtures</span>
+          <a
+            href="/about#who-how-why"
+            title="About LegalBates Editorial & AI Transparency"
+            onClick={(e) => navigateInternalLink(e, '/about#who-how-why', onNavigateToRoute)}
+            className="font-semibold text-[#1D4ED8] hover:underline"
+          >
+            Editorial Transparency &amp; AI Disclosure →
+          </a>
+        </div>
       </div>
+
+      {(() => {
+        const ymylNotice = getYmylReliabilityNoticeForRoute(route);
+        if (!ymylNotice) return null;
+        return (
+          <aside
+            data-testid="ymyl-reliability-notice"
+            aria-label={ymylNotice.badge}
+            className="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-1.5 text-xs text-[#334155]"
+          >
+            <div className="text-[11px] font-bold uppercase tracking-wider text-amber-900">
+              {ymylNotice.badge}
+            </div>
+            <div className="font-semibold text-[#0F172A]">{ymylNotice.heading}</div>
+            <p className="leading-relaxed">{ymylNotice.body}</p>
+          </aside>
+        );
+      })()}
     </div>
   );
 };
@@ -617,6 +646,46 @@ export const GuidesTopicalHubView: React.FC<GuidesTopicalHubViewProps> = ({
           </a>
         </div>
 
+        {/* Official Google Favorites / Preferred Source Connection Card */}
+        <div
+          data-testid="google-favorites-widget"
+          aria-label="Follow LegalBates in Google Search & Channels"
+          className="mt-4 rounded-2xl border border-slate-200 bg-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left"
+        >
+          <div className="space-y-1 max-w-2xl">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#1D4ED8]">
+              Preferred Source &amp; Channel Connections
+            </div>
+            <div className="text-sm font-bold text-[#0F172A]">
+              Save LegalBates as a Preferred Source in Google Search
+            </div>
+            <p className="text-xs text-[#475569] leading-relaxed">
+              Add LegalBates to your Google Favorites or follow our engineering repository and YouTube video walkthroughs for FRCP, HIPAA, and browser-RAM PDF guides.
+            </p>
+          </div>
+          <div className="shrink-0 flex flex-col items-start sm:items-end gap-1">
+            <div
+              className="min-h-[36px] inline-flex items-center"
+              {...({
+                'google-favorites-btn': '',
+                'data-theme': 'light',
+                'data-lang': 'en',
+                'data-label': 'source',
+              } as Record<string, string>)}
+            />
+            <a
+              href="https://youtube.com/shorts/How2JmGHaRA?feature=share"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="LegalBates on YouTube"
+              aria-label="LegalBates on YouTube"
+              className="text-xs font-semibold text-[#1D4ED8] hover:underline"
+            >
+              Watch Video Walkthroughs on YouTube ↗
+            </a>
+          </div>
+        </div>
+
         {/* Prominent Editorial Cards Linking to All Standalone Guide Pages */}
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-left">
           <a
@@ -738,6 +807,16 @@ export const GuidesTopicalHubView: React.FC<GuidesTopicalHubViewProps> = ({
           })}
         </div>
       </section>
+
+      {/* Transparent AI & Verification Process Disclosure on /guides */}
+      <aside
+        data-testid="editorial-ai-disclosure"
+        aria-label={EDITORIAL_AI_DISCLOSURE.heading}
+        className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs text-[#475569] space-y-1"
+      >
+        <div className="font-semibold text-[#0F172A]">{EDITORIAL_AI_DISCLOSURE.heading}</div>
+        <p className="leading-relaxed">{EDITORIAL_AI_DISCLOSURE.body}</p>
+      </aside>
 
       {/* Guides Hub Proof/Trust, FAQ & Related Tools */}
       <ServiceRouteSeoSection route="/guides" onNavigateToRoute={onNavigateToRoute} />

@@ -11,8 +11,11 @@ import React from 'react';
 import {
   ArrowRight,
   CheckCircle2,
+  FlaskConical,
   HelpCircle,
   Layers,
+  MessageSquareText,
+  PlayCircle,
   ShieldCheck,
   Users,
 } from 'lucide-react';
@@ -22,11 +25,12 @@ import {
   type CategoryLandingRoute,
 } from '../data/categoryLandingPages';
 import { getDescriptiveLinkTitle } from '../data/linkTitles';
-import { HOW_WE_TESTED_DISCLOSURE } from '../data/authors';
+import { HOW_WE_TESTED_DISCLOSURE, getYmylReliabilityNoticeForRoute } from '../data/authors';
 import { ToolBreadcrumbs } from './InternalLinkingSection';
 import { ZeroUploadProofBadge } from './ZeroUploadProofBadge';
 import { RelatedLegalWorkflowsHub } from './RelatedLegalWorkflowsHub';
 import { AuthorBylineBanner } from './AuthorBylineBanner';
+import { GoogleFavoritesCard } from './GoogleFavoritesCard';
 
 interface CategoryLandingPageProps {
   route: CategoryLandingRoute;
@@ -135,6 +139,52 @@ export const CategoryLandingPage: React.FC<CategoryLandingPageProps> = ({
           {page.executiveSummary}
         </p>
       </section>
+
+      {/* Multimodal Visual Benchmark & Walkthrough */}
+      <figure
+        data-testid="category-multimodal-diagram"
+        className="bg-white border border-slate-200 rounded-2xl p-6 shadow-2xs space-y-3"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
+            Multimodal Architecture Comparison
+          </div>
+          <a
+            href={page.visualDiagram.walkthroughRoute}
+            title={getDescriptiveLinkTitle(
+              page.visualDiagram.walkthroughRoute,
+              page.visualDiagram.walkthroughLabel
+            )}
+            onClick={(e) => handleNav(e, page.visualDiagram.walkthroughRoute)}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D4ED8] hover:underline"
+          >
+            <PlayCircle className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>{page.visualDiagram.walkthroughLabel}</span>
+          </a>
+        </div>
+        <div className="rounded-xl overflow-hidden border border-slate-200 bg-[#F8FAFC] p-2">
+          <div className="aspect-[920/360] w-full overflow-hidden rounded-lg">
+            <picture>
+              <source
+                type="image/webp"
+                srcSet={`${page.visualDiagram.src.replace(/\.svg$/i, '-600w.webp')} 600w, ${page.visualDiagram.src.replace(/\.svg$/i, '-1200w.webp')} 1200w`}
+                sizes="(max-width: 768px) 100vw, 920px"
+              />
+              <img
+                src={page.visualDiagram.src}
+                alt={page.visualDiagram.alt}
+                width={page.visualDiagram.width}
+                height={page.visualDiagram.height}
+                loading="lazy"
+                className="w-full h-full object-contain rounded-lg block"
+              />
+            </picture>
+          </div>
+        </div>
+        <figcaption className="text-xs text-[#475569] leading-relaxed">
+          {page.visualDiagram.caption}
+        </figcaption>
+      </figure>
 
       <ZeroUploadProofBadge onNavigateToRoute={onNavigateToRoute} />
 
@@ -297,6 +347,69 @@ export const CategoryLandingPage: React.FC<CategoryLandingPageProps> = ({
         </div>
       </section>
 
+      {/* First-Hand QA Lab Benchmark Results */}
+      <section
+        data-testid="category-lab-benchmark"
+        aria-label={page.labBenchmark.heading}
+        className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xs"
+      >
+        <div className="px-6 py-5 border-b border-slate-200 bg-[#F8FAFC] space-y-1">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#047857]">
+            <FlaskConical className="w-4 h-4" aria-hidden="true" />
+            <span>Verified Browser-RAM Lab Tests</span>
+          </div>
+          <h2 className="text-xl font-bold text-[#0F172A]">{page.labBenchmark.heading}</h2>
+          <p className="text-xs sm:text-sm text-[#475569]">{page.labBenchmark.summary}</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200">
+          {page.labBenchmark.findings.map((item) => (
+            <div key={item.metric} className="p-5 space-y-1.5">
+              <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                {item.metric}
+              </div>
+              <div className="text-base font-bold text-[#0F172A]">{item.observed}</div>
+              <p className="text-xs text-[#475569] leading-relaxed">{item.verification}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Conversational Multi-Part Practitioner Questions */}
+      <section
+        data-testid="category-conversational-scenarios"
+        aria-label="Multi-Constraint Legal & CPA Scenarios"
+        className="space-y-4"
+      >
+        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
+          <MessageSquareText className="w-4 h-4" aria-hidden="true" />
+          <span>Complex Practitioner Questions Answered</span>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {page.conversationalScenarios.map((sc) => (
+            <div
+              key={sc.prompt}
+              className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between gap-4 shadow-2xs"
+            >
+              <div className="space-y-2">
+                <h3 className="text-sm font-bold text-[#0F172A] leading-snug">{sc.prompt}</h3>
+                <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">{sc.answer}</p>
+              </div>
+              <div>
+                <a
+                  href={sc.ctaRoute}
+                  title={getDescriptiveLinkTitle(sc.ctaRoute, sc.ctaLabel)}
+                  onClick={(e) => handleNav(e, sc.ctaRoute)}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D4ED8] hover:underline"
+                >
+                  <span>{sc.ctaLabel}</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Direct-Answer FAQs (130-170 words each, synced 1:1 with JSON-LD) */}
       <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-4">
         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
@@ -316,6 +429,75 @@ export const CategoryLandingPage: React.FC<CategoryLandingPageProps> = ({
           ))}
         </div>
       </section>
+
+      {/* How We Tested, AI Assistance & YMYL Reliability Disclosures */}
+      <section
+        data-testid="how-we-tested-disclosure"
+        aria-label={HOW_WE_TESTED_DISCLOSURE.heading}
+        className="bg-white border border-slate-200 rounded-2xl p-6 space-y-3"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-lg font-bold text-[#0F172A]">{HOW_WE_TESTED_DISCLOSURE.heading}</h2>
+          <span className="text-xs text-slate-600">
+            Last verified: {HOW_WE_TESTED_DISCLOSURE.verifiedDateLabel}
+          </span>
+        </div>
+        <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+          {HOW_WE_TESTED_DISCLOSURE.summary}
+        </p>
+        <ul className="list-disc pl-5 space-y-1 text-xs text-slate-700">
+          {HOW_WE_TESTED_DISCLOSURE.methodologyPoints.map((pt) => (
+            <li key={pt.label}>
+              <strong className="text-[#0F172A]">{pt.label}:</strong> {pt.detail}
+            </li>
+          ))}
+        </ul>
+        <p className="text-xs text-slate-600 pt-2 border-t border-slate-200 leading-relaxed">
+          {HOW_WE_TESTED_DISCLOSURE.automationDisclosure}
+        </p>
+      </section>
+
+      {(() => {
+        const ymylNotice = getYmylReliabilityNoticeForRoute(route);
+        if (!ymylNotice) return null;
+        return (
+          <aside
+            data-testid="ymyl-reliability-notice"
+            aria-label={ymylNotice.badge}
+            className="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-1.5 text-xs text-[#334155]"
+          >
+            <div className="text-[11px] font-bold uppercase tracking-wider text-amber-900">
+              {ymylNotice.badge}
+            </div>
+            <div className="font-semibold text-[#0F172A]">{ymylNotice.heading}</div>
+            <p className="leading-relaxed">{ymylNotice.body}</p>
+            <div className="flex flex-wrap gap-4 pt-1">
+              <a
+                href={ymylNotice.primarySourceUrl}
+                title={getDescriptiveLinkTitle(ymylNotice.primarySourceUrl, ymylNotice.primarySourceLabel)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#1D4ED8] underline"
+              >
+                {ymylNotice.primarySourceLabel}
+              </a>
+              {ymylNotice.secondarySourceUrl && ymylNotice.secondarySourceLabel && (
+                <a
+                  href={ymylNotice.secondarySourceUrl}
+                  title={getDescriptiveLinkTitle(ymylNotice.secondarySourceUrl, ymylNotice.secondarySourceLabel)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#1D4ED8] underline"
+                >
+                  {ymylNotice.secondarySourceLabel}
+                </a>
+              )}
+            </div>
+          </aside>
+        );
+      })()}
+
+      <GoogleFavoritesCard onNavigateToRoute={onNavigateToRoute} />
 
       <RelatedLegalWorkflowsHub
         currentRoute={route}

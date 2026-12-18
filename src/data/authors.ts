@@ -200,6 +200,29 @@ export const EDITORIAL_AI_DISCLOSURE = {
   body: 'Drafting and formatting of LegalBates documentation may use AI assistance. Every technical claim, Bates/redaction verification step, and statutory citation is authored and manually verified by Faisal Hassan Dar against live pdf-lib / pdfjs-dist test fixtures and official U.S. Courts (uscourts.gov) and HHS (hhs.gov) primary sources.',
 } as const;
 
+export const WHO_HOW_WHY_FRAMEWORK = {
+  heading: 'Editorial Transparency: Who, How, and Why',
+  intro:
+    'Every LegalBates tool workflow, benchmark, and practice guide follows people-first publishing standards—designed to answer real discovery, redaction, and filing questions for practitioners rather than search algorithms.',
+  pillars: [
+    {
+      label: 'Who — Named Human Authorship (Never AI)',
+      detail:
+        'Content and engineering documentation are authored by founder Faisal Hassan Dar and verified against LegalBates Verification & Automated QA test runs. AI systems are never listed as an author on any page or structured-data graph.',
+    },
+    {
+      label: 'How — Reproducible Testing & AI Disclosure',
+      detail:
+        'Every technical claim is tested against real pdf-lib, pdfjs-dist, and HTML5 Canvas PDF fixtures (Ctrl+A, Ctrl+F, and XMP packet checks). Drafting and formatting may use AI assistance; Faisal Hassan Dar reviews and edits every claim and .gov statutory citation line by line before publication.',
+    },
+    {
+      label: 'Why — People-First Client Confidentiality',
+      detail:
+        'LegalBates exists to help legal, healthcare, and financial teams Bates-stamp, permanently redact, and scrub metadata in local browser memory ($0, zero uploads) without surrendering privileged files to cloud servers.',
+    },
+  ],
+} as const;
+
 export interface YmylReliabilityNotice {
   domain: 'health' | 'financial' | 'civic-legal';
   badge: string;
@@ -220,6 +243,7 @@ const YMYL_HEALTH_ROUTES = new Set<string>([
 
 const YMYL_FINANCIAL_ROUTES = new Set<string>([
   '/financial-redaction',
+  '/free-pdf-redaction-tool',
   '/redact-ssn-pii-pdf',
   '/redact-ssn-pii',
   '/redact-pdf',
@@ -235,16 +259,28 @@ const YMYL_FINANCIAL_ROUTES = new Set<string>([
 const YMYL_CIVIC_LEGAL_ROUTES = new Set<string>([
   '/bates-stamp-pdf',
   '/bates-numbering',
+  '/bates-numbering-software',
   '/court-exhibits',
   '/bates-stamp-court-exhibits',
   '/exhibit-sticker-pdf',
   '/merge-court-exhibits',
   '/discovery-productions',
   '/sanitize-pdf-metadata',
+  '/strip-pdf-metadata',
+  '/remove-pdf-metadata-before-filing',
+  '/privilege-watermark-pdf',
+  '/confidential-stamps',
+  '/repair-pdf',
   '/bates-numbering-guide',
+  '/research/state-of-client-side-pdf-security-2026',
   '/guides/how-to-bates-stamp-a-pdf-for-court-exhibits',
   '/guides/how-to-add-bates-numbers-to-pdf',
   '/guides/bates-numbering-best-practices',
+  '/guides/bates-numbering-without-adobe-acrobat',
+  '/guides/bates-number-examples',
+  '/guides/bates-numbering-machine-history',
+  '/guides/adobe-acrobat-redaction-bates-alternative',
+  '/guides/client-side-bates-stamping-vs-cloud-ediscovery',
   '/guides/pdf-metadata-removal-before-discovery-production',
   '/guides/can-you-remove-bates-numbers-from-pdf',
   '/guides/remove-comments-and-tracked-changes-from-pdf',

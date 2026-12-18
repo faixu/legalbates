@@ -114,6 +114,7 @@ import { ToolBreadcrumbs } from './components/InternalLinkingSection';
 import { SEOHead } from './components/SEOHead';
 import { ZeroUploadProofBadge } from './components/ZeroUploadProofBadge';
 import { AuthorBylineBanner } from './components/AuthorBylineBanner';
+import { WHO_HOW_WHY_FRAMEWORK } from './data/authors';
 import type { HighIntentToolRoute } from './components/HighIntentToolLandingSection';
 import {
   HIGH_INTENT_PRESETS,
@@ -1598,6 +1599,80 @@ export default function App() {
                       {LEGALBATES_WHAT_IS_ENTITY_BLOCK}
                     </p>
                   </section>
+                  <section
+                    id="who-how-why"
+                    data-testid="editorial-who-how-why"
+                    aria-labelledby="about-who-how-why-heading"
+                    className="max-w-4xl mx-auto mb-10 rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 sm:p-8 space-y-4"
+                  >
+                    <div className="space-y-1">
+                      <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1D4ED8]">
+                        People-First &amp; AI Disclosure Standards
+                      </div>
+                      <h2
+                        id="about-who-how-why-heading"
+                        className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight"
+                      >
+                        {WHO_HOW_WHY_FRAMEWORK.heading}
+                      </h2>
+                      <p className="text-sm text-[#475569] leading-relaxed">
+                        {WHO_HOW_WHY_FRAMEWORK.intro}
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      {WHO_HOW_WHY_FRAMEWORK.pillars.map((pillar) => (
+                        <div
+                          key={pillar.label}
+                          className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1.5"
+                        >
+                          <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">
+                            {pillar.label}
+                          </h3>
+                          <p className="text-xs text-[#475569] leading-relaxed">
+                            {pillar.detail}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                  <aside
+                    data-testid="google-favorites-widget"
+                    aria-label="Save LegalBates as a Preferred Source in Google Search"
+                    className="max-w-4xl mx-auto mb-10 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left"
+                  >
+                    <div className="space-y-1 max-w-2xl">
+                      <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1D4ED8]">
+                        Preferred Source &amp; Channel Connections
+                      </div>
+                      <h2 className="text-base sm:text-lg font-bold text-[#0F172A]">
+                        Follow LegalBates in Google Search &amp; Channels
+                      </h2>
+                      <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                        Save LegalBates in Google Favorites or connect across GitHub, YouTube walkthroughs, X, LinkedIn, and Instagram.
+                      </p>
+                    </div>
+                    <div className="shrink-0 flex flex-col items-start sm:items-end gap-1.5">
+                      <div
+                        className="min-h-[36px] inline-flex items-center"
+                        {...({
+                          'google-favorites-btn': '',
+                          'data-theme': 'light',
+                          'data-lang': 'en',
+                          'data-label': 'source',
+                        } as Record<string, string>)}
+                      />
+                      <a
+                        href="https://youtube.com/shorts/How2JmGHaRA?feature=share"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="LegalBates on YouTube"
+                        aria-label="LegalBates on YouTube"
+                        className="text-xs font-semibold text-[#1D4ED8] hover:underline"
+                      >
+                        YouTube Walkthroughs ↗
+                      </a>
+                    </div>
+                  </aside>
                 </>
               )}
               <ServiceRouteSeoSection
