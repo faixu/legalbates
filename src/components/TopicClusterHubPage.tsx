@@ -35,6 +35,8 @@ import {
   OFFICIAL_STATUTORY_URLS,
   getYmylReliabilityNoticeForRoute,
 } from '../data/authors';
+import { ForensicBenchmarkSection } from './ForensicBenchmarkSection';
+import { WhoHowWhySection } from './WhoHowWhySection';
 
 interface TopicClusterHubPageProps {
   route: TopicClusterHubRoute;
@@ -315,6 +317,9 @@ export const TopicClusterHubPage: React.FC<TopicClusterHubPageProps> = ({
         </div>
       </section>
 
+      {/* Empirical Browser-RAM Lab Benchmarks & Forensic Verification Protocol */}
+      <ForensicBenchmarkSection initialTab={hub.route === '/bates-numbering-guide' ? 'rule34' : 'forensics'} />
+
       {/* Conversational Practitioner Scenarios (Multi-Part Search Support) */}
       <section
         data-testid="hub-conversational-scenarios"
@@ -441,6 +446,9 @@ export const TopicClusterHubPage: React.FC<TopicClusterHubPageProps> = ({
           );
         })()}
       </div>
+
+      {/* People-First E-E-A-T Transparency: Who, How, and Why */}
+      <WhoHowWhySection onNavigateToRoute={onNavigateToRoute} />
 
       <GoogleFavoritesCard onNavigateToRoute={onNavigateToRoute} />
 

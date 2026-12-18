@@ -31,6 +31,8 @@ import { ZeroUploadProofBadge } from './ZeroUploadProofBadge';
 import { RelatedLegalWorkflowsHub } from './RelatedLegalWorkflowsHub';
 import { AuthorBylineBanner } from './AuthorBylineBanner';
 import { GoogleFavoritesCard } from './GoogleFavoritesCard';
+import { ForensicBenchmarkSection } from './ForensicBenchmarkSection';
+import { WhoHowWhySection } from './WhoHowWhySection';
 
 interface CategoryLandingPageProps {
   route: CategoryLandingRoute;
@@ -374,6 +376,9 @@ export const CategoryLandingPage: React.FC<CategoryLandingPageProps> = ({
         </div>
       </section>
 
+      {/* Reproducible Browser-RAM Benchmarks & Forensic Protocol */}
+      <ForensicBenchmarkSection initialTab={route === '/bates-numbering-software' ? 'rule34' : 'forensics'} />
+
       {/* Conversational Multi-Part Practitioner Questions */}
       <section
         data-testid="category-conversational-scenarios"
@@ -496,6 +501,9 @@ export const CategoryLandingPage: React.FC<CategoryLandingPageProps> = ({
           </aside>
         );
       })()}
+
+      {/* People-First E-E-A-T Transparency: Who, How, and Why */}
+      <WhoHowWhySection onNavigateToRoute={onNavigateToRoute} />
 
       <GoogleFavoritesCard onNavigateToRoute={onNavigateToRoute} />
 

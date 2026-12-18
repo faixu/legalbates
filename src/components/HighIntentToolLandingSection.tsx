@@ -25,11 +25,19 @@ import {
   FileCheck2,
   HelpCircle,
   Layers,
+  Scale,
   ShieldCheck,
+  Terminal,
+  UserCheck,
   XCircle,
 } from 'lucide-react';
 import { getDescriptiveLinkTitle } from '../data/linkTitles';
 import { getProofAndTrustForRoute, getRouteSeoPageDefinition } from '../data/seoRoutesRegistry';
+import {
+  AUTHOR_PROFILE_ROUTE,
+  PRIMARY_AUTHOR,
+  TECHNICAL_REVIEWER,
+} from '../data/authors';
 
 export type HighIntentToolRoute =
   | '/redact-pdf'
@@ -889,6 +897,88 @@ const HIGH_INTENT_CONTENT_BY_ROUTE: Record<HighIntentToolRoute, HighIntentLandin
   },
 };
 
+interface PractitionerAuditSpec {
+  badge: string;
+  ruleTitle: string;
+  ruleCitation: string;
+  forensicCheck: string;
+  auditCommand: string;
+  paralegalTip: string;
+}
+
+const PRACTITIONER_AUDITS_BY_ROUTE: Record<HighIntentToolRoute, PractitionerAuditSpec> = {
+  '/redact-pdf': {
+    badge: 'FRCP Rule 5.2 & HIPAA Forensic Audit',
+    ruleTitle: 'Permanent 300-DPI Glyph & Stream Destruction Verification',
+    ruleCitation: 'Federal Rules of Civil Procedure Rule 5.2(a) & 45 CFR § 164.514',
+    forensicCheck:
+      'Verify that underlying vector text streams (/Tj, /TJ) and font descriptor tables are physically eliminated so no text can be highlighted via Ctrl+A or extracted via pdftotext.',
+    auditCommand: 'pdftotext exported_redacted.pdf - | grep -i "SSN"',
+    paralegalTip:
+      'Court clerks routinely test filed exhibits by pasting into text editors. Always verify that 0 text characters exist under blackened redaction rectangles.',
+  },
+  '/redact-text-in-pdf': {
+    badge: 'Pleadings & Contract Redaction Protocol',
+    ruleTitle: 'Multi-Pass Vector Character Sanitization',
+    ruleCitation: 'FRCP Rule 5.2 & Model Rules of Professional Conduct 1.6',
+    forensicCheck:
+      'Ensure every target text occurrence across the entire document is permanently converted into flattened raster pixels without leaving residual search glyphs in the PDF cross-reference table.',
+    auditCommand: 'pdftotext redacted_brief.pdf - | grep -i "Settlement"',
+    paralegalTip:
+      'Use the built-in search redactor to verify that repeated names, dollar amounts, and account numbers are caught across all pages consistently.',
+  },
+  '/bates-numbering': {
+    badge: 'FRCP Rule 34 Discovery Production Standard',
+    ruleTitle: 'Continuous Multi-Volume Numbering & CM/ECF Clearance',
+    ruleCitation: 'FRCP Rule 34(b)(2)(E) & Federal CM/ECF Standing Orders',
+    forensicCheck:
+      'Verify sequential numbering across all volume boundaries without duplicate or skipped page numbers, while preserving a 32pt–36pt clearance from top margins for court electronic filing banners.',
+    auditCommand: 'pdfinfo exported_stamped.pdf | grep "Pages"',
+    paralegalTip:
+      'Always export a Chain-of-Custody Production Transmittal Log mapping each source file name to its assigned Bates starting and ending ranges (e.g. DEF-000001 to DEF-000450).',
+  },
+  '/strip-pdf-metadata': {
+    badge: 'ABA Model Rule 1.6 Metadata Sanitization',
+    ruleTitle: 'Complete Document Info, XMP & PieceInfo Elimination',
+    ruleCitation: 'ABA Model Rule 1.6 & Formal Ethics Opinion 06-442',
+    forensicCheck:
+      'Verify that /Author, /Creator, /Producer, creation/modification timestamps, and embedded XMP XML streams are completely purged while original vector text streams remain 100% intact.',
+    auditCommand: 'pdfinfo sanitized.pdf | grep -E "Author|Creator|Producer"',
+    paralegalTip:
+      'Word processor revision histories and internal client author names hidden in PDF metadata have caused severe ethical waivers. Always sanitize before filing.',
+  },
+  '/exhibit-sticker-pdf': {
+    badge: 'FRE 901 & Court Exhibit Authentication',
+    ruleTitle: 'Trial Exhibit Sticker Placement & Party Color-Coding',
+    ruleCitation: 'Federal Rules of Evidence Rule 901 & Local Court Orders',
+    forensicCheck:
+      'Verify that party exhibit stickers (Plaintiff Amber, Defendant Navy, Joint Emerald, Court Slate) anchor securely inside bottom corners without obscuring pre-existing footer text or court docket headers.',
+    auditCommand: 'Inspect: Bottom-Right 32pt margin clearance',
+    paralegalTip:
+      'Mark slip sheets before each multi-page exhibit to maintain distinct exhibit identity in trial binders and digital presentation software.',
+  },
+  '/merge-court-exhibits': {
+    badge: 'FRE 1006 Summary & Multi-Exhibit Binder Standard',
+    ruleTitle: 'Automated Exhibit Index & Master Production Book',
+    ruleCitation: 'Federal Rules of Evidence Rule 1006 & Local Civil Rules',
+    forensicCheck:
+      'Verify that the merged master exhibit volume includes an automated Table of Contents with hyperlinked bookmarks and unbroken continuous Bates numbering.',
+    auditCommand: 'pdfinfo master_exhibits.pdf | grep "Page size"',
+    paralegalTip:
+      'Ensure all merged exhibits have normalized page dimensions (US Letter 8.5 x 11 in) so judges and jurors do not experience jarring page scale jumps.',
+  },
+  '/privilege-watermark-pdf': {
+    badge: 'Attorney Work-Product & Protective Order Enforcement',
+    ruleTitle: 'Diagonal Translucent Privilege Overlay Standards',
+    ruleCitation: 'FRCP Rule 26(b)(5) & FRE Rule 502',
+    forensicCheck:
+      'Verify that "ATTORNEYS\' EYES ONLY" or "CONFIDENTIAL — SUBJECT TO PROTECTIVE ORDER" watermarks print cleanly across all page rotations without blocking legibility of evidentiary text.',
+    auditCommand: 'Verify opacity: 20% Alpha / 45° angle',
+    paralegalTip:
+      'Clerks of court require confidential stamps to be clearly legible yet translucent enough that underlying contractual terms or deposition testimony can be easily read.',
+  },
+};
+
 interface HighIntentToolLandingSectionProps {
   route: HighIntentToolRoute;
   onNavigateToRoute: (route: string) => void;
@@ -1306,6 +1396,96 @@ export const HighIntentToolLandingSection: React.FC<HighIntentToolLandingSection
           </div>
         </section>
       )}
+
+      {/* 5b. Practitioner Rule Compliance & Zero-Upload Forensic Verification */}
+      {(() => {
+        const audit = PRACTITIONER_AUDITS_BY_ROUTE[route];
+        if (!audit) return null;
+        return (
+          <section
+            data-testid="practitioner-rule-compliance-audit"
+            aria-label={audit.ruleTitle}
+            className="bg-white rounded-2xl border border-[#E2E8F0] p-6 sm:p-8 shadow-2xs space-y-4"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-blue-50 border border-blue-200 text-[#1D4ED8] text-xs font-semibold uppercase tracking-wider">
+                <Scale className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{audit.badge}</span>
+              </div>
+              <span className="text-xs text-slate-500 font-mono">{audit.ruleCitation}</span>
+            </div>
+
+            <div className="space-y-1">
+              <h2 className="text-lg sm:text-xl font-bold text-[#0F172A] tracking-tight">
+                {audit.ruleTitle}
+              </h2>
+              <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                {audit.forensicCheck}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+              <div className="bg-slate-900 rounded-xl p-4 text-slate-200 font-mono text-xs flex flex-col justify-between gap-2">
+                <div className="flex items-center gap-2 text-slate-400 text-[11px] uppercase tracking-wider">
+                  <Terminal className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Terminal Forensic Inspection Check</span>
+                </div>
+                <code className="text-emerald-400 break-all select-all">{audit.auditCommand}</code>
+                <div className="text-[10px] text-slate-400 pt-1 border-t border-slate-800">
+                  Expected: 0 matches (zero unredacted strings in exported file)
+                </div>
+              </div>
+
+              <div className="bg-[#F9F9F8] border border-[#E2E8F0] rounded-xl p-4 flex flex-col justify-between gap-2 text-xs">
+                <div>
+                  <div className="text-xs font-bold text-[#0F172A] mb-1">
+                    Litigation Paralegal Verification Note
+                  </div>
+                  <p className="text-slate-600 leading-relaxed">{audit.paralegalTip}</p>
+                </div>
+                <div className="pt-2 border-t border-slate-200 flex items-center justify-between text-[11px]">
+                  <span className="text-slate-500">Local Execution: 0 bytes uploaded</span>
+                  <a
+                    href="/privacy"
+                    title={getDescriptiveLinkTitle('/privacy', 'Verify zero-upload privacy policy')}
+                    onClick={(e) => navigate(e, '/privacy')}
+                    className="text-[#1D4ED8] font-semibold hover:underline"
+                  >
+                    Privacy Architecture →
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* People-First Author & QA Review Attribution */}
+            <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+              <div className="flex items-center gap-2">
+                <UserCheck className="w-4 h-4 text-[#1D4ED8] shrink-0" aria-hidden="true" />
+                <span>
+                  Authored &amp; verified by{' '}
+                  <a
+                    href={AUTHOR_PROFILE_ROUTE}
+                    title={getDescriptiveLinkTitle(AUTHOR_PROFILE_ROUTE, 'Faisal Hassan Dar author profile')}
+                    onClick={(e) => navigate(e, AUTHOR_PROFILE_ROUTE)}
+                    className="font-semibold text-[#0F172A] hover:text-[#1D4ED8] underline"
+                  >
+                    {PRIMARY_AUTHOR.name}
+                  </a>{' '}
+                  ({PRIMARY_AUTHOR.shortRole}) with {TECHNICAL_REVIEWER.name}.
+                </span>
+              </div>
+              <a
+                href="/about"
+                title={getDescriptiveLinkTitle('/about', 'Read our testing methodology on the about page')}
+                onClick={(e) => navigate(e, '/about')}
+                className="font-semibold text-[#1D4ED8] hover:underline"
+              >
+                Editorial &amp; Testing Methodology →
+              </a>
+            </div>
+          </section>
+        );
+      })()}
 
       {/* 6. Related High-Intent Guides & Companion Tools */}
       <section className="bg-white rounded-2xl border border-[#E2E8F0] p-6 sm:p-8 shadow-2xs">
