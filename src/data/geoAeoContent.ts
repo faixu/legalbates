@@ -132,6 +132,21 @@ export const QUICK_ANSWER_CAPSULES: Record<string, QuickAnswerCapsule> = {
     answer:
       'FRCP Rule 34 requires organized, labeled productions without naming Bates explicitly, yet court ESI orders make sequential Bates numbers effectively mandatory in civil discovery. Do not Bates-stamp pleadings; use slip-sheets for native Excel files, and stamp clean vector sequences last.',
   },
+  '/guides/how-to-add-exhibit-stickers-to-pdf': {
+    label: 'Quick Answer',
+    answer:
+      "To add exhibit stickers to PDFs without Adobe Acrobat, use a client-side browser tool like LegalBates that embeds color-coded Plaintiff, Defendant, or Joint labels directly onto each exhibit's first page. Place stickers in the bottom-right corner above Bates numbers, keep consistent dimensions and case prefixes, and avoid covering signatures or CM/ECF headers.",
+  },
+  '/guides/pdf-metadata-sanitization-legal-guide': {
+    label: 'Quick Answer',
+    answer:
+      'Legal PDFs hide Document Info fields, XMP XML packets, edit histories, comment authors, and sometimes AI-generated content provenance tags that leak privileged work product. Before filing or sharing under ABA Rule 1.6, strip metadata dictionaries and XMP streams locally in your browser, flatten annotations, and verify empty fields before release.',
+  },
+  '/guides/confidentiality-watermarks-for-legal-pdfs': {
+    label: 'Quick Answer',
+    answer:
+      "Add Draft, Confidential, or Attorneys' Eyes Only watermarks without Adobe Acrobat using a zero-upload browser tool that stamps semi-transparent vector text behind or across page margins. Visible watermarks deter misuse and establish notice while keeping scans legible in print, though no watermark can fully prevent screenshots, phone photos, or manual copying.",
+  },
 };
 
 export function getQuickAnswerCapsuleForRoute(rawRoute: string): QuickAnswerCapsule | null {

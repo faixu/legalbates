@@ -57,6 +57,9 @@ export const ROUTE_LINK_TITLES: Record<string, string> = {
   '/guides/what-happens-if-pdf-is-not-redacted-properly': 'Improper PDF Redaction Risks and Protection Guide',
   '/guides/free-vs-paid-pdf-redaction-software': 'Free vs Paid PDF Redaction Software Guide',
   '/guides/bates-numbering-requirements-for-legal-discovery': 'Bates Numbering Requirements for Legal Discovery Guide',
+  '/guides/how-to-add-exhibit-stickers-to-pdf': 'How to Add Exhibit Stickers to PDFs Without Adobe Guide',
+  '/guides/pdf-metadata-sanitization-legal-guide': 'Legal Document Metadata Sanitization and AI Tags Guide',
+  '/guides/confidentiality-watermarks-for-legal-pdfs': 'Confidentiality and Privilege Watermarks for Legal PDFs Guide',
   '/bates-numbering-guide': 'Bates Numbering Pillar Hub',
   '/pdf-redaction-guide': 'PDF Redaction Pillar Hub',
   '/research/state-of-client-side-pdf-security-2026':

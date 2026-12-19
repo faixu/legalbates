@@ -736,6 +736,18 @@ export function getBreadcrumbsForRoute(route: string): BreadcrumbItem[] {
       category: { label: 'Guides', route: '/guides' },
       label: 'Bates Numbering Requirements for Discovery',
     },
+    '/guides/how-to-add-exhibit-stickers-to-pdf': {
+      category: { label: 'Guides', route: '/guides' },
+      label: 'How to Add Exhibit Stickers to PDFs',
+    },
+    '/guides/pdf-metadata-sanitization-legal-guide': {
+      category: { label: 'Guides', route: '/guides' },
+      label: 'Legal Document Metadata Sanitization Guide',
+    },
+    '/guides/confidentiality-watermarks-for-legal-pdfs': {
+      category: { label: 'Guides', route: '/guides' },
+      label: 'Confidentiality Watermarks for Legal PDFs',
+    },
     '/research/state-of-client-side-pdf-security-2026': {
       category: { label: 'Guides', route: '/guides' },
       label: '2026 Client-Side PDF Security Report',

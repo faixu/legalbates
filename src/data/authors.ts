@@ -130,6 +130,9 @@ export const ROUTE_EDITORIAL_DATES: Record<string, { publishedIso: string; updat
   '/guides/what-happens-if-pdf-is-not-redacted-properly': { publishedIso: '2026-12-15', updatedIso: '2026-12-15', reviewedIso: '2026-12-15' },
   '/guides/free-vs-paid-pdf-redaction-software': { publishedIso: '2026-12-15', updatedIso: '2026-12-15', reviewedIso: '2026-12-15' },
   '/guides/bates-numbering-requirements-for-legal-discovery': { publishedIso: '2026-12-15', updatedIso: '2026-12-15', reviewedIso: '2026-12-15' },
+  '/guides/how-to-add-exhibit-stickers-to-pdf': { publishedIso: '2026-12-19', updatedIso: '2026-12-19', reviewedIso: '2026-12-19' },
+  '/guides/pdf-metadata-sanitization-legal-guide': { publishedIso: '2026-12-19', updatedIso: '2026-12-19', reviewedIso: '2026-12-19' },
+  '/guides/confidentiality-watermarks-for-legal-pdfs': { publishedIso: '2026-12-19', updatedIso: '2026-12-19', reviewedIso: '2026-12-19' },
   '/research/state-of-client-side-pdf-security-2026': { publishedIso: '2026-12-09', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
   '/compare/legalbates-vs-adobe-acrobat': { publishedIso: '2026-12-08', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
   '/compare/legalbates-vs-smallpdf-sejda': { publishedIso: '2026-12-08', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
@@ -290,6 +293,9 @@ const YMYL_CIVIC_LEGAL_ROUTES = new Set<string>([
   '/guides/what-happens-if-pdf-is-not-redacted-properly',
   '/guides/free-vs-paid-pdf-redaction-software',
   '/guides/bates-numbering-requirements-for-legal-discovery',
+  '/guides/how-to-add-exhibit-stickers-to-pdf',
+  '/guides/pdf-metadata-sanitization-legal-guide',
+  '/guides/confidentiality-watermarks-for-legal-pdfs',
 ]);
 
 export function getYmylReliabilityNoticeForRoute(rawRoute: string): YmylReliabilityNotice | null {
