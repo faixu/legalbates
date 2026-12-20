@@ -845,6 +845,9 @@ export const GuideArticlePageView: React.FC<GuideArticlePageViewProps> = ({
   const seoDef = getRouteSeoPageDefinition(articleRoute);
   const proof = getProofAndTrustForRoute(articleRoute);
   const otherGuides = GUIDE_HUB_ARTICLES.filter((g) => g.slug !== article.slug);
+  const guideIndex = GUIDE_HUB_ARTICLES.findIndex((g) => g.slug === article.slug);
+  const prevGuide = guideIndex > 0 ? GUIDE_HUB_ARTICLES[guideIndex - 1] : null;
+  const nextGuide = guideIndex >= 0 && guideIndex < GUIDE_HUB_ARTICLES.length - 1 ? GUIDE_HUB_ARTICLES[guideIndex + 1] : null;
 
   return (
     <div data-testid="standalone-guide-article-view" className="space-y-10">
@@ -1363,6 +1366,55 @@ export const GuideArticlePageView: React.FC<GuideArticlePageViewProps> = ({
             ))}
           </div>
         </section>
+      )}
+
+      {/* Sequential Multi-Article Next/Prev Crawlable Navigation */}
+      {(prevGuide || nextGuide) && (
+        <nav
+          aria-label="Article Sequence Navigation"
+          data-testid="guide-sequence-navigation"
+          className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4"
+        >
+          {prevGuide ? (
+            <a
+              href={`/guides/${prevGuide.slug}`}
+              rel="prev"
+              title={getDescriptiveLinkTitle(`/guides/${prevGuide.slug}`, `Previous Guide: ${prevGuide.title}`)}
+              onClick={(e) => navigateInternalLink(e, `/guides/${prevGuide.slug}`, onNavigateToRoute)}
+              className="group p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 hover:border-[#2563EB] hover:bg-[#F8FAFC]/50 transition-all flex flex-col justify-between shadow-2xs"
+            >
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 mb-2 group-hover:text-[#2563EB]">
+                <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Previous Guide</span>
+              </div>
+              <div className="text-sm font-bold text-[#0F172A] group-hover:text-[#2563EB] line-clamp-2 leading-snug">
+                {prevGuide.title}
+              </div>
+            </a>
+          ) : (
+            <div className="hidden sm:block" aria-hidden="true" />
+          )}
+
+          {nextGuide ? (
+            <a
+              href={`/guides/${nextGuide.slug}`}
+              rel="next"
+              title={getDescriptiveLinkTitle(`/guides/${nextGuide.slug}`, `Next Guide: ${nextGuide.title}`)}
+              onClick={(e) => navigateInternalLink(e, `/guides/${nextGuide.slug}`, onNavigateToRoute)}
+              className="group p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 hover:border-[#2563EB] hover:bg-[#F8FAFC]/50 transition-all flex flex-col justify-between text-left sm:text-right shadow-2xs"
+            >
+              <div className="flex items-center sm:justify-end gap-1.5 text-xs font-semibold text-slate-500 mb-2 group-hover:text-[#2563EB]">
+                <span>Next Guide</span>
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              </div>
+              <div className="text-sm font-bold text-[#0F172A] group-hover:text-[#2563EB] line-clamp-2 leading-snug">
+                {nextGuide.title}
+              </div>
+            </a>
+          ) : (
+            <div className="hidden sm:block" aria-hidden="true" />
+          )}
+        </nav>
       )}
 
       {/* Continue Reading Other Guides */}

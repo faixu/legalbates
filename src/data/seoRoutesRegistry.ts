@@ -6869,6 +6869,24 @@ export function renderStaticRouteHtml(
           .join('')}
         ${isStandalone ? '<a href="/guides" title="Legal PDF Guides">All Legal PDF Practice Guides</a>' : `<a href="/guides/${escapeHtml(art.slug)}" title="${escapeHtml(getDescriptiveLinkTitle(`/guides/${art.slug}`, art.title))}">Read ${escapeHtml(art.title.split(':')[0].replace(/\s*\([^)]*\)\s*$/, '').replace(/\s+for Small Law Firms$/, '').trim())}</a>`}
       </div>
+      ${(() => {
+        if (!isStandalone) return '';
+        const guideIndex = GUIDE_HUB_ARTICLES.findIndex((g) => g.slug === art.slug);
+        if (guideIndex === -1) return '';
+        const prevGuide = guideIndex > 0 ? GUIDE_HUB_ARTICLES[guideIndex - 1] : null;
+        const nextGuide = guideIndex < GUIDE_HUB_ARTICLES.length - 1 ? GUIDE_HUB_ARTICLES[guideIndex + 1] : null;
+        if (!prevGuide && !nextGuide) return '';
+        return `<nav aria-label="Article Sequence Navigation" data-testid="guide-sequence-navigation" class="mt-6 pt-5 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          ${prevGuide ? `<a href="/guides/${escapeHtml(prevGuide.slug)}" rel="prev" title="${escapeHtml(getDescriptiveLinkTitle(`/guides/${prevGuide.slug}`, `Previous Guide: ${prevGuide.title}`))}" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-500 hover:bg-white text-left block">
+            <span class="block text-xs font-semibold text-slate-500 mb-1">← Previous Guide</span>
+            <span class="text-sm font-bold text-slate-900 line-clamp-1">${escapeHtml(prevGuide.title)}</span>
+          </a>` : '<div></div>'}
+          ${nextGuide ? `<a href="/guides/${escapeHtml(nextGuide.slug)}" rel="next" title="${escapeHtml(getDescriptiveLinkTitle(`/guides/${nextGuide.slug}`, `Next Guide: ${nextGuide.title}`))}" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-500 hover:bg-white text-left sm:text-right block">
+            <span class="block text-xs font-semibold text-slate-500 mb-1">Next Guide →</span>
+            <span class="text-sm font-bold text-slate-900 line-clamp-1">${escapeHtml(nextGuide.title)}</span>
+          </a>` : '<div></div>'}
+        </nav>`;
+      })()}
     </article>`;
   };
 
@@ -8232,6 +8250,24 @@ export function renderStaticRouteHtml(
   html = html.replace(/\s*<link\s+[^>]*rel="alternate"[^>]*hreflang="(?:x-default|en)"[^>]*\/?>/gi, '');
   const hreflangTags = `<link rel="alternate" hreflang="x-default" href="${escapeHtml(canonicalUrl)}" />\n    <link rel="alternate" hreflang="en" href="${escapeHtml(canonicalUrl)}" />`;
   html = html.replace(canonicalTag, `${canonicalTag}\n    ${hreflangTags}`);
+
+  // Upsert rel="prev" and rel="next" links for sequential guide article navigation
+  html = html.replace(/\s*<link\s+[^>]*rel="(?:prev|next)"[^>]*\/?>/gi, '');
+  if (def.route.startsWith('/guides/') && def.route !== '/guides') {
+    const slug = def.route.replace(/^\/guides\//, '');
+    const guideIndex = GUIDE_HUB_ARTICLES.findIndex((g) => g.slug === slug);
+    if (guideIndex !== -1) {
+      const prevGuide = guideIndex > 0 ? GUIDE_HUB_ARTICLES[guideIndex - 1] : null;
+      const nextGuide = guideIndex < GUIDE_HUB_ARTICLES.length - 1 ? GUIDE_HUB_ARTICLES[guideIndex + 1] : null;
+      const paginationTags = [
+        prevGuide ? `<link rel="prev" href="https://www.legalbates.com/guides/${prevGuide.slug}" />` : '',
+        nextGuide ? `<link rel="next" href="https://www.legalbates.com/guides/${nextGuide.slug}" />` : '',
+      ].filter(Boolean).join('\n    ');
+      if (paginationTags) {
+        html = html.replace(canonicalTag, `${canonicalTag}\n    ${paginationTags}`);
+      }
+    }
+  }
 
   // Sync hero LCP preload link to match this route's primary comparison SVG
   const heroPreloadTag = `<link rel="preload" id="hero-lcp-preload" as="image" href="${escapeHtml(proof.comparisonImage.src)}" fetchpriority="high" />`;

@@ -3458,4 +3458,97 @@ test('Request #10 GSC CTR, Keyword Cannibalization, Indexability & Structured Da
   assert.ok(markdownHtml.includes('Export PDFs to Clean Markdown for LLMs, RAG Pipelines &amp; NotebookLM'));
 });
 
+test('Google Search Central Technical SEO Strategies: Canonical consolidation, hreflang, article sequence rel=next/prev, HSTS, robots.txt & true 404/410', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const {
+    GUIDE_HUB_ARTICLES,
+    renderStaticRouteHtml,
+  } = await import('../data/seoRoutesRegistry');
+
+  // 1. Dynamic route rendering metadata & canonical synchronization
+  const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
+  assert.ok(!indexHtml.includes('rel="canonical"'), 'index.html template must not hardcode static canonical');
+  const renderedHome = renderStaticRouteHtml('/', indexHtml);
+  assert.ok(renderedHome.includes('<meta name="description"'), 'Prerendered homepage must contain meta description');
+  assert.ok(renderedHome.includes('Free online PDF redactor and Bates stamping tool'), 'Prerendered homepage meta description content');
+  assert.ok(renderedHome.includes('<link rel="canonical" id="canonical-url-link" href="https://www.legalbates.com/" />'), 'Prerendered homepage must have self-referencing canonical');
+  assert.ok(renderedHome.includes('<link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/" />'), 'Prerendered homepage must have x-default hreflang');
+  assert.ok(renderedHome.includes('<link rel="alternate" hreflang="en" href="https://www.legalbates.com/" />'), 'Prerendered homepage must have en hreflang');
+  assert.ok(renderedHome.includes('<meta property="og:title"'), 'Prerendered homepage must have og:title');
+  assert.ok(renderedHome.includes('<meta property="og:description"'), 'Prerendered homepage must have og:description');
+  assert.ok(renderedHome.includes('<meta property="og:url" id="og-url-meta" content="https://www.legalbates.com/" />'), 'Prerendered homepage must have og:url');
+  assert.ok(renderedHome.includes('<meta name="twitter:title"'), 'Prerendered homepage must have twitter:title');
+  assert.ok(renderedHome.includes('<meta name="twitter:description"'), 'Prerendered homepage must have twitter:description');
+
+  // 2. Multi-article sequential crawlability: rel="prev" & rel="next" on all 27 guides
+  assert.equal(GUIDE_HUB_ARTICLES.length, 27, 'Expected exactly 27 guide articles in registry');
+
+  // First guide
+  const firstGuide = GUIDE_HUB_ARTICLES[0];
+  const secondGuide = GUIDE_HUB_ARTICLES[1];
+  const firstHtml = renderStaticRouteHtml(`/guides/${firstGuide.slug}`, indexHtml);
+  assert.ok(!firstHtml.includes('rel="prev"'), 'First guide should not have rel="prev"');
+  assert.ok(
+    firstHtml.includes(`<link rel="next" href="https://www.legalbates.com/guides/${secondGuide.slug}" />`),
+    `First guide should link rel="next" to ${secondGuide.slug}`
+  );
+
+  // Last guide
+  const lastGuide = GUIDE_HUB_ARTICLES[GUIDE_HUB_ARTICLES.length - 1];
+  const penultGuide = GUIDE_HUB_ARTICLES[GUIDE_HUB_ARTICLES.length - 2];
+  const lastHtml = renderStaticRouteHtml(`/guides/${lastGuide.slug}`, indexHtml);
+  assert.ok(!lastHtml.includes('rel="next"'), 'Last guide should not have rel="next"');
+  assert.ok(
+    lastHtml.includes(`<link rel="prev" href="https://www.legalbates.com/guides/${penultGuide.slug}" />`),
+    `Last guide should link rel="prev" to ${penultGuide.slug}`
+  );
+
+  // Middle guide check (e.g. guide index 5)
+  const midGuide = GUIDE_HUB_ARTICLES[5];
+  const prevMidGuide = GUIDE_HUB_ARTICLES[4];
+  const nextMidGuide = GUIDE_HUB_ARTICLES[6];
+  const midHtml = renderStaticRouteHtml(`/guides/${midGuide.slug}`, indexHtml);
+  assert.ok(
+    midHtml.includes(`<link rel="prev" href="https://www.legalbates.com/guides/${prevMidGuide.slug}" />`),
+    'Middle guide should have rel="prev"'
+  );
+  assert.ok(
+    midHtml.includes(`<link rel="next" href="https://www.legalbates.com/guides/${nextMidGuide.slug}" />`),
+    'Middle guide should have rel="next"'
+  );
+  assert.ok(midHtml.includes('data-testid="guide-sequence-navigation"'), 'Guide should render visible sequence navigation bar');
+
+  // 3. HTTPS Strict-Transport-Security parity across all configs
+  const serverTs = fs.readFileSync(path.resolve(process.cwd(), 'server.ts'), 'utf-8');
+  const vercelJson = fs.readFileSync(path.resolve(process.cwd(), 'vercel.json'), 'utf-8');
+  const publicHeaders = fs.readFileSync(path.resolve(process.cwd(), 'public/_headers'), 'utf-8');
+  for (const [name, content] of [
+    ['server.ts', serverTs],
+    ['vercel.json', vercelJson],
+    ['_headers', publicHeaders],
+  ] as const) {
+    assert.ok(
+      content.includes('max-age=63072000; includeSubDomains; preload'),
+      `Expected Strict-Transport-Security in ${name}`
+    );
+  }
+
+  // 4. Robots.txt Googlebot resource accessibility and state-changing endpoint blocking
+  const robotsTxt = fs.readFileSync(path.resolve(process.cwd(), 'public/robots.txt'), 'utf-8');
+  assert.ok(robotsTxt.includes('Allow: /'), 'robots.txt must allow root');
+  assert.ok(robotsTxt.includes('Allow: /assets/'), 'robots.txt must allow static assets');
+  assert.ok(robotsTxt.includes('Disallow: /api/'), 'robots.txt must disallow internal state-changing APIs');
+  assert.ok(robotsTxt.includes('Sitemap: https://www.legalbates.com/sitemap.xml'), 'robots.txt must declare sitemap location');
+
+  // 5. True 404 & 410 headers (never soft 404)
+  const html404 = fs.readFileSync(path.resolve(process.cwd(), 'public/404.html'), 'utf-8');
+  const html410 = fs.readFileSync(path.resolve(process.cwd(), 'public/410.html'), 'utf-8');
+  assert.ok(html404.includes('content="noindex, nofollow"'), '404.html must have noindex, nofollow');
+  assert.ok(html410.includes('content="noindex, nofollow"'), '410.html must have noindex, nofollow');
+  assert.ok(serverTs.includes('sendNotFound'), 'server.ts must use dedicated sendNotFound handler');
+  assert.ok(serverTs.includes("res.status(404)"), 'server.ts must set HTTP status 404');
+  assert.ok(serverTs.includes("res.status(410)"), 'server.ts must set HTTP status 410');
+});
+
 
