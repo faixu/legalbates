@@ -50,6 +50,8 @@ export const ALL_SITEMAP_DIRECTORY_GROUPS: DirectoryGroup[] = [
       { label: 'PDF Exhibit Sticker & Court Stamp Tool', route: '/exhibit-sticker-pdf', title: 'Exhibit Sticker PDF Tool' },
       { label: 'Privilege & Confidentiality Stamps', route: '/privilege-watermark-pdf', title: 'Privilege Watermark PDF' },
       { label: 'Court Exhibit Merger & Slip-Sheets', route: '/merge-court-exhibits', title: 'Merge Court Exhibits' },
+      { label: 'Free Bates Numbering Software', route: '/bates-numbering-software', title: 'Free Bates Numbering Software Guide' },
+      { label: 'Free PDF Redaction Tool Guide', route: '/free-pdf-redaction-tool', title: 'Free PDF Redaction Tool Guide' },
       { label: 'Split Discovery PDF by Bates Range', route: '/split-discovery-pdf', title: 'Split Discovery PDF' },
       { label: 'Normalize PDF Margins (US Letter)', route: '/normalize-pdf-margins', title: 'Normalize PDF Margins' },
       { label: 'Evidence Photo Prep & EXIF Stripper', route: '/evidence-photo-prep', title: 'Evidence Photo Prep Tool' },

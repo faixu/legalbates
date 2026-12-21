@@ -1782,6 +1782,7 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
     summary:
       'Diagnose why Adobe Acrobat, Chrome, and federal CM/ECF portals reject documents with a malformed PDF structure—from corrupted cross-reference (xref) tables and missing %%EOF markers to broken object streams—and learn how to fix a malformed PDF structure locally in your browser with zero server uploads.',
     readingTime: '9 min read',
+    dateModified: '2026-12-20',
     topCallout: {
       eyebrow: '100% Local PDF Structural Repair & EOF Recovery',
       description:

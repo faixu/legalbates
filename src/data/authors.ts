@@ -97,7 +97,7 @@ export function formatIsoDateLabel(isoDate: string): string {
  * workflow, or verification fixtures actually change.
  */
 export const ROUTE_EDITORIAL_DATES: Record<string, { publishedIso: string; updatedIso: string; reviewedIso?: string }> = {
-  '/': { publishedIso: '2026-12-07', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
+  '/': { publishedIso: '2026-12-07', updatedIso: '2026-12-20', reviewedIso: '2026-12-20' },
   '/bates-stamp-pdf': { publishedIso: '2026-12-07', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
   '/redact-pdf': { publishedIso: '2026-12-07', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
   '/sanitize-pdf-metadata': { publishedIso: '2026-12-07', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
@@ -105,7 +105,7 @@ export const ROUTE_EDITORIAL_DATES: Record<string, { publishedIso: string; updat
   '/financial-redaction': { publishedIso: '2026-12-08', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
   '/repair-pdf': { publishedIso: '2026-12-10', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
   '/merge-court-exhibits': { publishedIso: '2026-12-07', updatedIso: '2026-12-12', reviewedIso: '2026-12-12' },
-  '/bates-numbering': { publishedIso: '2026-12-07', updatedIso: '2026-12-13', reviewedIso: '2026-12-13' },
+  '/bates-numbering': { publishedIso: '2026-12-07', updatedIso: '2026-12-20', reviewedIso: '2026-12-20' },
   '/free-pdf-redaction-tool': { publishedIso: '2026-12-16', updatedIso: '2026-12-16', reviewedIso: '2026-12-16' },
   '/bates-numbering-software': { publishedIso: '2026-12-16', updatedIso: '2026-12-16', reviewedIso: '2026-12-16' },
   '/tools/redact-medical-records-pdf': { publishedIso: '2026-12-08', updatedIso: '2026-12-12', reviewedIso: '2026-12-12' },
@@ -118,7 +118,7 @@ export const ROUTE_EDITORIAL_DATES: Record<string, { publishedIso: string; updat
   '/guides/bates-numbering-best-practices': { publishedIso: '2026-12-07', updatedIso: '2026-12-11', reviewedIso: '2026-12-11' },
   '/guides/how-client-side-redaction-works': { publishedIso: '2026-12-07', updatedIso: '2026-12-11', reviewedIso: '2026-12-11' },
   '/guides/how-to-check-if-pdf-is-properly-redacted': { publishedIso: '2026-12-08', updatedIso: '2026-12-11', reviewedIso: '2026-12-11' },
-  '/guides/malformed-pdf-structure': { publishedIso: '2026-12-09', updatedIso: '2026-12-12', reviewedIso: '2026-12-12' },
+  '/guides/malformed-pdf-structure': { publishedIso: '2026-12-09', updatedIso: '2026-12-20', reviewedIso: '2026-12-20' },
   '/guides/legal-pdf-how-to-questions': { publishedIso: '2026-12-09', updatedIso: '2026-12-15', reviewedIso: '2026-12-15' },
   '/guides/how-to-redact-bank-statements-pdf': { publishedIso: '2026-12-15', updatedIso: '2026-12-15', reviewedIso: '2026-12-15' },
   '/guides/can-you-remove-bates-numbers-from-pdf': { publishedIso: '2026-12-15', updatedIso: '2026-12-15', reviewedIso: '2026-12-15' },
