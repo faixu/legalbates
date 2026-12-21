@@ -55,6 +55,110 @@ export const NordicEditorialHomeSections: React.FC<NordicEditorialHomeSectionsPr
 
   return (
     <div className="space-y-16">
+      {/* Flagship Workflow Spotlight — /bates-numbering */}
+      <section
+        aria-labelledby="flagship-bates-heading"
+        data-testid="home-bates-spotlight"
+        className="bg-white border border-zinc-200 rounded-2xl p-6 sm:p-8 shadow-2xs"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="lg:col-span-7 space-y-3">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-blue-700">
+              Flagship Discovery Workflow · 100% Local Browser RAM
+            </p>
+            <h2
+              id="flagship-bates-heading"
+              className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950"
+            >
+              Sequential Bates Numbering for Discovery &amp; Court Exhibits
+            </h2>
+            <p className="text-sm sm:text-base text-zinc-600 leading-relaxed max-w-2xl">
+              Apply custom party prefixes, confidentiality suffixes, zero-padded sequential numbers, and 32pt safe-margin stamps across single PDFs or multi-file discovery batches—with zero server uploads, no watermarks, and an automatic Chain-of-Custody range log.
+            </p>
+            <div className="pt-2 flex flex-wrap items-center gap-3">
+              <a
+                href="/bates-numbering"
+                title="Open Free Bates Numbering Tool"
+                onClick={(e) => handleLinkClick(e, '/bates-numbering')}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors whitespace-nowrap"
+              >
+                <span>Open Bates Numbering Tool</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+              <a
+                href="/guides/how-to-add-bates-numbers-to-pdf"
+                title="How to Add Bates Numbers to a PDF"
+                onClick={(e) => handleLinkClick(e, '/guides/how-to-add-bates-numbers-to-pdf')}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-zinc-200 bg-zinc-50 hover:border-blue-600 hover:text-blue-700 text-zinc-800 text-sm font-medium transition-colors whitespace-nowrap"
+              >
+                <span>Step-by-Step How-To</span>
+              </a>
+              <a
+                href="/guides/bates-number-examples"
+                title="Bates Numbering Examples and Format Previewer"
+                onClick={(e) => handleLinkClick(e, '/guides/bates-number-examples')}
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 hover:text-blue-800 hover:underline px-2 py-2"
+              >
+                <span>Bates Format Examples →</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 rounded-xl bg-zinc-50 border border-zinc-200 p-5 space-y-3">
+            <div className="flex items-center justify-between border-b border-zinc-200 pb-2">
+              <span className="text-xs font-semibold uppercase tracking-wider text-zinc-700">
+                Common Bates Format Examples
+              </span>
+              <span className="font-mono text-[11px] text-zinc-500">32pt safe margin</span>
+            </div>
+            <ul className="space-y-2 text-xs">
+              {[
+                { label: 'Plaintiff Discovery', sample: 'PLTF-000001' },
+                { label: 'Defendant Production', sample: 'DEF-001201' },
+                { label: 'Protective Order', sample: 'ACME-000001-CONFIDENTIAL' },
+                { label: 'Court Motion Exhibit', sample: 'EXH-A-0001' },
+              ].map((ex) => (
+                <li
+                  key={ex.sample}
+                  className="flex items-center justify-between gap-3 bg-white border border-zinc-200 rounded-lg px-3 py-2"
+                >
+                  <span className="text-zinc-600 font-medium">{ex.label}</span>
+                  <code className="font-mono font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">
+                    {ex.sample}
+                  </code>
+                </li>
+              ))}
+            </ul>
+            <div className="pt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+              <a
+                href="/guides/bates-numbering-best-practices"
+                title="Bates Numbering Best Practices"
+                onClick={(e) => handleLinkClick(e, '/guides/bates-numbering-best-practices')}
+                className="text-zinc-600 hover:text-blue-700 underline underline-offset-2"
+              >
+                Best practices
+              </a>
+              <a
+                href="/guides/bates-numbering-requirements-for-legal-discovery"
+                title="FRCP 34 Bates Numbering Requirements"
+                onClick={(e) => handleLinkClick(e, '/guides/bates-numbering-requirements-for-legal-discovery')}
+                className="text-zinc-600 hover:text-blue-700 underline underline-offset-2"
+              >
+                FRCP 34 rules
+              </a>
+              <a
+                href="/guides/bates-numbering-without-adobe-acrobat"
+                title="Bates Numbering Without Adobe Acrobat"
+                onClick={(e) => handleLinkClick(e, '/guides/bates-numbering-without-adobe-acrobat')}
+                className="text-zinc-600 hover:text-blue-700 underline underline-offset-2"
+              >
+                Without Adobe
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Directly Below the Main Document Stage Workbench: Browser-RAM Trust & Comparison Section */}
       <BrowserRamTrustSection onNavigateToRoute={onNavigateToRoute} />
 
@@ -128,7 +232,7 @@ export const NordicEditorialHomeSections: React.FC<NordicEditorialHomeSectionsPr
             onClick={(e) => handleLinkClick(e, '/tools')}
             className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 hover:text-blue-800 whitespace-nowrap shrink-0"
           >
-            <span>Browse All Utilities</span>
+            <span>All Legal Tools</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>
         </div>

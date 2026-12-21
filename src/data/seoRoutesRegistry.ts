@@ -68,7 +68,6 @@ import {
   RESEARCH_REPORT_ROUTE,
 } from './researchReport';
 import {
-  GENERIC_PDF_TOOLS_CATALOG,
   GENERIC_PDF_TOOL_MAP,
   GENERIC_PDF_TOOL_ROUTES,
   getGenericPdfToolByRoute,
@@ -215,12 +214,12 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
       description:
         'Follow how sequential DEF- numbering carries across three discovery PDFs, test moving a blocked bottom-right stamp to Top-Right 36pt on a scanned exhibit, or launch the zero-upload Bates stamper directly in your browser.',
       ctaLabel: 'Open Free Browser Bates Numbering Tool',
-      ctaRoute: '/bates-stamp-pdf',
+      ctaRoute: '/bates-numbering',
       trustLine: 'Downloadable 3-PDF DEF- Sample Batch · Zero Server Uploads · Original Text Stays Searchable',
     },
     primaryToolLink: {
       anchorText: 'Open Free Browser Bates Numbering Tool',
-      route: '/bates-stamp-pdf',
+      route: '/bates-numbering',
     },
     secondaryLinks: [
       {
@@ -339,12 +338,12 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
       description:
         'Skip Adobe Acrobat Pro subscriptions and buried Header & Footer menus. Stamp sequential Bates numbers across single or multi-file discovery PDFs free in your browser.',
       ctaLabel: 'Start Bates Stamping Without Adobe',
-      ctaRoute: '/',
+      ctaRoute: '/bates-numbering',
       trustLine: 'Up to 50MB • No server upload • Processed locally',
     },
     primaryToolLink: {
       anchorText: 'Start Bates Stamping Without Adobe',
-      route: '/',
+      route: '/bates-numbering',
     },
     secondaryLinks: [
       {
@@ -1769,10 +1768,10 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
     id: 'malformed-pdf-structure',
     slug: 'malformed-pdf-structure',
     categoryBadge: 'PDF Forensic Recovery • Structural Repair Guide',
-    title: 'Malformed PDF Structure: Causes, Fixes, and Safe Repair Steps',
-    seoTitle: 'Malformed PDF Structure: Causes & Safe Repair | LegalBates',
+    title: 'Fix Malformed PDF Structure: Instant Browser Repair Guide',
+    seoTitle: 'Fix Malformed PDF Structure Free (Instant) | LegalBates',
     metaDescription:
-      'Learn what causes a malformed PDF structure (corrupted xref tables, missing %%EOF markers, broken streams) and how to repair PDFs safely in your browser.',
+      'Fix "Malformed PDF structure", broken xref tables & missing %%EOF errors in seconds. Repair corrupted court PDFs free in your browser—zero uploads.',
     primaryKeyword: 'malformed pdf structure',
     secondaryKeywords: [
       'how to fix malformed pdf structure',
@@ -2447,10 +2446,22 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
     ],
     contextualLinks: [
       {
+        roleLabel: 'Step-by-Step Guide',
+        anchorText: 'How to Add Bates Numbers to a PDF (Step-by-Step Guide & Rules)',
+        route: '/guides/how-to-add-bates-numbers-to-pdf',
+        description: 'Follow a 3-PDF DEF- sample batch, move stamps off fax footers, and track supplemental start numbers.',
+      },
+      {
         roleLabel: 'Interactive Format Guide',
         anchorText: 'Bates Numbering Examples & Legal Discovery Formatting Guide',
         route: '/guides/bates-number-examples',
         description: 'Test PLTF-, DEF-, AEO, and Exhibit formats in our live interactive Bates Format Previewer.',
+      },
+      {
+        roleLabel: 'FRCP 34 Requirements',
+        anchorText: 'Bates Numbering Requirements for Legal Discovery',
+        route: '/guides/bates-numbering-requirements-for-legal-discovery',
+        description: 'Learn when Bates numbering is required under ESI protocols and how ranges track productions.',
       },
       {
         roleLabel: 'Adobe Alternative',
@@ -7995,8 +8006,9 @@ export function renderStaticRouteHtml(
               <span>LegalBates</span>
             </a>
             <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 text-sm font-medium text-zinc-700">
-              <a href="/bates-numbering" title="Free Bates Numbering Tool" class="px-3 py-2 rounded-lg whitespace-nowrap shrink-0">Legal Tools</a>
-              <a href="/merge-pdf" title="Merge PDF Files Online Free" class="px-3 py-2 rounded-lg whitespace-nowrap shrink-0">PDF Tools</a>
+              <a href="/tools" title="All Legal PDF Tools" class="px-3 py-2 rounded-lg whitespace-nowrap shrink-0">Legal Tools</a>
+              <a href="/bates-numbering" title="Free Bates Numbering Tool" class="px-3 py-2 rounded-lg whitespace-nowrap shrink-0">Bates Numbering</a>
+              <a href="/redact-pdf" title="Permanent PDF Redaction Tool" class="px-3 py-2 rounded-lg whitespace-nowrap shrink-0">Redaction</a>
               <a href="/guides" title="Legal PDF Guides" class="px-3 py-2 rounded-lg whitespace-nowrap shrink-0">Guides</a>
             </nav>
           </div>
@@ -8038,6 +8050,26 @@ export function renderStaticRouteHtml(
             <a href="/about" title="About LegalBates" class="text-xs font-semibold text-blue-700 hover:underline">Architecture &amp; Editorial Standards</a>
           </div>
           <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(LEGALBATES_WHAT_IS_ENTITY_BLOCK)}</p>
+        </section>`
+            : ''
+        }
+        ${
+          def.route === '/'
+            ? `<section data-testid="home-bates-spotlight" aria-label="Sequential Bates Numbering for Discovery and Court Exhibits" class="mt-8 p-6 sm:p-8 rounded-2xl border border-slate-200 bg-white space-y-4 text-left">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700">Flagship Discovery Workflow · 100% Local Browser RAM</p>
+              <h2 class="text-xl sm:text-2xl font-semibold text-slate-900 mt-1">Sequential Bates Numbering for Discovery &amp; Court Exhibits</h2>
+            </div>
+            <a href="/bates-numbering" title="Open Free Bates Numbering Tool" class="inline-flex items-center px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold">Open Bates Numbering Tool</a>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">Apply custom party prefixes, confidentiality suffixes, zero-padded sequential numbers (<code>PLTF-000001</code>, <code>DEF-001201</code>, <code>ACME-000001-CONFIDENTIAL</code>, <code>EXH-A-0001</code>), and 32pt safe-margin stamps across single PDFs or multi-file discovery batches with zero server uploads.</p>
+          <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-blue-700">
+            <a href="/guides/how-to-add-bates-numbers-to-pdf" title="How to Add Bates Numbers to a PDF">How to Add Bates Numbers to a PDF</a>
+            <a href="/guides/bates-number-examples" title="Bates Number Examples">Bates Number Examples</a>
+            <a href="/guides/bates-numbering-best-practices" title="Bates Numbering Best Practices">Bates Numbering Best Practices</a>
+            <a href="/guides/bates-numbering-requirements-for-legal-discovery" title="FRCP 34 Bates Numbering Requirements">FRCP 34 Bates Requirements</a>
+          </div>
         </section>`
             : ''
         }
@@ -8180,12 +8212,20 @@ export function renderStaticRouteHtml(
             </div>
           </div>
           <div class="pt-6 border-t border-slate-100">
-            <h2 class="text-[11px] font-semibold uppercase tracking-wider text-slate-900 mb-3">All Generic PDF Tools (Client-Side)</h2>
-            <ul class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-x-4 gap-y-2">
-              ${GENERIC_PDF_TOOLS_CATALOG.map(
-                (tool) =>
-                  `<li><a href="${escapeHtml(tool.route)}" title="${escapeHtml(getDescriptiveLinkTitle(tool.route, tool.label))}">${escapeHtml(tool.label)}</a></li>`
-              ).join('\n              ')}
+            <h2 class="text-[11px] font-semibold uppercase tracking-wider text-slate-900 mb-3">Legal Document Prep Utilities</h2>
+            <ul class="flex flex-wrap gap-x-5 gap-y-2">
+              <li><a href="/merge-pdf" title="Merge PDF Files Online Free">Merge PDF</a></li>
+              <li><a href="/split-pdf" title="Split PDF Files Online Free">Split PDF</a></li>
+              <li><a href="/compress-pdf" title="Compress PDF Files Locally">Compress PDF</a></li>
+              <li><a href="/repair-pdf" title="Repair Corrupted PDF Files">Repair PDF</a></li>
+              <li><a href="/ocr-pdf" title="OCR Scanned PDF Locally">OCR PDF</a></li>
+              <li><a href="/pdf-to-pdfa" title="Convert PDF to Archival PDF/A">PDF to PDF/A</a></li>
+              <li><a href="/pdf-to-markdown" title="Export PDF to Markdown">PDF to Markdown</a></li>
+              <li><a href="/add-page-numbers-pdf" title="Add Page Numbers to PDF">Page Numbers</a></li>
+              <li><a href="/watermark-pdf" title="Watermark PDF Locally">Watermark PDF</a></li>
+              <li><a href="/unlock-pdf" title="Unlock PDF Locally">Unlock PDF</a></li>
+              <li><a href="/protect-pdf" title="Password Protect PDF Locally">Protect PDF</a></li>
+              <li><a href="/compare-pdf" title="Compare Two PDF Documents">Compare PDF</a></li>
             </ul>
           </div>`
               : ''

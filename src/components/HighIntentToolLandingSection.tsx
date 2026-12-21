@@ -404,16 +404,34 @@ const HIGH_INTENT_CONTENT_BY_ROUTE: Record<HighIntentToolRoute, HighIntentLandin
     ],
     relatedGuides: [
       {
+        route: '/guides/how-to-add-bates-numbers-to-pdf',
+        title: 'How to Add Bates Numbers to a PDF',
+        anchorText: 'How to Add Bates Numbers to a PDF (Step-by-Step Guide)',
+        summary: 'Practice continuous DEF- numbering on a 3-PDF sample batch and learn footer relocation rules.',
+      },
+      {
         route: '/guides/bates-number-examples',
         title: 'Bates Number Examples',
         anchorText: 'Bates Numbering Examples & Interactive Format Previewer',
         summary: 'Test PLTF-000001, DEF-000001-CONFIDENTIAL, and multi-volume formats interactively.',
       },
       {
-        route: '/guides/bates-numbering-machine-history',
-        title: 'History of Bates Numbering Machine',
-        anchorText: 'History of the Bates Numbering Machine (1891 to Digital)',
-        summary: 'How Edwin G. Bates’s 1891 self-advancing stamp evolved into browser-native eDiscovery Bates numbering.',
+        route: '/guides/bates-numbering-best-practices',
+        title: 'Bates Numbering Best Practices',
+        anchorText: 'Bates Numbering Best Practices for Discovery',
+        summary: 'Avoid sequence gaps, clipped stamps, and improper re-stamping on litigation productions.',
+      },
+      {
+        route: '/guides/bates-numbering-requirements-for-legal-discovery',
+        title: 'FRCP 34 Bates Numbering Requirements',
+        anchorText: 'Bates Numbering Requirements for Legal Discovery',
+        summary: 'When Bates numbering is expected under FRCP 34 and ESI protocols, plus tracking checklists.',
+      },
+      {
+        route: '/guides/bates-numbering-without-adobe-acrobat',
+        title: 'Bates Numbering Without Adobe Acrobat',
+        anchorText: 'Bates Numbering Without Adobe Acrobat Pro',
+        summary: 'Compare free browser-native Bates stamping against Adobe Acrobat Pro workflows.',
       },
       {
         route: '/redact-pdf',
@@ -1295,6 +1313,87 @@ export const HighIntentToolLandingSection: React.FC<HighIntentToolLandingSection
               </div>
             ))}
           </div>
+        </section>
+      )}
+
+      {/* 2b. Visible Bates Format Examples & Reference Table (Rendered on pages with seoDef.examples) */}
+      {seoDef.examples && seoDef.examples.length > 0 && (
+        <section
+          aria-label="Format Examples and Real-World Reference"
+          data-testid="tool-examples-section"
+          className="bg-white rounded-2xl border border-[#E2E8F0] p-6 sm:p-8 shadow-2xs space-y-6"
+        >
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+              Real-World Discovery Conventions
+            </p>
+            <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight mt-1">
+              {route === '/bates-numbering'
+                ? 'Bates Numbering Examples & Standard Prefix Formats'
+                : 'Sample Output Formats & Conventions'}
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {seoDef.examples.map((ex) => (
+              <div
+                key={ex.codeSample}
+                className="p-4 rounded-xl bg-[#F9F9F8] border border-[#E2E8F0] space-y-2"
+              >
+                <div className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">
+                  {ex.label}
+                </div>
+                <div className="font-mono text-sm font-bold text-[#1D4ED8] bg-blue-50 border border-blue-100 px-2.5 py-1.5 rounded-lg break-all">
+                  {ex.codeSample}
+                </div>
+                <p className="text-xs text-[#475569] leading-relaxed">{ex.useCase}</p>
+              </div>
+            ))}
+          </div>
+
+          {route === '/bates-numbering' && (
+            <div className="overflow-x-auto rounded-xl border border-[#E2E8F0]">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="bg-[#F9F9F8] border-b border-[#E2E8F0]">
+                    <th scope="col" className="px-4 py-3 font-semibold text-[#0F172A]">
+                      Production Scenario
+                    </th>
+                    <th scope="col" className="px-4 py-3 font-semibold text-[#1D4ED8]">
+                      Example Bates Range
+                    </th>
+                    <th scope="col" className="px-4 py-3 font-semibold text-[#475569]">
+                      Recommended Position
+                    </th>
+                    <th scope="col" className="px-4 py-3 font-semibold text-[#475569]">
+                      Zero-Padding
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E2E8F0]">
+                  {[
+                    ['Civil Plaintiff Production', 'PLTF-000001 .. PLTF-000450', 'Bottom-right (32pt inset)', '6 digits'],
+                    ['Civil Defendant Production', 'DEF-001201 .. DEF-003850', 'Bottom-right (32pt inset)', '6 digits'],
+                    ['Protective Order / Confidential', 'ACME-000001-CONFIDENTIAL', 'Bottom-right + Bottom-left legend', '6 digits'],
+                    ['Motion or Trial Exhibit', 'EXH-A-0001 .. EXH-A-0042', 'Bottom-right (clear of sticker)', '4 digits'],
+                    ['Third-Party Subpoena Response', 'SUBP-000101 .. SUBP-000284', 'Top-right (32pt inset)', '6 digits'],
+                    ['Supplemental Rolling Volume', 'VOL2-PLTF-001481 .. 002100', 'Bottom-right (white-backing on)', '6 digits'],
+                  ].map(([scenario, range, position, digits]) => (
+                    <tr key={scenario} className="bg-white">
+                      <th scope="row" className="px-4 py-3 font-semibold text-[#0F172A]">
+                        {scenario}
+                      </th>
+                      <td className="px-4 py-3 font-mono text-xs font-semibold text-[#1D4ED8]">
+                        {range}
+                      </td>
+                      <td className="px-4 py-3 text-[#475569]">{position}</td>
+                      <td className="px-4 py-3 font-mono text-xs text-[#0F172A]">{digits}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </section>
       )}
 

@@ -44,7 +44,7 @@ export const ROUTE_LINK_TITLES: Record<string, string> = {
   '/guides/how-to-bates-stamp-a-pdf-for-court-exhibits': 'How to Bates Stamp Court Exhibits',
   '/guides/how-to-permanently-redact-ssns-and-phi-in-a-pdf': 'How to Permanently Redact SSNs and PHI',
   '/guides/pdf-metadata-removal-before-discovery-production': 'PDF Metadata Removal Before Discovery',
-  '/guides/malformed-pdf-structure': 'Malformed PDF Structure Repair Guide',
+  '/guides/malformed-pdf-structure': 'Fix Malformed PDF Structure Free',
   '/guides/how-client-side-redaction-works': 'How Client-Side Redaction Works',
   '/guides/legal-pdf-how-to-questions': '36 Legal PDF How-To Questions Guide',
   '/guides/how-to-redact-bank-statements-pdf': 'How to Redact Bank Statements PDF Guide',

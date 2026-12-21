@@ -100,7 +100,8 @@ Yes. LegalBates runs natively on desktop (macOS, Windows, Linux) and mobile brow
 - https://www.legalbates.com/split-discovery-pdf
 - https://www.legalbates.com/normalize-pdf-margins
 
-### Generic PDF Tools — Organize, Optimize, Convert, Edit & Security (34 Routes)
+### Auxiliary Client-Side PDF Utilities — Non-Indexed Support Routes (34 Routes)
+Note: LegalBates focuses exclusively on legal Bates numbering, permanent redaction, exhibit stickers, metadata sanitization, and discovery preparation. The routes below are non-indexed local browser support utilities (legacy meme and image-editing tools are permanently retired with HTTP 410).
 - https://www.legalbates.com/merge-pdf
 - https://www.legalbates.com/split-pdf
 - https://www.legalbates.com/remove-pdf-pages

@@ -1261,7 +1261,9 @@ test('URL structure best practices: lowercase hyphenated paths, zero fragments/u
 
   assert.ok(ALL_PUBLISHED_SITEMAP_ROUTES.includes('/guides/malformed-pdf-structure'));
   const malformedDef = getRouteSeoPageDefinition('/guides/malformed-pdf-structure');
-  assert.equal(malformedDef.h1, 'Malformed PDF Structure: Causes, Fixes, and Safe Repair Steps');
+  assert.equal(malformedDef.h1, 'Fix Malformed PDF Structure: Instant Browser Repair Guide');
+  assert.ok(malformedDef.title.startsWith('Fix Malformed PDF Structure') && malformedDef.title.length <= 60);
+  assert.ok(malformedDef.description.startsWith('Fix ') && malformedDef.description.length <= 155);
   assert.ok(malformedDef.faqs.length >= 4);
   for (const sourceRoute of ['/sanitize-pdf-metadata', '/guides']) {
     const sourceDef = getRouteSeoPageDefinition(sourceRoute);
@@ -3549,6 +3551,69 @@ test('Google Search Central Technical SEO Strategies: Canonical consolidation, h
   assert.ok(serverTs.includes('sendNotFound'), 'server.ts must use dedicated sendNotFound handler');
   assert.ok(serverTs.includes("res.status(404)"), 'server.ts must set HTTP status 404');
   assert.ok(serverTs.includes("res.status(410)"), 'server.ts must set HTTP status 410');
+});
+
+test('Legal niche focus, flagship /bates-numbering internal links, and malformed-pdf-structure CTR rewrite', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const { renderStaticRouteHtml } = await import('../data/seoRoutesRegistry');
+  const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
+  const homeHtml = renderStaticRouteHtml('/', indexHtml);
+
+  // 1. Homepage must NOT promote generic/image conversion tools or meme tools
+  assert.ok(!homeHtml.includes('All Generic PDF Tools'), 'Homepage must not render generic PDF tools grid');
+  for (const dilutedRoute of ['/jpg-to-pdf', '/images-to-pdf', '/pdf-to-jpg', '/meme-generator', '/remove-background', '/photo-editor']) {
+    assert.ok(!homeHtml.includes(`href="${dilutedRoute}"`), `Homepage must not link to ${dilutedRoute}`);
+  }
+
+  // 2. Homepage spotlight prominently links to /bates-numbering
+  assert.ok(homeHtml.includes('data-testid="home-bates-spotlight"'), 'Homepage must include Bates spotlight section');
+  assert.ok(homeHtml.includes('href="/bates-numbering"'), 'Homepage must link directly to /bates-numbering');
+
+  // 3. Every Bates guide links directly to /bates-numbering
+  const batesGuideSlugs = [
+    'how-to-add-bates-numbers-to-pdf',
+    'bates-numbering-without-adobe-acrobat',
+    'client-side-bates-stamping-vs-cloud-ediscovery',
+    'how-to-bates-stamp-a-pdf-for-court-exhibits',
+    'bates-number-examples',
+    'adobe-acrobat-redaction-bates-alternative',
+    'bates-numbering-machine-history',
+    'can-you-remove-bates-numbers-from-pdf',
+    'bates-numbering-requirements-for-legal-discovery',
+    'how-to-add-exhibit-stickers-to-pdf',
+  ];
+  for (const slug of batesGuideSlugs) {
+    const guideHtml = renderStaticRouteHtml(`/guides/${slug}`, indexHtml);
+    assert.ok(
+      guideHtml.includes('href="/bates-numbering"'),
+      `Expected Bates guide /guides/${slug} to link directly to /bates-numbering`
+    );
+  }
+
+  // 4. /bates-numbering prerender includes examples and links to key Bates guides
+  const batesHtml = renderStaticRouteHtml('/bates-numbering', indexHtml);
+  assert.ok(batesHtml.includes('PLTF-000001'), 'Expected PLTF-000001 example on /bates-numbering');
+  assert.ok(batesHtml.includes('DEF-001201'), 'Expected DEF-001201 example on /bates-numbering');
+  assert.ok(
+    batesHtml.includes('href="/guides/how-to-add-bates-numbers-to-pdf"'),
+    'Expected /bates-numbering to link to how-to-add-bates-numbers-to-pdf'
+  );
+  assert.ok(
+    batesHtml.includes('href="/guides/bates-numbering-requirements-for-legal-discovery"'),
+    'Expected /bates-numbering to link to bates-numbering-requirements-for-legal-discovery'
+  );
+
+  // 5. /guides/malformed-pdf-structure promises a direct fix within SERP length bounds
+  const malformedHtml = renderStaticRouteHtml('/guides/malformed-pdf-structure', indexHtml);
+  assert.ok(
+    malformedHtml.includes('<title>Fix Malformed PDF Structure Free (Instant) | LegalBates</title>'),
+    'Expected rewritten direct-fix <title> for /guides/malformed-pdf-structure'
+  );
+  assert.ok(
+    malformedHtml.includes('Fix &quot;Malformed PDF structure&quot;'),
+    'Expected rewritten direct-fix meta description for /guides/malformed-pdf-structure'
+  );
 });
 
 

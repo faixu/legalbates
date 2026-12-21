@@ -1296,6 +1296,10 @@ export const ADDITIONAL_PEOPLE_FIRST_GUIDES: GuideArticleDefinition[] = [
     },
     secondaryLinks: [
       {
+        anchorText: 'Free Bates Numbering Tool (/bates-numbering)',
+        route: '/bates-numbering',
+      },
+      {
         anchorText: 'Browse Bates Format Examples (/guides/bates-number-examples)',
         route: '/guides/bates-number-examples',
       },
@@ -2222,9 +2226,9 @@ export const ADDITIONAL_GUIDE_WORKFLOW_LINK_PATHS: Record<string, GuideWorkflowL
     },
     nextWorkflow: {
       role: 'Next Related Workflow',
-      anchorText: 'normalize mixed page margins before stamping',
-      route: '/normalize-pdf-margins',
-      description: 'Standardize mixed portrait and landscape scans to US Letter with 32pt–36pt safe margins.',
+      anchorText: 'open the free Bates Numbering Tool (/bates-numbering)',
+      route: '/bates-numbering',
+      description: 'Apply sequential party prefixes, zero-padding, and 32pt safe-margin stamps locally in your browser.',
     },
   },
   'how-to-add-exhibit-stickers-to-pdf': {

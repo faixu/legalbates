@@ -690,7 +690,7 @@ export function getBreadcrumbsForRoute(route: string): BreadcrumbItem[] {
     },
     '/guides/malformed-pdf-structure': {
       category: { label: 'Guides', route: '/guides' },
-      label: 'Malformed PDF Structure: Causes, Fixes, and Safe Repair Steps',
+      label: 'Fix Malformed PDF Structure: Instant Browser Repair Guide',
     },
     '/guides/legal-pdf-how-to-questions': {
       category: { label: 'Guides', route: '/guides' },
