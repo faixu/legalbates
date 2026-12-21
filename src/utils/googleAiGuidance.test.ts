@@ -84,7 +84,7 @@ test('Google AI-content guidance: Who, How, and Why framework + human authorship
   assert.equal(getYmylReliabilityNoticeForRoute('/free-pdf-redaction-tool')?.domain, 'financial');
   assert.equal(getYmylReliabilityNoticeForRoute('/financial-redaction')?.domain, 'financial');
   assert.equal(getYmylReliabilityNoticeForRoute('/bates-numbering-software')?.domain, 'civic-legal');
-  assert.equal(getYmylReliabilityNoticeForRoute('/repair-pdf')?.domain, 'civic-legal');
+  assert.equal(getYmylReliabilityNoticeForRoute('/sanitize-pdf-metadata')?.domain, 'civic-legal');
   assert.equal(getYmylReliabilityNoticeForRoute('/research/state-of-client-side-pdf-security-2026')?.domain, 'civic-legal');
   assert.equal(getYmylReliabilityNoticeForRoute('/word-to-pdf'), null);
   assert.equal(getYmylReliabilityNoticeForRoute('/contact'), null);

@@ -77,11 +77,6 @@ export const QUICK_ANSWER_CAPSULES: Record<string, QuickAnswerCapsule> = {
     answer:
       'Accountants and CPAs can automatically flag SSNs, EINs, bank account numbers, 9-digit ABA routing codes, and IBANs on 1040s, K-1s, audit workpapers, and bank statements, burning 300 DPI redactions in browser RAM so zero copyable digits survive under FRCP Rule 5.2.',
   },
-  '/repair-pdf': {
-    label: 'Quick Answer',
-    answer:
-      'Fix malformed PDF structure errors, corrupted cross-reference (xref) tables, and missing %%EOF markers locally in your browser using lenient pdf-lib re-serialization with zero server uploads. Recoverable pages are copied into a fresh, ISO-compliant PDF container ready for e-filing.',
-  },
   '/guides/how-to-redact-bank-statements-pdf': {
     label: 'Quick Answer',
     answer:

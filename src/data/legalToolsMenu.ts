@@ -4,13 +4,7 @@
  */
 
 import type { WorkspaceToolMode } from '../utils/legalWorkflows';
-import {
-  GENERIC_PDF_TOOL_CATEGORIES,
-  GENERIC_PDF_TOOLS_CATALOG,
-  isGenericPdfToolRoute,
-  type GenericPdfToolCategory,
-  type GenericPdfToolDefinition,
-} from './genericPdfToolsCatalog';
+
 
 export type MegaMenuIconKey =
   | 'hash'
@@ -189,46 +183,6 @@ export const HEADER_UTILITY_LINKS: ReadonlyArray<{ label: string; title: string;
   { label: 'Sitemap', title: 'HTML Sitemap', route: '/sitemap' },
 ] as const;
 
-export interface GenericPdfMenuColumn {
-  category: GenericPdfToolCategory;
-  items: readonly GenericPdfToolDefinition[];
-}
-
-export const GENERIC_PDF_MEGA_MENU_COLUMNS: readonly GenericPdfMenuColumn[] =
-  GENERIC_PDF_TOOL_CATEGORIES.map((category) => ({
-    category,
-    items: GENERIC_PDF_TOOLS_CATALOG.filter((tool) => tool.category === category),
-  }));
-
-export function filterGenericPdfMenuColumns(
-  columns: readonly GenericPdfMenuColumn[],
-  rawQuery: string
-): GenericPdfMenuColumn[] {
-  const query = rawQuery.trim().toLowerCase();
-  if (!query) {
-    return columns.map((col) => ({ category: col.category, items: col.items }));
-  }
-
-  return columns
-    .map((col) => ({
-      category: col.category,
-      items: col.items.filter((item) => {
-        const haystack = [
-          item.label,
-          item.shortLabel,
-          item.category,
-          item.route,
-          item.primaryKeyword,
-          ...item.secondaryKeywords,
-        ]
-          .join(' ')
-          .toLowerCase();
-        return haystack.includes(query);
-      }),
-    }))
-    .filter((col) => col.items.length > 0);
-}
-
 export function normalizeMenuPath(route: string): string {
   return route.replace(/\/+$/, '').toLowerCase() || '/';
 }
@@ -254,7 +208,4 @@ export function isAnyLegalToolRouteActive(
   );
 }
 
-export function isAnyGenericPdfToolRouteActive(currentRoutePath: string): boolean {
-  return isGenericPdfToolRoute(normalizeMenuPath(currentRoutePath));
-}
 

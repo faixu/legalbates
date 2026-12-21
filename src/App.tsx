@@ -131,13 +131,7 @@ import {
   isCategoryLandingRoute,
   type CategoryLandingRoute,
 } from './data/categoryLandingPages';
-import { getGenericPdfToolByRoute } from './data/genericPdfToolsCatalog';
 
-const GenericPdfToolWorkspace = lazy(() =>
-  import('./components/GenericPdfToolWorkspace').then((m) => ({
-    default: m.GenericPdfToolWorkspace,
-  }))
-);
 const NordicEditorialHomeSections = lazy(() =>
   import('./components/NordicEditorialHomeSections').then((m) => ({
     default: m.NordicEditorialHomeSections,
@@ -495,7 +489,6 @@ export default function App() {
   )
     ? currentRoutePath
     : null;
-  const genericPdfTool = getGenericPdfToolByRoute(currentRoutePath) || null;
 
   // Loaded PDF documents
   const [documents, setDocuments] = useState<LoadedDocumentItem[]>([]);
@@ -1773,23 +1766,6 @@ export default function App() {
                   onNavigateToRoute={navigateToPath}
                 />
               )}
-            </>
-          ) : genericPdfTool ? (
-            <>
-              <ToolBreadcrumbs route={currentRoutePath} onNavigate={navigateToPath} />
-              <GenericPdfToolWorkspace
-                key={genericPdfTool.route}
-                tool={genericPdfTool}
-                onAppendAuditLog={appendAuditLog}
-                onNavigateToRoute={navigateToPath}
-              />
-              <div className="mt-6">
-                <ZeroUploadProofBadge compact onNavigateToRoute={navigateToPath} />
-              </div>
-              <ServiceRouteSeoSection
-                route={currentRoutePath}
-                onNavigateToRoute={navigateToPath}
-              />
             </>
           ) : (
             <>

@@ -20,7 +20,7 @@ import {
 import { getEditorialDatesForRoute, toIsoDateTimeWithTz } from '../data/authors';
 import { buildAggregateRatingSchema, type AppRatingSummary } from './appRatings';
 import { CORE_LEGAL_TOOL_LINKS } from '../data/toolsRegistry';
-import { GENERIC_PDF_TOOLS_CATALOG } from '../data/genericPdfToolsCatalog';
+
 
 export interface SeoFaqItem {
   question: string;
@@ -620,12 +620,11 @@ export function buildAsymmetricJsonLdGraph(
     if (cleanRoute === '/tools' || cleanRoute === '/sitemap') {
       const directoryItems = [
         ...CORE_LEGAL_TOOL_LINKS.map((t) => ({ name: t.label, route: t.route })),
-        ...GENERIC_PDF_TOOLS_CATALOG.map((t) => ({ name: t.label, route: t.route })),
       ];
       graph.push({
         '@type': 'ItemList',
         '@id': `${canonicalUrl}#itemlist`,
-        name: cleanRoute === '/tools' ? 'LegalBates Legal & Generic PDF Tools Directory' : 'LegalBates HTML Sitemap Directory',
+        name: cleanRoute === '/tools' ? 'LegalBates Legal PDF Tools Directory' : 'LegalBates HTML Sitemap Directory',
         url: canonicalUrl,
         numberOfItems: directoryItems.length,
         itemListElement: directoryItems.map((entry, idx) => ({

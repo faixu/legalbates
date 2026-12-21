@@ -712,12 +712,12 @@ export const ADDITIONAL_PEOPLE_FIRST_GUIDES: GuideArticleDefinition[] = [
     readingTime: '8 min read',
     dateModified: '2026-12-15',
     topCallout: {
-      eyebrow: 'Permanent Redaction + Local Compression & Splitting',
+      eyebrow: 'Permanent Redaction + Local Production Splitting',
       description:
-        'Keep court filings sharp and under CM/ECF upload caps: redact sensitive pages locally at 200–300 DPI, compress oversized scans in browser RAM via /compress-pdf, or split heavy productions cleanly by Bates range.',
+        'Keep court filings sharp and under CM/ECF upload caps: redact sensitive pages locally at 200–300 DPI, sanitize metadata, or split heavy productions cleanly by Bates range.',
       ctaLabel: 'Open Permanent PDF Redactor',
       ctaRoute: '/redact-pdf',
-      trustLine: 'Runs 100% in local RAM • Pairs with /compress-pdf & /split-discovery-pdf • Zero uploads',
+      trustLine: 'Runs 100% in local RAM • Pairs with /split-discovery-pdf & /sanitize-pdf-metadata • Zero uploads',
     },
     primaryToolLink: {
       anchorText: 'Launch Permanent PDF Redactor (/redact-pdf)',
@@ -725,12 +725,12 @@ export const ADDITIONAL_PEOPLE_FIRST_GUIDES: GuideArticleDefinition[] = [
     },
     secondaryLinks: [
       {
-        anchorText: 'Compress Oversized PDF Locally (/compress-pdf)',
-        route: '/compress-pdf',
-      },
-      {
         anchorText: 'Split Large Discovery PDFs (/split-discovery-pdf)',
         route: '/split-discovery-pdf',
+      },
+      {
+        anchorText: 'Sanitize Metadata & Re-Serialize PDF (/sanitize-pdf-metadata)',
+        route: '/sanitize-pdf-metadata',
       },
     ],
     sections: [
@@ -778,19 +778,19 @@ export const ADDITIONAL_PEOPLE_FIRST_GUIDES: GuideArticleDefinition[] = [
         checklist: [
           'Step 1 — Group Files by Redaction Pattern: Separate exhibits that need SSN/PII or financial redaction from completely clean exhibits so you never rasterize files that contain zero sensitive data.',
           'Step 2 — Run Permanent Burn-In Redaction First (/redact-pdf): Apply automated regex detection (SSN, phone, email, ABA/IBAN, or HIPAA Safe Harbor) plus manual boxes over scanned signatures, then export clean flattened PDFs.',
-          'Step 3 — Compress or Split Oversized Exports Locally: If a heavily redacted exhibit exceeds your court’s 10 MB or 35 MB CM/ECF cap, optimize it offline via /compress-pdf or divide multi-exhibit packets cleanly by bookmark or Bates range via /split-discovery-pdf.',
-          'Step 4 — Apply Continuous Vector Bates Numbers Last (/bates-stamp-pdf): Always Bates-stamp AFTER redaction and compression so your Bates numbers remain crisp vector fonts with an exact continuous multi-file sequence and Chain-of-Custody log.',
+          'Step 3 — Split Oversized Productions Locally (/split-discovery-pdf): If a heavily redacted exhibit exceeds your court’s 10 MB or 35 MB CM/ECF cap, divide multi-exhibit packets cleanly by bookmark or Bates range via /split-discovery-pdf without breaking Bates continuity.',
+          'Step 4 — Apply Continuous Vector Bates Numbers Last (/bates-stamp-pdf): Always Bates-stamp AFTER redaction so your Bates numbers remain crisp vector fonts with an exact continuous multi-file sequence and Chain-of-Custody log.',
         ],
         inlineLinks: [
-          {
-            label: 'Optimize Oversized PDFs Locally (/compress-pdf)',
-            route: '/compress-pdf',
-            context: 'Reduce bloated scan and raster file sizes locally in browser RAM before court upload.',
-          },
           {
             label: 'Split Heavy Productions by Range (/split-discovery-pdf)',
             route: '/split-discovery-pdf',
             context: 'Divide oversized court packets into compliant parts without breaking Bates continuity.',
+          },
+          {
+            label: 'Sanitize Metadata & Re-Serialize PDF (/sanitize-pdf-metadata)',
+            route: '/sanitize-pdf-metadata',
+            context: 'Purge hidden metadata and rebuild compliant xref tables in local browser RAM.',
           },
         ],
       },
@@ -802,17 +802,17 @@ export const ADDITIONAL_PEOPLE_FIRST_GUIDES: GuideArticleDefinition[] = [
       },
     ],
     keyTakeaway:
-      'Redacted PDFs grow larger because permanent burn-in converts compact vector text into high-DPI page bitmaps. Keep unredacted files untouched as vectors, redact first, compress or split locally to meet CM/ECF caps, and apply continuous vector Bates numbers last.',
+      'Redacted PDFs grow larger because permanent burn-in converts compact vector text into high-DPI page bitmaps. Keep unredacted files untouched as vectors, redact first, split into compliant parts locally to meet CM/ECF caps, and apply continuous vector Bates numbers last.',
     faqs: [
       {
         question: 'Why did my PDF file size jump from 1 MB to 20 MB after redaction?',
         answer:
-          'Permanent raster redaction replaces compact vector text instructions with high-resolution (200–300 DPI) bitmap images so underlying text cannot be extracted. Keeping unredacted exhibits as vectors and compressing oversized scans via /compress-pdf prevents unnecessary file bloat.',
+          'Permanent raster redaction replaces compact vector text instructions with high-resolution (200–300 DPI) bitmap images so underlying text cannot be extracted. Keeping unredacted exhibits as vectors and splitting oversized productions via /split-discovery-pdf prevents upload rejections.',
       },
       {
-        question: 'Should I compress a PDF before or after permanent redaction and Bates stamping?',
+        question: 'Should I split a production before or after permanent redaction and Bates stamping?',
         answer:
-          'Redact sensitive pages first (at 200–300 DPI), optimize file size via /compress-pdf or split large packets via /split-discovery-pdf second, and apply vector Bates numbers last so your Bates stamps stay razor-sharp and searchable.',
+          'Redact sensitive pages first (at 200–300 DPI), divide oversized packets via /split-discovery-pdf second, and apply vector Bates numbers last so your Bates stamps stay razor-sharp and searchable.',
       },
       {
         question: 'Can LegalBates batch-redact 1,000 PDFs automatically in one click?',
@@ -2146,9 +2146,9 @@ export const ADDITIONAL_GUIDE_WORKFLOW_LINK_PATHS: Record<string, GuideWorkflowL
     },
     nextWorkflow: {
       role: 'Next Related Workflow',
-      anchorText: 'compress oversized PDFs locally',
-      route: '/compress-pdf',
-      description: 'Reduce bloated scan and raster PDF file sizes in browser RAM to meet 10–35 MB court caps.',
+      anchorText: 'split large discovery PDFs by Bates range',
+      route: '/split-discovery-pdf',
+      description: 'Divide oversized productions cleanly by Bates range in browser RAM to meet 10–35 MB court caps.',
     },
   },
   'what-information-should-be-redacted-from-documents': {

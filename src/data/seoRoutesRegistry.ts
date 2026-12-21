@@ -67,12 +67,7 @@ import {
   RESEARCH_REPORT_CONTENT,
   RESEARCH_REPORT_ROUTE,
 } from './researchReport';
-import {
-  GENERIC_PDF_TOOL_MAP,
-  GENERIC_PDF_TOOL_ROUTES,
-  getGenericPdfToolByRoute,
-  isGenericPdfToolRoute,
-} from './genericPdfToolsCatalog';
+
 
 export interface ContextualServiceInternalLink {
   roleLabel: string;
@@ -1784,25 +1779,25 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
     readingTime: '9 min read',
     dateModified: '2026-12-20',
     topCallout: {
-      eyebrow: '100% Local PDF Structural Repair & EOF Recovery',
+      eyebrow: '100% Local PDF Structural Re-Serialization & Sanitization',
       description:
-        'Seeing a "Malformed PDF structure", broken xref table, or missing %%EOF error? Re-serialize damaged objects, rebuild a valid cross-reference index, and restore a clean terminating %%EOF marker directly in browser RAM with zero server uploads.',
-      ctaLabel: 'Fix EOF Marker & Invalid PDF Structure Locally',
-      ctaRoute: '/repair-pdf',
+        'Seeing a "Malformed PDF structure", broken xref table, or missing %%EOF error? Re-serialize damaged objects, rebuild a valid cross-reference index, and strip corrupt XMP dictionaries directly in browser RAM with zero server uploads.',
+      ctaLabel: 'Sanitize & Rebuild PDF Structure Locally',
+      ctaRoute: '/sanitize-pdf-metadata',
       trustLine: 'Runs 100% client-side via pdf-lib & pdfjs-dist • Zero server uploads • Up to 50 MB',
     },
     primaryToolLink: {
-      anchorText: 'Fix EOF Marker & Invalid PDF Structure Locally',
-      route: '/repair-pdf',
+      anchorText: 'Sanitize Metadata & Rebuild PDF Structure Locally',
+      route: '/sanitize-pdf-metadata',
     },
     secondaryLinks: [
       {
-        anchorText: 'Sanitize & Clean XMP Metadata (/sanitize-pdf-metadata)',
-        route: '/sanitize-pdf-metadata',
-      },
-      {
         anchorText: 'Normalize PDF Margins for E-Filing (/normalize-pdf-margins)',
         route: '/normalize-pdf-margins',
+      },
+      {
+        anchorText: 'Sequential Bates Stamping (/bates-numbering)',
+        route: '/bates-numbering',
       },
     ],
     sections: [
@@ -1849,22 +1844,22 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
         },
       },
       {
-        heading: '2. Step-by-Step Client-Side Recovery Workflow Using /repair-pdf',
+        heading: '2. Step-by-Step Client-Side Recovery Workflow Using /sanitize-pdf-metadata',
         paragraphs: [
           'Uploading a damaged court exhibit, medical chart, or financial closing binder to a random cloud "PDF repair" website exposes privileged client records to external servers. Because structural PDF re-serialization only requires parsing surviving page objects and re-indexing the object tree, the entire recovery workflow can execute 100% locally inside your browser tab.',
-          'Follow these four steps to fix a malformed PDF structure locally using LegalBates’s zero-upload client-side PDF repair engine (/repair-pdf):',
+          'Follow these four steps to fix a malformed PDF structure locally using LegalBates’s zero-upload client-side metadata and structure sanitizer (/sanitize-pdf-metadata):',
         ],
         checklist: [
-          'Step 1 — Load the Damaged PDF Locally (/repair-pdf): Open the Repair PDF tool and drop your damaged file into the browser workspace. The file is read into a local ArrayBuffer with zero bytes transmitted over the network.',
+          'Step 1 — Load the Damaged PDF Locally (/sanitize-pdf-metadata): Open the Sanitize PDF Metadata tool and drop your damaged file into the browser workspace. The file is read into a local ArrayBuffer with zero bytes transmitted over the network.',
           'Step 2 — Parse Surviving Page Objects & Strip Broken Dictionaries: LegalBates inspects the %PDF-1.x header, flags missing %%EOF markers, strips malformed /PieceInfo dictionaries, and reads surviving page trees via permissive local parsing.',
-          'Step 3 — Re-Serialize a Clean Object Tree, xref Table & %%EOF Trailer: Click Repair & Rebuild Clean PDF so pdf-lib allocates a clean single-trailer document with freshly calculated xref byte offsets and a valid terminating %%EOF marker.',
+          'Step 3 — Re-Serialize a Clean Object Tree, xref Table & %%EOF Trailer: Click Sanitize & Clean PDF so pdf-lib allocates a clean single-trailer document with freshly calculated xref byte offsets and a valid terminating %%EOF marker.',
           'Step 4 — Verify Page Count & Standardize Margins for E-Filing: Open the rebuilt output to confirm all pages render cleanly without warnings, then standardize page boxes via /normalize-pdf-margins or add Bates labels via /bates-numbering before court e-filing.',
         ],
         inlineLinks: [
           {
-            label: 'Fix EOF Marker & Invalid PDF Structure Locally',
-            route: '/repair-pdf',
-            context: 'Rebuild corrupted xref tables, missing %%EOF markers, and broken object streams in browser RAM.',
+            label: 'Sanitize & Rebuild PDF Structure Locally',
+            route: '/sanitize-pdf-metadata',
+            context: 'Rebuild corrupted xref tables, missing %%EOF markers, and purge malformed object streams in browser RAM.',
           },
           {
             label: 'Normalize PDF Margins for CM/ECF (/normalize-pdf-margins)',
@@ -1877,22 +1872,22 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
         heading: '3. How to Prevent Malformed PDF Rejections on Court E-Filing Portals',
         paragraphs: [
           'Federal CM/ECF, PACER, and state e-filing gateways run automated structural linters (such as JHOVE or qpdf pre-flight checks) that reject PDFs with orphan objects, multiple unmerged incremental trailers, or non-standard XMP packets—even if the file opens visually in Chrome.',
-          'To eliminate last-minute filing rejections, always pass scanned productions or multi-source exhibit packets through a clean client-side re-serialization pass (/repair-pdf or /sanitize-pdf-metadata) before applying final sequential Bates numbers.',
+          'To eliminate last-minute filing rejections, always pass scanned productions or multi-source exhibit packets through a clean client-side re-serialization pass (/sanitize-pdf-metadata) before applying final sequential Bates numbers.',
         ],
         checklist: [
           'Confirm the file begins with "%PDF-1." within the first 8 bytes and ends with "%%EOF" on the final line.',
-          'Flatten incremental revision appendages into a single clean cross-reference table via /repair-pdf.',
+          'Flatten incremental revision appendages into a single clean cross-reference table via /sanitize-pdf-metadata.',
           'Strip malformed third-party /PieceInfo dictionaries and broken XMP XML streams before CM/ECF upload.',
         ],
       },
     ],
     keyTakeaway:
-      'Most "Malformed PDF structure" errors stem from corrupted xref byte-offset tables, incremental save trailers, or missing %%EOF markers rather than lost page content—and can be fixed 100% locally in your browser via /repair-pdf without uploading confidential documents.',
+      'Most "Malformed PDF structure" errors stem from corrupted xref byte-offset tables, incremental save trailers, or missing %%EOF markers rather than lost page content—and can be fixed 100% locally in your browser via /sanitize-pdf-metadata without uploading confidential documents.',
     faqs: [
       {
         question: 'Why does Adobe Acrobat say "The file is damaged and could not be repaired" when Chrome opens it?',
         answer:
-          'Adobe Acrobat enforces strict ISO 32000 cross-reference (xref) offset validation and rejects files with shifted byte offsets or malformed /PieceInfo dictionaries, whereas Chrome’s PDFium engine falls back to a linear object scan. Re-serializing the file locally via /repair-pdf writes a clean single-trailer xref table that satisfies Adobe Acrobat.',
+          'Adobe Acrobat enforces strict ISO 32000 cross-reference (xref) offset validation and rejects files with shifted byte offsets or malformed /PieceInfo dictionaries, whereas Chrome’s PDFium engine falls back to a linear object scan. Re-serializing the file locally via /sanitize-pdf-metadata writes a clean single-trailer xref table that satisfies Adobe Acrobat.',
       },
       {
         question: 'What does a "Malformed PDF structure" rejection mean on CM/ECF or state court e-filing portals?',
@@ -1907,7 +1902,7 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
       {
         question: 'Can I fix a malformed PDF structure without uploading confidential legal or medical files to a server?',
         answer:
-          'Yes. LegalBates’s local Repair PDF tool (/repair-pdf) parses surviving page objects and re-serializes a clean single-trailer xref table and %%EOF marker 100% locally inside your browser RAM using pdf-lib with zero server uploads.',
+          'Yes. LegalBates’s local Sanitize PDF Metadata tool (/sanitize-pdf-metadata) parses surviving page objects and re-serializes a clean single-trailer xref table and %%EOF marker 100% locally inside your browser RAM using pdf-lib with zero server uploads.',
       },
     ],
   },
@@ -4943,9 +4938,9 @@ export function getGuideThreeLinkPath(slugOrRoute: string): GuideWorkflowLinkPat
     'malformed-pdf-structure': {
       matchingTool: {
         role: 'Matching Tool',
-        anchorText: 'Fix EOF Marker & Invalid PDF Structure Locally',
-        route: '/repair-pdf',
-        description: 'Rebuild broken xref tables, missing %%EOF markers, and malformed PDF streams via pdf-lib.',
+        anchorText: 'Sanitize & Rebuild PDF Structure Locally',
+        route: '/sanitize-pdf-metadata',
+        description: 'Rebuild broken xref tables, purge invalid XMP catalog packets, and sanitize malformed PDF streams via pdf-lib.',
       },
       checklistGuide: {
         role: 'Checklist & Verification Guide',
@@ -6020,47 +6015,6 @@ export function getRouteSeoPageDefinition(rawRoute: string): RouteSeoPageDefinit
     return SPECIFIC_ROUTE_SEO_DEFINITIONS[cleanRoute];
   }
 
-  if (isGenericPdfToolRoute(cleanRoute)) {
-    const tool = getGenericPdfToolByRoute(cleanRoute)!;
-    const contextualLinks: ContextualServiceInternalLink[] = tool.relatedRoutes
-      .filter((r) => r !== cleanRoute)
-      .slice(0, 4)
-      .map((relRoute, idx) => {
-        const siblingGeneric = GENERIC_PDF_TOOL_MAP[relRoute];
-        const siblingSpecific = SPECIFIC_ROUTE_SEO_DEFINITIONS[relRoute];
-        return {
-          roleLabel: idx === 0 ? 'Related PDF Tool' : idx === 1 ? 'Companion Utility' : 'Next Step',
-          anchorText:
-            siblingGeneric?.label ||
-            siblingSpecific?.h1?.split('—')[0]?.trim() ||
-            getDescriptiveLinkTitle(relRoute),
-          route: relRoute,
-          description:
-            siblingGeneric?.subtitle ||
-            siblingSpecific?.subtitle ||
-            `Open ${getDescriptiveLinkTitle(relRoute)} locally in your browser with zero server uploads.`,
-        };
-      });
-
-    return {
-      route: cleanRoute,
-      title: tool.title,
-      description: tool.description,
-      h1: tool.h1,
-      heroBadge: tool.heroBadge,
-      subtitle: tool.subtitle,
-      primaryKeyword: tool.primaryKeyword,
-      secondaryKeywords: tool.secondaryKeywords,
-      introParagraphs: tool.introParagraphs,
-      primaryActionLabel: tool.ctaLabel,
-      primaryActionRoute: cleanRoute,
-      examples: tool.examples,
-      contextualLinks,
-      faqs: tool.faqs,
-      schemaCategory: `Client-Side PDF Utility — ${tool.category}`,
-    };
-  }
-
   if (isHighIntentPresetRoute(cleanRoute)) {
     const preset = HIGH_INTENT_PRESETS[cleanRoute];
     const siblingPresets = HIGH_INTENT_PRESET_ROUTES.filter((r) => r !== cleanRoute).slice(0, 2);
@@ -6349,7 +6303,6 @@ export const ALL_PUBLISHED_SITEMAP_ROUTES: string[] = [
   '/evidence-photo-prep',
   '/split-discovery-pdf',
   '/normalize-pdf-margins',
-  ...GENERIC_PDF_TOOL_ROUTES,
   ...HIGH_INTENT_PRESET_ROUTES,
   ...TOPIC_CLUSTER_HUB_ROUTES,
   ...CATEGORY_LANDING_ROUTES,
@@ -6386,7 +6339,6 @@ export const CONSOLIDATED_CANONICAL_MAP: Record<string, string> = {
   '/hipaa-pdf-redaction': '/tools/redact-medical-records-pdf',
   '/hipaa-compliant-pdf-redaction': '/tools/redact-medical-records-pdf',
   '/hipaa-medical-records': '/tools/redact-medical-records-pdf',
-  '/ocr': '/ocr-pdf',
   // Consolidate overlapping Adobe-alternative & court-exhibit URLs to avoid scaled-content overlap while keeping routes HTTP 200 live
   '/compare/adobe-acrobat-bates-stamping-alternative': '/compare/legalbates-vs-adobe-acrobat',
   '/guides/adobe-acrobat-redaction-bates-alternative': '/guides/bates-numbering-without-adobe-acrobat',
@@ -6394,11 +6346,12 @@ export const CONSOLIDATED_CANONICAL_MAP: Record<string, string> = {
 };
 
 /**
- * Unrelated image & meme utility slugs permanently retired from LegalBates.
+ * Unrelated image, meme, and generic PDF utility slugs permanently retired from LegalBates.
  * Served with HTTP 410 Gone + X-Robots-Tag: noindex, nofollow so Google de-indexes them quickly
  * rather than treating unrelated homepage redirects as soft 404s.
  */
 export const PERMANENTLY_REMOVED_GONE_ROUTES: readonly string[] = [
+  // 15 Retired image & meme utility slugs
   '/image-resizer',
   '/png-to-jpg',
   '/compress-image',
@@ -6414,27 +6367,19 @@ export const PERMANENTLY_REMOVED_GONE_ROUTES: readonly string[] = [
   '/remove-background',
   '/meme-generator',
   '/html-to-image',
-] as const;
-
-const PERMANENTLY_REMOVED_GONE_SET = new Set<string>(PERMANENTLY_REMOVED_GONE_ROUTES);
-const ALL_PUBLISHED_ROUTE_SET = new Set<string>(ALL_PUBLISHED_SITEMAP_ROUTES);
-
-/**
- * Consumer/non-legal generic PDF format converters and editors kept 100% live & usable
- * for visitors via the PDF Tools dropdown and /tools directory, but marked `noindex, follow`
- * and excluded from sitemap.xml so Google evaluates LegalBates strictly on its core
- * legal eDiscovery, redaction, Bates stamping, and court-filing topical focus.
- * Legal-adjacent and AI-workflow utilities (/repair-pdf, /ocr-pdf, /merge-pdf, /split-pdf, /compress-pdf,
- * /pdf-to-pdfa, /pdf-to-markdown, /protect-pdf, /unlock-pdf, /compare-pdf, /add-page-numbers-pdf, /watermark-pdf)
- * remain indexed.
- */
-export const NON_INDEXABLE_GENERIC_UTILITY_ROUTES: readonly string[] = [
+  // All 34 Retired Generic PDF tools
+  '/merge-pdf',
+  '/split-pdf',
   '/remove-pdf-pages',
   '/extract-pdf-pages',
   '/organize-pdf',
   '/rotate-pdf',
   '/crop-pdf',
   '/resize-pdf',
+  '/compress-pdf',
+  '/repair-pdf',
+  '/ocr',
+  '/ocr-pdf',
   '/scan-to-pdf',
   '/jpg-to-pdf',
   '/images-to-pdf',
@@ -6446,11 +6391,26 @@ export const NON_INDEXABLE_GENERIC_UTILITY_ROUTES: readonly string[] = [
   '/pdf-to-word',
   '/pdf-to-powerpoint',
   '/pdf-to-excel',
+  '/pdf-to-pdfa',
+  '/pdf-to-markdown',
+  '/add-page-numbers-pdf',
+  '/watermark-pdf',
   '/edit-pdf',
   '/pdf-forms',
   '/sign-pdf',
+  '/unlock-pdf',
+  '/protect-pdf',
+  '/compare-pdf',
   '/translate-pdf',
 ] as const;
+
+const PERMANENTLY_REMOVED_GONE_SET = new Set<string>(PERMANENTLY_REMOVED_GONE_ROUTES);
+const ALL_PUBLISHED_ROUTE_SET = new Set<string>(ALL_PUBLISHED_SITEMAP_ROUTES);
+
+/**
+ * Empty since all 34 generic tools have been permanently retired with HTTP 410 Gone.
+ */
+export const NON_INDEXABLE_GENERIC_UTILITY_ROUTES: readonly string[] = [] as const;
 
 const NON_INDEXABLE_GENERIC_UTILITY_SET = new Set<string>(NON_INDEXABLE_GENERIC_UTILITY_ROUTES);
 
@@ -7360,10 +7320,10 @@ export function renderStaticRouteHtml(
               ? `<div data-testid="malformed-pdf-repair-widget" class="p-6 bg-blue-50/70 rounded-2xl border border-blue-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div class="space-y-1">
                 <div class="text-xs font-semibold uppercase tracking-wider text-blue-700">Instant Browser Repair Tool</div>
-                <h2 class="text-lg font-bold text-slate-900">Fix EOF Marker &amp; Invalid PDF Structure Locally</h2>
+                <h2 class="text-lg font-bold text-slate-900">Sanitize &amp; Rebuild PDF Structure Locally</h2>
                 <p class="text-sm text-slate-700">Re-serialize damaged xref byte offsets, missing %%EOF markers, and malformed PDF containers directly in browser RAM.</p>
               </div>
-              <a href="/repair-pdf" title="Repair Corrupted PDF & Fix EOF Marker Errors" class="inline-flex items-center justify-center px-5 py-2.5 bg-blue-600 text-white text-sm font-semibold rounded-xl shrink-0">Fix EOF Marker &amp; Invalid PDF Structure Locally</a>
+              <a href="/sanitize-pdf-metadata" title="Sanitize Metadata & Rebuild PDF Structure" class="inline-flex items-center justify-center px-5 py-2.5 bg-blue-600 text-white text-sm font-semibold rounded-xl shrink-0">Sanitize &amp; Rebuild PDF Structure Locally</a>
             </div>`
               : ''
           }
@@ -7960,15 +7920,7 @@ export function renderStaticRouteHtml(
           </div>`
               : ''
           }
-          ${
-            def.route === '/pdf-to-markdown'
-              ? `<div data-testid="markdown-llm-rag-section" class="mt-4 p-5 rounded-xl bg-white border border-slate-200 space-y-2">
-            <h2 class="text-lg font-bold text-slate-900">Export PDFs to Clean Markdown for LLMs, RAG Pipelines &amp; NotebookLM</h2>
-            <p class="text-sm text-slate-700 leading-relaxed">Convert multi-page filings, technical manuals, and financial briefs into structured Markdown while preserving tables and headings for LLMs, RAG pipelines, and NotebookLM—running 100% locally in your browser without cloud leaks or remote document ingestion.</p>
-          </div>`
-              : ''
-          }
-          ${uniqueWorkflowExampleHtml}
+           ${uniqueWorkflowExampleHtml}
           <div class="pt-2">
             <a href="${escapeHtml(def.primaryActionRoute)}" title="${escapeHtml(getDescriptiveLinkTitle(def.primaryActionRoute, def.primaryActionLabel))}" class="inline-block px-5 py-2.5 bg-blue-600 text-white font-semibold rounded-lg">${escapeHtml(def.primaryActionLabel)}</a>
           </div>
@@ -8211,23 +8163,6 @@ export function renderStaticRouteHtml(
                 ).join('\n                ')}
               </ul>
             </div>
-          </div>
-          <div class="pt-6 border-t border-slate-100">
-            <h2 class="text-[11px] font-semibold uppercase tracking-wider text-slate-900 mb-3">Legal Document Prep Utilities</h2>
-            <ul class="flex flex-wrap gap-x-5 gap-y-2">
-              <li><a href="/merge-pdf" title="Merge PDF Files Online Free">Merge PDF</a></li>
-              <li><a href="/split-pdf" title="Split PDF Files Online Free">Split PDF</a></li>
-              <li><a href="/compress-pdf" title="Compress PDF Files Locally">Compress PDF</a></li>
-              <li><a href="/repair-pdf" title="Repair Corrupted PDF Files">Repair PDF</a></li>
-              <li><a href="/ocr-pdf" title="OCR Scanned PDF Locally">OCR PDF</a></li>
-              <li><a href="/pdf-to-pdfa" title="Convert PDF to Archival PDF/A">PDF to PDF/A</a></li>
-              <li><a href="/pdf-to-markdown" title="Export PDF to Markdown">PDF to Markdown</a></li>
-              <li><a href="/add-page-numbers-pdf" title="Add Page Numbers to PDF">Page Numbers</a></li>
-              <li><a href="/watermark-pdf" title="Watermark PDF Locally">Watermark PDF</a></li>
-              <li><a href="/unlock-pdf" title="Unlock PDF Locally">Unlock PDF</a></li>
-              <li><a href="/protect-pdf" title="Password Protect PDF Locally">Protect PDF</a></li>
-              <li><a href="/compare-pdf" title="Compare Two PDF Documents">Compare PDF</a></li>
-            </ul>
           </div>`
               : ''
           }

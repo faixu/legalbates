@@ -57,7 +57,7 @@ import {
   getEditorialDatesForRoute,
   getYmylReliabilityNoticeForRoute,
 } from '../data/authors';
-import { isGenericPdfToolRoute } from '../data/genericPdfToolsCatalog';
+
 
 function navigateInternalLink(
   e: React.MouseEvent<HTMLAnchorElement>,
@@ -1502,10 +1502,10 @@ export const ServiceRouteSeoSection: React.FC<ServiceRouteSeoSectionProps> = ({
         />
       )}
 
-      {/* Upward Canonical Pillar Hub Link (legal routes only; keep generic utilities uncluttered) */}
+      {/* Upward Canonical Pillar Hub Link (legal routes) */}
       {(() => {
         const pillarHub =
-          showWorkflowNextStep && !isGenericPdfToolRoute(route)
+          showWorkflowNextStep
             ? getUpwardPillarHubForRoute(route)
             : null;
         if (!pillarHub) return null;

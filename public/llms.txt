@@ -20,21 +20,6 @@ For complete architecture specifications, comparison tables, FAQs, and technical
 - [Split Discovery PDF](https://www.legalbates.com/split-discovery-pdf): Split large multi-exhibit discovery productions by Bates range, page interval, or PDF bookmarks completely offline.
 - [Normalize PDF Margins](https://www.legalbates.com/normalize-pdf-margins): Standardize mixed PDF page dimensions to US Letter with 32pt safe margins for clean, non-overlapping Bates stamps.
 
-## Companion Legal-Adjacent PDF Utilities (12 Indexed Client-Side Tools)
-
-- [Merge PDF](https://www.legalbates.com/merge-pdf): Combine multiple PDFs into one ordered file locally in your browser.
-- [Split PDF](https://www.legalbates.com/split-pdf): Split PDF pages by custom page ranges or individual pages offline.
-- [Compress PDF](https://www.legalbates.com/compress-pdf): Optimize PDF streams and rasterize oversized scans to meet CM/ECF court file-size limits locally.
-- [Repair PDF](https://www.legalbates.com/repair-pdf): Inspect and rebuild damaged cross-reference tables, missing `%%EOF` trailers, and malformed PDF streams in-browser.
-- [Make PDF Searchable (OCR PDF)](https://www.legalbates.com/ocr-pdf): Review, extract, and audit searchable PDF text layers locally in your browser.
-- [PDF to PDF/A](https://www.legalbates.com/pdf-to-pdfa): Convert PDFs into clean archival-ready PDF/A documents locally for court preservation.
-- [PDF to Markdown](https://www.legalbates.com/pdf-to-markdown): Export PDFs to clean Markdown preserving tables and headings for LLMs, RAG pipelines, and NotebookLM locally without cloud uploads.
-- [Add Page Numbers to PDF](https://www.legalbates.com/add-page-numbers-pdf): Stamp sequential page numbers onto every PDF page offline.
-- [Watermark PDF](https://www.legalbates.com/watermark-pdf): Apply custom diagonal or header text watermarks locally.
-- [Unlock PDF](https://www.legalbates.com/unlock-pdf): Remove owner restrictions and re-serialize PDFs locally.
-- [Protect PDF](https://www.legalbates.com/protect-pdf): Harden and flatten PDFs locally with optional watermark and metadata purge.
-- [Compare PDF](https://www.legalbates.com/compare-pdf): Diff two PDFs page-by-page locally and export a redline report.
-
 ## Legal Workflows & High-Intent Presets
 
 - [Redact SSN & PII PDF Preset](https://www.legalbates.com/redact-ssn-pii-pdf): Pre-configured permanent SSN, Aadhaar, phone, and email redaction workflow with high-DPI page flattening for FRCP 5.2 compliance.
@@ -63,7 +48,7 @@ For complete architecture specifications, comparison tables, FAQs, and technical
 - [How to Permanently Redact SSNs and PHI in a PDF](https://www.legalbates.com/guides/how-to-permanently-redact-ssns-and-phi-in-a-pdf): Practical workflow for FRCP 5.2 and HIPAA Safe Harbor 18-identifier de-identification.
 - [PDF Metadata Removal Before Discovery Production](https://www.legalbates.com/guides/pdf-metadata-removal-before-discovery-production): Why hidden Author, Creator, and XMP streams leak privileged work product before filing.
 - [How Client-Side Redaction Works](https://www.legalbates.com/guides/how-client-side-redaction-works): Architecture deep dive into `pdfjs-dist`, HTML5 Canvas flattening, and `pdf-lib` reconstruction.
-- [Fix Malformed PDF Structure: Instant Browser Repair Guide](https://www.legalbates.com/guides/malformed-pdf-structure): Fix "Malformed PDF structure" errors, corrupted cross-reference (`xref`) tables, missing `%%EOF` markers, and broken object streams in seconds locally via `/repair-pdf`.
+- [Fix Malformed PDF Structure: Instant Browser Repair Guide](https://www.legalbates.com/guides/malformed-pdf-structure): Fix "Malformed PDF structure" errors, corrupted cross-reference (`xref`) tables, missing `%%EOF` markers, and broken object streams in seconds locally with zero uploads via `/sanitize-pdf-metadata`.
 - [How to Redact Bank Statements & Financial PDFs for Loans or Discovery](https://www.legalbates.com/guides/how-to-redact-bank-statements-pdf): What to redact vs. keep visible for mortgage underwriters, landlords, and FRCP Rule 5.2 filings using zero-upload 300-DPI burn-in redaction.
 - [Can You Remove Bates Numbers from a PDF? Technical & Legal Reality](https://www.legalbates.com/guides/can-you-remove-bates-numbers-from-pdf): Technical mechanics of Acrobat tagged pagination vs. vector/scanned Bates stamps, discovery integrity rules, and safe re-stamping from clean originals.
 - [How to Remove Comments, Annotations & Tracked Changes from PDFs](https://www.legalbates.com/guides/remove-comments-and-tracked-changes-from-pdf): Eliminate hidden `/Annots` sticky notes, Word tracked-changes markup, `/PieceInfo`, and XMP metadata before sharing drafts externally.

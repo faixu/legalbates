@@ -13,8 +13,11 @@ import {
   type StampAlignment,
   type StampFontFamily,
 } from './src/utils/legalWorkflows';
-import { renderStaticRouteHtml } from './src/data/seoRoutesRegistry';
-import { GENERIC_PDF_TOOL_ROUTES } from './src/data/genericPdfToolsCatalog';
+import {
+  renderStaticRouteHtml,
+  PERMANENTLY_REMOVED_GONE_ROUTES,
+} from './src/data/seoRoutesRegistry';
+
 import {
   getIndexNowKey,
   notifyIndexNowAsync,
@@ -56,8 +59,6 @@ const VALID_SPA_PATHS = new Set([
   '/evidence-photo-prep',
   '/split-discovery-pdf',
   '/normalize-pdf-margins',
-  // All 34 client-side Generic PDF Tools
-  ...GENERIC_PDF_TOOL_ROUTES,
   // High-intent workflow preset routes
   '/bates-stamp-court-exhibits',
   '/redact-ssn-pii-pdf',
@@ -875,23 +876,7 @@ async function startServer() {
       '/remove-pdf-metadata': '/sanitize-pdf-metadata',
       '/hipaa-pdf-redaction': '/hipaa-compliant-pdf-redaction',
     };
-    const permanentlyRemovedGoneRoutes = new Set<string>([
-      '/image-resizer',
-      '/png-to-jpg',
-      '/compress-image',
-      '/resize-image',
-      '/crop-image',
-      '/rotate-image',
-      '/convert-to-jpg',
-      '/convert-from-jpg',
-      '/watermark-image',
-      '/blur-face',
-      '/photo-editor',
-      '/upscale-image',
-      '/remove-background',
-      '/meme-generator',
-      '/html-to-image',
-    ]);
+    const permanentlyRemovedGoneRoutes = new Set<string>(PERMANENTLY_REMOVED_GONE_ROUTES);
     if (aliasTargets[normalizedPath]) {
       res.redirect(301, aliasTargets[normalizedPath]);
       return;

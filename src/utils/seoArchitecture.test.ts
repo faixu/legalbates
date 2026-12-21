@@ -14,9 +14,8 @@ import {
   getWorkflowHandoffForRoute,
 } from '../data/toolsRegistry';
 
-import { GENERIC_PDF_TOOL_ROUTES } from '../data/genericPdfToolsCatalog';
-
 const RETIRED_GENERIC_ROUTES = [
+  // 15 Retired image & meme routes
   '/image-resizer',
   '/png-to-jpg',
   '/compress-image',
@@ -32,6 +31,41 @@ const RETIRED_GENERIC_ROUTES = [
   '/html-to-image',
   '/watermark-image',
   '/blur-face',
+  // All 34 Retired Generic PDF tools
+  '/merge-pdf',
+  '/split-pdf',
+  '/remove-pdf-pages',
+  '/extract-pdf-pages',
+  '/organize-pdf',
+  '/rotate-pdf',
+  '/crop-pdf',
+  '/resize-pdf',
+  '/compress-pdf',
+  '/repair-pdf',
+  '/ocr',
+  '/ocr-pdf',
+  '/scan-to-pdf',
+  '/jpg-to-pdf',
+  '/images-to-pdf',
+  '/word-to-pdf',
+  '/powerpoint-to-pdf',
+  '/excel-to-pdf',
+  '/html-to-pdf',
+  '/pdf-to-jpg',
+  '/pdf-to-word',
+  '/pdf-to-powerpoint',
+  '/pdf-to-excel',
+  '/pdf-to-pdfa',
+  '/pdf-to-markdown',
+  '/add-page-numbers-pdf',
+  '/watermark-pdf',
+  '/edit-pdf',
+  '/pdf-forms',
+  '/sign-pdf',
+  '/unlock-pdf',
+  '/protect-pdf',
+  '/compare-pdf',
+  '/translate-pdf',
 ] as const;
 
 test('toolsRegistry provides comprehensive internal linking, breadcrumbs, and workflow handoffs across all legal routes', () => {
@@ -429,14 +463,14 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
     'vercel.json must define "redirects" above "rewrites"'
   );
 
+  assert.ok(
+    serverTsContent.includes('PERMANENTLY_REMOVED_GONE_ROUTES'),
+    'Expected server.ts to reference PERMANENTLY_REMOVED_GONE_ROUTES for HTTP 410 handling'
+  );
   for (const retiredRoute of RETIRED_GENERIC_ROUTES) {
     assert.ok(
-      serverTsContent.includes(`'${retiredRoute}'`),
-      `Expected retired image route ${retiredRoute} in server.ts 410 set`
-    );
-    assert.ok(
       goneSet.has(retiredRoute),
-      `Expected retired image route ${retiredRoute} in PERMANENTLY_REMOVED_GONE_ROUTES`
+      `Expected retired route ${retiredRoute} in PERMANENTLY_REMOVED_GONE_ROUTES`
     );
     assert.ok(
       Array.isArray(vercelJsonObj.rewrites) &&
@@ -450,36 +484,8 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
     assert.equal(idx.robotsContent, 'noindex, nofollow', `${retiredRoute} must emit noindex, nofollow`);
   }
 
-  assert.equal(GENERIC_PDF_TOOL_ROUTES.length, 34, 'Expected all 34 generic PDF tool routes restored');
-  for (const genericRoute of GENERIC_PDF_TOOL_ROUTES) {
-    assert.ok(
-      ALL_PUBLISHED_SITEMAP_ROUTES.includes(genericRoute),
-      `Restored generic PDF tool ${genericRoute} must be in ALL_PUBLISHED_SITEMAP_ROUTES`
-    );
-    assert.ok(
-      Array.isArray(vercelJsonObj.rewrites) &&
-        vercelJsonObj.rewrites.some(
-          (rule) => rule.source === genericRoute && rule.destination === `${genericRoute}/index.html`
-        ),
-      `Restored generic PDF tool ${genericRoute} must rewrite to ${genericRoute}/index.html in vercel.json`
-    );
-    assert.ok(
-      !(vercelJsonObj.redirects || []).some((rule) => rule.source === genericRoute),
-      `Restored generic PDF tool ${genericRoute} must not be redirected in vercel.json`
-    );
-    const idx = getRouteIndexability(genericRoute);
-    if (genericRoute === '/ocr') {
-      assert.equal(idx.indexable, false, '/ocr consolidates canonical to /ocr-pdf');
-      assert.equal(idx.canonicalUrl, 'https://www.legalbates.com/ocr-pdf');
-    } else if (NON_INDEXABLE_GENERIC_UTILITY_ROUTES.includes(genericRoute)) {
-      assert.equal(idx.indexable, false, `Consumer generic PDF converter ${genericRoute} must be noindex, follow to preserve legal topical focus`);
-      assert.equal(idx.robotsContent, 'noindex, follow');
-      assert.equal(idx.canonicalUrl, `https://www.legalbates.com${genericRoute}`);
-    } else {
-      assert.equal(idx.indexable, true, `Legal-adjacent generic PDF utility ${genericRoute} must remain indexable`);
-      assert.equal(idx.canonicalUrl, `https://www.legalbates.com${genericRoute}`);
-    }
-  }
+  assert.equal(PERMANENTLY_REMOVED_GONE_ROUTES.length, 49, 'Expected 49 total permanently retired routes (15 image/meme + 34 generic PDF tools)');
+
 
   const asymmetricRoutes = [
     ...HIGH_INTENT_PRESET_ROUTES,
@@ -740,7 +746,6 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
     '/redact-pdf',
     '/sanitize-pdf-metadata',
     '/financial-redaction',
-    '/repair-pdf',
     '/guides/how-to-bates-stamp-a-pdf-for-court-exhibits',
   ]);
   for (const route of INDEXABLE_CANONICAL_SITEMAP_ROUTES) {
@@ -1337,13 +1342,13 @@ test('SEO Audit Priority Fixes 1-6: sitemap reconciliation, Guides/Home demand c
       `Expected permanent (308) redirect ${exp.source} -> ${exp.destination} in vercel.json`
     );
   }
-  for (const restoredGenericRoute of ['/repair-pdf', '/merge-pdf', '/add-page-numbers-pdf', '/watermark-pdf', '/word-to-pdf']) {
+  for (const retiredGenericRoute of ['/repair-pdf', '/merge-pdf', '/add-page-numbers-pdf', '/watermark-pdf', '/word-to-pdf']) {
     assert.ok(
       vercelConfig.rewrites.some(
         (r: { source?: string; destination?: string }) =>
-          r.source === restoredGenericRoute && r.destination === `${restoredGenericRoute}/index.html`
+          r.source === retiredGenericRoute && r.destination === '/api/gone'
       ),
-      `Expected live prerendered rewrite for restored generic PDF tool ${restoredGenericRoute}`
+      `Expected HTTP 410 /api/gone rewrite for retired generic PDF tool ${retiredGenericRoute}`
     );
   }
   for (const removedRoute of ['/redaction-qc', '/efiling-validate', '/ocr-verify', '/privilege-log']) {
@@ -2283,7 +2288,6 @@ test('GSC CTR Optimization Audit: exact sharpened metadata, duplicate-intent can
     ['/redact-ssn-pii', '/redact-ssn-pii-pdf'],
     ['/hipaa-compliant-pdf-redaction', '/tools/redact-medical-records-pdf'],
     ['/hipaa-medical-records', '/tools/redact-medical-records-pdf'],
-    ['/ocr', '/ocr-pdf'],
   ];
 
   for (const [variantRoute, primaryRoute] of consolidatedPairs) {
@@ -2323,9 +2327,6 @@ test('GSC CTR Optimization Audit: exact sharpened metadata, duplicate-intent can
   }
   for (const r of ['/guides/why-black-boxes-fail-pdf-redaction', '/guides/how-to-bates-stamp-a-pdf-for-court-exhibits', '/compare/legalbates-vs-adobe-acrobat', '/compare/all-tools']) {
     assert.equal(getSitemapPriority(r), '0.85', `Expected 0.85 priority on ${r}`);
-  }
-  for (const r of ['/merge-pdf', '/split-pdf', '/compress-pdf', '/word-to-pdf', '/pdf-to-jpg', '/ocr-pdf']) {
-    assert.equal(getSitemapPriority(r), '0.65', `Expected 0.65 priority on generic utility ${r}`);
   }
 
   // 4. Contextual in-article CTA blocks on the 3 top-performing guides
@@ -2375,6 +2376,7 @@ test('AEO & GEO Audit: deduplicated llms.txt with Entity & Verification, Softwar
   const path = await import('node:path');
   const {
     ALL_PUBLISHED_SITEMAP_ROUTES,
+    PERMANENTLY_REMOVED_GONE_ROUTES,
     buildRouteJsonLdGraph,
     renderStaticRouteHtml,
   } = await import('../data/seoRoutesRegistry');
@@ -2391,7 +2393,6 @@ test('AEO & GEO Audit: deduplicated llms.txt with Entity & Verification, Softwar
     '/sanitize-pdf-metadata',
     '/redact-ssn-pii-pdf',
     '/tools/redact-medical-records-pdf',
-    '/ocr-pdf',
   ];
   for (const primary of keptPrimaries) {
     assert.ok(
@@ -2405,8 +2406,8 @@ test('AEO & GEO Audit: deduplicated llms.txt with Entity & Verification, Softwar
     '/redact-ssn-pii',
     '/hipaa-compliant-pdf-redaction',
     '/hipaa-medical-records',
-    '/ocr',
   ];
+  assert.ok(PERMANENTLY_REMOVED_GONE_ROUTES.includes('/ocr'), '/ocr must be permanently retired in PERMANENTLY_REMOVED_GONE_ROUTES');
   for (const variant of deduplicatedVariants) {
     assert.ok(
       ALL_PUBLISHED_SITEMAP_ROUTES.includes(variant),
@@ -2565,7 +2566,7 @@ test('AEO & GEO Audit: deduplicated llms.txt with Entity & Verification, Softwar
     '/guides/how-to-permanently-redact-ssns-and-phi-in-a-pdf',
     '/guides/how-to-bates-stamp-a-pdf-for-court-exhibits',
   ];
-  assert.equal(Object.keys(QUICK_ANSWER_CAPSULES).length, 22);
+  assert.equal(Object.keys(QUICK_ANSWER_CAPSULES).length, 21);
   const routeSpecificCapsuleSpecs: Record<string, string[]> = {
     '/bates-stamp-pdf': ['pdf-lib', 'zero server uploads', '32pt'],
     '/redact-pdf': ['300-DPI', 'pdf-lib', 'browser RAM'],
@@ -2627,18 +2628,11 @@ test('Striking-Distance GSC CTR & AEO Optimization (/court-exhibits, /financial-
         'Permanently black out SSNs, EINs, and account numbers on tax returns, audit workpapers, and bank statements locally in your browser.',
       requiredFaqTokens: ['routing', 'account', 'subpoena', 'selectable'],
     },
-    '/repair-pdf': {
-      title: 'Repair Corrupted PDF & Fix EOF Marker Errors Online',
-      description:
-        'Fix malformed PDF structures, invalid XRef tables, and missing End-of-File (EOF) markers directly in your browser without uploading private files.',
-      requiredFaqTokens: ['malformed PDF structure', 'xref', 're-serialization', '%%EOF'],
-    },
   };
 
   const routeSpecificTargetSpecs: Record<string, string[]> = {
     '/court-exhibits': ['Plaintiff', 'Defendant', 'EXH-A-001', 'pdf-lib', 'zero server uploads'],
     '/financial-redaction': ['300 DPI', 'FRCP Rule 5.2', 'ABA routing'],
-    '/repair-pdf': ['malformed PDF structure', 'xref', '%%EOF', 'pdf-lib', 'zero server uploads'],
   };
 
   for (const [route, expected] of Object.entries(targets)) {
@@ -2719,43 +2713,22 @@ test('People-First Content & E-E-A-T Audit: focused indexability, natural Quick 
   const sitemapXml = fs.readFileSync(path.resolve(process.cwd(), 'public/sitemap.xml'), 'utf-8');
   const llmsTxt = fs.readFileSync(path.resolve(process.cwd(), 'public/llms.txt'), 'utf-8');
 
-  // 1. All 21 consumer format converters stay live (HTTP 200) with noindex, follow and are excluded from sitemap.xml & llms.txt
-  assert.equal(NON_INDEXABLE_GENERIC_UTILITY_ROUTES.length, 21);
-  for (const route of NON_INDEXABLE_GENERIC_UTILITY_ROUTES) {
-    assert.ok(ALL_PUBLISHED_SITEMAP_ROUTES.includes(route), `${route} must stay live in ALL_PUBLISHED_SITEMAP_ROUTES`);
-    assert.ok(!INDEXABLE_CANONICAL_SITEMAP_ROUTES.includes(route), `${route} must be excluded from INDEXABLE_CANONICAL_SITEMAP_ROUTES`);
+  // 1. All generic PDF utility routes are retired (HTTP 410) and NON_INDEXABLE_GENERIC_UTILITY_ROUTES is empty
+  assert.equal(NON_INDEXABLE_GENERIC_UTILITY_ROUTES.length, 0);
+  const { PERMANENTLY_REMOVED_GONE_ROUTES } = await import('../data/seoRoutesRegistry');
+  for (const route of RETIRED_GENERIC_ROUTES) {
+    assert.ok(PERMANENTLY_REMOVED_GONE_ROUTES.includes(route), `${route} must be in PERMANENTLY_REMOVED_GONE_ROUTES`);
+    assert.ok(!ALL_PUBLISHED_SITEMAP_ROUTES.includes(route), `${route} must not be in ALL_PUBLISHED_SITEMAP_ROUTES`);
+    assert.ok(!INDEXABLE_CANONICAL_SITEMAP_ROUTES.includes(route), `${route} must not be in INDEXABLE_CANONICAL_SITEMAP_ROUTES`);
     const idx = getRouteIndexability(route);
     assert.equal(idx.indexable, false);
-    assert.equal(idx.robotsContent, 'noindex, follow');
+    assert.equal(idx.robotsContent, 'noindex, nofollow');
     assert.ok(!sitemapXml.includes(`<loc>https://www.legalbates.com${route}</loc>`), `${route} must not appear in public/sitemap.xml`);
-    assert.ok(!llmsTxt.includes(`https://www.legalbates.com${route})`), `${route} must not appear in public/llms.txt`);
-  }
-
-  // 1b. All 12 legal-adjacent generic utilities remain indexed in sitemap.xml & llms.txt
-  const indexedLegalAdjacentUtilities = [
-    '/merge-pdf',
-    '/split-pdf',
-    '/compress-pdf',
-    '/repair-pdf',
-    '/ocr-pdf',
-    '/pdf-to-pdfa',
-    '/pdf-to-markdown',
-    '/add-page-numbers-pdf',
-    '/watermark-pdf',
-    '/unlock-pdf',
-    '/protect-pdf',
-    '/compare-pdf',
-  ];
-  for (const route of indexedLegalAdjacentUtilities) {
-    const idx = getRouteIndexability(route);
-    assert.equal(idx.indexable, true, `${route} must remain indexable`);
-    assert.ok(sitemapXml.includes(`<loc>https://www.legalbates.com${route}</loc>`), `${route} must appear in public/sitemap.xml`);
-    assert.ok(llmsTxt.includes(`https://www.legalbates.com${route}`), `${route} must appear in public/llms.txt`);
+    assert.ok(!llmsTxt.includes(`https://www.legalbates.com${route}`), `${route} must not appear in public/llms.txt`);
   }
 
   // 2. Quick Answer capsules avoid cross-topic keyword stuffing
   assert.ok(!/hipaa/i.test(getQuickAnswerCapsuleForRoute('/bates-stamp-pdf')!.answer), '/bates-stamp-pdf Quick Answer must not stuff HIPAA');
-  assert.ok(!/hipaa|300-dpi|frcp rule 5\.2/i.test(getQuickAnswerCapsuleForRoute('/repair-pdf')!.answer), '/repair-pdf Quick Answer must not stuff redaction jargon');
   assert.ok(!/300-dpi/i.test(getQuickAnswerCapsuleForRoute('/court-exhibits')!.answer), '/court-exhibits Quick Answer must not stuff 300-DPI redaction jargon');
 
   // 3. Authentic per-route editorial dates differ across routes (no global sitewide date bumping)
@@ -3369,18 +3342,6 @@ test('Request #10 GSC CTR, Keyword Cannibalization, Indexability & Structured Da
         'Permanently black out SSNs, EINs, and account numbers on tax returns, audit workpapers, and bank statements locally in your browser.',
       h1: 'PDF Redaction for Accountants & CPAs — Bank, Tax & Audit Docs',
     },
-    '/repair-pdf': {
-      title: 'Repair Corrupted PDF & Fix EOF Marker Errors Online',
-      description:
-        'Fix malformed PDF structures, invalid XRef tables, and missing End-of-File (EOF) markers directly in your browser without uploading private files.',
-      h1: 'Repair Corrupted PDF & Fix EOF Marker Errors Locally',
-    },
-    '/pdf-to-markdown': {
-      title: 'PDF to Markdown Free — Clean .md Locally | LegalBates',
-      description:
-        'Export PDFs to clean Markdown preserving tables and headings for LLMs, RAG pipelines, and NotebookLM locally in your browser without cloud uploads.',
-      h1: 'Convert PDF to Clean Markdown (.md) Locally',
-    },
   };
 
   for (const [route, expected] of Object.entries(expectedCtrTargets)) {
@@ -3430,10 +3391,10 @@ test('Request #10 GSC CTR, Keyword Cannibalization, Indexability & Structured Da
 
   const malformedHtml = renderStaticRouteHtml('/guides/malformed-pdf-structure', indexHtml);
   assert.ok(malformedHtml.includes('data-testid="malformed-pdf-repair-widget"'));
-  assert.ok(malformedHtml.includes('href="/repair-pdf"'));
-  assert.ok(malformedHtml.includes('Fix EOF Marker &amp; Invalid PDF Structure Locally'));
+  assert.ok(malformedHtml.includes('href="/sanitize-pdf-metadata"'));
+  assert.ok(malformedHtml.includes('Sanitize &amp; Rebuild PDF Structure Locally'));
 
-  // 3. Content Additions: CPA section, Exhibit Stickers presets + court FAQ, Markdown LLM/RAG indexability
+  // 3. Content Additions: CPA section, Exhibit Stickers presets + court FAQ
   const financialHtml = renderStaticRouteHtml('/financial-redaction', indexHtml);
   assert.ok(financialHtml.includes('data-testid="financial-cpa-section"'));
   assert.ok(financialHtml.includes('Why Accountants &amp; CPAs Use Flattened Redaction for Tax &amp; Audit Files'));
@@ -3453,11 +3414,6 @@ test('Request #10 GSC CTR, Keyword Cannibalization, Indexability & Structured Da
   const courtExhibitsDef = getRouteSeoPageDefinition('/court-exhibits');
   assert.equal(courtExhibitsDef.title, 'Court Exhibit Slip Sheets & PDF Exhibit Assembler (Free)');
   assert.equal(courtExhibitsDef.h1, 'Court Exhibit Slip Sheets & Discovery Exhibit Binder');
-
-  assert.ok(!NON_INDEXABLE_GENERIC_UTILITY_ROUTES.includes('/pdf-to-markdown'));
-  const markdownHtml = renderStaticRouteHtml('/pdf-to-markdown', indexHtml);
-  assert.ok(markdownHtml.includes('data-testid="markdown-llm-rag-section"'));
-  assert.ok(markdownHtml.includes('Export PDFs to Clean Markdown for LLMs, RAG Pipelines &amp; NotebookLM'));
 });
 
 test('Google Search Central Technical SEO Strategies: Canonical consolidation, hreflang, article sequence rel=next/prev, HSTS, robots.txt & true 404/410', async () => {

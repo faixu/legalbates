@@ -8,8 +8,8 @@
  */
 
 import { getEditorialDatesForRoute } from '../data/authors';
-import { isGenericPdfToolRoute } from '../data/genericPdfToolsCatalog';
 import { RESEARCH_REPORT_CONTENT, RESEARCH_REPORT_ROUTE } from '../data/researchReport';
+
 import {
   getGuideArticleByRoute,
   INDEXABLE_CANONICAL_SITEMAP_ROUTES,
@@ -70,7 +70,6 @@ export function getSitemapRouteRank(route: string): number {
   if (CORE_LEGAL_TIER_1_ROUTES.has(route)) return 1;
   if (CORE_LEGAL_TIER_2_ROUTES.has(route)) return 2;
   if (isGuideOrCompareRoute(route)) return 3;
-  if (isGenericPdfToolRoute(route)) return 5;
   if (UTILITY_AND_TRUST_ROUTES.has(route)) return 6;
   return 4;
 }
@@ -102,7 +101,6 @@ export function getSitemapPriority(route: string): string {
   if (CORE_LEGAL_TIER_1_ROUTES.has(route)) return '0.95';
   if (CORE_LEGAL_TIER_2_ROUTES.has(route)) return '0.90';
   if (isGuideOrCompareRoute(route)) return '0.85';
-  if (isGenericPdfToolRoute(route)) return '0.65';
   if (UTILITY_AND_TRUST_ROUTES.has(route)) return '0.6';
   return '0.75';
 }
