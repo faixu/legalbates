@@ -201,6 +201,34 @@ export const LEGALBATES_ORGANIZATION_SCHEMA: Record<string, unknown> = {
   ],
 };
 
+export const LEGALBATES_FAQ_AUTHOR_SCHEMA: Record<string, unknown> = {
+  '@type': 'Organization',
+  '@id': 'https://www.legalbates.com/#organization',
+  name: 'LegalBates',
+  url: 'https://www.legalbates.com/',
+};
+
+export function buildFaqMainEntity(
+  faqs: SeoFaqItem[],
+  publishedDateTime: string,
+  author: Record<string, unknown> = LEGALBATES_FAQ_AUTHOR_SCHEMA
+): Array<Record<string, unknown>> {
+  const isoPublished = toIsoDateTimeWithTz(publishedDateTime);
+  return faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    author: { ...author },
+    datePublished: isoPublished,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+      author: { ...author },
+      datePublished: isoPublished,
+      upvoteCount: 1,
+    },
+  }));
+}
+
 export const DEFAULT_SOFTWARE_FEATURE_LIST: string[] = [
   '100% client-side in-browser execution using pdf-lib, pdfjs-dist, and HTML5 Canvas with zero server uploads and zero file retention',
   'Sequential PDF Bates numbering with custom prefix (e.g., EXH-, PROD-), optional suffix, custom start number, 3-8 digit zero-padding, and 6 safe margin placements',
@@ -740,14 +768,7 @@ export function buildAsymmetricJsonLdGraph(
       '@id': `${canonicalUrl}#faq`,
       url: canonicalUrl,
       inLanguage: 'en-US',
-      mainEntity: resolvedFaqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.answer,
-        },
-      })),
+      mainEntity: buildFaqMainEntity(resolvedFaqs, publishedDateTime),
     });
   }
 

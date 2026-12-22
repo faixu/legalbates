@@ -25,6 +25,7 @@ import {
 import { HIPAA_SAFE_HARBOR_18_IDENTIFIERS } from './hipaa18Phi';
 import {
   buildAsymmetricJsonLdGraph,
+  buildFaqMainEntity,
   buildImageObjectSchema,
   LEGALBATES_ORGANIZATION_SCHEMA,
   LEGALBATES_REVIEWER_PERSON_SCHEMA,
@@ -6470,7 +6471,7 @@ function escapeHtml(str: string): string {
 
 /**
  * Builds route-specific Schema.org JSON-LD (@graph with Organization, WebSite, BreadcrumbList,
- * SoftwareApplication/Article/TechArticle/WebPage, VideoObject, and QAPage).
+ * SoftwareApplication/Article/TechArticle/WebPage, VideoObject, and FAQPage).
  */
 export interface RouteRenderRatingOptions {
   ratingSummary?: AppRatingSummary | null;
@@ -6576,19 +6577,13 @@ export function buildRouteJsonLdGraph(
       },
     ];
     if (synchronizedFaqs.length > 0) {
+      const guidesPublishedDateTime = getEditorialDatesForRoute('/guides').publishedDateTimeIso;
       graph.push({
         '@type': 'FAQPage',
         '@id': `${canonicalUrl}#faq`,
         url: canonicalUrl,
         inLanguage: 'en-US',
-        mainEntity: synchronizedFaqs.map((faq) => ({
-          '@type': 'Question',
-          name: faq.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: faq.answer,
-          },
-        })),
+        mainEntity: buildFaqMainEntity(synchronizedFaqs, guidesPublishedDateTime),
       });
     }
     return {

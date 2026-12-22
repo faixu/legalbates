@@ -1804,6 +1804,52 @@ test('Topic Cluster Hubs, 8 Comparison Pages, 31 How-To Questions, and Sitewide 
   assert.ok(indexHtml.includes('"FAQPage"'), 'index.html must emit FAQPage schema');
   assert.ok(!indexHtml.includes('"QAPage"'), 'index.html must not emit QAPage schema');
 
+  const isoDateTimeRegex = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/;
+  const assertValidAuthor = (value: unknown, label: string) => {
+    const author = value as Record<string, unknown> | undefined;
+    assert.ok(author && typeof author === 'object', `${label} must include an author object`);
+    assert.ok(
+      author['@type'] === 'Organization' || author['@type'] === 'Person',
+      `${label}.author.@type must be Organization or Person`
+    );
+    assert.ok(typeof author['name'] === 'string' && author['name'].length > 0, `${label}.author.name is required`);
+    assert.ok(typeof author['url'] === 'string' && /^https:\/\//.test(author['url']), `${label}.author.url must be HTTPS URL`);
+  };
+  const assertValidFaqItems = (mainEntity: Array<Record<string, unknown>>, routeLabel: string) => {
+    for (const q of mainEntity) {
+      assert.equal(q['@type'], 'Question', `FAQPage item must be Question on ${routeLabel}`);
+      assertValidAuthor(q['author'], `Question on ${routeLabel}`);
+      assert.ok(
+        typeof q['datePublished'] === 'string' && isoDateTimeRegex.test(q['datePublished']),
+        `Question.datePublished must be ISO-8601 DateTime on ${routeLabel}`
+      );
+      const accepted = q['acceptedAnswer'] as Record<string, unknown>;
+      assert.equal(accepted?.['@type'], 'Answer', `FAQPage acceptedAnswer must be Answer on ${routeLabel}`);
+      assert.ok(typeof accepted?.['text'] === 'string' && (accepted['text'] as string).length > 10);
+      assertValidAuthor(accepted?.['author'], `acceptedAnswer on ${routeLabel}`);
+      assert.ok(
+        typeof accepted?.['datePublished'] === 'string' && isoDateTimeRegex.test(accepted['datePublished']),
+        `acceptedAnswer.datePublished must be ISO-8601 DateTime on ${routeLabel}`
+      );
+      assert.ok(
+        typeof accepted?.['upvoteCount'] === 'number' &&
+          Number.isInteger(accepted['upvoteCount']) &&
+          (accepted['upvoteCount'] as number) >= 0,
+        `acceptedAnswer.upvoteCount must be a non-negative integer on ${routeLabel}`
+      );
+    }
+  };
+
+  // 0. Validate static index.html JSON-LD FAQPage Question/Answer fields
+  const indexLdMatch = /<script id="dynamic-route-jsonld" type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(indexHtml);
+  assert.ok(indexLdMatch, 'index.html must contain dynamic-route-jsonld script');
+  const indexGraph = JSON.parse(indexLdMatch![1])['@graph'] as Array<Record<string, unknown>>;
+  const indexFaqNode = indexGraph.find((n) => n['@type'] === 'FAQPage');
+  assert.ok(indexFaqNode, 'index.html JSON-LD must include FAQPage node');
+  const indexMainEntity = indexFaqNode!['mainEntity'] as Array<Record<string, unknown>>;
+  assert.ok(Array.isArray(indexMainEntity) && indexMainEntity.length === 5, 'index.html FAQPage must have 5 questions');
+  assertValidFaqItems(indexMainEntity, 'index.html');
+
   // 1. Validate FAQPage shape and zero QAPage/HowTo across ALL published routes
   for (const route of ALL_PUBLISHED_SITEMAP_ROUTES) {
     const graphObj = buildRouteJsonLdGraph(route);
@@ -1816,12 +1862,7 @@ test('Topic Cluster Hubs, 8 Comparison Pages, 31 How-To Questions, and Sitewide 
     assert.ok(faqNode, `Expected FAQPage node on ${route}`);
     const mainEntity = faqNode!['mainEntity'] as Array<Record<string, unknown>>;
     assert.ok(Array.isArray(mainEntity) && mainEntity.length >= 1, `FAQPage mainEntity must be non-empty Question array on ${route}`);
-    for (const q of mainEntity) {
-      assert.equal(q['@type'], 'Question', `FAQPage item must be Question on ${route}`);
-      const accepted = q['acceptedAnswer'] as Record<string, unknown>;
-      assert.equal(accepted?.['@type'], 'Answer', `FAQPage acceptedAnswer must be Answer on ${route}`);
-      assert.ok(typeof accepted?.['text'] === 'string' && (accepted['text'] as string).length > 10);
-    }
+    assertValidFaqItems(mainEntity, route);
   }
 
   // 2. Validate Bates Numbering and PDF Redaction Pillar Hubs with 7 spokes each
