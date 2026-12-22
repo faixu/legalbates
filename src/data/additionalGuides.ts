@@ -2028,6 +2028,437 @@ export const ADDITIONAL_PEOPLE_FIRST_GUIDES: GuideArticleDefinition[] = [
       },
     ],
   },
+  {
+    id: 'legal-exhibit-stickers-pdf-exhibit-stamps',
+    slug: 'legal-exhibit-stickers-pdf-exhibit-stamps',
+    categoryBadge: 'Court Exhibits • Templates, Adobe Setup & Standards',
+    title: 'Legal Exhibit Stickers & PDF Exhibit Stamps: Complete Guide, Templates & Court Standards',
+    seoTitle: 'Legal Exhibit Stickers & PDF Exhibit Stamps (Free Guide)',
+    metaDescription:
+      'Apply legal exhibit stamps and digital stickers to court PDFs. Includes free templates, Acrobat setup steps, color conventions, and label buying tips.',
+    primaryKeyword: 'pdf exhibit stamp and legal exhibit stickers',
+    secondaryKeywords: [
+      'digital legal exhibit stickers',
+      'free exhibit stickers for pdf',
+      'exhibit stamps for adobe',
+      'federal court exhibit stamps',
+      'legal exhibit stickers',
+    ],
+    summary:
+      'A complete practitioner reference for selecting, customizing, and applying digital legal exhibit stickers and PDF exhibit stamps. Covers free A–Z and 1–100 stamp workflows, Adobe Acrobat static and dynamic JavaScript setup, federal and state party color conventions, affidavit labeling rules, and when digital stamps beat physical adhesive exhibit labels.',
+    readingTime: '11 min read',
+    dateModified: '2026-12-22',
+    topCallout: {
+      eyebrow: 'Zero-Upload Digital Exhibit Stamping',
+      description:
+        'Generate and stamp Plaintiff, Defendant, Joint, and State exhibit stickers onto court PDFs directly inside your browser—no Adobe Acrobat license, no template downloads required, and zero document uploads.',
+      ctaLabel: 'Open Exhibit Sticker Tool',
+      ctaRoute: '/exhibit-sticker-pdf',
+      trustLine: 'Runs 100% locally via pdf-lib • A–Z & 1–100 presets • Pairs with Bates numbering',
+    },
+    primaryToolLink: {
+      anchorText: 'Stamp Legal Exhibit Stickers Locally (/exhibit-sticker-pdf)',
+      route: '/exhibit-sticker-pdf',
+    },
+    secondaryLinks: [
+      {
+        anchorText: 'Merge Court Exhibits & Slip-Sheets (/merge-court-exhibits)',
+        route: '/merge-court-exhibits',
+      },
+      {
+        anchorText: 'Open Bates Numbering Tool (/bates-numbering)',
+        route: '/bates-numbering',
+      },
+    ],
+    sections: [
+      {
+        heading: '1. Legal Exhibit Stamps & Digital Exhibit Stickers Explained',
+        paragraphs: [
+          'A legal exhibit stamp is the standardized visual label used by litigators, paralegals, court reporters, and clerks to identify every document attached to a deposition, motion, affidavit, or trial record. Historically applied with color-coded paper adhesive tabs, modern e-filing courts overwhelmingly rely on digital legal exhibit stickers embedded directly onto the PDF margin.',
+          'When you place exhibit stickers for PDF motions or trial binders electronically, the label becomes part of the permanent document record—remaining crisp at any zoom level on courtroom monitors and surviving black-and-white courthouse printing. Unlike improvised text boxes, a structured exhibit sticker PDF stamp keeps the party designation (Plaintiff, Defendant, Joint, State, or Court), exhibit identifier, and optional matter or witness tag readable without obscuring signatures or notary seals.',
+          'Choosing the right exhibit stamp for PDF exhibits starts with matching your jurisdiction’s standing orders: federal CM/ECF portals typically favor clean letter or number stamps placed inside a 32pt–36pt bottom-right or top-right margin so court-generated e-filing headers never collide with your label.',
+        ],
+      },
+      {
+        heading: '2. Free Download Packs, Templates & PDF Exhibit Sticker Formats',
+        paragraphs: [
+          'Litigation support teams frequently search for free exhibit stamps for PDF packets before a filing deadline—looking for ready-to-use A–Z lettering, 1–100 numeric sequences, or blank editable badge layouts. While static graphic packs offer an exhibit stamp PDF download as bundled vector templates or PNG overlays, browser-based stamping removes the manual resizing step by generating crisp vector badges on demand.',
+          'If you manage custom Adobe Acrobat stamp libraries or build courtroom binders offline, organizing a free digital exhibit stamp library alongside a live browser generator covers both rapid single-motion filings and heavy multi-volume trial prep. Whenever you evaluate a free exhibit stamp download or curate free exhibit stickers for PDF binders, verify that text stays sharp as vector paths (or 300-DPI transparent PNGs) rather than blurry low-resolution JPEGs.',
+          'Whether your firm relies on a one-click browser workflow or maintains a shared network folder for free exhibit stickers for PDF download, standardizing around five core pack formats prevents mismatched fonts across co-counsel. Look for an exhibit stickers for PDF free download kit—or generate the exact equivalent inside LegalBates—covering sequential letters, high-count numbers, blank fillable boxes, and clean preview references:',
+        ],
+        table: {
+          caption: 'Free Digital Exhibit Sticker & PDF Stamp Pack Selector',
+          headers: [
+            'Pack / Format Type',
+            'Included Range & Layout',
+            'Best Litigation Use Case',
+            'Instant Browser Equivalent',
+          ],
+          rows: [
+            [
+              'Alphabetic A–Z Pack (exhibit labels pdf)',
+              'Exhibit A through Exhibit Z (plus AA–ZZ) in Plaintiff, Defendant, and Joint color bars',
+              'Summary judgment motions, declarations, and short appellate appendices',
+              'Select A–Z preset in /exhibit-sticker-pdf for instant vector placement',
+            ],
+            [
+              'Numeric 1–100 Pack (exhibit stamps pdf)',
+              'Sequential Exhibit 1 through Exhibit 100+ with optional zero-padding',
+              'Depositions, arbitration hearings, and large bench trial exhibit lists',
+              'Auto-increment numeric counter in /exhibit-sticker-pdf across files',
+            ],
+            [
+              'Blank Editable Template (exhibit sticker template free)',
+              'Open party header + fillable exhibit identifier + optional date/witness line',
+              'Custom designations such as "Joint Trial Exhibit", "Court Exh.", or "Interrogatory Resp."',
+              'Custom label text + border color directly inside LegalBates workspace',
+            ],
+            [
+              'Visual Reference Sheet (stamp examples pdf / exhibit a stamp image / legal stamp photo)',
+              'Side-by-side preview of standard 1.65" × 0.85" badge proportions and safe margins',
+              'Paralegal onboarding checklists and firm style guides verifying visual consistency',
+              'Live Page-1 zoomable preview before downloading the stamped PDF',
+            ],
+          ],
+        },
+        checklist: [
+          'For an instant pdf exhibit stamp download without hunting through ZIP archives, drop your exhibit into /exhibit-sticker-pdf and export the stamped PDF directly from browser RAM.',
+          'Before distributing an exhibit stamp PDF download internally, verify that the badge background is solid opaque white (or tinted light yellow/blue) with a crisp 1pt dark border so underlying grid lines never bleed through.',
+        ],
+      },
+      {
+        heading: '3. How to Add Exhibit Stamps in Adobe Acrobat (Static & Dynamic JS)',
+        paragraphs: [
+          'Firms standardized on Adobe Acrobat Pro or Reader frequently maintain a custom folder of exhibit stamps for Adobe so paralegals can click once from the Comment → Stamps palette. While you can load a free exhibit stamp for Adobe as a static PDF template, configuring an automated exhibit stamp in Adobe that prompts for the exhibit number on every click requires a JavaScript-enabled Dynamic Stamp PDF placed in Acrobat’s user stamps directory.',
+          'Understanding both manual Acrobat stamp installation and zero-install browser stamping keeps your team productive across Windows, macOS, and restricted workstations:',
+        ],
+        checklist: [
+          'Locate Acrobat’s User Stamps Folder: On Windows, open %APPDATA%\\Adobe\\Acrobat\\DC\\Stamps\\; on macOS, open ~/Library/Application Support/Adobe/Acrobat/DC/Stamps/. Drop your template PDF containing your legal exhibit stickers for Adobe inside this directory.',
+          'Create a Static Exhibit Stamp for Adobe: In Acrobat, choose Tools → Stamp → Custom Stamps → Create, select your PDF template (such as Exhibit A or Defendant Exhibit), assign a category ("Legal Exhibits"), and save.',
+          'Install an Electronic Exhibit Stamp for Adobe With Dynamic Prompts: Open the Dynamic Stamp template’s hidden Form Field properties in Prepare Form, attach an app.response() calculation script prompting for "Enter Exhibit Number or Letter", and copy the file to the Stamps directory—giving your team a reusable free digital exhibit stamp for Adobe without typing over static shapes.',
+          'Skip Folder Permissions With Browser-Native Stamping: If IT policy locks down Acrobat JavaScript or your team lacks Acrobat Pro seats, use /exhibit-sticker-pdf directly in Chrome, Edge, or Safari instead of searching for a third-party dynamic exhibit stamp download.',
+        ],
+      },
+      {
+        heading: '4. Federal Court, Party & Affidavit Exhibit Conventions',
+        paragraphs: [
+          'Court clerks reject or return filings when exhibit labels collide with CM/ECF filing stamps, omit party attribution, or mix numbering schemes mid-case. Before selecting federal court exhibit stamps for a civil docket, confirm your judge’s standing order—most U.S. District Courts require sequential numbers or letters (e.g., Plaintiff’s Exhibit 1 or Exhibit A) paired with bottom-margin clearance of at least 0.5 inches (36pt) above the page edge.',
+          'An exhibit stamp for affidavit attachments carries slightly stricter placement discipline: never place an exhibit sticker over a jurat block, notary stamp, or affiant signature line. If Page 1 of an exhibit is a dense cover letter or executed contract, place your exhibit stickers for court filings either on a dedicated cover slip-sheet (/merge-court-exhibits) or in an unoccupied top-right corner.',
+          'For every legal stamp on documents produced in discovery or attached to summary judgment briefs, follow one golden rule for exhibit stamps for lawyers: never cover an opponent’s existing Bates number. Place your exhibit label in a different corner (for example, top-right) so the underlying bottom-right Bates identifier remains 100% legible for transcript citations.',
+          'Standardizing color and prefix conventions across your litigation team ensures opposing counsel, judges, and jurors distinguish party exhibits immediately during fast-paced hearings:',
+        ],
+        table: {
+          caption: 'Standard Court, Party & Affidavit Exhibit Sticker Conventions',
+          headers: [
+            'Exhibit Role / Jurisdiction',
+            'Standard Color & Prefix Style',
+            'Preferred Placement Zone',
+            'Practical Filing Note',
+          ],
+          rows: [
+            [
+              'Plaintiff Exhibits (plaintiff exhibit stickers download)',
+              'Yellow or Amber border/fill ("PLAINTIFF\'S EXHIBIT A" or "PLTF EXH 1")',
+              'Bottom-right above Bates stamp, or top-right if bottom is crowded',
+              'Reserve yellow exclusively for Plaintiff/Claimant across motions and trial',
+            ],
+            [
+              'Defendant Exhibits (free defendant exhibit sticker)',
+              'Light Blue border/fill ("DEFENDANT\'S EXHIBIT 1" or "DEF EXH A")',
+              'Bottom-right or top-right open margin (minimum 32pt edge clearance)',
+              'Keep identical badge dimensions across multi-exhibit opposition briefs',
+            ],
+            [
+              'Prosecution / State Exhibits (state\'s exhibit stickers)',
+              'Red or White/Black border ("STATE\'S EXHIBIT 1" or "PEOPLE\'S EXH A")',
+              'Dedicated exhibit slip-sheet or clear upper-right header margin',
+              'Verify criminal division local rules for numeric vs. alphabetic sequence',
+            ],
+            [
+              'Joint / Stipulated Trial Exhibits',
+              'Green or Neutral Gray ("JOINT EXHIBIT 1" or "JX-001")',
+              'Bottom-center or bottom-right clear of Bates production numbers',
+              'Avoid duplicating party prefixes once exhibits are stipulated jointly',
+            ],
+            [
+              'Affidavit & Declaration Attachments (exhibit stamp for affidavit)',
+              'White badge with black border ("EXHIBIT A to Affidavit of...")',
+              'Preceding slip-sheet or Page 1 top-right away from notary/signature',
+              'Use /bates-numbering alongside stickers for multi-page attachments',
+            ],
+          ],
+        },
+      },
+      {
+        heading: '5. Digital PDF Stickers vs. Physical Legal Exhibit Labels (Prices & Suppliers)',
+        paragraphs: [
+          'While e-filing courts and remote video depositions run on digital legal exhibit stickers, live jury trials, bench binders, and courthouse evidence rooms still require physical adhesive tabs for original paper binders. Knowing when to use digital exhibit stickers legal workflows versus ordering paper packs saves both budget and last-minute courier scrambles.',
+          'Paralegals rushing before trial often search for legal exhibit labels near me when physical court binders are due the next morning. Understanding typical legal exhibit labels near me prices and major legal exhibit labels near me suppliers helps you budget binder assembly accurately:',
+        ],
+        table: {
+          caption: 'Digital PDF Exhibit Stamps vs. Physical Adhesive Legal Exhibit Labels',
+          headers: [
+            'Comparison Factor',
+            'Digital Browser PDF Exhibit Stamps (LegalBates)',
+            'Physical Adhesive Exhibit Labels (Paper Rolls / Sheets)',
+          ],
+          rows: [
+            [
+              'Cost & Budgeting (legal exhibit labels near me prices)',
+              '$0 free forever directly in your browser (unlimited A–Z, 1–100, and custom labels)',
+              'Typically $6–$18 per box/dispenser (100–500 labels) or $25–$60 for multi-color trial kits',
+            ],
+            [
+              'Procurement & Lead Time (legal exhibit labels near me suppliers)',
+              'Instant in Chrome, Safari, Edge, or Firefox—zero shipping or store pickup',
+              'Local office chains (Staples, Office Depot) carry basic Tabbies packs; specialty legal printers (ExhibitIndexes, Blumberg, Exhibit Stickers) ship overnight',
+            ],
+            [
+              'E-Filing & Searchability',
+              'Flattens cleanly into CM/ECF PDFs while keeping body text crisp and searchable',
+              'Must be physically affixed, then re-scanned—degrading text OCR and inflating file size',
+            ],
+            [
+              'Best Trial Scenario',
+              'Electronic court filings, Zoom depositions, shareable counsel binders, and slip-sheets',
+              'Hand-marked original paper exhibits handed to witnesses or jurors in physical courtrooms',
+            ],
+          ],
+        },
+        inlineLinks: [
+          {
+            label: 'Digital Exhibit Sticker Tool (/exhibit-sticker-pdf)',
+            route: '/exhibit-sticker-pdf',
+            context: 'Stamp Plaintiff, Defendant, Joint, and custom exhibit stickers locally in browser RAM.',
+          },
+          {
+            label: 'Bates Numbering Tool (/bates-numbering)',
+            route: '/bates-numbering',
+            context: 'Add sequential bottom-right Bates stamps alongside top-right exhibit stickers.',
+          },
+          {
+            label: 'Court Exhibit PDF Merger & Slip-Sheets (/merge-court-exhibits)',
+            route: '/merge-court-exhibits',
+            context: 'Combine stamped exhibits into one indexed binder with US Letter separator slip-sheets.',
+          },
+        ],
+      },
+    ],
+    inArticleCta: {
+      eyebrow: 'Skip ZIP Packs & Acrobat Licensing',
+      heading: 'Generate & Stamp Legal Exhibit Stickers in Browser RAM',
+      description:
+        'Apply crisp Plaintiff, Defendant, Joint, and State exhibit stickers with live Page-1 preview—zero uploads, no watermarks, and instant PDF download.',
+      links: [
+        {
+          label: 'Open Exhibit Sticker Tool',
+          route: '/exhibit-sticker-pdf',
+          primary: true,
+        },
+        {
+          label: 'Merge Exhibit Binder',
+          route: '/merge-court-exhibits',
+        },
+      ],
+    },
+    keyTakeaway:
+      'Use standardized color-coded digital exhibit stamps placed inside a 32pt–36pt safe margin (never over signatures, notary blocks, or existing Bates numbers), reserve cover slip-sheets for dense Page-1 agreements, and generate clean PDF stamps directly in your browser to avoid re-scanning physical stickers.',
+    faqs: [
+      {
+        question: 'How do dynamic exhibit stamps work in Adobe Acrobat Reader?',
+        answer:
+          'A dynamic exhibit stamp uses an embedded PDF form field and a short Acrobat JavaScript prompt (app.response) inside a template stored in Acrobat’s Stamps folder so it asks for the exhibit number each time you stamp a page. If you do not want to configure local Acrobat scripts or lack Acrobat Pro, LegalBates (/exhibit-sticker-pdf) generates numbered stamps directly in your browser.',
+      },
+      {
+        question: 'Should I use digital PDF exhibit stickers or physical adhesive exhibit labels?',
+        answer:
+          'Use digital PDF exhibit stamps for CM/ECF e-filing, remote depositions, and digital trial presentation because they keep text searchable and avoid re-scanning. Reserve physical adhesive labels for paper courtroom binders or original physical documents handed directly to a witness or jury.',
+      },
+      {
+        question: 'Are exhibit sticker colors standardized by federal or state courts?',
+        answer:
+          'Most U.S. practice conventions use yellow for Plaintiff, blue for Defendant, red or white for State/Prosecution, and green or gray for Joint exhibits, though local standing orders vary. Always verify your judge’s local rules before filing, especially regarding numeric vs. alphabetic exhibit sequences.',
+      },
+      {
+        question: 'Where should an exhibit sticker be placed if a PDF already has Bates numbers?',
+        answer:
+          'Never cover an existing Bates number. If Bates stamps occupy the bottom-right corner, place your exhibit sticker in the top-right corner inside a 32pt–36pt safe margin—or prepend a dedicated Exhibit Slip-Sheet using /merge-court-exhibits.',
+      },
+    ],
+  },
+  {
+    id: 'redact-pdf-permanently-free',
+    slug: 'redact-pdf-permanently-free',
+    categoryBadge: 'Permanent Redaction • 300-DPI Local Browser Guide',
+    title: 'Redact PDF Permanently Free: 300-DPI Raster Burn-In in Your Browser',
+    seoTitle: 'Redact PDF Permanently Free — 300-DPI Local Redactor',
+    metaDescription:
+      'Permanently redact PDF text at 300 DPI inside your browser. Underlying text is destroyed with zero server uploads, no watermarks, on Mac or Windows.',
+    primaryKeyword: 'redact pdf permanently free',
+    secondaryKeywords: [
+      'permanently redact pdf',
+      'free pdf redact online',
+      'how to permanently redact a pdf',
+      'redact pdf content',
+      'redact pdf for free mac',
+    ],
+    summary:
+      'A complete technical walkthrough for permanently redacting confidential PDFs in browser RAM without paying for Adobe Acrobat Pro or uploading privileged documents to cloud servers. Covers why 300-DPI HTML5 Canvas raster burn-in eliminates copyable text layers completely, a 3-step redaction and verification workflow, why blur tools and black box overlays leak data, and offline Mac and Windows compatibility.',
+    readingTime: '10 min read',
+    dateModified: '2026-12-22',
+    topCallout: {
+      eyebrow: '300-DPI Raster Burn-In • Zero Server Uploads',
+      description:
+        'Flatten redacted PDF pages onto a 300-DPI canvas and rebuild a clean PDF strictly in browser RAM via pdf-lib. Underlying SSNs, account numbers, and privileged text are destroyed—zero files leave your device.',
+      ctaLabel: 'Open Permanent PDF Redactor',
+      ctaRoute: '/redact-pdf',
+      trustLine: 'Runs 100% locally in browser RAM • No watermarks • Works offline on Mac & Windows',
+    },
+    primaryToolLink: {
+      anchorText: 'Launch Free Permanent PDF Redactor (/redact-pdf)',
+      route: '/redact-pdf',
+    },
+    secondaryLinks: [
+      {
+        anchorText: 'Verify Redacted PDF Checklist (/guides/how-to-check-if-pdf-is-properly-redacted)',
+        route: '/guides/how-to-check-if-pdf-is-properly-redacted',
+      },
+      {
+        anchorText: 'Sanitize Hidden PDF Metadata (/sanitize-pdf-metadata)',
+        route: '/sanitize-pdf-metadata',
+      },
+    ],
+    sections: [
+      {
+        heading: '1. Redact PDF Permanently Free in Browser RAM (Zero Uploads)',
+        paragraphs: [
+          'Legal, healthcare, financial, and HR teams routinely need to redact PDF permanently free without purchasing expensive annual desktop subscriptions or risking client confidentiality on remote web servers. With LegalBates, you can permanently redact PDF pages directly inside your web browser—every page you mark is rendered onto an offscreen 300-DPI HTML5 Canvas, stamped with solid black pixels, and rebuilt cleanly in local RAM using pdf-lib.',
+          'Many teams hesitate when searching to redact PDF for free because typical web utilities force you to upload sensitive tax returns, contracts, or medical charts to unknown cloud storage. A true zero-upload free PDF redact online workspace eliminates that risk: when you redact PDF free online inside LegalBates, zero document bytes leave your workstation. Even better, a genuinely free online redact PDF pipeline requires no account signup, adds zero promotional stamps, and works right away whenever you need to redact online PDF free under tight filing deadlines.',
+          'Unlike cloud editors that cap daily downloads or quietly leave underlying text searchable, choosing a client-side free redact PDF online tool guarantees that when you redact PDF file online free—from a 1-page ID scan to a 50 MB discovery exhibit—your files stay under your physical control. You get PDF redact online free speed without server queues: whether you need to redact the PDF online for a FRCP Rule 5.2 court submission, redact PDF for free online before sharing a vendor invoice, or redact PDF document free online for a FOIA request, you get an audit-ready free PDF redact result in seconds. Anyone can redact a PDF free or redact a PDF document free with zero subscription lock-in.',
+        ],
+      },
+      {
+        heading: '2. How to Permanently Redact a PDF in 3 Steps & Verify Every Page',
+        paragraphs: [
+          'Knowing how to permanently redact a PDF comes down to two equally critical phases: destroying the characters inside the PDF stream and verifying the exported file before sharing. Follow these steps whenever you need to learn how to permanently redact PDF files or explain to a colleague how do I permanently redact a PDF without leaving hidden text intact:',
+        ],
+        checklist: [
+          'Step 1 — Load Your File Into Local Browser RAM (/redact-pdf): Drop any PDF up to 50 MB directly into the LegalBates Redactor. This gives you a fast, zero-upload answer for how to redact a pdf for free without creating an account.',
+          'Step 2 — Auto-Scan Patterns & Draw Precision Boxes: Run automated pattern detection for SSNs, EINs, bank account numbers, phone numbers, and emails, then drag tight manual redaction boxes over handwritten notes, signatures, or full paragraphs—the simplest workflow for how to redact pdf document for free or how to redact pdf for free in under two minutes.',
+          'Step 3 — Burn In at 300 DPI & Scrub Metadata: Export your document so each redacted page flattens at 300 DPI and pdf-lib strips hidden /Author, /Creator, and XMP packets automatically. That completes how to redact pdf reliably without Acrobat Pro—the safest answer to how to pdf redact and the cleanest free way to redact pdf filings.',
+          'Step 4 — Verify Permanence Before Release: Open the downloaded PDF in any viewer, press Ctrl+A then Copy and paste into Notepad (confirmed blank on redacted regions), and run Ctrl+F on any masked word to verify 0 search hits—confirming you truly managed to redact info on pdf free rather than placing a temporary overlay (free redact in pdf done right).',
+        ],
+      },
+      {
+        heading: '3. Why 300-DPI Raster Burn-In Beats Overlays & Blur Tools',
+        paragraphs: [
+          'When software fails to redact PDF content properly, the cause is almost always cosmetic masking: drawing an opaque black rectangle or applying a blur filter on top of an intact PDF text layer. To genuinely redact text in pdf free without creating a data breach, the underlying glyph codes must be purged from the page content stream.',
+          'That is why a true free pdf remove text pipeline—acting as a complete free pdf content eraser rather than a reversible annotation—flattens marked pages at 300 DPI. Contrast real raster burn-in against unsafe free pdf masking shortcuts such as a free pdf blur tool or a free pdf blur online effect:',
+        ],
+        table: {
+          caption: '300-DPI Raster Burn-In vs. Black Box Overlays vs. Blur Tools',
+          headers: [
+            'Technical Behavior',
+            '300-DPI Raster Burn-In (LegalBates)',
+            'Black Rectangle / Annotation Overlay',
+            'Blur / Pixelation Filter (free pdf blur tool)',
+          ],
+          rows: [
+            [
+              'Underlying PDF Text Layer',
+              'Completely destroyed—rebuilt as flat 300-DPI raster bitmap in pdf-lib',
+              '100% intact beneath the rectangle—exposed by Ctrl+A or pdftotext',
+              'Text stream often survives untouched behind blurred image overlay',
+            ],
+            [
+              'Overlay Removal Risk',
+              'Impossible—pixels are fused onto canvas with no separate box object',
+              'Trivial—anyone can delete or drag the black shape in a PDF editor',
+              'Reversible if applied as an annotation layer; weak pixelation is mathematically recoverable',
+            ],
+            [
+              'Server Upload Exposure',
+              'Zero uploads—executes entirely inside browser RAM',
+              'High risk if applied on a cloud upload editor',
+              'Many free pdf blur online tools upload raw files to remote servers',
+            ],
+            [
+              'Court & HIPAA Readiness',
+              'Built for FRCP Rule 5.2 and HIPAA Safe Harbor compliance checks',
+              'Fails forensic audit and risks sanctions or mandatory breach notices',
+              'Unacceptable for legal discovery, SSNs, or medical records',
+            ],
+          ],
+        },
+      },
+      {
+        heading: '4. 100% Offline Browser Privacy on Mac & Windows (Zero Install Required)',
+        paragraphs: [
+          'Privacy-conscious teams often look for a free redact pdf offline tool because firm policy forbids transmitting client files across the internet. Because LegalBates runs as a self-contained browser web app with Progressive Web App (PWA) caching, you can load the page once, disconnect your Wi-Fi or Ethernet cable, and process sensitive exhibits in complete offline isolation.',
+          'Cross-platform behavior is equally important: teams frequently search for how to redact pdf for free mac users or how to redact pdf for free on windows without buying conflicting licenses. On Windows, neither Edge nor built-in print utilities offer true permanent redaction; on macOS, Preview’s annotation shapes fail while Preview’s dedicated Redact tool still leaves Document Info and XMP metadata intact unless scrubbed separately.',
+          'Using LegalBates avoids platform inconsistency and risky installers altogether—there is no executable redact pdf free download or unverified desktop redact pdf online free download installer to pass through corporate IT security. Every MacBook, Windows workstation, or Chromebook runs the identical 300-DPI canvas burn-in and XMP metadata scrub straight inside Safari, Chrome, Edge, or Firefox.',
+        ],
+        inlineLinks: [
+          {
+            label: 'Permanent 300-DPI PDF Redactor (/redact-pdf)',
+            route: '/redact-pdf',
+            context: 'Auto-flag SSNs/PII and burn permanent 300-DPI redactions strictly in browser RAM.',
+          },
+          {
+            label: '4-Step Redaction Verification Guide (/guides/how-to-check-if-pdf-is-properly-redacted)',
+            route: '/guides/how-to-check-if-pdf-is-properly-redacted',
+            context: 'Test any redacted file with Ctrl+A, Ctrl+F, and XMP checks before sending.',
+          },
+          {
+            label: 'PDF Metadata Sanitizer (/sanitize-pdf-metadata)',
+            route: '/sanitize-pdf-metadata',
+            context: 'Wipe /Author, /Creator, and hidden XMP XML tags on companion unredacted PDFs.',
+          },
+        ],
+      },
+    ],
+    inArticleCta: {
+      eyebrow: 'Verify Zero Bytes Leave Your Device',
+      heading: 'Destroy Sensitive PDF Text at 300 DPI Right Now',
+      description:
+        'Open your DevTools Network tab, drop a sensitive PDF into LegalBates, and watch 300-DPI burn-in redaction rebuild a clean file entirely in browser memory.',
+      links: [
+        {
+          label: 'Redact PDF Permanently',
+          route: '/redact-pdf',
+          primary: true,
+        },
+        {
+          label: 'Audit Existing Redactions',
+          route: '/guides/how-to-check-if-pdf-is-properly-redacted',
+        },
+      ],
+    },
+    keyTakeaway:
+      'Never rely on black rectangle shapes, highlighter strokes, or blur tools to conceal confidential PDF text—flatten redacted pages at 300 DPI inside local browser memory so underlying characters are permanently destroyed, metadata is stripped, and zero files ever touch an external server.',
+    faqs: [
+      {
+        question: 'What is redact PDF and how does permanent redaction differ from highlighting black?',
+        answer:
+          'To understand what is redact PDF properly: true redaction permanently removes selected text, numbers, and image regions from the underlying PDF file structure so they can never be copied, searched, or extracted. Drawing a black box or highlighting text black only hides characters visually while leaving them readable underneath.',
+      },
+      {
+        question: 'Can anyone copy or search text under a 300-DPI redacted PDF box?',
+        answer:
+          'No. LegalBates renders each redacted page onto a 300-DPI HTML5 Canvas, burns solid black #000000 pixels into the image, and rebuilds a clean raster PDF via pdf-lib without any underlying text stream—so Ctrl+A copy-paste and Ctrl+F search return zero matches on redacted regions.',
+      },
+      {
+        question: 'Does LegalBates upload my PDFs to a server for redaction?',
+        answer:
+          'Never. Every parsing, rendering, pixel burn-in, and XMP metadata scrubbing step runs 100% locally inside your browser tab RAM. You can verify zero outbound file uploads in your browser DevTools Network tab or use the tool offline after loading.',
+      },
+      {
+        question: 'Is permanent 300-DPI redaction completely free without watermarks or limits?',
+        answer:
+          'Yes. LegalBates is 100% free forever with no account signup, no page watermarks, no trial expiration, and support for PDFs up to 50 MB directly in Chrome, Safari, Edge, and Firefox on Mac and Windows.',
+      },
+    ],
+  },
 ];
 
 export const ADDITIONAL_GUIDE_WORKFLOW_LINK_PATHS: Record<string, GuideWorkflowLinkPath> = {
@@ -2289,6 +2720,46 @@ export const ADDITIONAL_GUIDE_WORKFLOW_LINK_PATHS: Record<string, GuideWorkflowL
       anchorText: 'permanently redact sensitive text at 300 DPI',
       route: '/redact-pdf',
       description: 'Destroy underlying text and vectors before marking the released file Confidential or Draft.',
+    },
+  },
+  'legal-exhibit-stickers-pdf-exhibit-stamps': {
+    matchingTool: {
+      role: 'Matching Tool',
+      anchorText: 'stamp digital exhibit stickers locally (/exhibit-sticker-pdf)',
+      route: '/exhibit-sticker-pdf',
+      description: 'Apply color-coded Plaintiff, Defendant, Joint, and custom exhibit stickers in browser RAM.',
+    },
+    checklistGuide: {
+      role: 'Checklist & Verification Guide',
+      anchorText: 'apply sequential Bates numbers (/bates-numbering)',
+      route: '/bates-numbering',
+      description: 'Pair top-right exhibit stamps with crisp bottom-right sequential Bates numbers safely.',
+    },
+    nextWorkflow: {
+      role: 'Next Related Workflow',
+      anchorText: 'merge court exhibits with cover slip-sheets',
+      route: '/merge-court-exhibits',
+      description: 'Combine labeled exhibits into an indexed trial or motion binder with zero server uploads.',
+    },
+  },
+  'redact-pdf-permanently-free': {
+    matchingTool: {
+      role: 'Matching Tool',
+      anchorText: 'permanently redact PDF pages at 300 DPI (/redact-pdf)',
+      route: '/redact-pdf',
+      description: 'Flatten sensitive text onto a 300-DPI canvas and rebuild clean PDFs locally with pdf-lib.',
+    },
+    checklistGuide: {
+      role: 'Checklist & Verification Guide',
+      anchorText: 'verify a PDF is permanently redacted before sharing',
+      route: '/guides/how-to-check-if-pdf-is-properly-redacted',
+      description: 'Audit exported files with Ctrl+A, Ctrl+F, and XMP metadata checks before court upload.',
+    },
+    nextWorkflow: {
+      role: 'Next Related Workflow',
+      anchorText: 'sanitize hidden PDF metadata and XMP packets',
+      route: '/sanitize-pdf-metadata',
+      description: 'Purge Author, Creator, and XMP XML history from companion unredacted court exhibits.',
     },
   },
 };

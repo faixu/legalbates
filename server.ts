@@ -115,6 +115,8 @@ const VALID_SPA_PATHS = new Set([
   '/guides/how-to-add-exhibit-stickers-to-pdf',
   '/guides/pdf-metadata-sanitization-legal-guide',
   '/guides/confidentiality-watermarks-for-legal-pdfs',
+  '/guides/legal-exhibit-stickers-pdf-exhibit-stamps',
+  '/guides/redact-pdf-permanently-free',
   '/research/state-of-client-side-pdf-security-2026',
   '/tools',
   '/tools/redact-medical-records-pdf',

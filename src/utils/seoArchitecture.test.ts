@@ -262,9 +262,9 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
     assert.equal(cluster.h1, check.h1);
   }
 
-  // Guides Hub + 27 standalone guide article routes
-  assert.equal(GUIDE_HUB_ARTICLES.length, 27);
-  assert.equal(GUIDE_ARTICLE_ROUTES.length, 27);
+  // Guides Hub + 29 standalone guide article routes
+  assert.equal(GUIDE_HUB_ARTICLES.length, 29);
+  assert.equal(GUIDE_ARTICLE_ROUTES.length, 29);
   assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/bates-numbering-machine-history'));
   assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/malformed-pdf-structure'));
   assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/legal-pdf-how-to-questions'));
@@ -281,6 +281,8 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
   assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/how-to-add-exhibit-stickers-to-pdf'));
   assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/pdf-metadata-sanitization-legal-guide'));
   assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/confidentiality-watermarks-for-legal-pdfs'));
+  assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/legal-exhibit-stickers-pdf-exhibit-stamps'));
+  assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/redact-pdf-permanently-free'));
   const cloudCompareDef = getRouteSeoPageDefinition('/guides/client-side-bates-stamping-vs-cloud-ediscovery');
   assert.equal(cloudCompareDef.title, 'Client-Side Bates vs. Cloud E-Discovery | LegalBates');
   assert.equal(
@@ -2607,7 +2609,7 @@ test('AEO & GEO Audit: deduplicated llms.txt with Entity & Verification, Softwar
     '/guides/how-to-permanently-redact-ssns-and-phi-in-a-pdf',
     '/guides/how-to-bates-stamp-a-pdf-for-court-exhibits',
   ];
-  assert.equal(Object.keys(QUICK_ANSWER_CAPSULES).length, 21);
+  assert.equal(Object.keys(QUICK_ANSWER_CAPSULES).length, 23);
   const routeSpecificCapsuleSpecs: Record<string, string[]> = {
     '/bates-stamp-pdf': ['pdf-lib', 'zero server uploads', '32pt'],
     '/redact-pdf': ['300-DPI', 'pdf-lib', 'browser RAM'],
@@ -3341,6 +3343,76 @@ test('3 Consolidated 2026-12-19 Pillar Guides (Exhibit Stickers, Metadata Saniti
   }
 });
 
+test('2 Consolidated 2026-12-22 Guides (Exhibit Stickers & Stamps, Permanent Free 300-DPI Redaction)', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const {
+    ALL_PUBLISHED_SITEMAP_ROUTES,
+    buildRouteJsonLdGraph,
+    getGuideArticleByRoute,
+    getRouteSeoPageDefinition,
+    renderStaticRouteHtml,
+  } = await import('../data/seoRoutesRegistry');
+  const {
+    getEditorialDatesForRoute,
+    getYmylReliabilityNoticeForRoute,
+  } = await import('../data/authors');
+  const { getQuickAnswerCapsuleForRoute } = await import('../data/geoAeoContent');
+
+  const dec22GuideRoutes = [
+    '/guides/legal-exhibit-stickers-pdf-exhibit-stamps',
+    '/guides/redact-pdf-permanently-free',
+  ];
+
+  const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
+  const serverTs = fs.readFileSync(path.resolve(process.cwd(), 'server.ts'), 'utf-8');
+  const vercelJson = fs.readFileSync(path.resolve(process.cwd(), 'vercel.json'), 'utf-8');
+  const llmsTxt = fs.readFileSync(path.resolve(process.cwd(), 'public/llms.txt'), 'utf-8');
+  const llmsFullTxt = fs.readFileSync(path.resolve(process.cwd(), 'public/llms-full.txt'), 'utf-8');
+  const sitemapXml = fs.readFileSync(path.resolve(process.cwd(), 'public/sitemap.xml'), 'utf-8');
+  const metaCsv = fs.readFileSync(path.resolve(process.cwd(), 'public/legalbates-seo-meta.csv'), 'utf-8');
+
+  for (const route of dec22GuideRoutes) {
+    assert.ok(ALL_PUBLISHED_SITEMAP_ROUTES.includes(route), `Expected ${route} in sitemap routes`);
+    const articleDef = getGuideArticleByRoute(route);
+    assert.ok(articleDef, `Expected guide definition for ${route}`);
+
+    const seoDef = getRouteSeoPageDefinition(route);
+    assert.ok(seoDef.title.length >= 45 && seoDef.title.length < 60, `Expected seoTitle 45-59 chars on ${route}, got ${seoDef.title.length}`);
+    assert.ok(seoDef.description.length >= 140 && seoDef.description.length < 155, `Expected metaDescription 140-154 chars on ${route}, got ${seoDef.description.length}`);
+
+    assert.ok(serverTs.includes(`'${route}'`), `Expected ${route} in server.ts VALID_SPA_PATHS`);
+    assert.ok(vercelJson.includes(`"${route}"`), `Expected ${route} in vercel.json rewrites`);
+    assert.ok(sitemapXml.includes(`<loc>https://www.legalbates.com${route}</loc>`), `Expected ${route} in sitemap.xml`);
+    assert.ok(llmsTxt.includes(`https://www.legalbates.com${route}`), `Expected ${route} in llms.txt`);
+    assert.ok(llmsFullTxt.includes(`https://www.legalbates.com${route}`), `Expected ${route} in llms-full.txt`);
+    assert.ok(metaCsv.includes(`"${route}"`), `Expected ${route} in legalbates-seo-meta.csv`);
+
+    const dates = getEditorialDatesForRoute(route);
+    assert.equal(dates.publishedIso, '2026-12-22', `Expected 2026-12-22 publish date on ${route}`);
+    assert.equal(dates.updatedIso, '2026-12-22', `Expected 2026-12-22 update date on ${route}`);
+
+    const ymyl = getYmylReliabilityNoticeForRoute(route);
+    assert.ok(ymyl, `Expected YMYL reliability notice on ${route}`);
+
+    const quickAnswer = getQuickAnswerCapsuleForRoute(route);
+    assert.ok(quickAnswer, `Expected Quick Answer capsule on ${route}`);
+    const wc = quickAnswer.answer.trim().split(/\s+/).length;
+    assert.ok(wc >= 35 && wc <= 60, `Expected concise Quick Answer (35-60 words) on ${route}, got ${wc}`);
+
+    const graph = buildRouteJsonLdGraph(route)['@graph'] as Array<Record<string, unknown>>;
+    const article = graph.find((n) => n['@type'] === 'TechArticle' || n['@type'] === 'Article');
+    assert.ok(article, `Expected TechArticle/Article schema on ${route}`);
+    assert.equal((article['author'] as Record<string, unknown>)['name'], 'Faisal Hassan Dar');
+    assert.equal(article['datePublished'], '2026-12-22T12:00:00+00:00');
+
+    const staticHtml = renderStaticRouteHtml(route, indexHtml);
+    assert.ok(staticHtml.includes('December 22, 2026'), `Expected visible December 22, 2026 byline on ${route}`);
+    assert.ok(staticHtml.includes('Faisal Hassan Dar'), `Expected human author byline on ${route}`);
+    assert.ok(!staticHtml.includes('**'), `Static HTML on ${route} must not leak raw markdown asterisks`);
+  }
+});
+
 test('Request #10 GSC CTR, Keyword Cannibalization, Indexability & Structured Data Verification', async () => {
   const fs = await import('node:fs');
   const path = await import('node:path');
@@ -3480,8 +3552,8 @@ test('Google Search Central Technical SEO Strategies: Canonical consolidation, h
   assert.ok(renderedHome.includes('<meta name="twitter:title"'), 'Prerendered homepage must have twitter:title');
   assert.ok(renderedHome.includes('<meta name="twitter:description"'), 'Prerendered homepage must have twitter:description');
 
-  // 2. Multi-article sequential crawlability: rel="prev" & rel="next" on all 27 guides
-  assert.equal(GUIDE_HUB_ARTICLES.length, 27, 'Expected exactly 27 guide articles in registry');
+  // 2. Multi-article sequential crawlability: rel="prev" & rel="next" on all 29 guides
+  assert.equal(GUIDE_HUB_ARTICLES.length, 29, 'Expected exactly 29 guide articles in registry');
 
   // First guide
   const firstGuide = GUIDE_HUB_ARTICLES[0];
@@ -3579,6 +3651,7 @@ test('Legal niche focus, flagship /bates-numbering internal links, and malformed
     'can-you-remove-bates-numbers-from-pdf',
     'bates-numbering-requirements-for-legal-discovery',
     'how-to-add-exhibit-stickers-to-pdf',
+    'legal-exhibit-stickers-pdf-exhibit-stamps',
   ];
   for (const slug of batesGuideSlugs) {
     const guideHtml = renderStaticRouteHtml(`/guides/${slug}`, indexHtml);

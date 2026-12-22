@@ -693,6 +693,14 @@ export function getBreadcrumbsForRoute(route: string): BreadcrumbItem[] {
       category: { label: 'Guides', route: '/guides' },
       label: 'Confidentiality Watermarks for Legal PDFs',
     },
+    '/guides/legal-exhibit-stickers-pdf-exhibit-stamps': {
+      category: { label: 'Guides', route: '/guides' },
+      label: 'Legal Exhibit Stickers & PDF Exhibit Stamps',
+    },
+    '/guides/redact-pdf-permanently-free': {
+      category: { label: 'Guides', route: '/guides' },
+      label: 'Redact PDF Permanently Free (300-DPI)',
+    },
     '/research/state-of-client-side-pdf-security-2026': {
       category: { label: 'Guides', route: '/guides' },
       label: '2026 Client-Side PDF Security Report',

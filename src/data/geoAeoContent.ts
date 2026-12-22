@@ -142,6 +142,16 @@ export const QUICK_ANSWER_CAPSULES: Record<string, QuickAnswerCapsule> = {
     answer:
       "Add Draft, Confidential, or Attorneys' Eyes Only watermarks without Adobe Acrobat using a zero-upload browser tool that stamps semi-transparent vector text behind or across page margins. Visible watermarks deter misuse and establish notice while keeping scans legible in print, though no watermark can fully prevent screenshots, phone photos, or manual copying.",
   },
+  '/guides/legal-exhibit-stickers-pdf-exhibit-stamps': {
+    label: 'Quick Answer',
+    answer:
+      'Apply legal exhibit stamps and digital stickers to PDFs using color-coded Plaintiff (yellow), Defendant (blue), or Joint (green) badges placed inside a 32pt–36pt safe margin—without overlapping signatures, notary seals, or existing Bates numbers. Generate A–Z or 1–100 stamps directly in your browser or configure custom Adobe Acrobat dynamic stamps.',
+  },
+  '/guides/redact-pdf-permanently-free': {
+    label: 'Quick Answer',
+    answer:
+      'Permanently redact PDFs for free by flattening marked pages onto a 300-DPI canvas and rebuilding a clean PDF strictly in browser RAM using pdf-lib—with zero server uploads or watermarks. Unlike reversible black box overlays or blur filters, underlying text is completely destroyed across Mac and Windows and verified via Ctrl+A and Ctrl+F.',
+  },
 };
 
 export function getQuickAnswerCapsuleForRoute(rawRoute: string): QuickAnswerCapsule | null {

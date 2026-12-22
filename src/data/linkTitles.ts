@@ -60,6 +60,8 @@ export const ROUTE_LINK_TITLES: Record<string, string> = {
   '/guides/how-to-add-exhibit-stickers-to-pdf': 'How to Add Exhibit Stickers to PDFs Without Adobe Guide',
   '/guides/pdf-metadata-sanitization-legal-guide': 'Legal Document Metadata Sanitization and AI Tags Guide',
   '/guides/confidentiality-watermarks-for-legal-pdfs': 'Confidentiality and Privilege Watermarks for Legal PDFs Guide',
+  '/guides/legal-exhibit-stickers-pdf-exhibit-stamps': 'Legal Exhibit Stickers and PDF Exhibit Stamps Guide',
+  '/guides/redact-pdf-permanently-free': 'Redact PDF Permanently Free 300-DPI Browser Guide',
   '/bates-numbering-guide': 'Bates Numbering Pillar Hub',
   '/pdf-redaction-guide': 'PDF Redaction Pillar Hub',
   '/research/state-of-client-side-pdf-security-2026':
