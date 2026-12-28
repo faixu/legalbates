@@ -81,9 +81,9 @@ Yes. LegalBates runs natively on desktop (macOS, Windows, Linux) and mobile brow
 
 ---
 
-## 5. Complete Canonical URL Directory (91 Published Routes)
+## 5. Complete Canonical URL Directory (95 Published Routes)
 
-### Core Legal Tools & Topic Pillar Hubs (15 Routes)
+### Core Legal Tools & Topic Pillar Hubs (19 Routes)
 - https://www.legalbates.com/
 - https://www.legalbates.com/bates-stamp-pdf
 - https://www.legalbates.com/bates-numbering
@@ -99,6 +99,10 @@ Yes. LegalBates runs natively on desktop (macOS, Windows, Linux) and mobile brow
 - https://www.legalbates.com/evidence-photo-prep
 - https://www.legalbates.com/split-discovery-pdf
 - https://www.legalbates.com/normalize-pdf-margins
+- https://www.legalbates.com/compress-pdf-efiling
+- https://www.legalbates.com/auto-redact-pii
+- https://www.legalbates.com/pleading-paper-generator
+- https://www.legalbates.com/bates-production-log
 
 ### High-Intent Legal Presets & Practice Workflows (10 Routes)
 - https://www.legalbates.com/bates-stamp-court-exhibits

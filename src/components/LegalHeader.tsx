@@ -1,17 +1,21 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
+  AlignLeft,
   ArrowRight,
   ArrowUpRight,
   Camera,
   ChevronDown,
+  FileSpreadsheet,
   FileX2,
   FolderPlus,
   Hash,
   Lock,
   Maximize2,
   Menu,
+  Minimize2,
   Scale,
   ScanLine,
+  ScanSearch,
   Scissors,
   ShieldCheck,
   Sparkles,
@@ -46,6 +50,14 @@ export function renderMegaMenuIcon(icon: MegaMenuIconKey, className = 'w-4 h-4')
       return <Maximize2 className={className} aria-hidden="true" />;
     case 'camera':
       return <Camera className={className} aria-hidden="true" />;
+    case 'minimize':
+      return <Minimize2 className={className} aria-hidden="true" />;
+    case 'scan-search':
+      return <ScanSearch className={className} aria-hidden="true" />;
+    case 'file-spreadsheet':
+      return <FileSpreadsheet className={className} aria-hidden="true" />;
+    case 'align-left':
+      return <AlignLeft className={className} aria-hidden="true" />;
     case 'sparkles':
       return <Sparkles className={className} aria-hidden="true" />;
     case 'stamp':

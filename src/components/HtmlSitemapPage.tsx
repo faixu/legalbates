@@ -54,6 +54,10 @@ export const ALL_SITEMAP_DIRECTORY_GROUPS: DirectoryGroup[] = [
       { label: 'Split Discovery PDF by Bates Range', route: '/split-discovery-pdf', title: 'Split Discovery PDF' },
       { label: 'Normalize PDF Margins (US Letter)', route: '/normalize-pdf-margins', title: 'Normalize PDF Margins' },
       { label: 'Evidence Photo Prep & EXIF Stripper', route: '/evidence-photo-prep', title: 'Evidence Photo Prep Tool' },
+      { label: 'PDF Compressor (E-Filing Limits)', route: '/compress-pdf-efiling', title: 'PDF Compressor for Court E-Filing' },
+      { label: 'Regex Pattern Auto-Redaction', route: '/auto-redact-pii', title: 'Regex Pattern Auto-Redaction' },
+      { label: 'Pleading Paper Generator (26/28-Line)', route: '/pleading-paper-generator', title: 'Numbered-Line Pleading Paper Generator' },
+      { label: 'Bates Production Log CSV Exporter', route: '/bates-production-log', title: 'Bates Production Log CSV Exporter' },
     ],
   },
   {

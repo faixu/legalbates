@@ -69,6 +69,10 @@
 /evidence-photo-prep /evidence-photo-prep/index.html 200
 /split-discovery-pdf /split-discovery-pdf/index.html 200
 /normalize-pdf-margins /normalize-pdf-margins/index.html 200
+/compress-pdf-efiling /compress-pdf-efiling/index.html 200
+/auto-redact-pii /auto-redact-pii/index.html 200
+/pleading-paper-generator /pleading-paper-generator/index.html 200
+/bates-production-log /bates-production-log/index.html 200
 /bates-stamp-court-exhibits /bates-stamp-court-exhibits/index.html 200
 /redact-ssn-pii-pdf /redact-ssn-pii-pdf/index.html 200
 /hipaa-compliant-pdf-redaction /hipaa-compliant-pdf-redaction/index.html 200

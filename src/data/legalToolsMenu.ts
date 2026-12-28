@@ -15,6 +15,10 @@ export type MegaMenuIconKey =
   | 'scissors'
   | 'expand'
   | 'camera'
+  | 'minimize'
+  | 'scan-search'
+  | 'file-spreadsheet'
+  | 'align-left'
   | 'sparkles'
   | 'stamp';
 
@@ -89,6 +93,24 @@ export const LEGAL_MEGA_MENU_COLUMNS: readonly LegalMegaMenuColumn[] = [
         icon: 'shield',
         activeRoutes: ['/privilege-watermark-pdf', '/confidential-stamps'],
       },
+      {
+        id: 'auto-redact-pii',
+        title: 'Regex Pattern Auto-Redaction',
+        shortLabel: 'Auto-Redact PII',
+        description: 'Auto-detect & permanently scrub SSNs, emails & phone numbers',
+        route: '/auto-redact-pii',
+        icon: 'scan-search',
+        activeRoutes: ['/auto-redact-pii'],
+      },
+      {
+        id: 'bates-production-log',
+        title: 'Bates Production Log CSV',
+        shortLabel: 'Production Log CSV',
+        description: 'Generate CSV discovery logs with Bates ranges & page counts',
+        route: '/bates-production-log',
+        icon: 'file-spreadsheet',
+        activeRoutes: ['/bates-production-log'],
+      },
     ],
   },
   {
@@ -142,6 +164,24 @@ export const LEGAL_MEGA_MENU_COLUMNS: readonly LegalMegaMenuColumn[] = [
         activeRoutes: ['/evidence-photo-prep'],
       },
       {
+        id: 'compress-pdf-efiling',
+        title: 'PDF Compressor (E-Filing Limits)',
+        shortLabel: 'PDF Compressor',
+        description: 'Shrink PDFs for 10 MB, 25 MB & 50 MB court caps',
+        route: '/compress-pdf-efiling',
+        icon: 'minimize',
+        activeRoutes: ['/compress-pdf-efiling'],
+      },
+      {
+        id: 'pleading-paper-generator',
+        title: 'Pleading Paper Generator',
+        shortLabel: 'Pleading Paper',
+        description: 'Create 28-line numbered court caption & pleading PDFs',
+        route: '/pleading-paper-generator',
+        icon: 'align-left',
+        activeRoutes: ['/pleading-paper-generator'],
+      },
+      {
         id: 'practice-presets',
         title: 'Common Legal Practice Presets',
         shortLabel: 'Practice Presets',
@@ -173,6 +213,10 @@ export const WORKSPACE_DEDICATED_TOOL_LINKS: readonly WorkspaceQuickLink[] = [
   { label: 'Split Production', title: 'Split Discovery PDF', route: '/split-discovery-pdf', icon: 'scissors' },
   { label: 'Page Normalizer', title: 'Normalize PDF Margins', route: '/normalize-pdf-margins', icon: 'expand' },
   { label: 'EXIF Stripper', title: 'Evidence Photo Prep Tool', route: '/evidence-photo-prep', icon: 'camera' },
+  { label: 'PDF Compressor', title: 'Compress PDF for Court E-Filing', route: '/compress-pdf-efiling', icon: 'minimize' },
+  { label: 'Auto-Redact PII', title: 'Regex Pattern Auto-Redaction', route: '/auto-redact-pii', icon: 'scan-search' },
+  { label: 'Production Log CSV', title: 'Bates Production Log CSV Exporter', route: '/bates-production-log', icon: 'file-spreadsheet' },
+  { label: 'Pleading Paper', title: 'Numbered-Line Pleading Paper Generator', route: '/pleading-paper-generator', icon: 'align-left' },
   { label: 'Practice Presets', title: 'Court Exhibits Preparation', route: '/court-exhibits', icon: 'sparkles' },
 ] as const;
 

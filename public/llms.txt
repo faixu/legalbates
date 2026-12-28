@@ -19,6 +19,10 @@ For complete architecture specifications, comparison tables, FAQs, and technical
 - [Evidence Photo Prep & EXIF Stripper](https://www.legalbates.com/evidence-photo-prep): Scrub camera EXIF/GPS coordinates from evidence photographs and format them into court-ready US Letter PDFs.
 - [Split Discovery PDF](https://www.legalbates.com/split-discovery-pdf): Split large multi-exhibit discovery productions by Bates range, page interval, or PDF bookmarks completely offline.
 - [Normalize PDF Margins](https://www.legalbates.com/normalize-pdf-margins): Standardize mixed PDF page dimensions to US Letter with 32pt safe margins for clean, non-overlapping Bates stamps.
+- [PDF Compressor (E-Filing Limits)](https://www.legalbates.com/compress-pdf-efiling): Shrink legal PDFs to meet PACER, CM/ECF, and state court upload limits (10 MB, 25 MB, 50 MB) locally in browser RAM with optional grayscale conversion.
+- [Regex Pattern Auto-Redaction](https://www.legalbates.com/auto-redact-pii): Auto-detect SSNs, phone numbers, emails, dates, credit card numbers, or custom regex patterns, review matches per page, and permanently burn them in at 300 DPI locally.
+- [Numbered-Line Pleading Paper Generator](https://www.legalbates.com/pleading-paper-generator): Generate pure vector California 28-line and Federal 26- or 28-line court pleading paper PDFs with custom captions and attorney headers in browser RAM.
+- [Bates Production Log CSV Exporter](https://www.legalbates.com/bates-production-log): Generate Excel-ready UTF-8 BOM CSV discovery logs with sequential or auto-detected Bates ranges, exact page counts, confidentiality designations, and notes locally.
 
 ## Legal Workflows & High-Intent Presets
 

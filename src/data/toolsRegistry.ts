@@ -195,6 +195,54 @@ export const ROUTE_SEO_KEYWORD_MAP: Record<string, RouteSeoKeywordEntry> = {
       'photo exhibit pdf generator',
     ],
   },
+  '/compress-pdf-efiling': {
+    route: '/compress-pdf-efiling',
+    title: 'Compress PDF for Court E-Filing (Local Browser RAM) | LegalBates',
+    h1: 'PDF Compressor (E-Filing Limits)',
+    primaryKeyword: 'compress pdf for court e-filing',
+    secondaryKeywords: [
+      'shrink pdf for pacer cm/ecf',
+      'reduce pdf size 10mb 25mb 50mb court limit',
+      'client-side legal pdf compressor',
+      'grayscale discovery pdf compression',
+    ],
+  },
+  '/auto-redact-pii': {
+    route: '/auto-redact-pii',
+    title: 'Regex Pattern Auto-Redaction for PDFs (Local) | LegalBates',
+    h1: 'Regex Pattern Auto-Redaction',
+    primaryKeyword: 'regex pattern auto redaction pdf',
+    secondaryKeywords: [
+      'auto redact ssn email phone pdf',
+      'client-side pii redaction tool',
+      'batch pattern redaction browser',
+      'permanent 300 dpi auto redaction',
+    ],
+  },
+  '/pleading-paper-generator': {
+    route: '/pleading-paper-generator',
+    title: 'Numbered-Line Pleading Paper Generator (PDF) | LegalBates',
+    h1: 'Numbered-Line Pleading Paper Generator',
+    primaryKeyword: 'numbered line pleading paper generator pdf',
+    secondaryKeywords: [
+      'california 28 line pleading paper pdf',
+      'federal 26 line pleading paper template',
+      'court caption pleading paper generator',
+      'client-side pleading paper pdf',
+    ],
+  },
+  '/bates-production-log': {
+    route: '/bates-production-log',
+    title: 'Bates Production Log CSV Exporter (Local) | LegalBates',
+    h1: 'Bates Production Log CSV Exporter',
+    primaryKeyword: 'bates production log csv exporter',
+    secondaryKeywords: [
+      'bates discovery index csv generator',
+      'export bates range page count excel',
+      'auto detect bates numbers pdf',
+      'client-side litigation production log',
+    ],
+  },
   '/guides/how-to-add-bates-numbers-to-pdf': {
     route: '/guides/how-to-add-bates-numbers-to-pdf',
     title: 'How to Add Bates Numbers to a PDF (Rules) | LegalBates',
@@ -308,6 +356,34 @@ export const CORE_LEGAL_TOOL_LINKS: RelatedToolLink[] = [
     subtext: 'Strip GPS/EXIF via HTML5 Canvas & build captioned photo exhibit PDFs',
     category: 'Court Filing & Exhibits',
   },
+  {
+    label: 'PDF Compressor (E-Filing Limits)',
+    title: 'PDF Compressor for Court E-Filing',
+    route: '/compress-pdf-efiling',
+    subtext: 'Shrink PDFs for 10 MB, 25 MB & 50 MB court caps locally in browser RAM',
+    category: 'Court Filing & Exhibits',
+  },
+  {
+    label: 'Regex Pattern Auto-Redaction',
+    title: 'Regex Pattern Auto-Redaction',
+    route: '/auto-redact-pii',
+    subtext: 'Auto-detect & permanently scrub SSNs, emails, phone numbers & regex terms',
+    category: 'Discovery & Redaction',
+  },
+  {
+    label: 'Bates Production Log CSV',
+    title: 'Bates Production Log CSV Exporter',
+    route: '/bates-production-log',
+    subtext: 'Generate Excel-ready CSV discovery logs with Bates ranges & page counts',
+    category: 'Discovery & Redaction',
+  },
+  {
+    label: 'Pleading Paper Generator',
+    title: 'Numbered-Line Pleading Paper Generator',
+    route: '/pleading-paper-generator',
+    subtext: 'Create vector 26- & 28-line court caption & pleading PDFs locally',
+    category: 'Court Filing & Exhibits',
+  },
 ];
 
 /**
@@ -414,6 +490,30 @@ const CURATED_RELATED_ROUTES_BY_PATH: Record<string, string[]> = {
     '/sanitize-pdf-metadata',
     '/merge-court-exhibits',
     '/exhibit-sticker-pdf',
+  ],
+  '/compress-pdf-efiling': [
+    '/bates-stamp-pdf',
+    '/exhibit-sticker-pdf',
+    '/normalize-pdf-margins',
+    '/merge-court-exhibits',
+  ],
+  '/auto-redact-pii': [
+    '/redact-pdf',
+    '/sanitize-pdf-metadata',
+    '/compress-pdf-efiling',
+    '/bates-numbering',
+  ],
+  '/pleading-paper-generator': [
+    '/exhibit-sticker-pdf',
+    '/merge-court-exhibits',
+    '/bates-numbering',
+    '/compress-pdf-efiling',
+  ],
+  '/bates-production-log': [
+    '/bates-numbering',
+    '/split-discovery-pdf',
+    '/merge-court-exhibits',
+    '/sanitize-pdf-metadata',
   ],
   '/bates-stamp-court-exhibits': ['/merge-court-exhibits', '/redact-pdf', '/sanitize-pdf-metadata', '/normalize-pdf-margins'],
   '/redact-ssn-pii-pdf': ['/sanitize-pdf-metadata', '/bates-numbering', '/privilege-watermark-pdf', '/merge-court-exhibits'],
@@ -524,6 +624,26 @@ export function getWorkflowHandoffForRoute(route: string): WorkflowHandoffLink {
       label: 'Next Step: Merge Court Exhibits with Slip-Sheets →',
       title: 'Merge Court Exhibits',
       route: '/merge-court-exhibits',
+    },
+    '/compress-pdf-efiling': {
+      label: 'Next Step: Apply Sequential Bates Numbering →',
+      title: 'Bates Stamp PDF Tool',
+      route: '/bates-stamp-pdf',
+    },
+    '/auto-redact-pii': {
+      label: 'Next Step: Strip Metadata & XMP Layers →',
+      title: 'Sanitize PDF Metadata',
+      route: '/sanitize-pdf-metadata',
+    },
+    '/pleading-paper-generator': {
+      label: 'Next Step: Add Court Exhibit Stickers →',
+      title: 'Exhibit Sticker PDF Tool',
+      route: '/exhibit-sticker-pdf',
+    },
+    '/bates-production-log': {
+      label: 'Next Step: Apply Sequential Bates Numbering →',
+      title: 'Free Bates Numbering Tool',
+      route: '/bates-numbering',
     },
   };
 

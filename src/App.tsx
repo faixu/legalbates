@@ -193,6 +193,26 @@ const EvidencePhotoPrepWorkspace = lazy(() =>
     default: m.EvidencePhotoPrepWorkspace,
   }))
 );
+const CompressPdfEfilingWorkspace = lazy(() =>
+  import('./components/CompressPdfEfilingWorkspace').then((m) => ({
+    default: m.CompressPdfEfilingWorkspace,
+  }))
+);
+const AutoRedactPiiWorkspace = lazy(() =>
+  import('./components/AutoRedactPiiWorkspace').then((m) => ({
+    default: m.AutoRedactPiiWorkspace,
+  }))
+);
+const PleadingPaperWorkspace = lazy(() =>
+  import('./components/PleadingPaperWorkspace').then((m) => ({
+    default: m.PleadingPaperWorkspace,
+  }))
+);
+const BatesProductionLogWorkspace = lazy(() =>
+  import('./components/BatesProductionLogWorkspace').then((m) => ({
+    default: m.BatesProductionLogWorkspace,
+  }))
+);
 const HtmlSitemapPage = lazy(() =>
   import('./components/HtmlSitemapPage').then((m) => ({
     default: m.HtmlSitemapPage,
@@ -459,6 +479,10 @@ export default function App() {
     currentRoutePath === '/tools/redact-medical-records-pdf';
   const isExhibitMergerRoute = currentRoutePath === '/merge-court-exhibits';
   const isEvidencePhotoPrepRoute = currentRoutePath === '/evidence-photo-prep';
+  const isCompressPdfEfilingRoute = currentRoutePath === '/compress-pdf-efiling';
+  const isAutoRedactPiiRoute = currentRoutePath === '/auto-redact-pii';
+  const isPleadingPaperRoute = currentRoutePath === '/pleading-paper-generator';
+  const isBatesProductionLogRoute = currentRoutePath === '/bates-production-log';
   const isAllUtilitiesRoute = currentRoutePath === '/tools' || currentRoutePath === '/sitemap';
   const specializedToolRoute: SpecializedToolRoute | null =
     currentRoutePath === '/privilege-watermark-pdf' ||
@@ -1722,6 +1746,46 @@ export default function App() {
                   />
                 }
               />
+            </>
+          ) : isCompressPdfEfilingRoute ? (
+            <>
+              <CompressPdfEfilingWorkspace
+                onAppendAuditLog={appendAuditLog}
+                onNavigateToRoute={navigateToPath}
+              />
+              <div className="mt-6">
+                <ZeroUploadProofBadge compact onNavigateToRoute={navigateToPath} />
+              </div>
+            </>
+          ) : isAutoRedactPiiRoute ? (
+            <>
+              <AutoRedactPiiWorkspace
+                onAppendAuditLog={appendAuditLog}
+                onNavigateToRoute={navigateToPath}
+              />
+              <div className="mt-6">
+                <ZeroUploadProofBadge compact onNavigateToRoute={navigateToPath} />
+              </div>
+            </>
+          ) : isPleadingPaperRoute ? (
+            <>
+              <PleadingPaperWorkspace
+                onAppendAuditLog={appendAuditLog}
+                onNavigateToRoute={navigateToPath}
+              />
+              <div className="mt-6">
+                <ZeroUploadProofBadge compact onNavigateToRoute={navigateToPath} />
+              </div>
+            </>
+          ) : isBatesProductionLogRoute ? (
+            <>
+              <BatesProductionLogWorkspace
+                onAppendAuditLog={appendAuditLog}
+                onNavigateToRoute={navigateToPath}
+              />
+              <div className="mt-6">
+                <ZeroUploadProofBadge compact onNavigateToRoute={navigateToPath} />
+              </div>
             </>
           ) : isEvidencePhotoPrepRoute ? (
             <>

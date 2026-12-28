@@ -59,6 +59,10 @@ const VALID_SPA_PATHS = new Set([
   '/evidence-photo-prep',
   '/split-discovery-pdf',
   '/normalize-pdf-margins',
+  '/compress-pdf-efiling',
+  '/auto-redact-pii',
+  '/pleading-paper-generator',
+  '/bates-production-log',
   // High-intent workflow preset routes
   '/bates-stamp-court-exhibits',
   '/redact-ssn-pii-pdf',

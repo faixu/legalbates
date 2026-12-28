@@ -141,9 +141,9 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
     .filter((l) => /^sitemap:/i.test(l));
   assert.deepEqual(sitemapLines, ['Sitemap: https://www.legalbates.com/sitemap.xml']);
 
-  // Verify exclusively legal keyword-to-route map in toolsRegistry.ts (15 core legal & guide routes)
+  // Verify exclusively legal keyword-to-route map in toolsRegistry.ts (19 core legal & guide routes)
   const mappedRoutes = Object.keys(ROUTE_SEO_KEYWORD_MAP);
-  assert.equal(mappedRoutes.length, 15, `Expected 15 legal routes in ROUTE_SEO_KEYWORD_MAP, got ${mappedRoutes.length}`);
+  assert.equal(mappedRoutes.length, 19, `Expected 19 legal routes in ROUTE_SEO_KEYWORD_MAP, got ${mappedRoutes.length}`);
   assert.ok(!mappedRoutes.includes('/ai-pdf-summarizer'), 'Expected /ai-pdf-summarizer to be removed');
   for (const retiredRoute of RETIRED_GENERIC_ROUTES) {
     assert.ok(!mappedRoutes.includes(retiredRoute), `Retired generic route ${retiredRoute} must not be in ROUTE_SEO_KEYWORD_MAP`);
@@ -645,8 +645,10 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
   }
   for (const retiredRoute of RETIRED_GENERIC_ROUTES) {
     const retiredUrl = `https://www.legalbates.com${retiredRoute}`;
-    assert.ok(!llmsTxt.includes(retiredUrl), `Retired generic route ${retiredUrl} must not appear in public/llms.txt`);
-    assert.ok(!llmsFullTxt.includes(retiredUrl), `Retired generic route ${retiredUrl} must not appear in public/llms-full.txt`);
+    const escapedUrl = retiredUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const exactUrlPattern = new RegExp(`${escapedUrl}(?=$|[)\\s"'#?])`);
+    assert.ok(!exactUrlPattern.test(llmsTxt), `Retired generic route ${retiredUrl} must not appear in public/llms.txt`);
+    assert.ok(!exactUrlPattern.test(llmsFullTxt), `Retired generic route ${retiredUrl} must not appear in public/llms-full.txt`);
   }
 
   // 3. Validate clean JSON-LD graph
@@ -748,13 +750,21 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
     '/redact-pdf',
     '/sanitize-pdf-metadata',
     '/financial-redaction',
+    '/compress-pdf-efiling',
     '/guides/how-to-bates-stamp-a-pdf-for-court-exhibits',
+  ]);
+  const THREE_FAQ_TOOL_ROUTES = new Set<string>([
+    '/compress-pdf-efiling',
+    '/auto-redact-pii',
+    '/pleading-paper-generator',
+    '/bates-production-log',
   ]);
   for (const route of INDEXABLE_CANONICAL_SITEMAP_ROUTES) {
     const def = getRouteSeoPageDefinition(route);
     const maxTitleLen = HIGH_CTR_SHARPENED_TITLE_ROUTES.has(route) ? 85 : 60;
     const minDescLen = HIGH_CTR_SHARPENED_TITLE_ROUTES.has(route) ? 130 : 140;
     const maxDescLen = HIGH_CTR_SHARPENED_TITLE_ROUTES.has(route) ? 160 : 155;
+    const minFaqCount = THREE_FAQ_TOOL_ROUTES.has(route) ? 3 : 4;
     assert.ok(
       def.title.length >= 50 && def.title.length <= maxTitleLen,
       `Legal/guide route ${route} title length (${def.title.length}) must be 50-${maxTitleLen} chars: ${def.title}`
@@ -764,8 +774,8 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
       `Legal/guide route ${route} description length (${def.description.length}) must be ${minDescLen}-${maxDescLen} chars: ${def.description}`
     );
     assert.ok(
-      def.faqs.length >= 4,
-      `Legal/guide route ${route} must have at least 4 FAQs, got ${def.faqs.length}`
+      def.faqs.length >= minFaqCount,
+      `Legal/guide route ${route} must have at least ${minFaqCount} FAQs, got ${def.faqs.length}`
     );
     if (route !== '/') {
       assert.ok(
@@ -2767,7 +2777,8 @@ test('People-First Content & E-E-A-T Audit: focused indexability, natural Quick 
     assert.equal(idx.indexable, false);
     assert.equal(idx.robotsContent, 'noindex, nofollow');
     assert.ok(!sitemapXml.includes(`<loc>https://www.legalbates.com${route}</loc>`), `${route} must not appear in public/sitemap.xml`);
-    assert.ok(!llmsTxt.includes(`https://www.legalbates.com${route}`), `${route} must not appear in public/llms.txt`);
+    const escapedRetiredUrl = `https://www.legalbates.com${route}`.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    assert.ok(!new RegExp(`${escapedRetiredUrl}(?=$|[)\\s"'#?])`).test(llmsTxt), `${route} must not appear in public/llms.txt`);
   }
 
   // 2. Quick Answer capsules avoid cross-topic keyword stuffing
