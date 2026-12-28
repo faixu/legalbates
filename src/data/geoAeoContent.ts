@@ -152,6 +152,26 @@ export const QUICK_ANSWER_CAPSULES: Record<string, QuickAnswerCapsule> = {
     answer:
       'Permanently redact PDFs for free by flattening marked pages onto a 300-DPI canvas and rebuilding a clean PDF strictly in browser RAM using pdf-lib—with zero server uploads or watermarks. Unlike reversible black box overlays or blur filters, underlying text is completely destroyed across Mac and Windows and verified via Ctrl+A and Ctrl+F.',
   },
+  '/guides/compress-pdf-for-court-efiling': {
+    label: 'Quick Answer',
+    answer:
+      'Compress legal PDFs under 10 MB, 25 MB, or 50 MB court e-filing limits in browser RAM using Balanced (150 DPI · Q 0.72), Max (100 DPI · Q 0.55), or Archive (200 DPI · Q 0.85) presets with optional grayscale conversion—preserving original page dimensions with zero server uploads. Split oversized binders rather than degrading fine text.',
+  },
+  '/guides/regex-pattern-auto-redaction-guide': {
+    label: 'Quick Answer',
+    answer:
+      'Auto-redact SSNs, phone numbers, emails, numeric dates, account numbers, and custom keywords or regex patterns locally in browser RAM. Always review detected matches to remove false positives, manually box image-only scans, and burn final redactions permanently at 300 DPI via pdf-lib with zero cloud uploads.',
+  },
+  '/guides/numbered-line-pleading-paper-guide': {
+    label: 'Quick Answer',
+    answer:
+      'Generate court-ready California 28-line (double left rule) or Federal 26- and 28-line (single rule) pleading paper PDFs directly in your browser using pure vector pdf-lib geometry. Export 1–25 US Letter pages with an attorney/bar block, court caption, and optional footer title—eliminating Word template drift with zero uploads.',
+  },
+  '/guides/bates-production-log-csv-guide': {
+    label: 'Quick Answer',
+    answer:
+      'Build an Excel-ready Bates production log CSV from multi-file PDF batches locally in browser RAM. Calculate sequential Start/End Bates ranges or auto-detect existing stamped text via pdfjs-dist, assign Doc IDs, confidentiality designations, and notes inline, and export RFC-4180 UTF-8 BOM CSV files with zero server uploads.',
+  },
 };
 
 export function getQuickAnswerCapsuleForRoute(rawRoute: string): QuickAnswerCapsule | null {

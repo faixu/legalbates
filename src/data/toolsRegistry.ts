@@ -60,7 +60,7 @@ export const ROUTE_SEO_KEYWORD_MAP: Record<string, RouteSeoKeywordEntry> = {
   },
   '/redact-pdf': {
     route: '/redact-pdf',
-    title: 'Permanent PDF Redaction Online — 300-DPI Flattened & Zero Upload | LegalBates',
+    title: 'Permanent PDF Redaction Online (300 DPI) | LegalBates',
     h1: 'Permanent PDF Redaction Tool — 300-DPI Raster Burn-In',
     primaryKeyword: 'redact pdf',
     secondaryKeywords: [
@@ -123,7 +123,7 @@ export const ROUTE_SEO_KEYWORD_MAP: Record<string, RouteSeoKeywordEntry> = {
   },
   '/sanitize-pdf-metadata': {
     route: '/sanitize-pdf-metadata',
-    title: 'Remove PDF Metadata & XMP Streams Online — Free Local Scrubber | LegalBates',
+    title: 'Remove PDF Metadata Online — Free & Local | LegalBates',
     h1: 'PDF Metadata Sanitizer — Clean XMP, Hidden Layers & Revisions',
     primaryKeyword: 'remove pdf metadata',
     secondaryKeywords: [
@@ -197,7 +197,7 @@ export const ROUTE_SEO_KEYWORD_MAP: Record<string, RouteSeoKeywordEntry> = {
   },
   '/compress-pdf-efiling': {
     route: '/compress-pdf-efiling',
-    title: 'Compress PDF for Court E-Filing (Local Browser RAM) | LegalBates',
+    title: 'Compress PDF for Court E-Filing (Free) | LegalBates',
     h1: 'PDF Compressor (E-Filing Limits)',
     primaryKeyword: 'compress pdf for court e-filing',
     secondaryKeywords: [
@@ -820,6 +820,22 @@ export function getBreadcrumbsForRoute(route: string): BreadcrumbItem[] {
     '/guides/redact-pdf-permanently-free': {
       category: { label: 'Guides', route: '/guides' },
       label: 'Redact PDF Permanently Free (300-DPI)',
+    },
+    '/guides/compress-pdf-for-court-efiling': {
+      category: { label: 'Guides', route: '/guides' },
+      label: 'Compress PDFs for Court E-Filing',
+    },
+    '/guides/regex-pattern-auto-redaction-guide': {
+      category: { label: 'Guides', route: '/guides' },
+      label: 'Regex Pattern Auto-Redaction Guide',
+    },
+    '/guides/numbered-line-pleading-paper-guide': {
+      category: { label: 'Guides', route: '/guides' },
+      label: 'Numbered-Line Pleading Paper Guide',
+    },
+    '/guides/bates-production-log-csv-guide': {
+      category: { label: 'Guides', route: '/guides' },
+      label: 'Bates Production Log CSV Guide',
     },
     '/research/state-of-client-side-pdf-security-2026': {
       category: { label: 'Guides', route: '/guides' },

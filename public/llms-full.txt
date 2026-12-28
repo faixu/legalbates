@@ -81,7 +81,7 @@ Yes. LegalBates runs natively on desktop (macOS, Windows, Linux) and mobile brow
 
 ---
 
-## 5. Complete Canonical URL Directory (95 Published Routes)
+## 5. Complete Canonical URL Directory (99 Published Routes)
 
 ### Core Legal Tools & Topic Pillar Hubs (19 Routes)
 - https://www.legalbates.com/
@@ -128,7 +128,7 @@ Yes. LegalBates runs natively on desktop (macOS, Windows, Linux) and mobile brow
 - https://www.legalbates.com/free-pdf-redaction-tool
 - https://www.legalbates.com/bates-numbering-software
 
-### Legal Practice Guides, Research & Dedicated Tools (33 Routes)
+### Legal Practice Guides, Research & Dedicated Tools (37 Routes)
 - https://www.legalbates.com/research/state-of-client-side-pdf-security-2026
 - https://www.legalbates.com/guides
 - https://www.legalbates.com/guides/legal-pdf-how-to-questions
@@ -161,6 +161,10 @@ Yes. LegalBates runs natively on desktop (macOS, Windows, Linux) and mobile brow
 - https://www.legalbates.com/guides/confidentiality-watermarks-for-legal-pdfs
 - https://www.legalbates.com/guides/legal-exhibit-stickers-pdf-exhibit-stamps
 - https://www.legalbates.com/guides/redact-pdf-permanently-free
+- https://www.legalbates.com/guides/compress-pdf-for-court-efiling
+- https://www.legalbates.com/guides/regex-pattern-auto-redaction-guide
+- https://www.legalbates.com/guides/numbered-line-pleading-paper-guide
+- https://www.legalbates.com/guides/bates-production-log-csv-guide
 - https://www.legalbates.com/tools/redact-medical-records-pdf
 
 ### Company & Legal Pages (7 Routes)

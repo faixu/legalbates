@@ -2459,6 +2459,646 @@ export const ADDITIONAL_PEOPLE_FIRST_GUIDES: GuideArticleDefinition[] = [
       },
     ],
   },
+  {
+    id: 'compress-pdf-for-court-efiling',
+    slug: 'compress-pdf-for-court-efiling',
+    categoryBadge: 'Court E-Filing • File Size Compression Guide',
+    title: 'Compress PDFs for Court E-Filing: Meeting 10 MB, 25 MB & 50 MB Limits',
+    seoTitle: 'Compress PDF for Court E-Filing: 10, 25 & 50 MB Caps',
+    metaDescription:
+      'Compress legal PDFs under 10 MB, 25 MB, or 50 MB court e-filing caps in browser RAM. Compare 100, 150, and 200 DPI presets with zero server uploads.',
+    primaryKeyword: 'how to compress pdf for court e-filing limits',
+    secondaryKeywords: [
+      'reduce pdf size for cm ecf',
+      'pacer pdf size limit',
+      'compress legal pdf offline',
+      'court e-filing pdf compressor',
+      'shrink pdf for court filing',
+    ],
+    summary:
+      'A practical guide for paralegals and litigators shrinking oversized motions, exhibits, and scanned discovery packets to pass CM/ECF, PACER, and state e-filing caps without uploading privileged documents to cloud compressors. Covers DPI and JPEG quality presets, optional BT.601 grayscale conversion, preserving page dimensions, and text-layer tradeoffs.',
+    readingTime: '8 min read',
+    dateModified: '2026-12-28',
+    topCallout: {
+      eyebrow: '10 MB / 25 MB / 50 MB Caps • Zero Server Uploads',
+      description:
+        'Re-encode oversized motions and exhibit scans in browser RAM with Balanced (150 DPI), Max (100 DPI), or Archive (200 DPI) presets and optional grayscale conversion—preserving exact page dimensions.',
+      ctaLabel: 'Open E-Filing PDF Compressor',
+      ctaRoute: '/compress-pdf-efiling',
+      trustLine: 'Runs 100% locally in browser RAM • Up to 50 MB input PDFs • Zero cloud uploads',
+    },
+    primaryToolLink: {
+      anchorText: 'Compress PDFs for Court E-Filing (/compress-pdf-efiling)',
+      route: '/compress-pdf-efiling',
+    },
+    secondaryLinks: [
+      {
+        anchorText: 'Split Discovery PDF Into Volumes (/split-discovery-pdf)',
+        route: '/split-discovery-pdf',
+      },
+      {
+        anchorText: 'Batch Redact & Manage File Size (/guides/batch-redact-pdfs-and-reduce-file-size)',
+        route: '/guides/batch-redact-pdfs-and-reduce-file-size',
+      },
+    ],
+    sections: [
+      {
+        heading: '1. Why Court E-Filing Portals Reject Oversized Legal PDFs',
+        paragraphs: [
+          'Federal CM/ECF districts, appellate filing portals, and state court systems enforce hard per-document upload limits—most commonly 10 MB, 25 MB, or 50 MB. A single color-scanned medical record packet, photo exhibit bundle, or 300-DPI redacted discovery filing can easily cross those limits right before a filing deadline.',
+          'Using a general-purpose cloud compressor to shrink court exhibits introduces an unnecessary ABA Rule 1.6 confidentiality risk because the unredacted or sealed filing leaves your firm network. Compressing PDFs strictly inside local browser RAM solves the upload cap without ever sending a byte to an external server.',
+        ],
+      },
+      {
+        heading: '2. Choosing the Right E-Filing Preset (100, 150, or 200 DPI)',
+        paragraphs: [
+          'Not every filing needs maximum resolution—and not every exhibit should be pushed to 100 DPI. Inside LegalBates (/compress-pdf-efiling), each preset pairs a target rendering DPI with a calibrated JPEG quality factor and preserves the original page dimensions in PDF points:',
+        ],
+        table: {
+          caption: 'LegalBates E-Filing Compression Presets & Recommended Use Cases',
+          headers: [
+            'Preset',
+            'DPI & JPEG Quality',
+            'Best Court Filing Use Case',
+            'Grayscale Impact',
+          ],
+          rows: [
+            [
+              'Balanced Court Filing',
+              '150 DPI · Q 0.72',
+              'Day-to-day CM/ECF motions, briefs, and mixed text-and-scan packets under 25 MB',
+              'Often cuts color-scan weight by an additional 30–50%',
+            ],
+            [
+              'Max Compression',
+              '100 DPI · Q 0.55',
+              'Strict 10 MB state portals or large multi-hundred-page background records',
+              'Strongly recommended to keep small fonts readable at lower bitrate',
+            ],
+            [
+              'Archive / Exhibit Quality',
+              '200 DPI · Q 0.85',
+              'Handwritten notes, engineering diagrams, signatures, and evidentiary photos under 50 MB',
+              'Keep color ON when stamps, highlight marks, or photo evidence matter',
+            ],
+          ],
+        },
+      },
+      {
+        heading: '3. Step-by-Step Workflow to Meet 10 MB, 25 MB, or 50 MB Caps',
+        paragraphs: [
+          'Follow this quick pre-filing routine whenever a motion attachment or exhibit bundle bounces off a court portal:',
+        ],
+        checklist: [
+          'Step 1 — Check Target Portal Cap: Confirm whether your clerk or district enforces a 10 MB, 25 MB, or 50 MB per-file ceiling before selecting a preset.',
+          'Step 2 — Load & Pick a Preset (/compress-pdf-efiling): Drop your PDF (up to 50 MB) into browser RAM, start with Balanced Court Filing (150 DPI · Q 0.72), and compare the resulting size directly against the 10 MB / 25 MB / 50 MB indicators.',
+          'Step 3 — Toggle Grayscale Only for Black-and-White Scans: Enabling grayscale converts RGB channels using luminance weighting, dramatically reducing bloated color-scanned text pages. Leave grayscale OFF for color exhibit stickers, photographs, or wet-ink signature verification.',
+          'Step 4 — Split Instead of Over-Compressing: If a massive exhibit still exceeds 10 MB or 25 MB at 100 DPI, split it into numbered volumes (e.g., Exhibit A Part 1 of 2) via /split-discovery-pdf rather than sacrificing legibility.',
+          'Step 5 — Visually Audit & Check Court OCR Rules: Open the compressed PDF and zoom to 150% on footnotes, dates, and Bates stamps. Because canvas re-encoding flattens pages to raster images, confirm whether your local court rule requires a searchable text-selectable layer on primary briefs.',
+        ],
+      },
+      {
+        heading: '4. Understanding Raster Compression Tradeoffs Before Filing',
+        paragraphs: [
+          'Client-side compression renders each page via pdfjs-dist onto an offscreen HTML5 Canvas, encodes clean JPEG streams, and rebuilds the document via pdf-lib—automatically dropping bloated embedded fonts, edit history, and leftover annotation objects. It also guards canvas memory automatically on oversized poster or blueprint pages.',
+          'The key tradeoff to keep in mind is searchability: rasterizing a born-digital Word-to-PDF brief converts selectable text into crisp page images. Many districts require searchable text for primary motions and memorandums while readily accepting flattened scans for exhibits. When filing a born-digital brief, keep the primary brief untouched and compress only the heavy scanned exhibits attached to it.',
+        ],
+        inlineLinks: [
+          {
+            label: 'PDF Compressor for E-Filing (/compress-pdf-efiling)',
+            route: '/compress-pdf-efiling',
+            context: 'Compress PDFs locally with 100, 150, and 200 DPI presets and optional grayscale.',
+          },
+          {
+            label: 'Split Discovery PDF (/split-discovery-pdf)',
+            route: '/split-discovery-pdf',
+            context: 'Divide oversized exhibit bundles into court-accepted numbered volumes.',
+          },
+        ],
+      },
+    ],
+    inArticleCta: {
+      eyebrow: 'Meet Court Caps Without Uploading Privileged Files',
+      heading: 'Shrink Oversized PDFs in Local Browser RAM',
+      description:
+        'Test Balanced (150 DPI), Max (100 DPI), and Archive (200 DPI) presets against 10 MB, 25 MB, and 50 MB court caps with instant before-and-after savings.',
+      links: [
+        {
+          label: 'Open E-Filing Compressor',
+          route: '/compress-pdf-efiling',
+          primary: true,
+        },
+        {
+          label: 'Split Into Volumes',
+          route: '/split-discovery-pdf',
+        },
+      ],
+    },
+    keyTakeaway:
+      'Start with Balanced Court Filing (150 DPI · Q 0.72) for typical exhibit packets, add grayscale only when color carries no evidentiary value, and split extremely long binders into numbered volumes instead of degrading tiny footnotes below legible resolution.',
+    faqs: [
+      {
+        question: 'What DPI should I use to compress a PDF for court e-filing?',
+        answer:
+          'Balanced Court Filing (150 DPI · JPEG 0.72) works best for most motions and scanned exhibits under 25 MB. Use Max Compression (100 DPI · Q 0.55) only when facing strict 10 MB caps, and use Archive / Exhibit Quality (200 DPI · Q 0.85) for signatures, handwriting, or fine diagrams.',
+      },
+      {
+        question: 'Does compressing a PDF in LegalBates upload it to a server?',
+        answer:
+          'No. Every page is rendered on an offscreen HTML5 Canvas, optionally converted to grayscale, JPEG-encoded, and rebuilt with pdf-lib strictly inside your local browser memory. Zero bytes leave your device.',
+      },
+      {
+        question: 'Does raster PDF compression keep my brief text searchable?',
+        answer:
+          'No. Canvas re-encoding converts each page into a flattened raster image, which eliminates copyable text layers and embedded metadata. Keep born-digital primary briefs unflattened if your court requires text-searchable briefs, and apply compression primarily to heavy scanned exhibits.',
+      },
+      {
+        question: 'Will compressing my PDF preserve original page dimensions and exhibit stickers?',
+        answer:
+          'Yes. LegalBates writes every compressed page back at its exact original PDF point dimensions, keeping Letter, Legal, and mixed landscape exhibits properly scaled alongside burned-in Bates numbers and exhibit stickers.',
+      },
+    ],
+  },
+  {
+    id: 'regex-pattern-auto-redaction-guide',
+    slug: 'regex-pattern-auto-redaction-guide',
+    categoryBadge: 'Discovery & PII • Pattern Redaction Guide',
+    title: 'Regex Pattern Auto-Redaction Guide: Scrub SSNs, Emails & Custom IDs Safely',
+    seoTitle: 'Regex Pattern Auto-Redaction Guide for Legal Discovery',
+    metaDescription:
+      'Auto-detect SSNs, emails, phone numbers, dates, and custom regex patterns in PDFs locally. Review every match and burn permanent 300-DPI redactions.',
+    primaryKeyword: 'how to auto-redact pii with regex in pdf',
+    secondaryKeywords: [
+      'auto redact ssn pdf',
+      'custom regex pdf redaction',
+      'bulk redact pii pdf offline',
+      'find and redact patterns in pdf',
+      'legal pii auto redaction',
+    ],
+    summary:
+      'How to automate first-pass PII discovery in text-layer PDFs using built-in regex presets (SSNs, phones, emails, dates, card/account numbers) plus custom keywords or JavaScript regular expressions, then manually review false positives before burning permanent 300-DPI raster redactions in browser RAM.',
+    readingTime: '9 min read',
+    dateModified: '2026-12-28',
+    topCallout: {
+      eyebrow: 'Preset + Custom Regex • Human Review • 300-DPI Burn-In',
+      description:
+        'Scan PDFs locally for SSNs, phone numbers, emails, numeric dates, account numbers, or custom case IDs. Uncheck false positives before flattening redacted pages at 300 DPI.',
+      ctaLabel: 'Open Regex Auto-Redaction',
+      ctaRoute: '/auto-redact-pii',
+      trustLine: '100% client-side scanning • Zero cloud uploads • Permanent raster burn-in',
+    },
+    primaryToolLink: {
+      anchorText: 'Launch Regex Pattern Auto-Redaction (/auto-redact-pii)',
+      route: '/auto-redact-pii',
+    },
+    secondaryLinks: [
+      {
+        anchorText: 'Manual Permanent PDF Redactor (/redact-pdf)',
+        route: '/redact-pdf',
+      },
+      {
+        anchorText: 'Verify Redacted PDFs Checklist (/guides/how-to-check-if-pdf-is-properly-redacted)',
+        route: '/guides/how-to-check-if-pdf-is-properly-redacted',
+      },
+    ],
+    sections: [
+      {
+        heading: '1. Why Pattern-Based Auto-Redaction Accelerates FRCP 5.2 & FOIA Prep',
+        paragraphs: [
+          'Manually hunting through a 120-page contract, bank ledger, or HR file for every Social Security Number, phone number, email address, or account string is slow and error-prone. A single missed occurrence in a footer, signature block, or CC line can trigger a court redaction violation or privacy incident.',
+          'Regex Pattern Auto-Redaction (/auto-redact-pii) parses the PDF text layer directly in browser RAM and highlights every matching token across all pages simultaneously. Because scanning, previewing, and 300-DPI burn-in never leave your device, attorneys, paralegals, and compliance officers can screen privileged records without exposing raw PII to cloud OCR APIs.',
+        ],
+      },
+      {
+        heading: '2. Built-In PII Presets & Custom Regex Options',
+        paragraphs: [
+          'LegalBates ships five ready-to-toggle discovery presets plus a custom keyword / regular expression input with a case-sensitivity switch:',
+        ],
+        table: {
+          caption: 'Built-In Auto-Redaction Pattern Presets in LegalBates',
+          headers: [
+            'Pattern Preset',
+            'Example Formats Matched',
+            'Common Legal Review Tip',
+          ],
+          rows: [
+            [
+              'Social Security Numbers',
+              '123-45-6789, 123 45 6789',
+              'Verify hyphenated internal IDs or docket codes are not mistakenly flagged.',
+            ],
+            [
+              'Phone Numbers',
+              '(555) 234-5678, +1 555-234-5678',
+              'Keep opposing counsel or court clerk numbers only if required by order.',
+            ],
+            [
+              'Email Addresses',
+              'client@example.com',
+              'Review public agency or court-notice emails before bulk burning.',
+            ],
+            [
+              'Dates of Birth / Numeric Dates',
+              '04/18/1982, 1982-04-18',
+              'Always audit! This preset catches filing/invoice dates alongside DOBs.',
+            ],
+            [
+              'Credit Card / Account Numbers',
+              '4111-1111-1111-1111, 13–19 digits',
+              'Double-check whether court rules require leaving the last 4 digits visible.',
+            ],
+            [
+              'Custom Keyword or Regex',
+              'e.g., INV-\\d{4}-\\d{3} or client name',
+              'Toggle Regex vs. literal keyword and Case-Sensitive matching for precision.',
+            ],
+          ],
+        },
+      },
+      {
+        heading: '3. Practical Custom Regex Patterns for Legal Workflows',
+        paragraphs: [
+          'When a protective order or FOIA exemption targets matter-specific identifiers, enable the Custom Regex toggle and test a tight boundary pattern (using \\b word boundaries avoids partial matches inside unrelated words):',
+        ],
+        checklist: [
+          'EIN / Federal Tax ID: \\b\\d{2}-\\d{7}\\b — catches standard two-plus-seven hyphenated taxpayer numbers.',
+          'Internal Employee or Claim IDs: \\b(?:EMP|CLM)-\\d{5,8}\\b — targets prefixed identifiers across claims files.',
+          'US Zip Codes: \\b\\d{5}(?:-\\d{4})?\\b — useful for HIPAA Safe Harbor geographic stripping when paired with street addresses.',
+          'Case-Sensitive Proper Nouns or Codename: switch off Regex mode, enter the exact project name or witness surname, and enable Case Sensitive to skip common English homonyms.',
+        ],
+      },
+      {
+        heading: '4. The Mandatory Human Review & Verification Step',
+        paragraphs: [
+          'Automated regex matching is a first-pass discovery accelerator, never a blind substitute for legal review. Two edge cases require attorney or paralegal eyes before clicking export:',
+          'First, false positives: numeric date patterns catch contract execution dates alongside dates of birth, and digit sequences can occasionally resemble account numbers. LegalBates lists every detected match so you can uncheck individual hits before burn-in.',
+          'Second, scanned or handwritten PDFs: regex scans work only on PDFs with an embedded text layer. Image-only scans, wet-ink notes, and logos will not produce regex hits—always flip through scanned pages and use manual box redaction in /redact-pdf for non-text identifiers. Finally, verify the exported 300-DPI PDF with Ctrl+A and Ctrl+F to confirm zero redacted characters remain selectable.',
+        ],
+        inlineLinks: [
+          {
+            label: 'Regex Pattern Auto-Redaction (/auto-redact-pii)',
+            route: '/auto-redact-pii',
+            context: 'Auto-flag SSNs, emails, phones, dates, card numbers, and custom regex patterns locally.',
+          },
+          {
+            label: 'Manual 300-DPI PDF Redactor (/redact-pdf)',
+            route: '/redact-pdf',
+            context: 'Draw manual boxes over scanned images, signatures, and handwritten identifiers.',
+          },
+        ],
+      },
+    ],
+    inArticleCta: {
+      eyebrow: 'Automate Detection Without Cloud Exposure',
+      heading: 'Scan & Permanently Scrub PII Patterns Locally',
+      description:
+        'Run built-in PII presets or custom regex expressions inside browser RAM, review every match one by one, and export a flattened 300-DPI PDF.',
+      links: [
+        {
+          label: 'Open Regex Auto-Redaction',
+          route: '/auto-redact-pii',
+          primary: true,
+        },
+        {
+          label: 'Redaction Audit Checklist',
+          route: '/guides/how-to-check-if-pdf-is-properly-redacted',
+        },
+      ],
+    },
+    keyTakeaway:
+      'Use regex presets and custom expressions to catch high-volume SSNs, phones, emails, and IDs across text-layer PDFs in seconds, review every hit to eliminate false positives, supplement with manual box redaction on scans, and burn everything permanently at 300 DPI inside browser RAM.',
+    faqs: [
+      {
+        question: 'Can regex auto-redaction detect SSNs inside scanned image PDFs?',
+        answer:
+          'No. Regex scanning inspects embedded PDF text layers extracted by pdfjs-dist. For image-only scans, faxes, or handwritten pages without OCR text, inspect each page visually and draw manual redaction boxes inside /redact-pdf.',
+      },
+      {
+        question: 'How do I prevent false positives when using the Dates or Account presets?',
+        answer:
+          'Always review the detected match list before exporting. You can uncheck individual matches—such as filing dates or public docket numbers—so only genuinely protected data gets burned out at 300 DPI.',
+      },
+      {
+        question: 'Does LegalBates support literal keywords as well as regular expressions?',
+        answer:
+          'Yes. The custom query field lets you switch between literal keyword matching and JavaScript regular expressions, with an optional case-sensitive toggle. Empty-string regex patterns are automatically rejected to keep browser scanning safe.',
+      },
+      {
+        question: 'Are auto-redacted boxes permanent or removable overlays?',
+        answer:
+          'They are permanent. Upon export, LegalBates renders every redacted page onto a 300-DPI HTML5 Canvas, burns solid black pixels into the image, and rebuilds a clean raster PDF via pdf-lib so underlying text is completely destroyed.',
+      },
+    ],
+  },
+  {
+    id: 'numbered-line-pleading-paper-guide',
+    slug: 'numbered-line-pleading-paper-guide',
+    categoryBadge: 'Court Filing • Pleading Format Guide',
+    title: 'Numbered-Line Pleading Paper Guide: California 28-Line & Federal PDF Standards',
+    seoTitle: 'Numbered-Line Pleading Paper Guide: CA & Federal PDF',
+    metaDescription:
+      'Create California 28-line and Federal 26- or 28-line pleading paper PDFs in your browser. Covers rules, captions, attorney blocks, and vector export.',
+    primaryKeyword: 'numbered line pleading paper pdf',
+    secondaryKeywords: [
+      'california 28 line pleading paper generator',
+      'federal 28 line pleading paper template',
+      '26 line pleading paper pdf',
+      'free pleading paper template pdf',
+      'court caption pleading paper',
+    ],
+    summary:
+      'A practical formatting guide for generating court-ready numbered-line pleading paper PDFs without fighting Word table borders. Compares California 28-line double-left rules against Federal 28-line and 26-line single-rule standards, attorney/bar block layout, caption boxes, and crisp vector pdf-lib output.',
+    readingTime: '7 min read',
+    dateModified: '2026-12-28',
+    topCallout: {
+      eyebrow: 'CA 28-Line • Federal 28-Line • Federal 26-Line • Vector PDF',
+      description:
+        'Generate clean US Letter pleading paper PDFs (1–25 pages) with exact vertical rules, line numbers, attorney/bar header block, court caption, and footer title strictly in browser RAM.',
+      ctaLabel: 'Open Pleading Paper Generator',
+      ctaRoute: '/pleading-paper-generator',
+      trustLine: 'Pure vector pdf-lib export • Zero Word template drift • No uploads or signup',
+    },
+    primaryToolLink: {
+      anchorText: 'Generate Numbered-Line Pleading Paper (/pleading-paper-generator)',
+      route: '/pleading-paper-generator',
+    },
+    secondaryLinks: [
+      {
+        anchorText: 'Normalize PDF Margins to US Letter (/normalize-pdf-margins)',
+        route: '/normalize-pdf-margins',
+      },
+      {
+        anchorText: 'Add Exhibit Stickers to PDFs (/exhibit-sticker-pdf)',
+        route: '/exhibit-sticker-pdf',
+      },
+    ],
+    sections: [
+      {
+        heading: '1. Why Lawyers Use Standalone Vector Pleading Paper PDFs',
+        paragraphs: [
+          'Anyone who has drafted a California Superior Court motion or federal brief in Microsoft Word knows how easily numbered-line margin templates drift across Word versions, Mac vs. Windows printers, and Google Docs imports. Lines slip off the vertical rule, captions misalign, and page footers clip the bottom line number.',
+          'Generating numbered-line pleading paper directly as a pure vector PDF via pdf-lib locks every line number, double or single vertical rule, and caption divider onto exact US Letter coordinates (612 × 792 pt). Files weigh only a few kilobytes, stay razor-sharp at any zoom level, and never leave your browser.',
+        ],
+      },
+      {
+        heading: '2. Comparing California 28-Line vs. Federal 28-Line & 26-Line Presets',
+        paragraphs: [
+          'Choose the pleading layout that matches your court’s local rules before adding attorney details and caption text:',
+        ],
+        table: {
+          caption: 'Pleading Paper Presets Supported in LegalBates',
+          headers: [
+            'Preset',
+            'Lines per Page',
+            'Vertical Margin Rules',
+            'Line Spacing',
+            'Typical Court Usage',
+          ],
+          rows: [
+            [
+              'California 28-Line',
+              '1–28',
+              'Double left vertical rule, single right rule',
+              '24 pt (first baseline 72 pt from top)',
+              'California Superior Court (CRC 2.100–2.111) and similar double-rule state courts',
+            ],
+            [
+              'Federal / General 28-Line',
+              '1–28',
+              'Single left & single right vertical rule',
+              '24 pt (first baseline 72 pt from top)',
+              'Federal district courts and civil venues requiring 28 numbered lines without double left rule',
+            ],
+            [
+              'Federal / General 26-Line',
+              '1–26',
+              'Single left & single right vertical rule',
+              '25.5 pt (first baseline 76 pt from top)',
+              'Districts or administrative forums specifying 26-line double-spaced templates',
+            ],
+          ],
+        },
+      },
+      {
+        heading: '3. Essential Anatomy of a Compliant First-Page Caption',
+        paragraphs: [
+          'Page 1 of a pleading paper packet carries structured identifying elements that clerks scan first when accepting an electronic filing:',
+        ],
+        checklist: [
+          'Attorney & State Bar Block (Lines 1–6): Name with optional SBN (e.g., SBN 123456), firm/street address lines, telephone number, and email address positioned cleanly at top left.',
+          'Court & Venue Header: Full court name (e.g., SUPERIOR COURT OF THE STATE OF CALIFORNIA) centered above the county or federal district line.',
+          'Party Caption Box: Plaintiff on the left, Defendant below "v." or "vs.", paired with the Case Number and Document Title on the right side of the caption divider.',
+          'Continuation Pages & Footer Rule: Subsequent pages (up to 25 generated at once) carry clean numbered lines, vertical rules, and your optional footer title for consistent multi-page filings.',
+        ],
+      },
+      {
+        heading: '4. Checking Local Court Rules Before Filing',
+        paragraphs: [
+          'Always verify local court formatting rules—especially font size, ink color, top margin clearance reserved for the clerk’s e-filing stamp, and whether your district allows or prohibits right-hand vertical rules. Generating a clean PDF takes seconds inside /pleading-paper-generator, so you can download both blank numbered templates and pre-captioned starter packets for counsel, paralegals, or self-represented litigants.',
+          'Once your pleading body is drafted and combined with supporting exhibits, you can normalize mismatched exhibit page sizes via /normalize-pdf-margins and apply sequential Bates numbers or exhibit stickers without uploading anything to a third-party service.',
+        ],
+        inlineLinks: [
+          {
+            label: 'Pleading Paper Generator (/pleading-paper-generator)',
+            route: '/pleading-paper-generator',
+            context: 'Export California 28-line or Federal 26/28-line vector pleading paper PDFs (1–25 pages).',
+          },
+          {
+            label: 'Normalize PDF Margins (/normalize-pdf-margins)',
+            route: '/normalize-pdf-margins',
+            context: 'Standardize mixed attachments and exhibits onto uniform US Letter pages.',
+          },
+        ],
+      },
+    ],
+    inArticleCta: {
+      eyebrow: 'Crisp Vector Rules • Zero Template Drift',
+      heading: 'Build Court-Ready Pleading Paper in Seconds',
+      description:
+        'Pick CA 28-Line, Federal 28-Line, or Federal 26-Line, fill in your attorney block and caption, and export a 1–25 page vector PDF locally.',
+      links: [
+        {
+          label: 'Open Pleading Paper Generator',
+          route: '/pleading-paper-generator',
+          primary: true,
+        },
+        {
+          label: 'Add Exhibit Stickers',
+          route: '/exhibit-sticker-pdf',
+        },
+      ],
+    },
+    keyTakeaway:
+      'Use a pure vector pdf-lib generator for California 28-line or Federal 26/28-line pleading paper so numbered lines and vertical rules stay locked onto exact US Letter coordinates across every viewer and printer—without Word formatting drift or cloud uploads.',
+    faqs: [
+      {
+        question: 'What is the difference between California 28-line and Federal 28-line pleading paper?',
+        answer:
+          'Both layouts place lines 1–28 at 24 pt spacing on US Letter paper. California 28-line pleading paper uses a traditional double vertical rule on the left margin and a single rule on the right, while Federal / General 28-line uses single vertical rules on both sides.',
+      },
+      {
+        question: 'Can I generate blank pleading paper without filling in a caption?',
+        answer:
+          'Yes. Leaving the attorney block, party names, case number, and document title blank exports clean numbered-line US Letter paper ready for printing, annotation, or downstream drafting.',
+      },
+      {
+        question: 'How many pages can I export at once?',
+        answer:
+          'LegalBates generates between 1 and 25 pure vector pleading paper pages per export, keeping page 1 formatted with your full court caption and pages 2+ cleanly ruled with the optional footer title.',
+      },
+      {
+        question: 'Is my client or case caption information sent to any server?',
+        answer:
+          'No. Every line number, vertical border, attorney block, and caption box is drawn directly in your browser using pdf-lib. Party names, case numbers, and contact details never leave your device.',
+      },
+    ],
+  },
+  {
+    id: 'bates-production-log-csv-guide',
+    slug: 'bates-production-log-csv-guide',
+    categoryBadge: 'Discovery Tracking • Production Log Guide',
+    title: 'Bates Production Log CSV Guide: Track Ranges, Doc IDs & Confidentiality Tags',
+    seoTitle: 'Bates Production Log CSV Guide for Legal PDF Discovery',
+    metaDescription:
+      'Build Excel-ready Bates production log CSVs from multi-file PDF sets in browser RAM. Covers auto-detection, Doc IDs, confidentiality tags, and notes.',
+    primaryKeyword: 'bates production log csv',
+    secondaryKeywords: [
+      'bates numbering index spreadsheet',
+      'discovery production log template',
+      'export bates range csv excel',
+      'legal production index generator',
+      'bates log confidentiality designation',
+    ],
+    summary:
+      'How to assemble an audit-ready discovery production log and Excel-compatible CSV index directly from a batch of PDFs in browser RAM. Covers sequential Bates range calculation, pdfjs-dist auto-detection of already stamped ranges, Doc ID sequencing, confidentiality designations, and RFC-4180 UTF-8 BOM CSV formatting.',
+    readingTime: '8 min read',
+    dateModified: '2026-12-28',
+    topCallout: {
+      eyebrow: 'Sequential or Auto-Detected • Excel-Safe UTF-8 CSV',
+      description:
+        'Drop a multi-file PDF production set (up to 50 MB) to calculate Doc IDs, Start/End Bates ranges, page counts, confidentiality tags, and notes—then export a clean CSV strictly in browser RAM.',
+      ctaLabel: 'Open Bates Production Log Exporter',
+      ctaRoute: '/bates-production-log',
+      trustLine: 'UTF-8 BOM RFC-4180 CSV • Zero server uploads • Works cleanly in Excel & Sheets',
+    },
+    primaryToolLink: {
+      anchorText: 'Launch Bates Production Log CSV Exporter (/bates-production-log)',
+      route: '/bates-production-log',
+    },
+    secondaryLinks: [
+      {
+        anchorText: 'Sequential Bates Stamping Tool (/bates-numbering)',
+        route: '/bates-numbering',
+      },
+      {
+        anchorText: 'Bates Numbering Requirements Guide (/guides/bates-numbering-requirements-for-legal-discovery)',
+        route: '/guides/bates-numbering-requirements-for-legal-discovery',
+      },
+    ],
+    sections: [
+      {
+        heading: '1. Why Every Discovery Production Needs a Companion Bates Log',
+        paragraphs: [
+          'Bates stamping each PDF answers "what page am I looking at?"—but a Bates Production Log answers "which document belongs to which Bates range, how many pages are in the set, and what confidentiality tier applies?" Without a production index, teams waste hours manually typing filenames and page counts into Excel before sending a Rule 34 production cover letter.',
+          'The Bates Production Log CSV Exporter (/bates-production-log) automates that entire index locally inside browser RAM. You can queue multiple PDFs, choose between continuous sequential calculation or auto-detecting existing Bates stamps via pdfjs-dist, assign confidentiality designations inline, and download an Excel-ready CSV without exposing filenames or document contents to a cloud server.',
+        ],
+      },
+      {
+        heading: '2. Standard CSV Columns Included in the Production Index',
+        paragraphs: [
+          'Every exported CSV uses UTF-8 with BOM encoding and RFC-4180 escaping so commas, quotes, apostrophes (like Attorneys’ Eyes Only), and international characters open cleanly inside Microsoft Excel, Apple Numbers, and Google Sheets:',
+        ],
+        table: {
+          caption: 'Exported Bates Production Log CSV Schema',
+          headers: [
+            'CSV Column',
+            'Example Value',
+            'Purpose in Discovery Tracking',
+          ],
+          rows: [
+            ['Doc ID', 'DOC-0001', 'Stable 4-digit internal document identifier across the production batch'],
+            ['Filename', 'Bank_Stmt_2025_Q1.pdf', 'Exact source filename queued in your production set'],
+            ['Start Bates', 'PLF-000001', 'First page Bates label (sequentially generated or auto-detected)'],
+            ['End Bates', 'PLF-000014', 'Final page Bates label calculated from actual PDF page count'],
+            ['Page Count', '14', 'Verified page count extracted locally from each PDF'],
+            ['Confidentiality Designation', "Attorneys' Eyes Only", 'Inline dropdown: None, Confidential, or Attorneys’ Eyes Only'],
+            ['Notes', 'Redacted SSNs per FRCP 5.2', 'Free-text notes for privilege cross-references or redaction remarks'],
+          ],
+        },
+      },
+      {
+        heading: '3. Sequential Calculation vs. Auto-Detecting Existing Bates Ranges',
+        paragraphs: [
+          'Use whichever mode matches where you are in your production workflow:',
+        ],
+        checklist: [
+          'Sequential Mode (Pre-Stamp Planning or Matching Batch): Enter your Prefix, optional Suffix, Start Number, and Zero-Padding (3–8 digits). LegalBates walks the queued file order and assigns gap-free continuous ranges—perfect to verify against a /bates-numbering run.',
+          'Auto-Detect Mode (Already-Stamped PDFs): If PDFs already carry text-layer Bates numbers stamped by LegalBates or Acrobat, toggle auto-detection so pdfjs-dist reads the first and last stamped pages of each PDF and populates Start/End Bates automatically.',
+          'Hybrid Review: Always double-check auto-detected rows on scanned image-only PDFs where OCR text is absent—sequential calculation remains available as a reliable fallback for unindexed scans.',
+        ],
+      },
+      {
+        heading: '4. Best Practices Before Sending a Production Cover Letter',
+        paragraphs: [
+          'Reconcile total page count against your cover email or Rule 34 transmittal letter before delivering files to opposing counsel. Sorting or verifying the file order first ensures DOC-0001 through DOC-00XX matches your Bates sequence precisely.',
+          'When attaching protective-order tiers, confirm every document marked Confidential or Attorneys’ Eyes Only in the CSV also carries a matching visible stamp or watermark via /privilege-watermark-pdf so the document face and index log stay consistent.',
+        ],
+        inlineLinks: [
+          {
+            label: 'Bates Production Log CSV Exporter (/bates-production-log)',
+            route: '/bates-production-log',
+            context: 'Generate Excel-safe UTF-8 CSV production indexes locally from multi-file PDF batches.',
+          },
+          {
+            label: 'Sequential Bates Numbering (/bates-numbering)',
+            route: '/bates-numbering',
+            context: 'Apply continuous searchable vector Bates numbers across your entire PDF set.',
+          },
+        ],
+      },
+    ],
+    inArticleCta: {
+      eyebrow: 'Stop Typing Bates Ranges Into Spreadsheets',
+      heading: 'Generate Your Production Log CSV Locally',
+      description:
+        'Drop your production PDFs into browser RAM, assign confidentiality designations and notes inline, and export an Excel-ready CSV in seconds.',
+      links: [
+        {
+          label: 'Open Production Log Exporter',
+          route: '/bates-production-log',
+          primary: true,
+        },
+        {
+          label: 'Bates Stamp Your PDFs',
+          route: '/bates-numbering',
+        },
+      ],
+    },
+    keyTakeaway:
+      'Generate a companion Bates Production Log CSV alongside every discovery batch so Doc IDs, Start/End Bates ranges, page counts, and confidentiality designations stay reconciled—in an Excel-safe UTF-8 format built 100% locally in browser RAM.',
+    faqs: [
+      {
+        question: 'Will the exported Bates Production Log CSV open properly in Microsoft Excel?',
+        answer:
+          'Yes. LegalBates formats output as RFC-4180 CSV prefixed with a UTF-8 BOM, preserving commas inside notes, apostrophes in "Attorneys’ Eyes Only," and special filename characters cleanly across Excel, Google Sheets, and Apple Numbers.',
+      },
+      {
+        question: 'Can it auto-detect Bates numbers that are already stamped on my PDFs?',
+        answer:
+          'Yes, when the PDF has a searchable text layer. pdfjs-dist inspects stamped pages to detect Start and End Bates labels, while image-only scans gracefully fall back to sequential range calculation using your prefix, start number, and padding.',
+      },
+      {
+        question: 'What zero-padding lengths are supported for sequential Bates numbers?',
+        answer:
+          'Sequential calculation supports 3 to 8 digits of zero-padding (defaulting to 6 digits, e.g., 000001), plus custom prefixes and optional suffixes to mirror your Bates stamping configuration.',
+      },
+      {
+        question: 'Are production filenames or PDF contents ever uploaded to a server?',
+        answer:
+          'Never. Page counting, Bates range detection, confidentiality tagging, and CSV generation all run strictly inside your browser tab RAM with zero outbound uploads.',
+      },
+    ],
+  },
 ];
 
 export const ADDITIONAL_GUIDE_WORKFLOW_LINK_PATHS: Record<string, GuideWorkflowLinkPath> = {
@@ -2760,6 +3400,86 @@ export const ADDITIONAL_GUIDE_WORKFLOW_LINK_PATHS: Record<string, GuideWorkflowL
       anchorText: 'sanitize hidden PDF metadata and XMP packets',
       route: '/sanitize-pdf-metadata',
       description: 'Purge Author, Creator, and XMP XML history from companion unredacted court exhibits.',
+    },
+  },
+  'compress-pdf-for-court-efiling': {
+    matchingTool: {
+      role: 'Matching Tool',
+      anchorText: 'compress PDFs for court e-filing limits (/compress-pdf-efiling)',
+      route: '/compress-pdf-efiling',
+      description: 'Shrink PDFs under 10 MB, 25 MB, or 50 MB court caps locally with 100, 150, or 200 DPI presets.',
+    },
+    checklistGuide: {
+      role: 'Checklist & Verification Guide',
+      anchorText: 'batch redact PDFs while controlling file size',
+      route: '/guides/batch-redact-pdfs-and-reduce-file-size',
+      description: 'Balance raster legibility against CM/ECF and state portal size caps before filing.',
+    },
+    nextWorkflow: {
+      role: 'Next Related Workflow',
+      anchorText: 'split oversized discovery PDFs into numbered volumes',
+      route: '/split-discovery-pdf',
+      description: 'Divide multi-hundred-page exhibits cleanly instead of degrading small text readability.',
+    },
+  },
+  'regex-pattern-auto-redaction-guide': {
+    matchingTool: {
+      role: 'Matching Tool',
+      anchorText: 'auto-redact PII patterns with regex (/auto-redact-pii)',
+      route: '/auto-redact-pii',
+      description: 'Scan SSNs, emails, phones, dates, card numbers, and custom regex patterns in browser RAM.',
+    },
+    checklistGuide: {
+      role: 'Checklist & Verification Guide',
+      anchorText: 'verify a PDF is permanently redacted before sharing',
+      route: '/guides/how-to-check-if-pdf-is-properly-redacted',
+      description: 'Audit exported 300-DPI files with Ctrl+A, Ctrl+F, and manual scan spot-checks.',
+    },
+    nextWorkflow: {
+      role: 'Next Related Workflow',
+      anchorText: 'draw manual 300-DPI boxes on scanned PDFs',
+      route: '/redact-pdf',
+      description: 'Catch handwritten notes, signatures, and image-only scans that regex cannot inspect.',
+    },
+  },
+  'numbered-line-pleading-paper-guide': {
+    matchingTool: {
+      role: 'Matching Tool',
+      anchorText: 'generate numbered-line pleading paper PDFs (/pleading-paper-generator)',
+      route: '/pleading-paper-generator',
+      description: 'Export California 28-line or Federal 26/28-line pure vector PDFs in browser RAM.',
+    },
+    checklistGuide: {
+      role: 'Checklist & Verification Guide',
+      anchorText: 'normalize exhibit PDFs to US Letter margins',
+      route: '/normalize-pdf-margins',
+      description: 'Match mixed supporting attachments to uniform US Letter filing dimensions.',
+    },
+    nextWorkflow: {
+      role: 'Next Related Workflow',
+      anchorText: 'add color-coded court exhibit stickers to PDFs',
+      route: '/exhibit-sticker-pdf',
+      description: 'Label Plaintiff, Defendant, and Joint exhibits cleanly alongside your court filings.',
+    },
+  },
+  'bates-production-log-csv-guide': {
+    matchingTool: {
+      role: 'Matching Tool',
+      anchorText: 'export Bates production log CSVs (/bates-production-log)',
+      route: '/bates-production-log',
+      description: 'Build Excel-safe UTF-8 CSV indexes with Doc IDs, Bates ranges, and confidentiality tags.',
+    },
+    checklistGuide: {
+      role: 'Checklist & Verification Guide',
+      anchorText: 'review Bates numbering requirements for discovery',
+      route: '/guides/bates-numbering-requirements-for-legal-discovery',
+      description: 'Verify Rule 34 ESI protocol alignment, gap-free sequencing, and privilege tracking.',
+    },
+    nextWorkflow: {
+      role: 'Next Related Workflow',
+      anchorText: 'apply sequential Bates numbers to your PDF set',
+      route: '/bates-numbering',
+      description: 'Stamp matching continuous vector Bates numbers across multi-file productions.',
     },
   },
 };

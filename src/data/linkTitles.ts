@@ -66,6 +66,10 @@ export const ROUTE_LINK_TITLES: Record<string, string> = {
   '/guides/confidentiality-watermarks-for-legal-pdfs': 'Confidentiality and Privilege Watermarks for Legal PDFs Guide',
   '/guides/legal-exhibit-stickers-pdf-exhibit-stamps': 'Legal Exhibit Stickers and PDF Exhibit Stamps Guide',
   '/guides/redact-pdf-permanently-free': 'Redact PDF Permanently Free 300-DPI Browser Guide',
+  '/guides/compress-pdf-for-court-efiling': 'Compress PDFs for Court E-Filing Size Limits Guide',
+  '/guides/regex-pattern-auto-redaction-guide': 'Regex Pattern Auto-Redaction Guide for Legal PDFs',
+  '/guides/numbered-line-pleading-paper-guide': 'Numbered-Line Pleading Paper Guide for CA and Federal PDFs',
+  '/guides/bates-production-log-csv-guide': 'Bates Production Log CSV Guide for Legal Discovery',
   '/bates-numbering-guide': 'Bates Numbering Pillar Hub',
   '/pdf-redaction-guide': 'PDF Redaction Pillar Hub',
   '/research/state-of-client-side-pdf-security-2026':

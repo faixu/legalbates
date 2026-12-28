@@ -167,7 +167,7 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
     },
     {
       route: '/redact-pdf',
-      title: 'Permanent PDF Redaction Online — 300-DPI Flattened & Zero Upload | LegalBates',
+      title: 'Permanent PDF Redaction Online (300 DPI) | LegalBates',
       h1: 'Permanent PDF Redaction Tool — 300-DPI Raster Burn-In',
       primaryKeyword: 'redact pdf',
     },
@@ -197,7 +197,7 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
     },
     {
       route: '/sanitize-pdf-metadata',
-      title: 'Remove PDF Metadata & XMP Streams Online — Free Local Scrubber | LegalBates',
+      title: 'Remove PDF Metadata Online — Free & Local | LegalBates',
       h1: 'PDF Metadata Sanitizer — Clean XMP, Hidden Layers & Revisions',
       primaryKeyword: 'remove pdf metadata',
     },
@@ -262,9 +262,9 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
     assert.equal(cluster.h1, check.h1);
   }
 
-  // Guides Hub + 29 standalone guide article routes
-  assert.equal(GUIDE_HUB_ARTICLES.length, 29);
-  assert.equal(GUIDE_ARTICLE_ROUTES.length, 29);
+  // Guides Hub + 33 standalone guide article routes
+  assert.equal(GUIDE_HUB_ARTICLES.length, 33);
+  assert.equal(GUIDE_ARTICLE_ROUTES.length, 33);
   assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/bates-numbering-machine-history'));
   assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/malformed-pdf-structure'));
   assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/legal-pdf-how-to-questions'));
@@ -761,7 +761,7 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
   ]);
   for (const route of INDEXABLE_CANONICAL_SITEMAP_ROUTES) {
     const def = getRouteSeoPageDefinition(route);
-    const maxTitleLen = HIGH_CTR_SHARPENED_TITLE_ROUTES.has(route) ? 85 : 60;
+    const maxTitleLen = 60;
     const minDescLen = HIGH_CTR_SHARPENED_TITLE_ROUTES.has(route) ? 130 : 140;
     const maxDescLen = HIGH_CTR_SHARPENED_TITLE_ROUTES.has(route) ? 160 : 155;
     const minFaqCount = THREE_FAQ_TOOL_ROUTES.has(route) ? 3 : 4;
@@ -798,10 +798,10 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
 
   // Verify flagship legal tool & guide routes
   const EXPECTED_HIGH_INTENT_TITLES: Record<string, string> = {
-    '/redact-pdf': 'Permanent PDF Redaction Online — 300-DPI Flattened & Zero Upload | LegalBates',
+    '/redact-pdf': 'Permanent PDF Redaction Online (300 DPI) | LegalBates',
     '/redact-text-in-pdf': 'Redact Text in PDF — Search & Black Out SSN/PII | LegalBates',
     '/bates-numbering': 'Free Bates Stamping & PDF Bates Numbering Tool (Offline)',
-    '/sanitize-pdf-metadata': 'Remove PDF Metadata & XMP Streams Online — Free Local Scrubber | LegalBates',
+    '/sanitize-pdf-metadata': 'Remove PDF Metadata Online — Free & Local | LegalBates',
     '/exhibit-sticker-pdf': 'Free Legal Exhibit Stickers & Stamps for PDF (Offline)',
     '/guides/bates-number-examples': 'Bates Number Examples & Legal Format Guide | LegalBates',
     '/guides/bates-numbering-machine-history':
@@ -2294,7 +2294,7 @@ test('GSC CTR Optimization Audit: exact sharpened metadata, duplicate-intent can
   // 1. Exact sharpened <title> and <meta name="description"> on the 6 high-impression legal pages
   const sharpenedMetadata: Record<string, { title: string; description: string }> = {
     '/bates-stamp-pdf': {
-      title: 'Free Bates Stamp PDF Online — No Upload, Client-Side & FRCP Ready | LegalBates',
+      title: 'Free Bates Stamp PDF Online — No Upload | LegalBates',
       description:
         'Add sequential Bates numbers, custom prefixes, and exhibit stamps to PDFs locally in your browser. Zero file uploads, free forever, no signup required.',
     },
@@ -2309,19 +2309,19 @@ test('GSC CTR Optimization Audit: exact sharpened metadata, duplicate-intent can
         'Apply custom prefixes, sequential Bates numbers, and stamps to discovery PDFs in your browser. Zero server uploads, instant local processing.',
     },
     '/redact-pdf': {
-      title: 'Permanent PDF Redaction Online — 300-DPI Flattened & Zero Upload | LegalBates',
+      title: 'Permanent PDF Redaction Online (300 DPI) | LegalBates',
       description:
         'Permanently redact SSNs, PHI, and confidential text in PDFs using 300-DPI canvas burn-in. Runs 100% locally in your browser with zero server uploads.',
     },
     '/sanitize-pdf-metadata': {
-      title: 'Remove PDF Metadata & XMP Streams Online — Free Local Scrubber | LegalBates',
+      title: 'Remove PDF Metadata Online — Free & Local | LegalBates',
       description:
         'Strip hidden author names, revision history, and XMP metadata from legal PDFs in browser RAM before court filing or opposing-counsel production.',
     },
     '/guides/how-to-bates-stamp-a-pdf-for-court-exhibits': {
-      title: 'How to Bates Stamp a PDF for Court Exhibits (Step-by-Step Guide) | LegalBates',
+      title: 'How to Bates Stamp a PDF for Court Exhibits (Guide)',
       description:
-        'Learn standard legal Bates numbering formats, prefix conventions, and how to Bates stamp court exhibits locally without cloud upload risks.',
+        'Learn standard legal Bates numbering formats, prefix conventions, safe margins, and how to Bates stamp court exhibits locally without cloud uploads.',
     },
   };
 
@@ -2619,7 +2619,7 @@ test('AEO & GEO Audit: deduplicated llms.txt with Entity & Verification, Softwar
     '/guides/how-to-permanently-redact-ssns-and-phi-in-a-pdf',
     '/guides/how-to-bates-stamp-a-pdf-for-court-exhibits',
   ];
-  assert.equal(Object.keys(QUICK_ANSWER_CAPSULES).length, 23);
+  assert.equal(Object.keys(QUICK_ANSWER_CAPSULES).length, 27);
   const routeSpecificCapsuleSpecs: Record<string, string[]> = {
     '/bates-stamp-pdf': ['pdf-lib', 'zero server uploads', '32pt'],
     '/redact-pdf': ['300-DPI', 'pdf-lib', 'browser RAM'],
@@ -3563,8 +3563,8 @@ test('Google Search Central Technical SEO Strategies: Canonical consolidation, h
   assert.ok(renderedHome.includes('<meta name="twitter:title"'), 'Prerendered homepage must have twitter:title');
   assert.ok(renderedHome.includes('<meta name="twitter:description"'), 'Prerendered homepage must have twitter:description');
 
-  // 2. Multi-article sequential crawlability: rel="prev" & rel="next" on all 29 guides
-  assert.equal(GUIDE_HUB_ARTICLES.length, 29, 'Expected exactly 29 guide articles in registry');
+  // 2. Multi-article sequential crawlability: rel="prev" & rel="next" on all 33 guides
+  assert.equal(GUIDE_HUB_ARTICLES.length, 33, 'Expected exactly 33 guide articles in registry');
 
   // First guide
   const firstGuide = GUIDE_HUB_ARTICLES[0];

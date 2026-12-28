@@ -775,9 +775,9 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
     slug: 'how-to-bates-stamp-a-pdf-for-court-exhibits',
     categoryBadge: 'Court Exhibits & E-Filing',
     title: 'How to Bates Stamp a PDF for Court Exhibits',
-    seoTitle: 'How to Bates Stamp a PDF for Court Exhibits (Step-by-Step Guide) | LegalBates',
+    seoTitle: 'How to Bates Stamp a PDF for Court Exhibits (Guide)',
     metaDescription:
-      'Learn standard legal Bates numbering formats, prefix conventions, and how to Bates stamp court exhibits locally without cloud upload risks.',
+      'Learn standard legal Bates numbering formats, prefix conventions, safe margins, and how to Bates stamp court exhibits locally without cloud uploads.',
     primaryKeyword: 'how to bates stamp a pdf for court exhibits',
     secondaryKeywords: ['court exhibit bates prefix rules', 'exhibit slip sheets and bookmarks guide'],
     summary:
@@ -2081,7 +2081,7 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
 
   '/bates-stamp-pdf': {
     route: '/bates-stamp-pdf',
-    title: 'Free Bates Stamp PDF Online — No Upload, Client-Side & FRCP Ready | LegalBates',
+    title: 'Free Bates Stamp PDF Online — No Upload | LegalBates',
     description:
       'Add sequential Bates numbers, custom prefixes, and exhibit stamps to PDFs locally in your browser. Zero file uploads, free forever, no signup required.',
     h1: 'Bates Stamp PDF Online — Add Numbers & Download Instantly',
@@ -2169,7 +2169,7 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
 
   '/redact-pdf': {
     route: '/redact-pdf',
-    title: 'Permanent PDF Redaction Online — 300-DPI Flattened & Zero Upload | LegalBates',
+    title: 'Permanent PDF Redaction Online (300 DPI) | LegalBates',
     description:
       'Permanently redact SSNs, PHI, and confidential text in PDFs using 300-DPI canvas burn-in. Runs 100% locally in your browser with zero server uploads.',
     h1: 'Permanent PDF Redaction Tool — 300-DPI Raster Burn-In',
@@ -2871,7 +2871,7 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
 
   '/sanitize-pdf-metadata': {
     route: '/sanitize-pdf-metadata',
-    title: 'Remove PDF Metadata & XMP Streams Online — Free Local Scrubber | LegalBates',
+    title: 'Remove PDF Metadata Online — Free & Local | LegalBates',
     description:
       'Strip hidden author names, revision history, and XMP metadata from legal PDFs in browser RAM before court filing or opposing-counsel production.',
     h1: 'PDF Metadata Sanitizer — Clean XMP, Hidden Layers & Revisions',
@@ -3667,9 +3667,9 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
 
   '/compress-pdf-efiling': {
     route: '/compress-pdf-efiling',
-    title: 'Compress PDF for Court E-Filing (Local Browser RAM) | LegalBates',
+    title: 'Compress PDF for Court E-Filing (Free) | LegalBates',
     description:
-      'Shrink legal PDFs to meet PACER, CM/ECF, and state court upload limits (10 MB, 25 MB, 50 MB) entirely in your browser. Zero server uploads.',
+      'Shrink legal PDFs to fit 10 MB, 25 MB, or 50 MB PACER, CM/ECF, and state court e-filing limits inside browser RAM with zero server file uploads.',
     h1: 'PDF Compressor (E-Filing Limits)',
     heroBadge: 'Court Filing & Exhibits • Local Browser RAM Compressor',
     subtitle:
@@ -4793,6 +4793,30 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
         route: '/pdf-redaction-guide',
         description: 'Map all 7 permanent redaction tools, FRCP 5.2 presets, and HIPAA workflows.',
       },
+      {
+        roleLabel: 'Software Comparison',
+        anchorText: 'Free Bates Numbering Software Comparison',
+        route: '/bates-numbering-software',
+        description: 'Compare browser-RAM Bates stamping against Acrobat Pro and cloud eDiscovery suites.',
+      },
+      {
+        roleLabel: 'Discovery Tracking Tool',
+        anchorText: 'Bates Production Log CSV Exporter',
+        route: '/bates-production-log',
+        description: 'Generate Excel-ready UTF-8 CSV production indexes with Doc IDs and confidentiality tags.',
+      },
+      {
+        roleLabel: 'Exhibit Preparation Preset',
+        anchorText: 'Court Exhibits & Slip-Sheets',
+        route: '/court-exhibits',
+        description: 'Stamp court exhibit packets with sequential prefixes and clean cover slip-sheets.',
+      },
+      {
+        roleLabel: 'Exhibit Labeling Tool',
+        anchorText: 'Legal Exhibit Stickers for PDF',
+        route: '/exhibit-sticker-pdf',
+        description: 'Apply color-coded Plaintiff, Defendant, and Joint exhibit stickers in browser RAM.',
+      },
     ],
     faqs: [
       {
@@ -4878,6 +4902,24 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
         anchorText: 'Bates Numbering Pillar Hub',
         route: '/bates-numbering-guide',
         description: 'Map all 7 sequential Bates stamping tools, exhibit presets, and range logs.',
+      },
+      {
+        roleLabel: 'Tool Evaluation',
+        anchorText: 'Free PDF Redaction Tool Guide',
+        route: '/free-pdf-redaction-tool',
+        description: 'Compare client-side 300-DPI burn-in redaction against cloud editors and desktop suites.',
+      },
+      {
+        roleLabel: 'Pattern Automation Tool',
+        anchorText: 'Regex Pattern Auto-Redaction',
+        route: '/auto-redact-pii',
+        description: 'Auto-flag SSNs, phone numbers, emails, dates, and custom regex patterns locally.',
+      },
+      {
+        roleLabel: 'Companion Scrubbing Tool',
+        anchorText: 'Remove PDF Metadata & XMP',
+        route: '/sanitize-pdf-metadata',
+        description: 'Strip hidden Author, Creator, revision history, and XMP packets before production.',
       },
     ],
     faqs: [
@@ -8152,7 +8194,7 @@ export function renderStaticRouteHtml(
   const uniqueWorkflowExampleHtml = def.uniqueWorkflowExample
     ? `<div data-testid="unique-workflow-example" class="p-5 rounded-xl bg-white border border-slate-200 space-y-2 text-left">
             <div class="text-xs font-bold uppercase tracking-wider text-blue-600">Unique Practitioner Workflow Example</div>
-            <h3 class="text-base font-bold text-slate-900">${escapeHtml(def.uniqueWorkflowExample.title)}</h3>
+            <h2 class="text-base font-bold text-slate-900">${escapeHtml(def.uniqueWorkflowExample.title)}</h2>
             <p class="text-xs sm:text-sm text-slate-700 leading-relaxed"><strong>Scenario:</strong> ${escapeHtml(def.uniqueWorkflowExample.scenario)}</p>
             <p class="text-xs sm:text-sm text-slate-700 leading-relaxed"><strong>Steps:</strong> ${escapeHtml(def.uniqueWorkflowExample.steps)}</p>
           </div>`

@@ -636,6 +636,44 @@
     </image:image>
   </url>
   <url>
+    <loc>https://www.legalbates.com/guides/compress-pdf-for-court-efiling</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/guides/compress-pdf-for-court-efiling" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/compress-pdf-for-court-efiling" />
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/guides/regex-pattern-auto-redaction-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/guides/regex-pattern-auto-redaction-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/regex-pattern-auto-redaction-guide" />
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/guides/numbered-line-pleading-paper-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/guides/numbered-line-pleading-paper-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/numbered-line-pleading-paper-guide" />
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/guides/bates-production-log-csv-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/guides/bates-production-log-csv-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/bates-production-log-csv-guide" />
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.legalbates.com/redact-text-in-pdf</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/redact-text-in-pdf" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/redact-text-in-pdf" />

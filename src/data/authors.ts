@@ -138,6 +138,10 @@ export const ROUTE_EDITORIAL_DATES: Record<string, { publishedIso: string; updat
   '/guides/confidentiality-watermarks-for-legal-pdfs': { publishedIso: '2026-12-19', updatedIso: '2026-12-19', reviewedIso: '2026-12-19' },
   '/guides/legal-exhibit-stickers-pdf-exhibit-stamps': { publishedIso: '2026-12-22', updatedIso: '2026-12-22', reviewedIso: '2026-12-22' },
   '/guides/redact-pdf-permanently-free': { publishedIso: '2026-12-22', updatedIso: '2026-12-22', reviewedIso: '2026-12-22' },
+  '/guides/compress-pdf-for-court-efiling': { publishedIso: '2026-12-28', updatedIso: '2026-12-28', reviewedIso: '2026-12-28' },
+  '/guides/regex-pattern-auto-redaction-guide': { publishedIso: '2026-12-28', updatedIso: '2026-12-28', reviewedIso: '2026-12-28' },
+  '/guides/numbered-line-pleading-paper-guide': { publishedIso: '2026-12-28', updatedIso: '2026-12-28', reviewedIso: '2026-12-28' },
+  '/guides/bates-production-log-csv-guide': { publishedIso: '2026-12-28', updatedIso: '2026-12-28', reviewedIso: '2026-12-28' },
   '/research/state-of-client-side-pdf-security-2026': { publishedIso: '2026-12-09', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
   '/compare/legalbates-vs-adobe-acrobat': { publishedIso: '2026-12-08', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
   '/compare/legalbates-vs-smallpdf-sejda': { publishedIso: '2026-12-08', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
@@ -263,6 +267,7 @@ const YMYL_FINANCIAL_ROUTES = new Set<string>([
   '/guides/how-to-redact-bank-statements-pdf',
   '/guides/how-to-redact-a-pdf-on-mac-or-windows',
   '/guides/redact-pdf-permanently-free',
+  '/guides/regex-pattern-auto-redaction-guide',
 ]);
 
 const YMYL_CIVIC_LEGAL_ROUTES = new Set<string>([
@@ -306,6 +311,9 @@ const YMYL_CIVIC_LEGAL_ROUTES = new Set<string>([
   '/guides/pdf-metadata-sanitization-legal-guide',
   '/guides/confidentiality-watermarks-for-legal-pdfs',
   '/guides/legal-exhibit-stickers-pdf-exhibit-stamps',
+  '/guides/compress-pdf-for-court-efiling',
+  '/guides/numbered-line-pleading-paper-guide',
+  '/guides/bates-production-log-csv-guide',
 ]);
 
 export function getYmylReliabilityNoticeForRoute(rawRoute: string): YmylReliabilityNotice | null {
