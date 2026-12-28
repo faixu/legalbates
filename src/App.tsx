@@ -132,38 +132,74 @@ import {
   type CategoryLandingRoute,
 } from './data/categoryLandingPages';
 
+function isDynamicImportError(err: unknown): boolean {
+  const msg = err instanceof Error ? err.message : String(err ?? '');
+  return /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Loading chunk \d+ failed/i.test(
+    msg
+  );
+}
+
+function importWithRetry<T>(importer: () => Promise<T>, retries = 2): Promise<T> {
+  return importer().catch((err) => {
+    if (retries <= 0 || !isDynamicImportError(err)) {
+      throw err;
+    }
+    return new Promise<T>((resolve, reject) => {
+      window.setTimeout(() => {
+        importWithRetry(importer, retries - 1).then(resolve, reject);
+      }, 350);
+    });
+  });
+}
+
+let serviceSeoHubPromise: Promise<typeof import('./components/ServiceSeoAndGuidesHub')> | null =
+  null;
+
+function loadServiceSeoAndGuidesHub() {
+  if (!serviceSeoHubPromise) {
+    serviceSeoHubPromise = importWithRetry(
+      () => import('./components/ServiceSeoAndGuidesHub')
+    ).catch((err) => {
+      // Clear cached rejection so subsequent retries can re-fetch cleanly
+      serviceSeoHubPromise = null;
+      throw err;
+    });
+  }
+  return serviceSeoHubPromise;
+}
+
 const NordicEditorialHomeSections = lazy(() =>
-  import('./components/NordicEditorialHomeSections').then((m) => ({
+  importWithRetry(() => import('./components/NordicEditorialHomeSections')).then((m) => ({
     default: m.NordicEditorialHomeSections,
   }))
 );
 const CommonWorkflowsSection = lazy(() =>
-  import('./components/CommonWorkflowsSection').then((m) => ({
+  importWithRetry(() => import('./components/CommonWorkflowsSection')).then((m) => ({
     default: m.CommonWorkflowsSection,
   }))
 );
 const LegalGuidesAndFaqSection = lazy(() =>
-  import('./components/LegalGuidesAndFaqSection').then((m) => ({
+  importWithRetry(() => import('./components/LegalGuidesAndFaqSection')).then((m) => ({
     default: m.LegalGuidesAndFaqSection,
   }))
 );
 const GuideArticlePageView = lazy(() =>
-  import('./components/ServiceSeoAndGuidesHub').then((m) => ({
+  loadServiceSeoAndGuidesHub().then((m) => ({
     default: m.GuideArticlePageView,
   }))
 );
 const GuidesTopicalHubView = lazy(() =>
-  import('./components/ServiceSeoAndGuidesHub').then((m) => ({
+  loadServiceSeoAndGuidesHub().then((m) => ({
     default: m.GuidesTopicalHubView,
   }))
 );
 const ProofAndTrustSection = lazy(() =>
-  import('./components/ServiceSeoAndGuidesHub').then((m) => ({
+  loadServiceSeoAndGuidesHub().then((m) => ({
     default: m.ProofAndTrustSection,
   }))
 );
 const ServiceRouteSeoSection = lazy(() =>
-  import('./components/ServiceSeoAndGuidesHub').then((m) => ({
+  loadServiceSeoAndGuidesHub().then((m) => ({
     default: m.ServiceRouteSeoSection,
   }))
 );

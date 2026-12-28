@@ -6,6 +6,14 @@ interface ErrorBoundaryState {
   errorMessage: string;
 }
 
+const CHUNK_RELOAD_KEY = 'legalbates_chunk_reload_once';
+
+function isChunkLoadError(error: Error): boolean {
+  return /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Loading chunk \d+ failed/i.test(
+    error.message || ''
+  );
+}
+
 export class ErrorBoundary extends React.Component<
   { children: React.ReactNode },
   ErrorBoundaryState
@@ -15,11 +23,31 @@ export class ErrorBoundary extends React.Component<
     this.state = { hasError: false, errorMessage: '' };
   }
 
+  componentDidMount() {
+    try {
+      window.sessionStorage.removeItem(CHUNK_RELOAD_KEY);
+    } catch {
+      // ignore storage errors in restricted contexts
+    }
+  }
+
   static getDerivedStateFromError(error: Error): ErrorBoundaryState {
     return {
       hasError: true,
       errorMessage: error.message || 'An unexpected rendering error occurred.',
     };
+  }
+
+  componentDidCatch(error: Error) {
+    if (!isChunkLoadError(error)) return;
+    try {
+      if (!window.sessionStorage.getItem(CHUNK_RELOAD_KEY)) {
+        window.sessionStorage.setItem(CHUNK_RELOAD_KEY, '1');
+        window.location.reload();
+      }
+    } catch {
+      // ignore storage errors and fall back to manual reload button
+    }
   }
 
   render() {
