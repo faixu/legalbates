@@ -80,9 +80,79 @@ export const LegalHeader: React.FC<LegalHeaderProps> = ({
 }) => {
   const [legalMenuOpen, setLegalMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuScrollState, setMenuScrollState] = useState({
+    top: 0,
+    thumbHeightPct: 65,
+    canScroll: false,
+  });
   const navContainerRef = useRef<HTMLElement | null>(null);
+  const menuScrollerRef = useRef<HTMLDivElement | null>(null);
+  const menuTrackRef = useRef<HTMLDivElement | null>(null);
   const hoverCloseTimerRef = useRef<number | null>(null);
   const hoverOpenedAtRef = useRef<number>(0);
+
+  const syncMenuScrollState = () => {
+    const el = menuScrollerRef.current;
+    if (!el) return;
+    const { scrollTop, scrollHeight, clientHeight } = el;
+    const maxScroll = Math.max(0, scrollHeight - clientHeight);
+    const canScroll = maxScroll > 2;
+    const thumbHeightPct = canScroll
+      ? Math.max(20, Math.min(92, (clientHeight / scrollHeight) * 100))
+      : 100;
+    const maxThumbTop = 100 - thumbHeightPct;
+    const top = canScroll ? (scrollTop / maxScroll) * maxThumbTop : 0;
+    setMenuScrollState({ top, thumbHeightPct, canScroll });
+  };
+
+  useEffect(() => {
+    if (!legalMenuOpen) return;
+    const rafId = window.requestAnimationFrame(syncMenuScrollState);
+    window.addEventListener('resize', syncMenuScrollState);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', syncMenuScrollState);
+    };
+  }, [legalMenuOpen]);
+
+  const handleTrackClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    const el = menuScrollerRef.current;
+    const track = menuTrackRef.current;
+    if (!el || !track || event.target !== track) return;
+    const rect = track.getBoundingClientRect();
+    const clickRatio = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+    el.scrollTo({
+      top: clickRatio * (el.scrollHeight - el.clientHeight),
+      behavior: 'smooth',
+    });
+  };
+
+  const handleThumbPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    const el = menuScrollerRef.current;
+    const track = menuTrackRef.current;
+    if (!el || !track) return;
+    const startY = event.clientY;
+    const startScrollTop = el.scrollTop;
+    const maxScroll = el.scrollHeight - el.clientHeight;
+    const trackHeight = track.getBoundingClientRect().height;
+    const thumbHeightPx = (menuScrollState.thumbHeightPct / 100) * trackHeight;
+    const usableTrack = Math.max(1, trackHeight - thumbHeightPx);
+
+    const handleMove = (moveEvent: PointerEvent) => {
+      const deltaY = moveEvent.clientY - startY;
+      el.scrollTop = startScrollTop + (deltaY / usableTrack) * maxScroll;
+    };
+
+    const handleUp = () => {
+      window.removeEventListener('pointermove', handleMove);
+      window.removeEventListener('pointerup', handleUp);
+    };
+
+    window.addEventListener('pointermove', handleMove);
+    window.addEventListener('pointerup', handleUp);
+  };
 
   const cleanRoute = normalizeMenuPath(currentRoutePath);
   const isGuidesActive = cleanRoute === '/guides' || cleanRoute.startsWith('/guides/');
@@ -239,9 +309,9 @@ export const LegalHeader: React.FC<LegalHeaderProps> = ({
                   onMouseLeave={scheduleCloseLegalMenu}
                   className="absolute left-0 top-full pt-3 z-50 w-[min(92vw,780px)]"
                 >
-                  <div className="bg-white rounded-2xl ring-1 ring-zinc-950/[0.08] shadow-[0_24px_60px_-15px_rgba(9,9,11,0.16),0_4px_16px_-4px_rgba(9,9,11,0.06)] overflow-hidden animate-mega-menu">
+                  <div className="bg-white rounded-2xl ring-1 ring-zinc-950/[0.08] shadow-[0_24px_60px_-15px_rgba(9,9,11,0.16),0_4px_16px_-4px_rgba(9,9,11,0.06)] overflow-hidden flex flex-col max-h-[min(calc(100vh-5.5rem),540px)] animate-mega-menu">
                     {/* Top Header Strip */}
-                    <div className="px-6 py-3.5 bg-gradient-to-b from-zinc-50/90 to-white border-b border-zinc-200/80 flex items-center justify-between gap-4">
+                    <div className="shrink-0 px-6 py-3.5 bg-gradient-to-b from-zinc-50/90 to-white border-b border-zinc-200/80 flex items-center justify-between gap-4">
                       <div className="flex items-center gap-2 text-xs">
                         <span className="text-sm font-semibold text-zinc-950 tracking-tight">
                           Legal &amp; Discovery Suite
@@ -258,8 +328,13 @@ export const LegalHeader: React.FC<LegalHeaderProps> = ({
                       </span>
                     </div>
 
-                    {/* Columns */}
-                    <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+                    {/* Scrollable Columns + Always-Visible Interactive Scrollbar */}
+                    <div className="relative flex-1 min-h-0 flex">
+                      <div
+                        ref={menuScrollerRef}
+                        onScroll={syncMenuScrollState}
+                        className="flex-1 min-h-0 overflow-y-auto overscroll-contain pl-6 pr-8 py-6 grid grid-cols-1 md:grid-cols-2 gap-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                      >
                       {LEGAL_MEGA_MENU_COLUMNS.map((column) => (
                         <div key={column.id} className="space-y-3">
                           <div className="flex items-center justify-between px-2">
@@ -330,10 +405,35 @@ export const LegalHeader: React.FC<LegalHeaderProps> = ({
                           </ul>
                         </div>
                       ))}
+                      </div>
+
+                      {menuScrollState.canScroll && (
+                        <div
+                          ref={menuTrackRef}
+                          role="scrollbar"
+                          aria-label="Scroll Legal Tools list"
+                          aria-orientation="vertical"
+                          aria-controls="legal-tools-mega-menu"
+                          aria-valuenow={Math.round(menuScrollState.top)}
+                          aria-valuemin={0}
+                          aria-valuemax={Math.round(100 - menuScrollState.thumbHeightPct)}
+                          onClick={handleTrackClick}
+                          className="absolute right-2 top-3 bottom-3 w-2 rounded-full bg-zinc-100 border border-zinc-200/80 cursor-pointer"
+                        >
+                          <div
+                            onPointerDown={handleThumbPointerDown}
+                            className="absolute left-0 right-0 rounded-full bg-zinc-400 hover:bg-zinc-500 active:bg-zinc-600 transition-colors cursor-grab active:cursor-grabbing"
+                            style={{
+                              top: `${menuScrollState.top}%`,
+                              height: `${menuScrollState.thumbHeightPct}%`,
+                            }}
+                          />
+                        </div>
+                      )}
                     </div>
 
                     {/* Footer Strip */}
-                    <div className="px-6 py-3 bg-zinc-50/90 border-t border-zinc-200/80 flex items-center justify-between gap-4 text-xs">
+                    <div className="shrink-0 px-6 py-3 bg-zinc-50/90 border-t border-zinc-200/80 flex items-center justify-between gap-4 text-xs">
                       <div className="flex items-center gap-2 text-zinc-500 min-w-0">
                         <Lock className="w-3.5 h-3.5 text-zinc-400 shrink-0" aria-hidden="true" />
                         <span className="truncate">
