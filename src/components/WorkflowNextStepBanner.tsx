@@ -45,9 +45,9 @@ const LITIGATION_WORKFLOW_PIPELINE: readonly WorkflowPipelineStep[] = [
   },
   {
     stepNumber: '05',
-    label: 'Strip Metadata',
-    title: 'Strip PDF Metadata',
-    route: '/strip-pdf-metadata',
+    label: 'Sanitize Metadata',
+    title: 'Sanitize PDF Metadata',
+    route: '/sanitize-pdf-metadata',
     shortNote: 'Purge /Author & XMP XML',
   },
 ];
@@ -91,18 +91,18 @@ function getContextualNextStep(route: string): NextStepRecommendation {
         'Verify whether any stamped pages expose FRCP Rule 5.2 identifiers and flatten sensitive regions permanently in your browser.',
     },
     '/redact-pdf': {
-      nextRoute: '/strip-pdf-metadata',
+      nextRoute: '/sanitize-pdf-metadata',
       nextLabel: 'Strip Hidden PDF Metadata & XMP Data',
-      nextTitle: 'Strip PDF Metadata',
+      nextTitle: 'Sanitize PDF Metadata',
       rationale:
         'Run a final metadata scrub to confirm zero /Author, /Creator, /Producer, timestamps, or Adobe XMP packets remain in your exported PDF.',
     },
     '/redact-text-in-pdf': {
-      nextRoute: '/strip-pdf-metadata',
+      nextRoute: '/sanitize-pdf-metadata',
       nextLabel: 'Strip Hidden PDF Metadata & XMP Data',
-      nextTitle: 'Strip PDF Metadata',
+      nextTitle: 'Sanitize PDF Metadata',
       rationale:
-        'After blacking out SSNs and account numbers, verify all hidden Document Info and XMP metadata fields are completely empty.',
+        'After blacking out sensitive numbers, review and remove hidden Document Info and XMP metadata fields before filing.',
     },
     '/strip-pdf-metadata': {
       nextRoute: '/privilege-watermark-pdf',
@@ -119,9 +119,9 @@ function getContextualNextStep(route: string): NextStepRecommendation {
         'Apply non-obstructive Protective Order confidentiality legends locally before delivering your sanitized discovery PDF.',
     },
     '/privilege-watermark-pdf': {
-      nextRoute: '/strip-pdf-metadata',
+      nextRoute: '/sanitize-pdf-metadata',
       nextLabel: 'Strip Hidden PDF Metadata Before Filing',
-      nextTitle: 'Strip PDF Metadata',
+      nextTitle: 'Sanitize PDF Metadata',
       rationale:
         'Finish your production by purging drafting history, /Author names, and embedded XMP XML packets from your stamped documents.',
     },

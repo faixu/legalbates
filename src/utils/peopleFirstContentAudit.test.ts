@@ -130,7 +130,7 @@ test('High-intent tool routes are configured with comprehensive practitioner aud
   assert.ok(HIGH_INTENT_TOOL_ROUTES.includes('/bates-numbering'));
   assert.ok(HIGH_INTENT_TOOL_ROUTES.includes('/redact-pdf'));
   assert.ok(HIGH_INTENT_TOOL_ROUTES.includes('/exhibit-sticker-pdf'));
-  assert.ok(HIGH_INTENT_TOOL_ROUTES.includes('/strip-pdf-metadata'));
+  assert.ok(HIGH_INTENT_TOOL_ROUTES.includes('/sanitize-pdf-metadata'));
   assert.ok(HIGH_INTENT_TOOL_ROUTES.includes('/merge-court-exhibits'));
   assert.ok(HIGH_INTENT_TOOL_ROUTES.includes('/privilege-watermark-pdf'));
 });

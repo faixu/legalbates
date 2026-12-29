@@ -28,7 +28,7 @@ LegalBates (`https://www.legalbates.com/`) is a client-side legal PDF processing
      - **HIPAA Safe Harbor 18 PHI Identifiers**: Medical Record Numbers (MRNs), patient name headers, dates of birth/admission, health plan beneficiary IDs, and contact details.
    - High-DPI raster page flattening that permanently destroys underlying text layers so redacted text cannot be copy-pasted or extracted. Because pages are flattened into high-DPI images, redacted PDFs intentionally become non-searchable. Always verify redacted files before filing via our [4-step verification checklist](https://www.legalbates.com/guides/how-to-check-if-pdf-is-properly-redacted).
 
-3. **Metadata & XMP Sanitization** (`/sanitize-pdf-metadata` & `/strip-pdf-metadata`)
+3. **Metadata & XMP Sanitization** (`/sanitize-pdf-metadata`)
    - Purges the PDF Document Info dictionary (`Title`, `Author`, `Subject`, `Keywords`, `Creator`, `Producer`, `CreationDate`, `ModDate`).
    - Deletes embedded XMP XML catalog metadata streams and `PieceInfo` dictionaries on export.
 
@@ -41,10 +41,10 @@ LegalBates (`https://www.legalbates.com/`) is a client-side legal PDF processing
 
 - [Court Exhibits](https://www.legalbates.com/court-exhibits): `EXHIBIT-A-` prefix, top-right, Times-Roman 11pt.
 - [Discovery Productions](https://www.legalbates.com/discovery-productions): `PROD-` prefix, 7 digits, high-volume batch ready.
-- [Redact SSN and PII](https://www.legalbates.com/redact-ssn-pii): Auto-detect US SSN, Aadhaar, emails, and phones.
+- [Redact SSN and PII](https://www.legalbates.com/redact-ssn-pii-pdf): Auto-detect US SSN, Aadhaar, emails, and phones.
 - [Confidential Stamps](https://www.legalbates.com/confidential-stamps): `CONFIDENTIAL-` bottom-center, Courier 14pt.
 - [Financial Redaction](https://www.legalbates.com/financial-redaction): Account, routing, SWIFT, and IBAN keyword detection.
-- [HIPAA Medical Records](https://www.legalbates.com/hipaa-medical-records): PHI Safe Harbor 18 identifiers auto-redaction.
+- [Redact Medical Records PDF](https://www.legalbates.com/tools/redact-medical-records-pdf): PHI Safe Harbor 18 identifiers review and raster redaction.
 
 ## Company, Legal & Contact Information
 

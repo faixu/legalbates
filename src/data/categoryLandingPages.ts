@@ -107,9 +107,9 @@ export const CATEGORY_LANDING_PAGES: Record<CategoryLandingRoute, CategoryLandin
     description:
       'Compare our free PDF redaction tool against cloud editors & Acrobat Pro. 300-DPI raster burn-in destroys SSNs & PHI locally in browser RAM—zero uploads.',
     h1: 'Free PDF Redaction Tool — Permanent 300-DPI Browser Burn-In',
-    heroBadge: 'Zero-Upload Redaction Engine · $0 Forever · FRCP Rule 5.2 & HIPAA Safe Harbor',
+    heroBadge: 'Zero-Upload Redaction Engine · Free Browser Tool · FRCP Rule 5.2 & HIPAA Reference',
     subtitle:
-      'Evaluate why legal, healthcare, and accounting teams choose irreversible browser-RAM flattening over black-box annotation overlays, upload-based web converters, or $239.88/year per-seat desktop subscriptions.',
+      'Evaluate why legal, healthcare, and accounting teams choose local browser-RAM raster flattening over black-box annotation overlays, upload-based web converters, or paid per-seat desktop subscriptions.',
     primaryKeyword: 'free pdf redaction tool',
     secondaryKeywords: [
       'free online pdf redactor without watermark',
@@ -191,7 +191,7 @@ export const CATEGORY_LANDING_PAGES: Record<CategoryLandingRoute, CategoryLandin
       {
         criterion: 'Automated PII & HIPAA Detection',
         legalBates: 'Built-in client-side regex scanner for SSNs, EINs, ABA routing, emails & 18 PHI categories',
-        paidAndCloudTools: 'Pattern search & redact requires paid Acrobat Pro ($239.88/yr) or enterprise eDiscovery licenses',
+        paidAndCloudTools: 'Pattern search & redact typically requires a paid desktop Pro license or enterprise eDiscovery subscription',
       },
       {
         criterion: 'Hidden Metadata & XMP Scrubbing',
@@ -200,8 +200,8 @@ export const CATEGORY_LANDING_PAGES: Record<CategoryLandingRoute, CategoryLandin
       },
       {
         criterion: 'Total 3-Year Cost (5-Person Team)',
-        legalBates: '$0 free forever — zero watermarks, zero daily file caps, offline PWA support',
-        paidAndCloudTools: '~$3,598 over 3 years for 5 Acrobat Pro seats ($239.88/yr each) or recurring cloud tiers',
+        legalBates: 'Free to use — zero watermarks, zero daily file caps, offline PWA support',
+        paidAndCloudTools: 'Recurring per-seat desktop subscriptions or monthly cloud eDiscovery fees',
       },
     ],
     featureMatrixTitle: 'Technical Capability Matrix for Confidential Document Redaction',
@@ -293,7 +293,7 @@ export const CATEGORY_LANDING_PAGES: Record<CategoryLandingRoute, CategoryLandin
       {
         question: 'When should a law firm still buy Adobe Acrobat Pro instead of using a free browser redactor?',
         answer:
-          'Transparency matters when evaluating legal document redaction software. If your litigation team routinely processes massive 500-page discovery binders that must remain full-text searchable after selectively excising only three words per page, desktop Adobe Acrobat Pro ($239.88 per seat annually, or roughly $720 over three years) or dedicated enterprise eDiscovery platforms like Everlaw and Logikcull remain the right fit because their proprietary engines surgically prune vector character glyphs without rasterizing surrounding body copy. Similarly, multi-hundred-megabyte productions exceeding 50 MB per PDF or automated server-side OCR ingestion pipelines spanning thousands of exhibits benefit from native workstation memory or cloud review workspaces. For targeted court filings, motion exhibits, client intake packets, bank statements, and medical records up to 50 MB, however, LegalBates eliminates $239.88 per user per year in licensing spend while guaranteeing zero server uploads and irreversible text destruction.',
+          'Transparency matters when evaluating legal document redaction software. If your litigation team routinely processes massive 500-page discovery binders that must remain full-text searchable after selectively excising only three words per page, desktop Adobe Acrobat Pro or dedicated enterprise eDiscovery platforms like Everlaw and Logikcull remain well suited because their engines can selectively prune vector character glyphs without rasterizing surrounding body copy. Similarly, multi-hundred-megabyte productions exceeding 50 MB per PDF or automated server-side OCR ingestion pipelines spanning thousands of exhibits benefit from native workstation memory or cloud review workspaces. For targeted court filings, motion exhibits, client intake packets, bank statements, and medical records up to 50 MB, LegalBates offers local browser processing without requiring a paid desktop license—always verify redacted outputs manually before filing.',
       },
     ],
     schemaCategory: 'Legal Document Redaction Software & Security Category Guide',
@@ -320,7 +320,7 @@ export const CATEGORY_LANDING_PAGES: Record<CategoryLandingRoute, CategoryLandin
     secondaryCtaLabel: 'Launch Discovery Batch Workflow',
     secondaryCtaRoute: '/discovery-productions',
     executiveSummary:
-      'Litigation teams often end up paying $239.88 per user annually for Adobe Acrobat Pro or enterprise eDiscovery hosting fees just to apply sequential Bates identifiers to discovery PDFs. LegalBates delivers full sequential vector Bates numbering directly inside local browser RAM via pdf-lib at $0 cost: continuous multi-file range tracking, 3-to-8 digit zero-padding, custom party prefixes and confidentiality suffixes, 32pt safe margins, opaque white-backing pills for dark scans, and downloadable Chain-of-Custody Production Certificates—with zero server uploads.',
+      'Litigation teams often turn to paid desktop suites like Adobe Acrobat Pro or enterprise eDiscovery platforms just to apply sequential Bates identifiers to discovery PDFs. LegalBates delivers sequential vector Bates numbering directly inside local browser RAM via pdf-lib at no charge: continuous multi-file range tracking, 3-to-8 digit zero-padding, custom party prefixes and confidentiality suffixes, 32pt safe margins, opaque white-backing pills for dark scans, and downloadable Chain-of-Custody Production Certificates—with zero server uploads.',
     visualDiagram: {
       src: '/assets/seo/bates-before-after.svg',
       alt: 'Comparison diagram illustrating sequential vector Bates numbering anchored cleanly inside 32pt safe corner margins',
@@ -347,16 +347,16 @@ export const CATEGORY_LANDING_PAGES: Record<CategoryLandingRoute, CategoryLandin
           verification: 'Chain-of-Custody Certificate logs filename, page count, start ID & end ID locally',
         },
         {
-          metric: 'Annual Licensing Cost (5 Seats)',
-          observed: '$0 vs. ~$1,199.40/yr Acrobat',
-          verification: 'Full batch stamping, exhibit stickers & slip-sheets run locally without seats',
+          metric: 'Licensing Cost (5 Seats)',
+          observed: 'Free vs. paid per-seat plans',
+          verification: 'Full batch stamping, exhibit stickers & slip-sheets run locally without seat licenses',
         },
       ],
     },
     conversationalScenarios: [
       {
         prompt:
-          '“Our two-attorney firm needs to produce 18 PDFs for FRCP Rule 34 discovery with continuous PROD-0000001 numbering and a log showing which Bates range belongs to each filename—can we avoid paying $239/seat for Acrobat?”',
+          '“Our two-attorney firm needs to produce 18 PDFs for FRCP Rule 34 discovery with continuous PROD-0000001 numbering and a log showing which Bates range belongs to each filename—can we do this without buying desktop seats?”',
         answer:
           'Yes. Queue all PDFs inside Discovery Productions, keep 7-digit padding and continuous carryover active, and LegalBates outputs every stamped file plus a downloadable Chain-of-Custody PDF certificate listing every filename and Bates range.',
         ctaLabel: 'Launch Discovery Batch Workflow',
@@ -368,7 +368,7 @@ export const CATEGORY_LANDING_PAGES: Record<CategoryLandingRoute, CategoryLandin
         answer:
           'Many web tools flatten pages into JPEGs (destroying OCR) and place footers too close to the top edge. LegalBates embeds lossless vector Type 1 fonts inside 32pt–36pt bottom-right clearance so CM/ECF full-text indexing stays intact.',
         ctaLabel: 'Open Court Exhibit Preset',
-        ctaRoute: '/bates-stamp-court-exhibits',
+        ctaRoute: '/court-exhibits',
       },
     ],
     comparisonTitle: 'Bates Numbering Software Comparison: Browser RAM vs. Desktop & Cloud Suites',
@@ -402,8 +402,8 @@ export const CATEGORY_LANDING_PAGES: Record<CategoryLandingRoute, CategoryLandin
       },
       {
         criterion: 'Licensing & Per-Seat Cost',
-        legalBates: '$0 free forever — no Adobe ID, no license key, no per-GB hosting charge',
-        paidAndCloudTools: '$159–$239.88/yr per seat for desktop Pro editors; $250+/mo for hosted eDiscovery',
+        legalBates: 'Free to use — no Adobe ID, no license key, no per-GB hosting charge',
+        paidAndCloudTools: 'Paid per-seat desktop subscriptions or recurring hosted eDiscovery plans',
       },
     ],
     featureMatrixTitle: 'Discovery & Court Exhibit Bates Software Feature Matrix',
@@ -463,8 +463,8 @@ export const CATEGORY_LANDING_PAGES: Record<CategoryLandingRoute, CategoryLandin
       },
       {
         persona: 'Solo Attorneys & Legal Aid Clinics',
-        painPoint: 'Paying $239.88/year per seat for Acrobat Pro just to Bates-stamp occasional motion appendices wastes operating budget.',
-        solution: 'Run lossless vector Bates stamping, margin normalization, and slip-sheet assembly directly in Chrome or Safari for $0.',
+        painPoint: 'Paying recurring per-seat licensing fees for desktop PDF suites just to Bates-stamp occasional motion appendices adds overhead.',
+        solution: 'Run lossless vector Bates stamping, margin normalization, and slip-sheet assembly directly in Chrome or Safari for free.',
         ctaLabel: 'Open Bates Numbering Tool',
         ctaRoute: '/bates-numbering',
       },
@@ -490,7 +490,7 @@ export const CATEGORY_LANDING_PAGES: Record<CategoryLandingRoute, CategoryLandin
       {
         question: 'Can LegalBates replace Adobe Acrobat Pro or Logikcull for every litigation team?',
         answer:
-          'LegalBates is built to replace paid Adobe Acrobat Pro seats ($239.88 per year per attorney, or roughly $720 per seat over three years) for small-firm, solo practitioner, and targeted discovery workflows up to 50 MB per PDF—where sequential Bates numbering, white-backed contrast pills, Plaintiff and Defendant court exhibit stickers, US Letter separator slip-sheets, 300-DPI permanent redaction, and Document Info plus XMP metadata sanitization cover nearly every daily motion and exhibit binder task with zero cloud uploads. However, enterprise hosted eDiscovery platforms like Logikcull and Everlaw remain superior when managing 50 GB to multi-terabyte ESI collections that require Concordance DAT or OPT load files, automated email thread deduplication, technology-assisted predictive coding, or 25 simultaneous reviewers. LegalBates serves cleanly as a free workstation toolkit for small matters or an offline zero-upload companion for urgent court exhibits.',
+          'LegalBates is built as a free browser-based alternative to paid desktop PDF suites for small-firm, solo practitioner, and targeted discovery workflows up to 50 MB per PDF—where sequential Bates numbering, white-backed contrast pills, Plaintiff and Defendant court exhibit stickers, US Letter separator slip-sheets, 300-DPI permanent redaction, and Document Info plus XMP metadata sanitization cover many daily motion and exhibit binder tasks locally. However, enterprise hosted eDiscovery platforms like Logikcull and Everlaw remain better suited for massive multi-gigabyte ESI collections requiring Concordance DAT or OPT load files, automated email thread deduplication, technology-assisted predictive coding, or large multi-reviewer workspaces. LegalBates serves as a lightweight workstation toolkit for small matters or a local companion for urgent court exhibits.',
       },
       {
         question: 'What margin, padding, and prefix settings are recommended for court-ready Bates software?',

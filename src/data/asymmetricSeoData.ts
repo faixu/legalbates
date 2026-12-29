@@ -259,7 +259,7 @@ export const HIGH_INTENT_PRESETS: Record<HighIntentPresetRoute, HighIntentPreset
         paragraphs: [
           'When attaching documentary evidence to a motion for summary judgment, evidentiary hearing binder, or trial exhibit list, judges and opposing counsel rely on unambiguous page-level citations. Generic page numbers like "Page 4" collide across multi-exhibit filings and break down the moment an exhibit contains scanned contracts, email printouts, or native spreadsheets that already carry their own internal footers.',
           'This pre-configured Court Exhibits workspace applies the federal and state litigation standard right out of the box: an uppercase EXH- prefix, 4-digit zero-padding (EXH-0001 through EXH-9999), crisp Times-Roman 11pt vector text, and bottom-right margin placement. Placing the Bates identifier in the bottom-right margin avoids colliding with court CM/ECF electronic filing headers stamped along the top edge of every docketed page.',
-          'Because every PDF is processed strictly inside your browser using pdf-lib and pdfjs-dist, privileged client contracts, settlement communications, and unredacted draft exhibits never traverse third-party cloud storage—helping solo attorneys and paralegals uphold ABA Model Rule 1.6(c) confidentiality obligations without paying for desktop software seats.',
+          'Because every PDF is processed locally in your browser using pdf-lib and pdfjs-dist, files are not uploaded to LegalBates servers. ABA Model Rule 1.6(c) requires reasonable efforts to prevent unauthorized disclosure of or access to client information; local processing is one option alongside properly vetted tools.',
         ],
       },
       {
@@ -286,7 +286,7 @@ export const HIGH_INTENT_PRESETS: Record<HighIntentPresetRoute, HighIntentPreset
       {
         question: 'Why does the Court Exhibit preset default to bottom-right placement instead of top-right?',
         answer:
-          'Federal CM/ECF and most state e-filing portals automatically stamp a blue filing header containing the case number, document ID, and filing date across the top margin of every submitted PDF. Placing EXH-0001 in the bottom-right corner guarantees your Bates numbers remain unobstructed after docketing.',
+          'Federal CM/ECF and most state e-filing portals automatically stamp a filing header across the top margin of submitted PDFs. Placing EXH-0001 in the bottom-right corner helps keep Bates numbers unobstructed after docketing—always verify the docketed copy.',
       },
       {
         question: 'Can I customize EXH- to a specific exhibit letter like EXH-A- or PLF-EX-?',
@@ -362,10 +362,10 @@ export const HIGH_INTENT_PRESETS: Record<HighIntentPresetRoute, HighIntentPreset
         description: 'Destroy selectable vector text streams and replace reversible blur filters with solid #000000 pixels.',
       },
       {
-        anchorText: 'HIPAA compliant PDF redaction',
-        title: 'HIPAA Compliant PDF Redaction',
-        route: '/hipaa-compliant-pdf-redaction',
-        description: 'De-identify hospital charts and clinical records across all 18 HIPAA Safe Harbor PHI categories.',
+        anchorText: 'Redact medical records in PDF',
+        title: 'Redact Medical Records PDF',
+        route: '/tools/redact-medical-records-pdf',
+        description: 'Raster-redact hospital charts and clinical records with an 18-identifier Safe Harbor review checklist—verify outputs manually.',
       },
       {
         anchorText: 'Sanitize PDF metadata & XMP streams',
@@ -378,7 +378,7 @@ export const HIGH_INTENT_PRESETS: Record<HighIntentPresetRoute, HighIntentPreset
       {
         heading: 'Why Drawing a Black Box in a Standard PDF Editor Fails FRCP 5.2',
         paragraphs: [
-          'Federal Rule of Civil Procedure 5.2 requires filers to redact Social Security Numbers, taxpayer identification numbers, full birth dates, minor names, and financial account numbers before submitting documents to the public court docket. Yet every year, high-profile filings leak unredacted SSNs and confidential testimony because a paralegal or attorney drew an opaque black rectangle using Preview, a web annotation tool, or a word processor.',
+          'Subject to its exceptions, Federal Rule of Civil Procedure 5.2 permits court filings to include only the last four digits of Social Security numbers, taxpayer identification numbers, and financial account numbers, the year of an individual’s birth, and a minor’s initials. Yet filings still expose full identifiers when someone draws an opaque black rectangle annotation using a standard viewer or overlay tool.',
           'In the PDF specification, an annotation rectangle sits on a visual overlay layer while the original character stream (for example, 452-89-3104) remains intact underneath in plain UTF-8 or ASCII encoding. Anyone—including journalists, opposing counsel, or automated court-docket scrapers—can press Ctrl+A, Ctrl+C, or run pdftotext to extract every hidden digit in seconds.',
           'This pre-configured SSN & PII Redaction workspace solves the vulnerability architecturally. Rather than saving reversible annotations, LegalBates scans the document locally for SSNs, personal emails, and telephone numbers, lets you draw additional manual boxes over signatures or street addresses, and then renders every page onto a high-DPI HTML5 Canvas, burns solid #000000 pixels directly into the image buffer, and rebuilds a clean flattened PDF with zero underlying text stream.',
         ],
@@ -491,7 +491,7 @@ export const HIGH_INTENT_PRESETS: Record<HighIntentPresetRoute, HighIntentPreset
       {
         anchorText: 'Strip PDF Document Info metadata',
         title: 'Strip PDF Metadata',
-        route: '/strip-pdf-metadata',
+        route: '/sanitize-pdf-metadata',
         description: 'Fast removal of /Author, /Title, /Creator, /Producer, and timestamps from clean PDFs.',
       },
     ],
@@ -706,10 +706,10 @@ export const COMPARISON_PAGES: Record<ComparisonRoute, ComparisonPageDefinition>
     ],
     analysisSections: [
       {
-        heading: 'Attorney-Client Privilege and Cloud Server Exposure Under ABA Rule 1.6(c)',
+        heading: 'Confidentiality Considerations Under ABA Model Rule 1.6(c)',
         paragraphs: [
-          'ABA Model Rule 1.6(c) requires lawyers to make "reasonable efforts to prevent the inadvertent or unauthorized disclosure of, or unauthorized access to, information relating to the representation of a client." Even when a consumer PDF website promises automatic file deletion after one or two hours, uploading an unredacted settlement agreement, medical chart, or discovery production transfers custody of raw client bytes onto infrastructure outside the firm’s security perimeter.',
-          'In matters governed by a Stipulated Protective Order ("Attorneys’ Eyes Only" or "Confidential"), disclosing protected material to unapproved third-party cloud processors can violate court-ordered handling terms. With LegalBates, your PDF never leaves your local CPU and browser memory—reducing third-party cloud exposure to literally zero bytes.',
+          'ABA Model Rule 1.6(c) requires lawyers to make "reasonable efforts to prevent the inadvertent or unauthorized disclosure of, or unauthorized access to, information relating to the representation of a client." It does not prohibit using cloud services as such; firms evaluate whether a service’s security terms, encryption, retention policy, and vetting meet that standard for the matter at hand.',
+          'For teams that prefer keeping documents on the workstation—or when a protective order restricts third-party processors—LegalBates runs Bates stamping, raster redaction, and metadata removal locally in browser memory without uploading file bytes to a server.',
         ],
       },
       {
@@ -729,7 +729,7 @@ export const COMPARISON_PAGES: Record<ComparisonRoute, ComparisonPageDefinition>
       {
         question: 'Does Smallpdf or Sejda offer free unlimited Bates stamping and redaction?',
         answer:
-          'Both Smallpdf and Sejda operate on freemium models that enforce daily task limits, file-size caps, or paid subscriptions for repeated commercial usage. LegalBates provides unlimited browser-based Bates stamping, permanent redaction, and metadata sanitization free forever.',
+          'Both Smallpdf and Sejda operate on freemium models that enforce daily task limits, file-size caps, or paid subscriptions for repeated commercial usage. LegalBates is currently free to use in your browser with no account signup or daily file caps.',
       },
       {
         question: 'Is browser-based PDF processing fast enough for multi-exhibit court packets?',
@@ -764,7 +764,7 @@ export const COMPARISON_PAGES: Record<ComparisonRoute, ComparisonPageDefinition>
     competitorName: 'Adobe Acrobat Pro',
     ctaLabel: 'Open Free Browser Bates Stamper',
     ctaTitle: 'Bates Stamp Court Exhibits',
-    ctaRoute: '/bates-stamp-court-exhibits',
+    ctaRoute: '/court-exhibits',
     secondaryCtaLabel: 'Open Permanent Redaction Workspace',
     secondaryCtaTitle: 'Redact PDF Client-Side',
     secondaryCtaRoute: '/redact-pdf',
@@ -808,8 +808,8 @@ export const COMPARISON_PAGES: Record<ComparisonRoute, ComparisonPageDefinition>
       },
       {
         criterion: 'Cost, Pricing & Offline Capability',
-        legalBates: 'Free forever · Zero install · Offline PWA execution on Windows, Mac, Linux & Chromebook (up to 50 MB/PDF)',
-        competitor: 'Paid per-seat subscription + ~1.5 GB desktop installer limited to Windows & macOS',
+        legalBates: 'Currently free · Zero install · Offline PWA support on Windows, Mac, Linux & Chromebook (up to 50 MB/PDF)',
+        competitor: 'Paid per-seat subscription + desktop software installer for Windows & macOS',
         legalBatesAdvantage: true,
       },
     ],
@@ -817,8 +817,8 @@ export const COMPARISON_PAGES: Record<ComparisonRoute, ComparisonPageDefinition>
       {
         heading: 'Built for Solo Practitioners, Boutique Firms, and Legal Aid Teams',
         paragraphs: [
-          'For a multi-attorney litigation boutique, equipping every seat with Adobe Acrobat Pro adds recurring per-seat subscription overhead—often just so paralegals can apply EXH-0001 Bates stamps, redact SSNs under FRCP 5.2, insert exhibit slip-sheets, and strip author metadata before CM/ECF e-filing.',
-          'LegalBates replaces that recurring seat overhead with a clean, fast browser workspace that starts in under two seconds on any laptop in the office, at home, or at counsel table in court. Because nothing installs locally, you never fight broken Adobe updater popups or deactivated seat errors right before a hearing.',
+          'For a multi-attorney litigation boutique, equipping every seat with Adobe Acrobat Pro adds recurring per-seat subscription overhead—often just so paralegals can apply EXH-0001 Bates stamps, redact sensitive identifiers under FRCP 5.2, insert exhibit slip-sheets, and strip author metadata before CM/ECF e-filing.',
+          'LegalBates provides a lightweight browser workspace on desktop and laptop computers with no software installation or license activation required.',
         ],
       },
       {
@@ -989,7 +989,7 @@ export const COMPARISON_PAGES: Record<ComparisonRoute, ComparisonPageDefinition>
     reviewUpdatedDate: '2026-12-13',
     whenToChooseLegalBates: [
       'You want instant Bates numbering, EXH-0001 court exhibit stamping, 300-DPI raster redaction, and XMP metadata scrubbing with zero license fees.',
-      'Your paralegals work across mixed macOS, Windows, and Chromebook laptops where installing 1.5 GB Adobe Creative Cloud suites is impractical.',
+      'Your paralegals work across mixed macOS, Windows, and Chromebook laptops where installing desktop PDF suites is impractical.',
       'You need built-in FRCP Rule 5.2 SSN and HIPAA Safe Harbor 18-identifier presets rather than building custom Action Wizard scripts.',
     ],
     whenToChooseCompetitor: [
@@ -1024,8 +1024,8 @@ export const COMPARISON_PAGES: Record<ComparisonRoute, ComparisonPageDefinition>
       },
       {
         criterion: 'Cost, Pricing & Offline Capability',
-        legalBates: 'Free forever · Runs offline after load in Chrome, Safari, Edge & Firefox across Windows, Mac, Linux & Chromebook',
-        competitor: 'Paid per-seat subscription + ~1.5 GB desktop installer limited to Windows & macOS (no Chromebook support)',
+        legalBates: 'Currently free · Runs offline after load in Chrome, Safari, Edge & Firefox across Windows, Mac, Linux & Chromebook',
+        competitor: 'Paid per-seat subscription + desktop software installer for Windows & macOS',
         legalBatesAdvantage: true,
       },
     ],
@@ -1092,7 +1092,7 @@ export const COMPARISON_PAGES: Record<ComparisonRoute, ComparisonPageDefinition>
     secondaryCtaTitle: 'Free Bates Numbering Tool',
     secondaryCtaRoute: '/bates-numbering',
     executiveSummary:
-      'Foxit PDF Editor Pro is a capable Adobe Acrobat competitor for firms deploying Windows and macOS desktop licenses, particularly when full WYSIWYG text editing or CAD conversions are needed. However, Foxit reserves Bates numbering and permanent redaction for paid Editor tiers, requires local installation and activation, and bundles cloud account telemetry. LegalBates gives legal teams instant browser-native Bates stamping, 300-DPI burn-in redaction, and XMP metadata sanitization free forever.',
+      'Foxit PDF Editor Pro is a capable Adobe Acrobat competitor for firms deploying Windows and macOS desktop licenses, particularly when full WYSIWYG text editing or CAD conversions are needed. However, Foxit reserves Bates numbering and permanent redaction for paid Editor tiers and requires local installation and activation. LegalBates gives legal teams browser-native Bates stamping, 300-DPI burn-in redaction, and XMP metadata sanitization currently at no charge.',
     reviewUpdatedDate: '2026-12-13',
     whenToChooseLegalBates: [
       'You need free, unlimited Bates numbering, court exhibit slip-sheets, and FRCP 5.2 / HIPAA redaction without buying Foxit Editor Pro seats.',
@@ -1141,7 +1141,7 @@ export const COMPARISON_PAGES: Record<ComparisonRoute, ComparisonPageDefinition>
         heading: 'Comparing Cost & Speed for Small-Firm Litigation Preparation',
         paragraphs: [
           'Small litigation teams often buy multiple Foxit PDF Editor Pro licenses solely so paralegals can apply sequential Bates ranges, merge exhibit tabs, and redact tax returns. When a contract paralegal joins for a two-week trial prep sprint, provisioning another paid desktop seat slows down onboarding.',
-          'LegalBates removes seat friction completely: share a direct link like /bates-stamp-court-exhibits or /redact-ssn-pii-pdf, and every team member processes files identically in their browser with zero cloud uploads.',
+          'LegalBates removes seat friction completely: share a direct link like /court-exhibits or /redact-ssn-pii-pdf, and every team member processes files identically in their browser with zero cloud uploads.',
         ],
       },
       {
@@ -1245,10 +1245,10 @@ export const COMPARISON_PAGES: Record<ComparisonRoute, ComparisonPageDefinition>
     ],
     analysisSections: [
       {
-        heading: 'Why Consumer Cloud PDF Converters Clash With ABA Rule 1.6(c) and HIPAA',
+        heading: 'Comparing Cloud Uploads vs. Local Browser Processing Under ABA Rule 1.6(c)',
         paragraphs: [
-          'Consumer cloud PDF sites monetize heavy server clusters through freemium quotas. Every time you click "Process" on a cloud site, your client’s unredacted tax return, settlement demand, or clinical chart travels across the internet onto remote multi-tenant servers.',
-          'LegalBates avoids external server custody entirely for all core legal utilities: pdf-lib and pdfjs-dist execute directly inside your browser sandbox, so DevTools Network monitoring shows 0 bytes of PDF payload leaving your machine.',
+          'Consumer cloud PDF sites process files on remote servers, so firms evaluating them should review retention policies, encryption, and vendor terms. ABA Model Rule 1.6(c) requires reasonable efforts to prevent unauthorized disclosure or access—it does not ban cloud services outright.',
+          'LegalBates avoids remote file uploads by executing pdf-lib and pdfjs-dist locally inside your browser tab, so DevTools Network monitoring shows no PDF payload leaving your machine.',
         ],
       },
       {
@@ -1486,7 +1486,7 @@ export const COMPARISON_PAGES: Record<ComparisonRoute, ComparisonPageDefinition>
       {
         question: 'Why do LegalBates redactions intentionally remove searchability?',
         answer:
-          'Destroying selectable text by burning solid black boxes into 300-DPI page images guarantees zero hidden characters survive Copy/Paste or Ctrl+F leaks—eliminating black-box overlay failures.',
+          'Burning solid black pixels into 300-DPI flattened page images removes the underlying text layer on marked pages so redacted text is not selectable or searchable—always verify the exported PDF manually before filing.',
       },
       {
         question: 'Can I read individual head-to-head breakdowns from this matrix?',

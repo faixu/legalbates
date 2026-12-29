@@ -100,7 +100,6 @@ const CORE_LEGAL_TOOL_ROUTES = new Set<string>([
   '/bates-numbering',
   '/redact-pdf',
   '/redact-text-in-pdf',
-  '/strip-pdf-metadata',
   '/exhibit-sticker-pdf',
   '/tools/redact-medical-records-pdf',
   '/sanitize-pdf-metadata',

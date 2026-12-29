@@ -9,7 +9,7 @@
 import React from 'react';
 import { ArrowRight, BookOpen, FileText, Scale, ShieldCheck } from 'lucide-react';
 import { getDescriptiveLinkTitle } from '../data/linkTitles';
-import { GUIDE_HUB_ARTICLES } from '../data/seoRoutesRegistry';
+import { CONSOLIDATED_CANONICAL_MAP, GUIDE_HUB_ARTICLES } from '../data/seoRoutesRegistry';
 
 interface HtmlSitemapPageProps {
   route?: string;
@@ -44,7 +44,6 @@ export const ALL_SITEMAP_DIRECTORY_GROUPS: DirectoryGroup[] = [
       { label: 'Bates Stamp PDF', route: '/bates-stamp-pdf', title: 'Bates Stamp PDF Tool' },
       { label: 'Redact PDF Free Online (Permanent Burn-In)', route: '/redact-pdf', title: 'Redact PDF Client-Side' },
       { label: 'Redact Text in PDF Permanently (SSNs & PII)', route: '/redact-text-in-pdf', title: 'Redact Text in PDF' },
-      { label: 'Strip PDF Metadata & XMP Data', route: '/strip-pdf-metadata', title: 'Strip PDF Metadata' },
       { label: 'PDF Metadata & XMP Sanitizer', route: '/sanitize-pdf-metadata', title: 'Sanitize PDF Metadata' },
       { label: 'PDF Exhibit Sticker & Court Stamp Tool', route: '/exhibit-sticker-pdf', title: 'Exhibit Sticker PDF Tool' },
       { label: 'Privilege & Confidentiality Stamps', route: '/privilege-watermark-pdf', title: 'Privilege Watermark PDF' },
@@ -67,17 +66,12 @@ export const ALL_SITEMAP_DIRECTORY_GROUPS: DirectoryGroup[] = [
       'Pre-configured practice workflows for court exhibits, Rule 34 productions, SSN/PII, financial redaction, and healthcare compliance.',
     icon: 'shield',
     links: [
-      { label: 'Bates Stamp Court Exhibits (EXH-0001)', route: '/bates-stamp-court-exhibits', title: 'Bates Stamp Court Exhibits' },
       { label: 'Permanent SSN & PII Redaction (Offline)', route: '/redact-ssn-pii-pdf', title: 'Redact SSN and PII PDF Tool' },
-      { label: 'HIPAA Safe Harbor PDF Redaction Preset', route: '/hipaa-compliant-pdf-redaction', title: 'HIPAA Compliant PDF Redaction' },
-      { label: 'Redact Medical Records in PDF', route: '/tools/redact-medical-records-pdf', title: 'HIPAA Medical Records Redaction' },
-      { label: 'Remove PDF Metadata Before Filing', route: '/remove-pdf-metadata-before-filing', title: 'Remove PDF Metadata Before Filing' },
+      { label: 'Redact Medical Records in PDF', route: '/tools/redact-medical-records-pdf', title: 'Medical Records PDF Redaction' },
       { label: 'Court Exhibits Practice Workflow', route: '/court-exhibits', title: 'Court Exhibits Preparation' },
       { label: 'Discovery Productions Batch Workflow', route: '/discovery-productions', title: 'Discovery Productions' },
-      { label: 'Redact SSN & PII Workflow', route: '/redact-ssn-pii', title: 'Redact SSN and PII Workflow' },
       { label: 'Confidential Protective Order Stamps', route: '/confidential-stamps', title: 'Confidential Stamps Preset' },
       { label: 'Financial Account & IBAN Redaction', route: '/financial-redaction', title: 'Financial Redaction Workflow' },
-      { label: 'HIPAA Medical Records De-Identification', route: '/hipaa-medical-records', title: 'HIPAA Medical Records Redaction' },
     ],
   },
   {
@@ -96,17 +90,12 @@ export const ALL_SITEMAP_DIRECTORY_GROUPS: DirectoryGroup[] = [
       },
       { label: 'All Legal PDF Practice Guides', route: '/guides', title: 'Legal PDF Guides' },
       { label: 'Bates Numbering Best Practices', route: '/guides/bates-numbering-best-practices', title: 'Bates Numbering Guide' },
-      ...GUIDE_HUB_ARTICLES.map((art) => ({
+      ...GUIDE_HUB_ARTICLES.filter((art) => !CONSOLIDATED_CANONICAL_MAP[`/guides/${art.slug}`]).map((art) => ({
         label: art.title,
         route: `/guides/${art.slug}`,
         title: getDescriptiveLinkTitle(`/guides/${art.slug}`, art.title),
       })),
       { label: 'LegalBates vs. Smallpdf & Sejda', route: '/compare/legalbates-vs-smallpdf-sejda', title: 'LegalBates vs Smallpdf and Sejda' },
-      {
-        label: 'Adobe Acrobat Bates Stamping Alternative',
-        route: '/compare/adobe-acrobat-bates-stamping-alternative',
-        title: 'Adobe Acrobat Bates Alternative Comparison',
-      },
       {
         label: 'LegalBates vs. Xodo PDF Redaction',
         route: '/compare/legalbates-vs-xodo-pdf-redaction',

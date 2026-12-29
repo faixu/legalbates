@@ -1545,7 +1545,7 @@ export const ADDITIONAL_PEOPLE_FIRST_GUIDES: GuideArticleDefinition[] = [
             ],
             [
               'Adobe Acrobat Pro + Custom Stamp Plugins',
-              '~$239.88/yr + optional sticker packs',
+              'Paid per-seat desktop subscription',
               'Local desktop (cloud sync optional)',
               'Firms already standardized on Acrobat Pro with deep bookmark scripting',
             ],
@@ -2205,7 +2205,7 @@ export const ADDITIONAL_PEOPLE_FIRST_GUIDES: GuideArticleDefinition[] = [
           rows: [
             [
               'Cost & Budgeting (legal exhibit labels near me prices)',
-              '$0 free forever directly in your browser (unlimited A–Z, 1–100, and custom labels)',
+              'Currently free directly in your browser (unlimited A–Z, 1–100, and custom labels)',
               'Typically $6–$18 per box/dispenser (100–500 labels) or $25–$60 for multi-color trial kits',
             ],
             [
@@ -2384,7 +2384,7 @@ export const ADDITIONAL_PEOPLE_FIRST_GUIDES: GuideArticleDefinition[] = [
             ],
             [
               'Court & HIPAA Readiness',
-              'Built for FRCP Rule 5.2 and HIPAA Safe Harbor compliance checks',
+              'Designed to assist with FRCP Rule 5.2 and HIPAA Safe Harbor review—verify redacted files manually',
               'Fails forensic audit and risks sanctions or mandatory breach notices',
               'Unacceptable for legal discovery, SSNs, or medical records',
             ],
@@ -2455,7 +2455,7 @@ export const ADDITIONAL_PEOPLE_FIRST_GUIDES: GuideArticleDefinition[] = [
       {
         question: 'Is permanent 300-DPI redaction completely free without watermarks or limits?',
         answer:
-          'Yes. LegalBates is 100% free forever with no account signup, no page watermarks, no trial expiration, and support for PDFs up to 50 MB directly in Chrome, Safari, Edge, and Firefox on Mac and Windows.',
+          'Yes. LegalBates is currently free with no account signup, no page watermarks, no trial expiration, and support for PDFs up to 50 MB directly in Chrome, Safari, Edge, and Firefox on Mac and Windows.',
       },
     ],
   },
@@ -2506,7 +2506,7 @@ export const ADDITIONAL_PEOPLE_FIRST_GUIDES: GuideArticleDefinition[] = [
         heading: '1. Why Court E-Filing Portals Reject Oversized Legal PDFs',
         paragraphs: [
           'Federal CM/ECF districts, appellate filing portals, and state court systems enforce hard per-document upload limits—most commonly 10 MB, 25 MB, or 50 MB. A single color-scanned medical record packet, photo exhibit bundle, or 300-DPI redacted discovery filing can easily cross those limits right before a filing deadline.',
-          'Using a general-purpose cloud compressor to shrink court exhibits introduces an unnecessary ABA Rule 1.6 confidentiality risk because the unredacted or sealed filing leaves your firm network. Compressing PDFs strictly inside local browser RAM solves the upload cap without ever sending a byte to an external server.',
+          'ABA Model Rule 1.6(c) requires reasonable efforts to prevent unauthorized disclosure of or access to client information. Depending on your firm policy and matter sensitivity, compressing PDFs strictly inside local browser RAM helps meet court upload caps without sending files to an external server.',
         ],
       },
       {

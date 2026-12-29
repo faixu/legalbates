@@ -14,6 +14,7 @@ import {
   type StampFontFamily,
 } from './src/utils/legalWorkflows';
 import {
+  CONSOLIDATED_CANONICAL_MAP,
   renderStaticRouteHtml,
   PERMANENTLY_REMOVED_GONE_ROUTES,
 } from './src/data/seoRoutesRegistry';
@@ -882,10 +883,7 @@ async function startServer() {
     const reqPath = req.path;
     const normalizedPath = reqPath.length > 1 ? reqPath.replace(/\/+$/, '').toLowerCase() : '/';
 
-    const aliasTargets: Record<string, string> = {
-      '/remove-pdf-metadata': '/sanitize-pdf-metadata',
-      '/hipaa-pdf-redaction': '/hipaa-compliant-pdf-redaction',
-    };
+    const aliasTargets: Record<string, string> = CONSOLIDATED_CANONICAL_MAP;
     const permanentlyRemovedGoneRoutes = new Set<string>(PERMANENTLY_REMOVED_GONE_ROUTES);
     if (aliasTargets[normalizedPath]) {
       res.redirect(301, aliasTargets[normalizedPath]);

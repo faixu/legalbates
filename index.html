@@ -311,7 +311,7 @@
                 "datePublished": "2026-12-07T12:00:00+00:00",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. Every core PDF operation in LegalBates, including sequential Bates numbering, 300-DPI burn-in redaction, exhibit sticker stamping, and metadata removal, executes 100% locally inside your browser tab memory using client-side pdf-lib, pdfjs-dist, and HTML5 Canvas. Unlike cloud PDF utilities that transmit sensitive discovery files up to 50 MB to remote third-party servers, zero document bytes ever leave your workstation. This zero-upload architecture helps attorneys uphold reasonable technological safeguards for client confidentiality under ABA Model Rule 1.6(c) and supports HIPAA Safe Harbor privacy workflows under 45 CFR § 164.514(b). You can independently verify zero network transmission in seconds: open your browser Developer Tools Network tab while processing a confidential brief and confirm zero outbound PDF payloads occur, or disconnect Wi-Fi after loading LegalBates as an offline Progressive Web App and continue stamping and redacting protected exhibits reliably.",
+                  "text": "No. Core PDF operations—Bates numbering, 300-DPI burn-in redaction, exhibit stickers, and metadata removal—run locally in your browser using pdf-lib, pdfjs-dist, and HTML5 Canvas. Document bytes are not uploaded to a server. ABA Model Rule 1.6(c) requires lawyers to make reasonable efforts to prevent unauthorized disclosure of or access to client information; processing locally is one option alongside properly vetted tools. You can verify network activity in your browser DevTools Network tab.",
                   "author": {
                     "@type": "Organization",
                     "@id": "https://www.legalbates.com/#organization",
@@ -334,7 +334,7 @@
                 "datePublished": "2026-12-07T12:00:00+00:00",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Drawing a black rectangle or highlight over sensitive PDF text in a standard editor only places a cosmetic annotation shape above intact characters. Any opposing counsel or third party can reveal concealed Social Security numbers, bank accounts, or medical diagnoses in seconds using Ctrl+A copy-paste, Ctrl+F search, or command-line utilities like pdftotext. Under FRCP Rule 5.2 and HIPAA Safe Harbor 45 CFR § 164.514(b), recoverable overlay redactions risk court sanctions, confidentiality breaches, and mandatory breach notifications. LegalBates prevents text recovery completely by rendering redacted pages locally via pdfjs-dist onto an offscreen HTML5 Canvas at selectable 150, 300, or 600 DPI resolution, burning solid #000000 pixels directly over staged coordinates, stripping original text operators from the content stream, and rebuilding a clean raster PDF via pdf-lib with XMP streams deleted so no underlying characters survive extraction.",
+                  "text": "Drawing a black rectangle or blur over PDF text in a standard editor only places a visual layer over intact characters. Anyone can recover concealed text using Ctrl+A copy-paste, Ctrl+F search, or extraction tools like pdftotext. LegalBates renders redacted pages onto an HTML5 Canvas at 150, 300, or 600 DPI, burns solid #000000 pixels over marked regions, and rebuilds a clean raster PDF via pdf-lib with XMP metadata removed. Always verify the exported PDF before filing or producing it.",
                   "author": {
                     "@type": "Organization",
                     "@id": "https://www.legalbates.com/#organization",
@@ -357,7 +357,7 @@
                 "datePublished": "2026-12-07T12:00:00+00:00",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "LegalBates supports continuous sequential Bates stamping (frequently spelled Bate stamp) across multi-file discovery productions up to 50 MB per PDF without manual page counting or external desktop software. Inside the Discovery Productions batch workflow, upload multiple exhibits in sequence and configure any litigation prefix such as PROD-, PLTF-, DEF-, or EXH-A-, optional confidentiality suffixes, starting integers, and 3 to 8 digits of zero-padding (for example, PROD-0000001 through PROD-0002450). Vector stamps embed cleanly inside 32pt to 36pt safe margins using Times-Roman, Helvetica, or Courier typography while preserving 100% of original searchable PDF text and internal hyperlinks under FRCP Rule 34 civil discovery workflows. Optional opaque white-backing pills keep numbers legible on dark scanned receipts or fax headers. Upon completion, LegalBates exports all stamped PDFs alongside a downloadable Chain-of-Custody Production Certificate documenting filenames, page counts, and exact sequential Bates ranges stamped inside local browser RAM.",
+                  "text": "Inside the Discovery Productions batch workflow, upload multiple PDFs in sequence and set a prefix (such as PROD-, PLTF-, DEF-, or EXH-A-), optional suffix, starting number, and 3 to 8 digits of zero-padding. Vector stamps sit inside 32pt–36pt margins using Times-Roman, Helvetica, or Courier while keeping original text searchable and hyperlinks intact. Optional white-backing boxes keep labels legible on dark scans, and a downloadable production log records filenames, page counts, and assigned Bates ranges.",
                   "author": {
                     "@type": "Organization",
                     "@id": "https://www.legalbates.com/#organization",
@@ -403,7 +403,7 @@
                 "datePublished": "2026-12-07T12:00:00+00:00",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "LegalBates gives litigation teams, solo attorneys, paralegals, healthcare compliance officers, and CPAs core Bates stamping, 300-DPI permanent redaction, court exhibit stickers, and metadata sanitization for $0 free forever, without per-seat software licenses, per-gigabyte hosting fees, account registration, or page watermarks. Desktop Adobe Acrobat Pro charges $239.88 per year per user (roughly $720 per seat over three years, or $3,598 for a five-user firm) to unlock Bates numbering and permanent redaction, while cloud e-discovery vendors such as Logikcull and Everlaw require uploading client records to third-party servers under recurring monthly matter subscriptions. Because LegalBates runs natively inside Chrome, Edge, Safari, and Firefox via WebAssembly, HTML5 Canvas, and Progressive Web App offline caching, small firms process confidential PDFs up to 50 MB directly on workstation hardware with zero onboarding delays, zero vendor lock-in, and zero remote retention exposure.",
+                  "text": "LegalBates is currently free to use in your browser with no account, signup, or watermarks, making it convenient for targeted filings, exhibit packets, and small-firm productions up to 50 MB per PDF. Desktop suites such as Adobe Acrobat Pro offer native file handling and selective vector text redaction under paid per-seat plans, while hosted e-discovery platforms such as Logikcull and Everlaw serve large multi-gigabyte productions with team review and load-file workflows. Choose the tool that matches your matter size, security requirements, and budget.",
                   "author": {
                     "@type": "Organization",
                     "@id": "https://www.legalbates.com/#organization",
@@ -493,7 +493,7 @@
         <section data-testid="what-is-legalbates-entity" aria-label="What is LegalBates?" class="mt-8 p-6 rounded-2xl border border-slate-200 bg-slate-50/80 space-y-2 text-left">
           <h2 class="text-lg font-bold text-slate-900">What is LegalBates?</h2>
           <p class="text-sm text-slate-700 leading-relaxed">
-            LegalBates is a free, zero-upload browser-native legal PDF and eDiscovery workspace engineered for litigators, paralegals, healthcare compliance officers, and CPAs. Built on client-side pdf-lib, pdfjs-dist, and HTML5 Canvas, it executes sequential Bates stamping, destructive 300-DPI raster redaction, court exhibit stickers, and forensic Document Info and XMP metadata scrubbing strictly inside local browser RAM on documents up to 50 MB without sending a single byte to external servers. Unlike cosmetic overlay editors that leave selectable text behind, LegalBates flattens redacted pages into text-free raster bitmaps to support FRCP Rule 5.2 privacy filings and HIPAA Safe Harbor de-identification across all 18 Protected Health Information identifiers (45 CFR § 164.514(b)). Progressive Web App caching enables full offline operation on desktop and mobile browsers, with zero accounts, zero daily caps, and zero watermarks—remaining completely free forever for every legal production, tax workpaper, and trial exhibit binder, verifiable directly in browser DevTools Network logs.
+            LegalBates is a free, browser-native legal PDF toolkit for litigators, paralegals, healthcare teams, and CPAs. Built on client-side pdf-lib, pdfjs-dist, and HTML5 Canvas, it runs sequential Bates stamping, 300-DPI raster redaction, court exhibit stickers, and Document Info/XMP metadata removal locally in browser memory on PDFs up to 50 MB without uploading document bytes to a server. Unlike overlay editors that leave selectable text behind, it flattens redacted pages into raster images. Offline caching lets desktop and mobile browsers keep working after load with no signup, no daily file caps, and no watermarks—users remain responsible for verifying redacted outputs against applicable court and privacy rules.
           </p>
         </section>
         <section aria-label="Common Legal Workflows" class="mt-12">
@@ -502,26 +502,26 @@
           <ul class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-700">
             <li><a href="/court-exhibits" title="Court Exhibits Preparation">Court Exhibits — EXHIBIT-A- prefix, top-right, Times-Roman 11pt</a></li>
             <li><a href="/discovery-productions" title="Discovery Productions">Discovery Productions — PROD- prefix, 7 digits, high-volume batch ready</a></li>
-            <li><a href="/redact-ssn-pii" title="Redact SSN and PII Workflow">Redact SSN and PII — Auto-detect US SSN, Aadhaar, emails, and phones</a></li>
+            <li><a href="/redact-ssn-pii-pdf" title="Redact SSN and PII PDF Tool">Redact SSN and PII — Auto-detect US SSN, Aadhaar, emails, and phones</a></li>
             <li><a href="/confidential-stamps" title="Confidential Stamps Preset">Confidential Stamps — CONFIDENTIAL- bottom-center, Courier 14pt</a></li>
             <li><a href="/financial-redaction" title="Financial Redaction Workflow">Financial Redaction — Account, ABA routing, SWIFT, and IBAN detection</a></li>
-            <li><a href="/hipaa-medical-records" title="HIPAA Medical Records Redaction">HIPAA Medical Records — PHI Safe Harbor 18 identifiers permanent redaction</a></li>
+            <li><a href="/tools/redact-medical-records-pdf" title="Redact Medical Records PDF">Medical Records Redaction — 18-identifier Safe Harbor review &amp; raster redaction</a></li>
           </ul>
         </section>
         <section aria-label="Guides and Legal Formatting Resources" class="mt-12">
           <h2 class="text-2xl font-bold text-slate-900">Guides &amp; Legal Formatting Resources</h2>
           <p class="text-sm text-slate-600">
-            Execute zero-upload browser Bates numbering, bate stamping, 300-DPI raster-flattened permanent PDF redaction, and Document Info / XMP metadata sanitization.
+            Local browser Bates numbering, 300-DPI raster-flattened PDF redaction, and Document Info / XMP metadata removal.
           </p>
           <ul class="mt-3 space-y-2 text-sm text-blue-600 font-semibold">
             <li><a href="/bates-numbering" title="Free Bates Numbering Tool">Free Bates Numbering &amp; Bates Stamping Tool for PDFs</a></li>
             <li><a href="/redact-pdf" title="Redact PDF Client-Side">Redact PDF Free Online — Permanent Client-Side PDF Redactor</a></li>
             <li><a href="/redact-text-in-pdf" title="Redact Text in PDF">Redact Text in PDF Permanently — Black Out SSNs &amp; Sensitive Info</a></li>
-            <li><a href="/strip-pdf-metadata" title="Strip PDF Metadata">Strip PDF Metadata &amp; XMP Data Free Locally</a></li>
+            <li><a href="/sanitize-pdf-metadata" title="Sanitize PDF Metadata">Remove PDF Metadata &amp; XMP Data Free Locally</a></li>
             <li><a href="/exhibit-sticker-pdf" title="Exhibit Sticker PDF Tool">Free PDF Exhibit Sticker &amp; Court Stamp Tool</a></li>
             <li><a href="/guides/bates-number-examples" title="Bates Number Examples">Bates Numbering Examples &amp; Legal Discovery Formatting Guide</a></li>
             <li><a href="/guides/bates-numbering-machine-history" title="History of Bates Numbering Machine">History of the Bates Numbering Machine (1891 Stamp to Browser eDiscovery)</a></li>
-            <li><a href="/guides/adobe-acrobat-redaction-bates-alternative" title="Adobe Acrobat Bates Alternative Guide">Free Browser Alternative to Adobe Acrobat Pro for Bates Stamping &amp; Redaction</a></li>
+            <li><a href="/guides/bates-numbering-without-adobe-acrobat" title="Bates Numbering Without Adobe Acrobat">Free Browser Alternative to Adobe Acrobat Pro for Bates Stamping &amp; Redaction</a></li>
             <li><a href="/guides/how-to-check-if-pdf-is-properly-redacted" title="How to Verify PDF Redaction">How to Verify a PDF Is Permanently Redacted (Prevent Un-Redaction Leaks)</a></li>
             <li><a href="/guides/how-to-add-bates-numbers-to-pdf" title="How to Add Bates Numbers to PDF">How to Add Bates Numbers to a PDF (Step-by-Step Guide &amp; Rules)</a></li>
           </ul>
@@ -534,11 +534,11 @@
             <a href="/bates-numbering" title="Free Bates Numbering Tool">Bates Numbering</a>
             <a href="/redact-pdf" title="Redact PDF Client-Side">Permanent PDF Redaction</a>
             <a href="/redact-text-in-pdf" title="Redact Text in PDF">Redact Text in PDF</a>
-            <a href="/strip-pdf-metadata" title="Strip PDF Metadata">Strip PDF Metadata</a>
+            <a href="/sanitize-pdf-metadata" title="Sanitize PDF Metadata">Sanitize PDF Metadata</a>
             <a href="/exhibit-sticker-pdf" title="Exhibit Sticker PDF Tool">Exhibit Sticker PDF</a>
             <a href="/guides/bates-number-examples" title="Bates Number Examples">Bates Examples</a>
             <a href="/guides/bates-numbering-machine-history" title="History of Bates Numbering Machine">Bates Machine History</a>
-            <a href="/guides/adobe-acrobat-redaction-bates-alternative" title="Adobe Acrobat Bates Alternative Guide">Adobe Alternative</a>
+            <a href="/guides/bates-numbering-without-adobe-acrobat" title="Bates Numbering Without Adobe Acrobat">Adobe Alternative</a>
             <a href="/guides/how-to-check-if-pdf-is-properly-redacted" title="How to Verify PDF Redaction">Verify PDF Redaction</a>
             <a href="/about" title="About LegalBates">About</a>
             <a href="/privacy" title="Privacy Policy">Privacy Policy</a>

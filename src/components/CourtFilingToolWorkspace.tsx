@@ -13,7 +13,6 @@ import {
   ShieldAlert,
   Upload,
 } from 'lucide-react';
-import { PDFDocument } from 'pdf-lib';
 import {
   clampPaddingDigits,
   MAX_PDF_FILE_SIZE_BYTES,
@@ -115,6 +114,7 @@ export const CourtFilingToolWorkspace: React.FC<CourtFilingToolWorkspaceProps> =
 
   const inspectAndLoadPdfBytes = useCallback(
     async (bytes: Uint8Array, name: string) => {
+      const { PDFDocument } = await import('pdf-lib');
       const pdfDoc = await PDFDocument.load(bytes);
       const pages = pdfDoc.getPages();
       const pageDimensions = pages.map((p) => {

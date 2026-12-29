@@ -301,13 +301,6 @@ export const CORE_LEGAL_TOOL_LINKS: RelatedToolLink[] = [
     category: 'Discovery & Redaction',
   },
   {
-    label: 'Strip PDF Metadata & XMP',
-    title: 'Strip PDF Metadata',
-    route: '/strip-pdf-metadata',
-    subtext: 'Remove /Author, /Creator, /Producer, timestamps & Adobe XMP XML locally',
-    category: 'Discovery & Redaction',
-  },
-  {
     label: 'Metadata & XMP Sanitization',
     title: 'Sanitize PDF Metadata',
     route: '/sanitize-pdf-metadata',
@@ -426,13 +419,13 @@ const CURATED_RELATED_ROUTES_BY_PATH: Record<string, string[]> = {
     '/privilege-watermark-pdf',
   ],
   '/redact-pdf': [
-    '/strip-pdf-metadata',
+    '/sanitize-pdf-metadata',
     '/redact-text-in-pdf',
     '/bates-numbering',
     '/privilege-watermark-pdf',
   ],
   '/redact-text-in-pdf': [
-    '/strip-pdf-metadata',
+    '/sanitize-pdf-metadata',
     '/redact-pdf',
     '/bates-numbering',
     '/privilege-watermark-pdf',
@@ -441,7 +434,7 @@ const CURATED_RELATED_ROUTES_BY_PATH: Record<string, string[]> = {
     '/redact-pdf',
     '/merge-court-exhibits',
     '/exhibit-sticker-pdf',
-    '/strip-pdf-metadata',
+    '/sanitize-pdf-metadata',
   ],
   '/strip-pdf-metadata': [
     '/redact-pdf',
@@ -453,18 +446,18 @@ const CURATED_RELATED_ROUTES_BY_PATH: Record<string, string[]> = {
     '/merge-court-exhibits',
     '/bates-numbering',
     '/redact-pdf',
-    '/strip-pdf-metadata',
+    '/sanitize-pdf-metadata',
   ],
   '/sanitize-pdf-metadata': [
-    '/strip-pdf-metadata',
     '/redact-pdf',
     '/evidence-photo-prep',
     '/bates-numbering',
+    '/privilege-watermark-pdf',
   ],
   '/privilege-watermark-pdf': [
     '/bates-numbering',
     '/redact-pdf',
-    '/strip-pdf-metadata',
+    '/sanitize-pdf-metadata',
     '/merge-court-exhibits',
   ],
   '/merge-court-exhibits': [
@@ -587,13 +580,13 @@ export function getWorkflowHandoffForRoute(route: string): WorkflowHandoffLink {
     },
     '/redact-pdf': {
       label: 'Next Step: Strip Hidden PDF Metadata & XMP Data →',
-      title: 'Strip PDF Metadata',
-      route: '/strip-pdf-metadata',
+      title: 'Sanitize PDF Metadata',
+      route: '/sanitize-pdf-metadata',
     },
     '/redact-text-in-pdf': {
       label: 'Next Step: Strip Hidden PDF Metadata & XMP Data →',
-      title: 'Strip PDF Metadata',
-      route: '/strip-pdf-metadata',
+      title: 'Sanitize PDF Metadata',
+      route: '/sanitize-pdf-metadata',
     },
     '/strip-pdf-metadata': {
       label: 'Next Step: Stamp Privilege & Confidentiality Banners →',
@@ -607,8 +600,8 @@ export function getWorkflowHandoffForRoute(route: string): WorkflowHandoffLink {
     },
     '/privilege-watermark-pdf': {
       label: 'Next Step: Strip Hidden PDF Metadata Before Filing →',
-      title: 'Strip PDF Metadata',
-      route: '/strip-pdf-metadata',
+      title: 'Sanitize PDF Metadata',
+      route: '/sanitize-pdf-metadata',
     },
     '/split-discovery-pdf': {
       label: 'Next Step: Apply Sequential Bates Numbering →',

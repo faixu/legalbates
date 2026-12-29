@@ -206,7 +206,9 @@ export default defineConfig(() => {
           }
 
           const distIndexHtmlPath = path.resolve(distDir, 'index.html');
-          const prerenderRoutes = Array.from(new Set([...ALL_PUBLISHED_SITEMAP_ROUTES]));
+          const prerenderRoutes = Array.from(new Set([...ALL_PUBLISHED_SITEMAP_ROUTES])).filter(
+            (r) => !CONSOLIDATED_CANONICAL_MAP[r]
+          );
           if (fs.existsSync(distIndexHtmlPath)) {
             const baseTemplate = fs.readFileSync(distIndexHtmlPath, 'utf-8');
             for (const route of prerenderRoutes) {
@@ -244,7 +246,7 @@ export default defineConfig(() => {
           }
 
           // Generate route-specific _redirects so static hosts serve each prerendered route's HTML file,
-          // permanently redirect retired generic utility URLs to their closest relevant canonical page,
+          // permanently redirect consolidated duplicate routes (301) and retired generic utility URLs (410),
           // and return a real HTTP 404 (never a 200 SPA fallback) for missing pages.
           const retiredStaticRedirects = [
             ...Object.entries(CONSOLIDATED_CANONICAL_MAP).map(

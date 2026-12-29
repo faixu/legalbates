@@ -204,11 +204,11 @@
       "auth": "none"
     },
     {
-      "identifier": "urn:air:legalbates.com:tools:strip-pdf-metadata",
-      "displayName": "Strip PDF Metadata & XMP Data",
+      "identifier": "urn:air:legalbates.com:tools:sanitize-pdf-metadata",
+      "displayName": "PDF Metadata & XMP Sanitizer",
       "type": "text/html",
       "mediaType": "text/html",
-      "url": "https://www.legalbates.com/strip-pdf-metadata",
+      "url": "https://www.legalbates.com/sanitize-pdf-metadata",
       "description": "Remove /Author, /Creator, /Producer, timestamps, Adobe XMP /Metadata packets, and /PieceInfo dictionaries locally via pdf-lib with zero uploads.",
       "representativeQueries": [
         "Strip hidden metadata and author name from a PDF locally",
@@ -278,17 +278,17 @@
         "Who invented the Bates numbering machine and when?",
         "Why is it called Bates stamping in legal discovery?",
         "History of mechanical Bates stamps to modern digital PDF e-discovery",
-        "Difference between Bate stamp and Bates numbering origin"
+        "Evolution from mechanical Bates machines to digital PDF e-discovery"
       ],
       "category": "Litigation History & Workflow Guide",
       "auth": "none"
     },
     {
       "identifier": "urn:air:legalbates.com:guides:adobe-acrobat-alternative",
-      "displayName": "Free Browser Alternative to Adobe Acrobat Pro",
+      "displayName": "Bates Numbering Without Adobe Acrobat",
       "type": "text/html",
       "mediaType": "text/html",
-      "url": "https://www.legalbates.com/guides/adobe-acrobat-redaction-bates-alternative",
+      "url": "https://www.legalbates.com/guides/bates-numbering-without-adobe-acrobat",
       "description": "Objective comparison of Adobe Acrobat Pro, Foxit PDF Editor Pro, Kofax/Tungsten Power PDF, and LegalBates client-side workflows.",
       "representativeQueries": [
         "Best free alternative to Adobe Acrobat Pro for Bates numbering",
@@ -316,22 +316,6 @@
       "auth": "none"
     },
     {
-      "identifier": "urn:air:legalbates.com:tools:sanitize-pdf-metadata",
-      "displayName": "PDF Metadata & XMP Sanitizer",
-      "type": "text/html",
-      "mediaType": "text/html",
-      "url": "https://www.legalbates.com/sanitize-pdf-metadata",
-      "description": "Strips Document Info keys (/Author, /Creator, /Producer, timestamps), XMP /Metadata XML streams, and /PieceInfo locally.",
-      "representativeQueries": [
-        "Sanitize PDF metadata and XMP streams before discovery production",
-        "Inspect and remove hidden PDF author and producer properties locally",
-        "Scrub confidential drafting metadata from court filing PDFs",
-        "Zero-upload PDF metadata cleaner for law firms"
-      ],
-      "category": "Metadata Privacy",
-      "auth": "none"
-    },
-    {
       "identifier": "urn:air:legalbates.com:tools:merge-court-exhibits",
       "displayName": "Court Exhibit Merger & Slip-Sheets",
       "type": "text/html",
@@ -348,11 +332,11 @@
       "auth": "none"
     },
     {
-      "identifier": "urn:air:legalbates.com:tools:bates-stamp-court-exhibits",
-      "displayName": "Bates Stamp Court Exhibits Preset",
+      "identifier": "urn:air:legalbates.com:tools:court-exhibits",
+      "displayName": "Court Exhibits Preparation Preset",
       "type": "text/html",
       "mediaType": "text/html",
-      "url": "https://www.legalbates.com/bates-stamp-court-exhibits",
+      "url": "https://www.legalbates.com/court-exhibits",
       "description": "Pre-configured EXH- prefix, 4-digit padding, and bottom-right placement for trial exhibits.",
       "representativeQueries": [
         "Bates stamp court exhibits with EXH-0001 bottom-right preset",
@@ -406,8 +390,8 @@
       "summary": "Combines multiple court exhibits with automated separator slip-sheets, bookmarks, and continuous Bates numbering."
     },
     {
-      "name": "Bates Stamp Court Exhibits Preset",
-      "url": "https://www.legalbates.com/bates-stamp-court-exhibits",
+      "name": "Court Exhibits Preparation Preset",
+      "url": "https://www.legalbates.com/court-exhibits",
       "category": "Workflow Preset",
       "summary": "Pre-configured EXH- prefix, 4-digit padding, and bottom-right placement for trial exhibits."
     },

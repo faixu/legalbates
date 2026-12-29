@@ -636,7 +636,9 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
         : `https://www.legalbates.com${route}`;
     assert.ok(llmsTxt.includes(canonical), `Expected primary canonical ${canonical} in public/llms.txt`);
   }
+  const { CONSOLIDATED_CANONICAL_MAP } = await import('../data/seoRoutesRegistry');
   for (const route of ALL_PUBLISHED_SITEMAP_ROUTES) {
+    if (CONSOLIDATED_CANONICAL_MAP[route]) continue;
     const canonical =
       route === '/'
         ? 'https://www.legalbates.com/'
@@ -824,10 +826,11 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
     assert.ok(def.faqs.length >= 4);
     if (consolidatedHighIntentSet.has(route)) {
       assert.ok(!sitemapXmlText.includes(`<loc>https://www.legalbates.com${route}</loc>`));
+      assert.ok(!homeHtml.includes(`href="${route}"`));
     } else {
       assert.ok(sitemapXmlText.includes(`<loc>https://www.legalbates.com${route}</loc>`));
+      assert.ok(homeHtml.includes(`href="${route}"`));
     }
-    assert.ok(homeHtml.includes(`href="${route}"`));
     const graph = buildRouteJsonLdGraph(route)['@graph'] as Array<Record<string, unknown>>;
     const expectedRouteSchemaType = route.startsWith('/guides/') ? 'BreadcrumbList' : 'WebApplication';
     const appSchemaNodes = graph.filter(
@@ -1023,7 +1026,7 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
     assert.equal(manifest.resources.ard_manifest, 'https://www.legalbates.com/.well-known/ard.json', `${label} ard_manifest`);
     assert.equal(manifest.resources.llms_txt, 'https://www.legalbates.com/llms.txt', `${label} llms_txt`);
     assert.ok(Array.isArray(manifest.entries) && manifest.entries.length === 7, `${label} must list 7 machine-consumable ARD entries`);
-    assert.ok(Array.isArray(manifest.human_pages) && manifest.human_pages.length === 15, `${label} must separate 15 text/html pages into human_pages`);
+    assert.ok(Array.isArray(manifest.human_pages) && manifest.human_pages.length === 14, `${label} must separate 14 text/html pages into human_pages`);
     assert.ok(!JSON.stringify(manifest).includes('LegalPDFTools'), `${label} must not reference legacy brand`);
     assert.ok(!JSON.stringify(manifest).includes('/ocr-pdf'), `${label} must not reference removed /ocr-pdf route`);
 
@@ -1213,8 +1216,9 @@ test('URL structure best practices: lowercase hyphenated paths, zero fragments/u
     ),
     'vercel.json must not contain a catch-all rewrite to /index.html (causes soft-404 HTTP 200 on missing pages)'
   );
+  const { CONSOLIDATED_CANONICAL_MAP: consolidatedMap } = await import('../data/seoRoutesRegistry');
   for (const route of ALL_PUBLISHED_SITEMAP_ROUTES) {
-    if (route === '/') continue;
+    if (route === '/' || consolidatedMap[route]) continue;
     assert.ok(
       vercelConfig.rewrites.some(
         (r: { source?: string; destination?: string }) =>
@@ -1341,7 +1345,15 @@ test('SEO Audit Priority Fixes 1-6: sitemap reconciliation, Guides/Home demand c
   const vercelConfig = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'vercel.json'), 'utf-8'));
   const expectedAliasRedirects = [
     { source: '/remove-pdf-metadata', destination: '/sanitize-pdf-metadata' },
+    { source: '/strip-pdf-metadata', destination: '/sanitize-pdf-metadata' },
+    { source: '/remove-pdf-metadata-before-filing', destination: '/sanitize-pdf-metadata' },
+    { source: '/redact-ssn-pii', destination: '/redact-ssn-pii-pdf' },
     { source: '/hipaa-pdf-redaction', destination: '/tools/redact-medical-records-pdf' },
+    { source: '/hipaa-compliant-pdf-redaction', destination: '/tools/redact-medical-records-pdf' },
+    { source: '/hipaa-medical-records', destination: '/tools/redact-medical-records-pdf' },
+    { source: '/compare/adobe-acrobat-bates-stamping-alternative', destination: '/compare/legalbates-vs-adobe-acrobat' },
+    { source: '/guides/adobe-acrobat-redaction-bates-alternative', destination: '/guides/bates-numbering-without-adobe-acrobat' },
+    { source: '/bates-stamp-court-exhibits', destination: '/court-exhibits' },
   ];
   for (const exp of expectedAliasRedirects) {
     assert.ok(
@@ -1349,9 +1361,9 @@ test('SEO Audit Priority Fixes 1-6: sitemap reconciliation, Guides/Home demand c
         (r: { source?: string; destination?: string; permanent?: boolean; statusCode?: number }) =>
           r.source === exp.source &&
           r.destination === exp.destination &&
-          (r.permanent === true || r.statusCode === 308)
+          r.statusCode === 301
       ),
-      `Expected permanent (308) redirect ${exp.source} -> ${exp.destination} in vercel.json`
+      `Expected direct 301 redirect ${exp.source} -> ${exp.destination} in vercel.json`
     );
   }
   for (const retiredGenericRoute of ['/repair-pdf', '/merge-pdf', '/add-page-numbers-pdf', '/watermark-pdf', '/word-to-pdf']) {
@@ -1387,9 +1399,9 @@ test('SEO Audit Priority Fixes 1-6: sitemap reconciliation, Guides/Home demand c
   );
 
   const homeDef = getRouteSeoPageDefinition('/');
-  const batesHomeFaq = homeDef.faqs.find((f) => /bates stamping/i.test(f.question) && /bates stamp a pdf/i.test(f.question));
-  assert.ok(batesHomeFaq, 'Expected homepage FAQ covering Bates stamping and Bates stamp PDF');
-  assert.ok(/Bate stamp/i.test(batesHomeFaq!.answer), 'Expected Bates FAQ to clarify Bate stamp spelling');
+  const batesHomeFaq = homeDef.faqs.find((f) => /bates stamping|bates numbering|bates stamp/i.test(f.question));
+  assert.ok(batesHomeFaq, 'Expected homepage FAQ covering Bates numbering / stamping');
+  assert.ok(!/frequently spelled.*Bate stamp/i.test(batesHomeFaq!.answer), 'Expected "frequently spelled Bate stamp" copy to be removed');
 
   // Fix 3: /redact-pdf self-canonical, indexable, not redirected, linked with "permanent PDF redaction"
   const redactIdx = getRouteIndexability('/redact-pdf');
@@ -2296,7 +2308,7 @@ test('GSC CTR Optimization Audit: exact sharpened metadata, duplicate-intent can
     '/bates-stamp-pdf': {
       title: 'Free Bates Stamp PDF Online — No Upload | LegalBates',
       description:
-        'Add sequential Bates numbers, custom prefixes, and exhibit stamps to PDFs locally in your browser. Zero file uploads, free forever, no signup required.',
+        'Add sequential Bates numbers, custom prefixes, and exhibit stamps to PDFs locally in your browser. Zero file uploads, free to use, no signup required.',
     },
     '/court-exhibits': {
       title: 'Court Exhibit Slip Sheets & PDF Exhibit Assembler (Free)',
@@ -2375,7 +2387,7 @@ test('GSC CTR Optimization Audit: exact sharpened metadata, duplicate-intent can
   for (const r of ['/bates-stamp-pdf', '/redact-pdf', '/sanitize-pdf-metadata', '/merge-court-exhibits', '/court-exhibits', '/discovery-productions', '/bates-numbering']) {
     assert.equal(getSitemapPriority(r), '0.95', `Expected 0.95 priority on ${r}`);
   }
-  for (const r of ['/privilege-watermark-pdf', '/split-discovery-pdf', '/exhibit-sticker-pdf', '/bates-stamp-court-exhibits', '/redact-ssn-pii-pdf', '/tools/redact-medical-records-pdf', '/financial-redaction', '/bates-numbering-guide', '/pdf-redaction-guide', '/research/state-of-client-side-pdf-security-2026']) {
+  for (const r of ['/privilege-watermark-pdf', '/split-discovery-pdf', '/exhibit-sticker-pdf', '/redact-ssn-pii-pdf', '/tools/redact-medical-records-pdf', '/financial-redaction', '/bates-numbering-guide', '/pdf-redaction-guide', '/research/state-of-client-side-pdf-security-2026']) {
     assert.equal(getSitemapPriority(r), '0.90', `Expected 0.90 priority on ${r}`);
   }
   for (const r of ['/guides/why-black-boxes-fail-pdf-redaction', '/guides/how-to-bates-stamp-a-pdf-for-court-exhibits', '/compare/legalbates-vs-adobe-acrobat', '/compare/all-tools']) {
@@ -2478,7 +2490,6 @@ test('AEO & GEO Audit: deduplicated llms.txt with Entity & Verification, Softwar
     'pdf-lib',
     'pdfjs-dist',
     'HTML5 Canvas',
-    'Free forever',
     'contact@legalbates.com',
   ]) {
     assert.ok(

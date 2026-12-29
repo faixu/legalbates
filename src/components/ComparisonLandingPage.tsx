@@ -20,6 +20,7 @@ import {
   type ComparisonRoute,
 } from '../data/asymmetricSeoData';
 import { getDescriptiveLinkTitle } from '../data/linkTitles';
+import { CONSOLIDATED_CANONICAL_MAP } from '../data/seoRoutesRegistry';
 import { HOW_WE_TESTED_DISCLOSURE } from '../data/authors';
 import { ToolBreadcrumbs } from './InternalLinkingSection';
 import { ZeroUploadProofBadge } from './ZeroUploadProofBadge';
@@ -97,14 +98,12 @@ export const ComparisonLandingPage: React.FC<ComparisonLandingPageProps> = ({
           data-testid="comparison-route-switcher"
           className="pt-4 flex flex-wrap items-center justify-center gap-2"
         >
-          {COMPARISON_ROUTES.map((cmpRoute) => {
+          {COMPARISON_ROUTES.filter((cmpRoute) => !CONSOLIDATED_CANONICAL_MAP[cmpRoute]).map((cmpRoute) => {
             const cmp = COMPARISON_PAGES[cmpRoute];
             const isActive = cmpRoute === route;
             const shortLabel =
               cmpRoute === '/compare/all-tools'
                 ? 'All Competitors Matrix'
-                : cmpRoute === '/compare/adobe-acrobat-bates-stamping-alternative'
-                ? 'Acrobat Alternative'
                 : cmp.h1.split(':')[0].replace('LegalBates vs. ', 'vs. ');
             return (
               <a

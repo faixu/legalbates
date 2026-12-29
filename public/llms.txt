@@ -26,8 +26,8 @@ For complete architecture specifications, comparison tables, FAQs, and technical
 
 ## Legal Workflows & High-Intent Presets
 
-- [Redact SSN & PII PDF Preset](https://www.legalbates.com/redact-ssn-pii-pdf): Pre-configured permanent SSN, Aadhaar, phone, and email redaction workflow with high-DPI page flattening for FRCP 5.2 compliance.
-- [Redact medical records in PDF](https://www.legalbates.com/tools/redact-medical-records-pdf): Permanently burn-in redactions for HIPAA Safe Harbor 18 PHI identifiers (45 CFR 164.514(b)(2)) and strip metadata from medical PDFs 100% offline inside your browser so patient PHI never leaves your device.
+- [Redact SSN & PII PDF Preset](https://www.legalbates.com/redact-ssn-pii-pdf): Pre-configured SSN, Aadhaar, phone, and email redaction workflow with high-DPI page flattening to help prepare filings under FRCP Rule 5.2 (does not guarantee compliance).
+- [Redact medical records in PDF](https://www.legalbates.com/tools/redact-medical-records-pdf): Burn-in raster redactions to assist with HIPAA Safe Harbor 18 PHI identifier review (45 CFR 164.514(b)(2)) and strip metadata locally inside your browser—verify redacted files manually before disclosure.
 - [Court Exhibits Workflow](https://www.legalbates.com/court-exhibits): Practice preset applying `EXHIBIT-A-` numbering in top-right Times-Roman 11pt for trial exhibit binders.
 - [Discovery Productions Workflow](https://www.legalbates.com/discovery-productions): High-volume Rule 34 production preset with `PROD-` prefix, 7-digit zero-padding, and continuous multi-file sequencing.
 - [Confidential Stamps Workflow](https://www.legalbates.com/confidential-stamps): Pre-configured `CONFIDENTIAL-` bottom-center Courier 14pt protective-order stamping preset.
@@ -86,7 +86,7 @@ For complete architecture specifications, comparison tables, FAQs, and technical
 
 - [About LegalBates](https://www.legalbates.com/about): Engineering mission, local browser processing architecture, and legal editorial standards.
 - [Author Profile: Faisal Hassan Dar](https://www.legalbates.com/author/faisal-hassan-dar): Creator and lead software engineer profile (`@faixu`) listing all published LegalBates technical guides, engineering benchmarks, and client-side PDF architecture work.
-- [Privacy Policy](https://www.legalbates.com/privacy): Zero-upload processing guarantee confirming client PDFs never leave browser memory.
+- [Privacy Policy](https://www.legalbates.com/privacy): Explains local browser processing behavior and confirms client PDFs are not uploaded to LegalBates servers.
 - [Terms of Use](https://www.legalbates.com/terms): Usage terms and disclaimers for LegalBates client-side document tools.
 - [Contact LegalBates](https://www.legalbates.com/contact): Direct support and compliance contact (`contact@legalbates.com`).
 - [All Legal PDF Tools & Utilities Directory](https://www.legalbates.com/tools): Complete launch directory of all LegalBates browser-native Bates, redaction, metadata, and exhibit utilities.
@@ -103,6 +103,6 @@ For complete architecture specifications, comparison tables, FAQs, and technical
 
 - **Founder & Developer:** [Faisal Hassan Dar](https://www.legalbates.com/author/faisal-hassan-dar) (`@faixu`)
 - **Architecture:** 100% Client-Side Browser RAM (`pdf-lib`, `pdfjs-dist`, HTML5 Canvas); zero server-side file storage or transmission.
-- **Pricing:** Free forever, no account signup required.
+- **Pricing:** Currently free to use, no account signup required.
 - **Contact:** `contact@legalbates.com`
 

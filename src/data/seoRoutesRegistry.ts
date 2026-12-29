@@ -474,8 +474,8 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
         route: '/sanitize-pdf-metadata',
       },
       {
-        anchorText: 'HIPAA Medical Records Redaction',
-        route: '/hipaa-medical-records',
+        anchorText: 'Redact medical records in PDF',
+        route: '/tools/redact-medical-records-pdf',
       },
       {
         anchorText: 'How to Add Bates Numbers to a PDF Guide',
@@ -872,7 +872,7 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
     secondaryLinks: [
       {
         anchorText: 'Redact SSN and PII',
-        route: '/redact-ssn-pii',
+        route: '/redact-ssn-pii-pdf',
       },
       {
         anchorText: 'Redact Medical Records, HIPAA PHI & SSNs',
@@ -1184,8 +1184,8 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
     },
     secondaryLinks: [
       {
-        anchorText: 'Free Browser Alternative to Adobe Acrobat Pro',
-        route: '/guides/adobe-acrobat-redaction-bates-alternative',
+        anchorText: 'Bates Numbering Without Adobe Acrobat',
+        route: '/guides/bates-numbering-without-adobe-acrobat',
       },
       {
         anchorText: 'Free Online PDF Redactor (Permanent Burn-In)',
@@ -1510,8 +1510,8 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
         route: '/redact-text-in-pdf',
       },
       {
-        anchorText: 'Free Browser Alternative to Adobe Acrobat Pro',
-        route: '/guides/adobe-acrobat-redaction-bates-alternative',
+        anchorText: 'Bates Numbering Without Adobe Acrobat',
+        route: '/guides/bates-numbering-without-adobe-acrobat',
       },
     ],
     sections: [
@@ -2083,11 +2083,11 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
     route: '/bates-stamp-pdf',
     title: 'Free Bates Stamp PDF Online — No Upload | LegalBates',
     description:
-      'Add sequential Bates numbers, custom prefixes, and exhibit stamps to PDFs locally in your browser. Zero file uploads, free forever, no signup required.',
+      'Add sequential Bates numbers, custom prefixes, and exhibit stamps to PDFs locally in your browser. Zero file uploads, free to use, no signup required.',
     h1: 'Bates Stamp PDF Online — Add Numbers & Download Instantly',
     heroBadge: 'Instant PDF Bates Stamper • No Watermarks · 100% Client-Side',
     subtitle:
-      'Add custom prefixes (EXH-, PROD-, DEF-), 3 to 8 digit zero-padding, and download clean court-ready PDFs directly in your browser. No watermarks, no daily limits, free forever.',
+      'Add custom prefixes (EXH-, PROD-, DEF-), 3 to 8 digit zero-padding, and download clean court-ready PDFs directly in your browser. No watermarks, no daily limits.',
     primaryKeyword: 'free bates stamp pdf online',
     secondaryKeywords: ['sequential bates numbering tool', 'custom prefix zero padded bates stamp'],
     whenToUse:
@@ -2186,7 +2186,7 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       'client side pdf redaction',
     ],
     whenToUse:
-      'Use /redact-pdf when you need a general-purpose, full-document 300-DPI raster PDF redactor that combines multi-category regex scanning, custom keyword lists, and manual freehand blackout boxes across mixed litigation contracts, transcripts, or discovery packets. If you specifically need targeted text-stream vs. black-box comparison (/redact-text-in-pdf), FRCP Rule 5.2 court SSN/financial redaction (/redact-ssn-pii-pdf), or 18-identifier HIPAA medical chart de-identification (/hipaa-compliant-pdf-redaction), choose those specialized workspaces.',
+      'Use /redact-pdf when you need a general-purpose, full-document 300-DPI raster PDF redactor that combines multi-category regex scanning, custom keyword lists, and manual freehand blackout boxes across mixed litigation contracts, transcripts, or discovery packets. If you specifically need targeted text-stream vs. black-box comparison (/redact-text-in-pdf), FRCP Rule 5.2 court SSN/financial redaction (/redact-ssn-pii-pdf), or 18-identifier medical chart de-identification (/tools/redact-medical-records-pdf), choose those specialized workspaces.',
     uniqueWorkflowExample: {
       title: 'General Commercial Litigation Contract & Board Minutes Redaction',
       scenario:
@@ -2243,10 +2243,10 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
         description: 'Perform a deep catalog-level metadata audit without flattening page text.',
       },
       {
-        roleLabel: 'Fast Document Info Scrub',
-        anchorText: 'fast removal of Document Info keys (Author, Title, Creator, Producer, dates)',
-        route: '/strip-pdf-metadata',
-        description: 'Quickly clear standard PDF header properties prior to serving discovery.',
+        roleLabel: 'Metadata & XMP Sanitization',
+        anchorText: 'clear Document Info keys and XMP metadata locally',
+        route: '/sanitize-pdf-metadata',
+        description: 'Clear standard PDF header properties and hidden XMP streams prior to serving discovery.',
       },
       {
         roleLabel: 'Verification Guide',
@@ -2298,7 +2298,7 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       'black out ssn in pdf',
     ],
     whenToUse:
-      'Use /redact-text-in-pdf when your primary goal is destroying selectable PDF text streams and replacing unsafe cosmetic black annotation boxes, highlighter masks, or reversible blur filters that leave hidden text copy-pasteable via Ctrl+A or pdftotext. For court-specific FRCP Rule 5.2 filings use /redact-ssn-pii-pdf, for HIPAA clinical charts use /hipaa-compliant-pdf-redaction, and for general multi-category document redaction use /redact-pdf.',
+      'Use /redact-text-in-pdf when your primary goal is destroying selectable PDF text streams and replacing unsafe cosmetic black annotation boxes, highlighter masks, or reversible blur filters that leave hidden text copy-pasteable via Ctrl+A or pdftotext. For court-specific FRCP Rule 5.2 filings use /redact-ssn-pii-pdf, for medical charts use /tools/redact-medical-records-pdf, and for general multi-category document redaction use /redact-pdf.',
     uniqueWorkflowExample: {
       title: 'Fixing a "Black-Boxed" Deposition Transcript Before Public Release',
       scenario:
@@ -2343,15 +2343,15 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
         description: 'Use the pre-configured FRCP Rule 5.2 workspace for SSNs, taxpayer IDs, and birthdates.',
       },
       {
-        roleLabel: 'HIPAA Safe Harbor PHI',
-        anchorText: 'de-identifying medical charts under HIPAA Safe Harbor (45 CFR § 164.514(b))',
-        route: '/hipaa-compliant-pdf-redaction',
-        description: 'De-identify clinical records across all 18 HIPAA Safe Harbor PHI categories.',
+        roleLabel: 'Medical Records & PHI',
+        anchorText: 'redact medical records and PHI identifiers locally',
+        route: '/tools/redact-medical-records-pdf',
+        description: 'Review and redact clinical records across the 18 HIPAA Safe Harbor PHI categories.',
       },
       {
-        roleLabel: 'Fast Document Info Scrub',
-        anchorText: 'fast removal of Document Info keys (Author, Title, Creator, Producer, dates)',
-        route: '/strip-pdf-metadata',
+        roleLabel: 'Metadata & XMP Scrub',
+        anchorText: 'remove Document Info keys (Author, Title, Creator, Producer, dates)',
+        route: '/sanitize-pdf-metadata',
         description: 'Strip Author, Title, Creator, Producer, and timestamps after redacting text.',
       },
       {
@@ -2400,7 +2400,7 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
     h1: 'Free Bates Stamping & PDF Bates Numbering Tool — Sequential Discovery',
     heroBadge: 'Canonical Bates Hub · No Watermarks · PLTF-000001 Preset',
     subtitle:
-      'Run continuous sequential Bates numbering and Bates stamping across single files or multi-PDF discovery batches with PLTF-000001 prefixes, 32pt safe margins, and Chain-of-Custody logs locally. No watermarks, no daily limits, free forever.',
+      'Run continuous sequential Bates numbering and Bates stamping across single files or multi-PDF discovery batches with PLTF-000001 prefixes, 32pt safe margins, and Chain-of-Custody logs locally. No watermarks, no daily limits.',
     primaryKeyword: 'bates numbering',
     secondaryKeywords: [
       'bates stamp',
@@ -2462,8 +2462,8 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       },
       {
         roleLabel: 'Adobe Alternative',
-        anchorText: 'Free Browser Alternative to Adobe Acrobat Pro for Bates & Redaction',
-        route: '/guides/adobe-acrobat-redaction-bates-alternative',
+        anchorText: 'Bates Numbering Without Adobe Acrobat',
+        route: '/guides/bates-numbering-without-adobe-acrobat',
         description: 'Compare Adobe Acrobat Pro, Foxit, and Kofax against LegalBates’s zero-install workflow.',
       },
       {
@@ -2511,7 +2511,7 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
     h1: 'Strip PDF Author, Creator & Properties Locally in Seconds',
     heroBadge: 'Fast Document Info Cleanup · No Watermarks · Author, Creator & Dates',
     subtitle:
-      'Fast one-click removal of the 8 standard PDF Document Info keys (/Author, /Title, /Subject, /Keywords, /Creator, /Producer, /CreationDate, /ModDate) locally. No watermarks, no daily limits, free forever.',
+      'Fast one-click removal of the 8 standard PDF Document Info keys (/Author, /Title, /Subject, /Keywords, /Creator, /Producer, /CreationDate, /ModDate) locally. No watermarks, no daily limits.',
     primaryKeyword: 'strip pdf metadata',
     secondaryKeywords: [
       'pdf metadata remover',
@@ -2877,7 +2877,7 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
     h1: 'PDF Metadata Sanitizer — Clean XMP, Hidden Layers & Revisions',
     heroBadge: 'Deep Forensic Catalog Sanitization • No Watermarks · XMP & /PieceInfo',
     subtitle:
-      'Deep forensic removal of embedded Adobe XMP XML catalog streams (/Metadata), application-private /PieceInfo dictionaries, and hidden incremental revision artifacts before discovery production. No watermarks, no daily limits, free forever.',
+      'Deep forensic removal of embedded Adobe XMP XML catalog streams (/Metadata), application-private /PieceInfo dictionaries, and hidden incremental revision artifacts before discovery production. No watermarks, no daily limits.',
     primaryKeyword: 'remove pdf metadata',
     secondaryKeywords: [
       'strip pdf metadata online',
@@ -2887,7 +2887,7 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       'sanitize pdf for legal discovery',
     ],
     whenToUse:
-      'Use /sanitize-pdf-metadata when preparing FRCP Rule 34 discovery productions or sensitive regulatory responses that require deep catalog-level purging of embedded XMP XML packets (/Metadata), private desktop editor dictionaries (/PieceInfo), and incremental revision history. If you only need a quick one-click scrub of standard Document Info header properties (Author, Title, Creator, Producer, dates), use /strip-pdf-metadata instead.',
+      'Use /sanitize-pdf-metadata for both quick Document Info header cleanup (Author, Title, Creator, Producer, dates) before emailing briefs and deeper catalog-level purging of embedded XMP XML packets (/Metadata), private desktop editor dictionaries (/PieceInfo), and incremental revision history.',
     uniqueWorkflowExample: {
       title: 'Forensic Pre-Production Sanitization of an Acrobat-Edited Contract Packet',
       scenario:
@@ -2920,10 +2920,10 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
     ],
     contextualLinks: [
       {
-        roleLabel: 'Fast Header Key Scrub',
-        anchorText: 'fast removal of Document Info keys (Author, Title, Creator, Producer, dates)',
-        route: '/strip-pdf-metadata',
-        description: 'Need a quick one-click wipe of standard Document Info properties? Open /strip-pdf-metadata.',
+        roleLabel: 'Pre-Filing Guide',
+        anchorText: 'Remove hidden PDF metadata before discovery production',
+        route: '/guides/pdf-metadata-removal-before-discovery-production',
+        description: 'Checklist of hidden PDF Document Info, XMP, and revision streams to clear before filing.',
       },
       {
         roleLabel: 'General 300-DPI Redactor',
@@ -2944,9 +2944,9 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
         description: 'Redact Social Security numbers and financial accounts under FRCP Rule 5.2.',
       },
       {
-        roleLabel: 'HIPAA Safe Harbor PHI',
-        anchorText: 'de-identifying medical charts under HIPAA Safe Harbor (45 CFR § 164.514(b))',
-        route: '/hipaa-compliant-pdf-redaction',
+        roleLabel: 'Medical Records & PHI',
+        anchorText: 'redact medical records and PHI identifiers locally',
+        route: '/tools/redact-medical-records-pdf',
         description: 'De-identify medical records across all 18 HIPAA Safe Harbor PHI identifiers.',
       },
       {
@@ -2964,9 +2964,9 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
     ],
     faqs: [
       {
-        question: 'How does /sanitize-pdf-metadata differ from /strip-pdf-metadata?',
+        question: 'Which standard Document Info keys and XMP fields are cleared?',
         answer:
-          'While /strip-pdf-metadata focuses on fast removal of the 8 standard Document Info keys (Author, Title, Creator, Producer, dates), /sanitize-pdf-metadata performs deep forensic sanitization of embedded Adobe XMP XML catalog streams (/Metadata), private /PieceInfo application dictionaries, and incremental revision history.',
+          'LegalBates clears the 8 standard Document Info keys (/Author, /Title, /Subject, /Keywords, /Creator, /Producer, /CreationDate, and /ModDate) plus embedded Adobe XMP XML catalog streams (/Metadata), private /PieceInfo application dictionaries, and incremental revision history.',
       },
       {
         question: 'What is stored inside a PDF’s XMP XML stream and /PieceInfo dictionary?',
@@ -3296,7 +3296,7 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
     h1: 'Merge Court Exhibits & Insert PDF Slip-Sheets Locally',
     heroBadge: 'Exhibit Merger & Slip-Sheet Inserter • No Watermarks · Zero Uploads',
     subtitle:
-      'Combine court exhibits into a single PDF binder, insert US Letter separator slip-sheets (Exhibit A, Exhibit B, Exhibit 1), prepend an Exhibit Index cover page, and attach clickable PDF bookmarks. No watermarks, no daily limits, free forever.',
+      'Combine court exhibits into a single PDF binder, insert US Letter separator slip-sheets (Exhibit A, Exhibit B, Exhibit 1), prepend an Exhibit Index cover page, and attach clickable PDF bookmarks. No watermarks, no daily limits.',
     primaryKeyword: 'insert exhibit slip sheets pdf',
     secondaryKeywords: [
       'merge pdf with separator pages',
@@ -4459,7 +4459,7 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       {
         question: 'Which LegalBates routes are best for court exhibit preparation?',
         answer:
-          'Use Exhibit Sticker PDF (/exhibit-sticker-pdf), Court Exhibit Merger (/merge-court-exhibits), Bates Numbering (/bates-numbering), and Strip PDF Metadata (/strip-pdf-metadata) in sequence.',
+          'Use Exhibit Sticker PDF (/exhibit-sticker-pdf), Court Exhibit Merger (/merge-court-exhibits), Bates Numbering (/bates-numbering), and Metadata Sanitization (/sanitize-pdf-metadata) in sequence.',
       },
       {
         question: 'Where can I find guides on verifying permanent PDF redactions?',
@@ -4764,7 +4764,7 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
         useCase: 'Pre-configured 6-digit zero-padded plaintiff or defendant discovery numbering.',
       },
       {
-        label: 'CM/ECF Court Exhibit Spoke (/bates-stamp-court-exhibits)',
+        label: 'CM/ECF Court Exhibit Workflow (/court-exhibits)',
         codeSample: 'EXH-0001 (Bottom-Right 32pt)',
         useCase: 'Clears federal CM/ECF top-edge filing headers with Times-Roman 11pt labels.',
       },
@@ -4822,7 +4822,7 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       {
         question: 'Which LegalBates Bates numbering page should I use for court exhibits vs. discovery batches?',
         answer:
-          'Use /bates-stamp-court-exhibits for motion appendices (EXH-0001 bottom-right), /discovery-productions for multi-file Rule 34 batches (PROD-0000001), or /bates-stamp-pdf for completely custom prefixes and placements.',
+          'Use /court-exhibits for motion appendices (EXH-0001 bottom-right), /discovery-productions for multi-file Rule 34 batches (PROD-0000001), or /bates-stamp-pdf for completely custom prefixes and placements.',
       },
       {
         question: 'Should I redact sensitive SSNs or PHI before or after Bates stamping?',
@@ -4874,7 +4874,7 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
         useCase: 'Pre-armed SSN, taxpayer ID, email, and phone detection for CM/ECF filings.',
       },
       {
-        label: 'HIPAA Safe Harbor Spoke (/hipaa-compliant-pdf-redaction)',
+        label: 'Medical Records Redaction (/tools/redact-medical-records-pdf)',
         codeSample: 'MRN / DOB / Patient Name Burn-In',
         useCase: '45 CFR § 164.514(b)(2) 18-identifier detection with zero cloud BAA risk.',
       },
@@ -4926,7 +4926,7 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       {
         question: 'Which LegalBates redaction spoke should I open for FRCP 5.2 filings vs. medical charts?',
         answer:
-          'Open /redact-ssn-pii-pdf for public CM/ECF filings requiring SSN and DOB redaction under FRCP Rule 5.2, or open /hipaa-compliant-pdf-redaction and /tools/redact-medical-records-pdf for 18-identifier HIPAA Safe Harbor de-identification.',
+          'Open /redact-ssn-pii-pdf for public CM/ECF filings requiring FRCP Rule 5.2 privacy redaction, or open /tools/redact-medical-records-pdf for 18-identifier HIPAA Safe Harbor medical chart review.',
       },
       {
         question: 'Why do all LegalBates redaction spokes output non-searchable image-backed PDFs?',
@@ -5077,8 +5077,8 @@ export function getGuideThreeLinkPath(slugOrRoute: string): GuideWorkflowLinkPat
     'how-to-bates-stamp-a-pdf-for-court-exhibits': {
       matchingTool: {
         role: 'Matching Tool',
-        anchorText: 'Bates stamp court exhibits online',
-        route: '/bates-stamp-court-exhibits',
+        anchorText: 'Court exhibit stamping and slip-sheets',
+        route: '/court-exhibits',
         description: 'Pre-configured EXH-0001 exhibit workspace with safe 32pt margin placement.',
       },
       checklistGuide: {
@@ -7316,23 +7316,8 @@ export function renderStaticRouteHtml(
         ${
           matchedComparison.route === '/compare/legalbates-vs-adobe-acrobat'
             ? `<div data-testid="acrobat-tco-calculator" class="p-6 bg-white rounded-2xl border border-slate-200 space-y-3 overflow-x-auto">
-          <h2 class="text-xl font-bold text-slate-900">3-Year TCO Calculator: LegalBates ($0) vs. Adobe Acrobat (~$720 / Seat)</h2>
-          <p class="text-xs sm:text-sm text-slate-600">Adobe Acrobat Pro costs $239.88/year per seat (roughly $720 over 3 years per user). LegalBates provides sequential Bates stamping, 300-DPI burn-in redaction, exhibit stickers, and XMP metadata scrubbing at $0 across unlimited seats.</p>
-          <table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
-            <thead>
-              <tr class="bg-slate-50 border-b border-slate-200">
-                <th scope="col" class="px-4 py-2.5 font-semibold text-slate-900">Team Size</th>
-                <th scope="col" class="px-4 py-2.5 font-semibold text-slate-700">Acrobat Pro Year 1 ($239.88/seat)</th>
-                <th scope="col" class="px-4 py-2.5 font-semibold text-slate-700">Acrobat Pro 3-Year Spend</th>
-                <th scope="col" class="px-4 py-2.5 font-semibold text-blue-700">LegalBates 3-Year Spend</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="border-b border-slate-100"><th scope="row" class="px-4 py-2.5 font-semibold text-slate-900">1 Seat (Solo)</th><td class="px-4 py-2.5 text-slate-700">$239.88</td><td class="px-4 py-2.5 text-slate-700">$719.64 (~$720)</td><td class="px-4 py-2.5 font-bold text-emerald-700">$0 (Save $719.64)</td></tr>
-              <tr class="border-b border-slate-100"><th scope="row" class="px-4 py-2.5 font-semibold text-slate-900">5 Seats (Boutique)</th><td class="px-4 py-2.5 text-slate-700">$1,199.40</td><td class="px-4 py-2.5 text-slate-700">$3,598.20 (~$3,600)</td><td class="px-4 py-2.5 font-bold text-emerald-700">$0 (Save $3,598.20)</td></tr>
-              <tr><th scope="row" class="px-4 py-2.5 font-semibold text-slate-900">20 Seats (Litigation Group)</th><td class="px-4 py-2.5 text-slate-700">$4,797.60</td><td class="px-4 py-2.5 text-slate-700">$14,392.80 (~$14,400)</td><td class="px-4 py-2.5 font-bold text-emerald-700">$0 (Save $14,392.80)</td></tr>
-            </tbody>
-          </table>
+          <h2 class="text-xl font-bold text-slate-900">3-Year TCO Calculator: LegalBates vs. Your Desktop PDF Quote</h2>
+          <p class="text-xs sm:text-sm text-slate-600">Pricing for desktop PDF suites varies by region, plan, and renewal term. Open the interactive calculator on this page to enter your actual annual per-seat quote and compare it against LegalBates (currently free to use across unlimited seats).</p>
         </div>`
             : ''
         }
@@ -7977,7 +7962,7 @@ export function renderStaticRouteHtml(
           <div class="p-6 bg-white rounded-2xl border border-slate-200">
             <h2 class="text-xl font-bold text-slate-900">${escapeHtml(proof.specsHeading)}</h2>
             <p class="text-sm text-slate-700 mt-2">${escapeHtml(proof.sizeLimitSummary)}</p>
-            <p class="text-xs font-semibold text-slate-800 mt-2">Output Guarantee: No watermarks, no daily limits, free forever — 0 bytes uploaded to any server.</p>
+            <p class="text-xs font-semibold text-slate-800 mt-2">Output: No watermarks, no daily limits, currently free — processed locally in your browser without uploading document bytes.</p>
             <ul class="mt-2 list-disc pl-5 text-sm text-slate-700">
               ${proof.supportedFormats.map((fmt) => `<li>${escapeHtml(fmt)}</li>`).join('')}
             </ul>
@@ -8249,7 +8234,7 @@ export function renderStaticRouteHtml(
               : ''
           }
           ${
-            def.route === '/hipaa-medical-records'
+            def.route === '/tools/redact-medical-records-pdf'
               ? `<div data-testid="hipaa-18-phi-checklist" class="mt-4 p-5 rounded-xl bg-white border border-slate-200 space-y-3">
             <h2 class="text-lg font-bold text-slate-900">HIPAA Safe Harbor 18-PHI Identifiers Checklist (45 CFR § 164.514(b)(2))</h2>
             <p class="text-xs text-slate-600">Audit all 18 Protected Health Information identifiers locally before releasing de-identified clinical PDFs.</p>
@@ -8440,12 +8425,9 @@ export function renderStaticRouteHtml(
                 <li><a href="/bates-stamp-pdf" title="Single-File Corner Bates Stamper">Single-File Corner Bates Stamper</a></li>
                 <li><a href="/redact-pdf" title="Redact PDF Client-Side">Redact PDF Free Online (Permanent Burn-In)</a></li>
                 <li><a href="/redact-text-in-pdf" title="Redact Text in PDF">Redact Text in PDF Permanently (SSNs &amp; PII)</a></li>
-                <li><a href="/strip-pdf-metadata" title="Strip PDF Metadata">Strip PDF Metadata &amp; XMP Data</a></li>
                 <li><a href="/sanitize-pdf-metadata" title="Sanitize PDF Metadata">PDF Metadata &amp; XMP Sanitizer</a></li>
-                <li><a href="/tools/redact-medical-records-pdf" title="HIPAA Medical Records Redaction">Redact medical records in PDF</a></li>
+                <li><a href="/tools/redact-medical-records-pdf" title="Redact Medical Records in PDF">Redact medical records in PDF</a></li>
                 <li><a href="/redact-ssn-pii-pdf" title="Redact SSN and PII PDF Tool">Permanent SSN &amp; PII Redaction Preset</a></li>
-                <li><a href="/hipaa-compliant-pdf-redaction" title="HIPAA Compliant PDF Redaction">HIPAA Safe Harbor PDF Redaction</a></li>
-                <li><a href="/remove-pdf-metadata-before-filing" title="Remove PDF Metadata Before Filing">Remove PDF Metadata Before Filing</a></li>
                 <li><a href="/free-pdf-redaction-tool" title="Free PDF Redaction Tool Comparison &amp; Guide">Free PDF Redaction Tool Guide</a></li>
                 <li><a href="/bates-numbering-software" title="Free Bates Numbering Software Comparison &amp; Guide">Free Bates Numbering Software</a></li>
               </ul>
@@ -8463,13 +8445,10 @@ export function renderStaticRouteHtml(
                 <li><a href="/auto-redact-pii" title="Regex Pattern Auto-Redaction">Regex Pattern Auto-Redaction</a></li>
                 <li><a href="/pleading-paper-generator" title="Numbered-Line Pleading Paper Generator">Pleading Paper Generator</a></li>
                 <li><a href="/bates-production-log" title="Bates Production Log CSV Exporter">Bates Production Log CSV</a></li>
-                <li><a href="/bates-stamp-court-exhibits" title="Bates Stamp Court Exhibits">Bates Stamp Court Exhibits Preset</a></li>
                 <li><a href="/court-exhibits" title="Court Exhibits Preparation">Court Exhibits Workflow</a></li>
                 <li><a href="/discovery-productions" title="Discovery Productions">Discovery Productions Batch</a></li>
-                <li><a href="/redact-ssn-pii" title="Redact SSN and PII Workflow">Redact SSN &amp; PII Workflow</a></li>
                 <li><a href="/confidential-stamps" title="Confidential Stamps Preset">Confidential Stamps</a></li>
                 <li><a href="/financial-redaction" title="Financial Redaction Workflow">Financial Redaction</a></li>
-                <li><a href="/hipaa-medical-records" title="HIPAA Medical Records Redaction">HIPAA Medical Records</a></li>
               </ul>
             </div>
             <div>
@@ -8482,12 +8461,13 @@ export function renderStaticRouteHtml(
                 <li><a href="/guides/bates-number-examples" title="Bates Number Examples">Bates Numbering Examples &amp; Format Previewer</a></li>
                 <li><a href="/guides/bates-numbering-machine-history" title="History of Bates Numbering Machine">History of the Bates Numbering Machine</a></li>
                 <li><a href="/guides/bates-numbering-best-practices" title="Bates Numbering Guide">Bates numbering best practices</a></li>
-                <li><a href="/guides/adobe-acrobat-redaction-bates-alternative" title="Adobe Acrobat Bates Alternative Guide">Free Browser Alternative to Adobe Acrobat Pro</a></li>
+                <li><a href="/guides/bates-numbering-without-adobe-acrobat" title="Bates Numbering Without Adobe Acrobat">Bates Numbering Without Adobe Acrobat</a></li>
                 <li><a href="/guides/how-to-check-if-pdf-is-properly-redacted" title="How to Verify PDF Redaction">How to Verify a PDF Is Permanently Redacted</a></li>
                 ${GUIDE_HUB_ARTICLES.filter(
                   (g) =>
                     g.slug !== 'bates-number-examples' &&
                     g.slug !== 'bates-numbering-machine-history' &&
+                    g.slug !== 'bates-numbering-without-adobe-acrobat' &&
                     g.slug !== 'adobe-acrobat-redaction-bates-alternative' &&
                     g.slug !== 'how-to-check-if-pdf-is-properly-redacted'
                 )
@@ -8502,7 +8482,7 @@ export function renderStaticRouteHtml(
                       )}</a></li>`
                   )
                   .join('\n                ')}
-                ${COMPARISON_ROUTES.map(
+                ${COMPARISON_ROUTES.filter((cmpRoute) => !CONSOLIDATED_CANONICAL_MAP[cmpRoute]).map(
                   (cmpRoute) =>
                     `<li><a href="${escapeHtml(cmpRoute)}" title="${escapeHtml(getDescriptiveLinkTitle(cmpRoute, COMPARISON_PAGES[cmpRoute].h1))}">${escapeHtml(COMPARISON_PAGES[cmpRoute].h1.split(':')[0])}</a></li>`
                 ).join('\n                ')}

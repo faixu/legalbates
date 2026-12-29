@@ -13,10 +13,10 @@ interface CommonWorkflowsSectionProps {
 const PRESET_ROUTE_BY_ID: Record<WorkflowPresetId, string> = {
   'court-exhibits': '/court-exhibits',
   'discovery-productions': '/discovery-productions',
-  'redact-ssn-pii': '/redact-ssn-pii',
+  'redact-ssn-pii': '/redact-ssn-pii-pdf',
   'confidential-stamps': '/confidential-stamps',
   'financial-redaction': '/financial-redaction',
-  'hipaa-medical': '/hipaa-medical-records',
+  'hipaa-medical': '/tools/redact-medical-records-pdf',
 };
 
 export const CommonWorkflowsSection: React.FC<CommonWorkflowsSectionProps> = ({

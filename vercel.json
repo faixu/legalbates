@@ -46,12 +46,52 @@
     {
       "source": "/remove-pdf-metadata",
       "destination": "/sanitize-pdf-metadata",
-      "permanent": true
+      "statusCode": 301
+    },
+    {
+      "source": "/strip-pdf-metadata",
+      "destination": "/sanitize-pdf-metadata",
+      "statusCode": 301
+    },
+    {
+      "source": "/remove-pdf-metadata-before-filing",
+      "destination": "/sanitize-pdf-metadata",
+      "statusCode": 301
+    },
+    {
+      "source": "/redact-ssn-pii",
+      "destination": "/redact-ssn-pii-pdf",
+      "statusCode": 301
     },
     {
       "source": "/hipaa-pdf-redaction",
       "destination": "/tools/redact-medical-records-pdf",
-      "permanent": true
+      "statusCode": 301
+    },
+    {
+      "source": "/hipaa-compliant-pdf-redaction",
+      "destination": "/tools/redact-medical-records-pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/hipaa-medical-records",
+      "destination": "/tools/redact-medical-records-pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/compare/adobe-acrobat-bates-stamping-alternative",
+      "destination": "/compare/legalbates-vs-adobe-acrobat",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/adobe-acrobat-redaction-bates-alternative",
+      "destination": "/guides/bates-numbering-without-adobe-acrobat",
+      "statusCode": 301
+    },
+    {
+      "source": "/bates-stamp-court-exhibits",
+      "destination": "/court-exhibits",
+      "statusCode": 301
     }
   ],
   "headers": [
@@ -281,7 +321,6 @@
     { "source": "/bates-numbering", "destination": "/bates-numbering/index.html" },
     { "source": "/redact-pdf", "destination": "/redact-pdf/index.html" },
     { "source": "/redact-text-in-pdf", "destination": "/redact-text-in-pdf/index.html" },
-    { "source": "/strip-pdf-metadata", "destination": "/strip-pdf-metadata/index.html" },
     { "source": "/exhibit-sticker-pdf", "destination": "/exhibit-sticker-pdf/index.html" },
     { "source": "/sanitize-pdf-metadata", "destination": "/sanitize-pdf-metadata/index.html" },
     { "source": "/privilege-watermark-pdf", "destination": "/privilege-watermark-pdf/index.html" },
@@ -293,16 +332,12 @@
     { "source": "/auto-redact-pii", "destination": "/auto-redact-pii/index.html" },
     { "source": "/pleading-paper-generator", "destination": "/pleading-paper-generator/index.html" },
     { "source": "/bates-production-log", "destination": "/bates-production-log/index.html" },
-    { "source": "/bates-stamp-court-exhibits", "destination": "/bates-stamp-court-exhibits/index.html" },
     { "source": "/redact-ssn-pii-pdf", "destination": "/redact-ssn-pii-pdf/index.html" },
-    { "source": "/hipaa-compliant-pdf-redaction", "destination": "/hipaa-compliant-pdf-redaction/index.html" },
-    { "source": "/remove-pdf-metadata-before-filing", "destination": "/remove-pdf-metadata-before-filing/index.html" },
     { "source": "/bates-numbering-guide", "destination": "/bates-numbering-guide/index.html" },
     { "source": "/pdf-redaction-guide", "destination": "/pdf-redaction-guide/index.html" },
     { "source": "/free-pdf-redaction-tool", "destination": "/free-pdf-redaction-tool/index.html" },
     { "source": "/bates-numbering-software", "destination": "/bates-numbering-software/index.html" },
     { "source": "/compare/legalbates-vs-smallpdf-sejda", "destination": "/compare/legalbates-vs-smallpdf-sejda/index.html" },
-    { "source": "/compare/adobe-acrobat-bates-stamping-alternative", "destination": "/compare/adobe-acrobat-bates-stamping-alternative/index.html" },
     { "source": "/compare/legalbates-vs-xodo-pdf-redaction", "destination": "/compare/legalbates-vs-xodo-pdf-redaction/index.html" },
     { "source": "/compare/legalbates-vs-adobe-acrobat", "destination": "/compare/legalbates-vs-adobe-acrobat/index.html" },
     { "source": "/compare/legalbates-vs-foxit-pdf-editor", "destination": "/compare/legalbates-vs-foxit-pdf-editor/index.html" },
@@ -311,10 +346,8 @@
     { "source": "/compare/all-tools", "destination": "/compare/all-tools/index.html" },
     { "source": "/court-exhibits", "destination": "/court-exhibits/index.html" },
     { "source": "/discovery-productions", "destination": "/discovery-productions/index.html" },
-    { "source": "/redact-ssn-pii", "destination": "/redact-ssn-pii/index.html" },
     { "source": "/confidential-stamps", "destination": "/confidential-stamps/index.html" },
     { "source": "/financial-redaction", "destination": "/financial-redaction/index.html" },
-    { "source": "/hipaa-medical-records", "destination": "/hipaa-medical-records/index.html" },
     { "source": "/guides", "destination": "/guides/index.html" },
     { "source": "/guides/how-to-add-bates-numbers-to-pdf", "destination": "/guides/how-to-add-bates-numbers-to-pdf/index.html" },
     { "source": "/guides/bates-numbering-without-adobe-acrobat", "destination": "/guides/bates-numbering-without-adobe-acrobat/index.html" },
@@ -327,7 +360,6 @@
     { "source": "/guides/bates-numbering-best-practices", "destination": "/guides/bates-numbering-best-practices/index.html" },
     { "source": "/guides/bates-number-examples", "destination": "/guides/bates-number-examples/index.html" },
     { "source": "/guides/bates-numbering-machine-history", "destination": "/guides/bates-numbering-machine-history/index.html" },
-    { "source": "/guides/adobe-acrobat-redaction-bates-alternative", "destination": "/guides/adobe-acrobat-redaction-bates-alternative/index.html" },
     { "source": "/guides/how-to-check-if-pdf-is-properly-redacted", "destination": "/guides/how-to-check-if-pdf-is-properly-redacted/index.html" },
     { "source": "/guides/malformed-pdf-structure", "destination": "/guides/malformed-pdf-structure/index.html" },
     { "source": "/guides/legal-pdf-how-to-questions", "destination": "/guides/legal-pdf-how-to-questions/index.html" },

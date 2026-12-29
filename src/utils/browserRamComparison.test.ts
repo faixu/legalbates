@@ -13,7 +13,7 @@ import { getDescriptiveLinkTitle } from '../data/linkTitles';
 test('Browser-RAM editorial section defines exact header, 3 core value cards, 4 comparison rows, and valid published routes', () => {
   assert.equal(
     BROWSER_RAM_EYEBROW,
-    'ZERO-UPLOAD ARCHITECTURE • HIPAA, ABA & IRS PUB. 4557 ALIGNED'
+    'ZERO-UPLOAD ARCHITECTURE • CLIENT-SIDE BROWSER PROCESSING'
   );
   assert.equal(
     BROWSER_RAM_TITLE,

@@ -125,7 +125,7 @@ export const TOPIC_CLUSTER_HUBS: Record<TopicClusterHubRoute, TopicClusterHubDef
           '“Opposing counsel served an already Bates-stamped production, and I need court exhibit numbers on top without colliding with their bottom-right footer—can I relocate my stamps in browser RAM?”',
         directResolution:
           'Yes. Anchor court exhibit stamps (EXH-A-0001) to Top-Right or Bottom-Center inside the 32pt safe margin, preview Page 1 live against existing footers, and keep both identifiers unobstructed.',
-        toolRoute: '/bates-stamp-court-exhibits',
+        toolRoute: '/court-exhibits',
         toolLabel: 'Open Court Exhibit Preset (EXH-0001)',
       },
     ],
@@ -151,7 +151,7 @@ export const TOPIC_CLUSTER_HUBS: Record<TopicClusterHubRoute, TopicClusterHubDef
           'You want custom corner placement or white-backing contrast styling on an exhibit PDF.',
       },
       {
-        route: '/bates-stamp-court-exhibits',
+        route: '/court-exhibits',
         anchorLabel: 'Court Exhibit Bates Preset (EXH-0001)',
         intentTier: 'Practice Preset',
         targetIntent: 'Court exhibit & CM/ECF filing',
@@ -268,8 +268,8 @@ export const TOPIC_CLUSTER_HUBS: Record<TopicClusterHubRoute, TopicClusterHubDef
           '“A client emailed a 28-page tax return and clinic bill binder with both digital text and handwritten doctor notes—how do I scrub SSNs and patient dates for court without buying Acrobat Pro or triggering HIPAA uploads?”',
         directResolution:
           'Load the PDF in HIPAA or FRCP 5.2 mode offline: run regex auto-detection for typed SSNs/MRNs first, draw manual blackout boxes over handwritten intake dates during visual preview, and export at 300 DPI with XMP stripping active.',
-        toolRoute: '/hipaa-compliant-pdf-redaction',
-        toolLabel: 'Launch HIPAA & FRCP 5.2 Redaction Preset',
+        toolRoute: '/tools/redact-medical-records-pdf',
+        toolLabel: 'Open Medical Records Redaction Tool',
       },
       {
         queryPrompt:
@@ -312,8 +312,8 @@ export const TOPIC_CLUSTER_HUBS: Record<TopicClusterHubRoute, TopicClusterHubDef
           'You are filing tax returns, W-2s, or financial affidavits publicly under FRCP Rule 5.2.',
       },
       {
-        route: '/hipaa-compliant-pdf-redaction',
-        anchorLabel: 'HIPAA Safe Harbor PDF Redaction',
+        route: '/tools/redact-medical-records-pdf',
+        anchorLabel: 'Medical Records & Safe Harbor Redaction',
         intentTier: 'Healthcare Preset',
         targetIntent: 'HIPAA Safe Harbor 18 PHI identifiers',
         differentiationRole:

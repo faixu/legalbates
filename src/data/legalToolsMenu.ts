@@ -51,7 +51,7 @@ export const LEGAL_MEGA_MENU_COLUMNS: readonly LegalMegaMenuColumn[] = [
         description: 'Sequential Bates prefixes & page stamps',
         route: '/bates-numbering',
         icon: 'hash',
-        activeRoutes: ['/bates-numbering', '/bates-stamp-pdf', '/bates-stamp-court-exhibits'],
+        activeRoutes: ['/bates-numbering', '/bates-stamp-pdf'],
         homeToolMode: 'bates',
       },
       {
@@ -66,7 +66,6 @@ export const LEGAL_MEGA_MENU_COLUMNS: readonly LegalMegaMenuColumn[] = [
           '/redact-text-in-pdf',
           '/tools/redact-medical-records-pdf',
           '/redact-ssn-pii-pdf',
-          '/hipaa-compliant-pdf-redaction',
         ],
         homeToolMode: 'redact',
       },
@@ -77,11 +76,7 @@ export const LEGAL_MEGA_MENU_COLUMNS: readonly LegalMegaMenuColumn[] = [
         description: 'Strip hidden author, XMP & form layers',
         route: '/sanitize-pdf-metadata',
         icon: 'file-x',
-        activeRoutes: [
-          '/sanitize-pdf-metadata',
-          '/strip-pdf-metadata',
-          '/remove-pdf-metadata-before-filing',
-        ],
+        activeRoutes: ['/sanitize-pdf-metadata'],
         homeToolMode: 'metadata',
       },
       {
@@ -191,9 +186,9 @@ export const LEGAL_MEGA_MENU_COLUMNS: readonly LegalMegaMenuColumn[] = [
         activeRoutes: [
           '/court-exhibits',
           '/discovery-productions',
-          '/redact-ssn-pii',
+          '/redact-ssn-pii-pdf',
           '/financial-redaction',
-          '/hipaa-medical-records',
+          '/tools/redact-medical-records-pdf',
         ],
       },
     ],

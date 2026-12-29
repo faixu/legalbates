@@ -21,7 +21,6 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
-import { PDFDocument } from 'pdf-lib';
 import {
   clampPaddingDigits,
   MAX_PDF_FILE_SIZE_BYTES,
@@ -217,6 +216,7 @@ export const ExhibitMergerWorkspace: React.FC<ExhibitMergerWorkspaceProps> = ({
           return;
         }
 
+        const { PDFDocument } = await import('pdf-lib');
         const loadedPdf = await PDFDocument.load(bytes);
         const pageCount = loadedPdf.getPageCount();
         const seqIndex = baseIndex + i;

@@ -10,7 +10,7 @@
 - **Execution Architecture:** 100% client-side in-browser execution powered by `pdf-lib`, `pdfjs-dist`, and HTML5 `<canvas>`
 - **Server File Uploads:** Zero (0 bytes of user PDF or evidence photo content are transmitted to LegalBates servers)
 - **File Retention:** Zero (files stay strictly in volatile local browser memory and are cleared when the tab closes)
-- **Pricing & Limits:** Free forever, no account or login required, no daily file caps, up to 50MB per PDF file
+- **Pricing & Limits:** Currently free to use, no account or login required, no daily file caps, up to 50MB per PDF file
 - **Supported Devices:** Modern desktop and mobile browsers (Chrome, Safari, Firefox, Edge on macOS, Windows, Linux, iOS, and Android)
 - **Offline Capability:** Progressive Web App (PWA) with service worker caching so core legal tools work offline once loaded
 
@@ -30,7 +30,7 @@ LegalBates loads the local PDF `ArrayBuffer` directly in browser memory using `p
 Standard PDF editors and free overlay tools often place a black rectangle annotation over sensitive text, leaving the underlying text stream intact and trivially recoverable via Copy/Paste, `Ctrl+F`, or PDF text extraction. LegalBates eliminates this failure mode with a three-stage destructive pipeline:
 1. **Local High-DPI Page Rasterization (`pdfjs-dist`):** Each page is decoded locally and rendered onto an offscreen HTML5 `<canvas>` at high print resolution (200–300 DPI equivalent), turning vector glyphs into bitmap pixels.
 2. **Opaque Pixel Overwrite:** Automated regex matches (US SSNs, 12-digit Aadhaar numbers, emails, phone numbers, bank account numbers, ABA routing numbers, SWIFT/BIC codes, IBAN strings, and HIPAA Safe Harbor 18 PHI identifiers including MRNs, dates, beneficiary numbers, and device serials) plus user-drawn manual boxes are burned directly into the canvas pixel buffer as solid `#000000` pixels.
-3. **Clean PDF Reconstruction & Metadata Purge (`pdf-lib`):** The flattened raster images are embedded into a brand-new `PDFDocument` with zero residual text objects, zero hidden layers, and purged metadata streams. Because pages are flattened into high-DPI images to permanently destroy underlying text streams, redacted PDFs intentionally become non-searchable—guaranteeing zero hidden characters remain recoverable. Always verify redacted files before filing using our 4-step verification checklist (`https://www.legalbates.com/guides/how-to-check-if-pdf-is-properly-redacted`).
+3. **Clean PDF Reconstruction & Metadata Purge (`pdf-lib`):** The flattened raster images are embedded into a brand-new `PDFDocument` with no residual text objects, hidden layers, or removed metadata streams. Because pages are flattened into high-DPI images, redacted PDFs intentionally become non-searchable. Always verify redacted files before filing using our 4-step verification checklist (`https://www.legalbates.com/guides/how-to-check-if-pdf-is-properly-redacted`).
 
 ### 2.3 PDF Metadata Sanitization (`pdf-lib`)
 Before filing on PACER/CM-ECF or producing discovery in standard litigation workflows under FRCP Rule 34 (note that Rule 34 governs document production requests without mandating a specific Bates format), LegalBates strips hidden metadata fields that commonly expose firm authors, editing software, internal drafting history, or review notes:
@@ -64,11 +64,11 @@ LegalBates performs true destructive redaction locally by rendering each PDF pag
 ### How do you remove hidden metadata and XMP data from a legal PDF locally?
 Upload your document to https://www.legalbates.com/sanitize-pdf-metadata or keep "Strip Document Info & XMP Metadata on Export" enabled during Bates stamping or redaction. LegalBates clears `/Author`, `/Creator`, `/Producer`, `/Title`, `/Subject`, `/Keywords`, `/CreationDate`, and `/ModDate`, and deletes the PDF catalog `/Metadata` (XMP XML) and `/PieceInfo` streams entirely inside your browser.
 
-### How does client-side execution support confidentiality under ABA Model Rule 1.6?
-Because LegalBates processes PDFs client-side in local browser memory with zero document uploads to LegalBates servers and zero server-side file storage, confidential drafts and exhibits are not transmitted to an external PDF vendor during processing. Users can inspect the browser DevTools Network tab to confirm 0 bytes of document data are uploaded. Organizations remain responsible for endpoint security and local compliance policies.
+### How does client-side execution relate to ABA Model Rule 1.6(c)?
+ABA Model Rule 1.6(c) requires lawyers to make reasonable efforts to prevent unauthorized disclosure of or access to client information. Because LegalBates processes PDFs client-side in local browser memory without uploading document bytes to LegalBates servers, local processing is one option alongside properly vetted cloud or desktop tools. Users can inspect the browser DevTools Network tab to check outbound traffic and remain responsible for endpoint security and local compliance policies.
 
-### How does LegalBates support HIPAA medical record and FRCP 5.2 PII redaction workflows?
-Healthcare compliance teams and litigation staff use LegalBates to locate and destructively raster-flatten Protected Health Information (PHI) patterns aligned with the HIPAA Safe Harbor 18 identifiers (45 CFR 164.514(b)(2)) and personal identifiers under Federal Rule of Civil Procedure 5.2 locally in the browser. Because document bytes remain on the user's device, LegalBates does not receive or host PHI; each organization must still complete human verification and follow its internal HIPAA compliance program.
+### How does LegalBates support medical record and FRCP 5.2 PII redaction workflows?
+Users can locate and raster-flatten patterns aligned with the HIPAA Safe Harbor 18 identifiers (45 CFR 164.514(b)(2)) and common personal identifiers referenced in Federal Rule of Civil Procedure 5.2 locally in the browser. Subject to its exceptions, FRCP 5.2 allows filings to include the last four digits of SSNs, taxpayer IDs, and financial account numbers, an individual's birth year, and a minor's initials. LegalBates does not guarantee legal or HIPAA compliance; each organization must verify redacted files manually before disclosure or filing.
 
 ### Can LegalBates run offline after initial page load?
 Yes. LegalBates is built as a Progressive Web App (PWA) whose JavaScript and WebAssembly assets cache locally in the browser. Once loaded, you can disconnect from the internet and continue Bates stamping, raster redaction, and metadata sanitization locally inside that browser session.
@@ -81,9 +81,9 @@ Yes. LegalBates runs natively on desktop (macOS, Windows, Linux) and mobile brow
 
 ---
 
-## 5. Complete Canonical URL Directory (99 Published Routes)
+## 5. Complete Canonical URL Directory
 
-### Core Legal Tools & Topic Pillar Hubs (19 Routes)
+### Core Legal Tools & Topic Pillar Hubs (18 Routes)
 - https://www.legalbates.com/
 - https://www.legalbates.com/bates-stamp-pdf
 - https://www.legalbates.com/bates-numbering
@@ -91,7 +91,6 @@ Yes. LegalBates runs natively on desktop (macOS, Windows, Linux) and mobile brow
 - https://www.legalbates.com/redact-pdf
 - https://www.legalbates.com/pdf-redaction-guide
 - https://www.legalbates.com/redact-text-in-pdf
-- https://www.legalbates.com/strip-pdf-metadata
 - https://www.legalbates.com/exhibit-sticker-pdf
 - https://www.legalbates.com/sanitize-pdf-metadata
 - https://www.legalbates.com/privilege-watermark-pdf
@@ -104,21 +103,15 @@ Yes. LegalBates runs natively on desktop (macOS, Windows, Linux) and mobile brow
 - https://www.legalbates.com/pleading-paper-generator
 - https://www.legalbates.com/bates-production-log
 
-### High-Intent Legal Presets & Practice Workflows (10 Routes)
-- https://www.legalbates.com/bates-stamp-court-exhibits
+### High-Intent Legal Presets & Practice Workflows (5 Routes)
 - https://www.legalbates.com/redact-ssn-pii-pdf
-- https://www.legalbates.com/hipaa-compliant-pdf-redaction
-- https://www.legalbates.com/remove-pdf-metadata-before-filing
 - https://www.legalbates.com/court-exhibits
 - https://www.legalbates.com/discovery-productions
-- https://www.legalbates.com/redact-ssn-pii
 - https://www.legalbates.com/confidential-stamps
 - https://www.legalbates.com/financial-redaction
-- https://www.legalbates.com/hipaa-medical-records
 
-### Competitor & Privacy Comparisons (8 Routes)
+### Competitor & Privacy Comparisons (7 Routes)
 - https://www.legalbates.com/compare/legalbates-vs-smallpdf-sejda
-- https://www.legalbates.com/compare/adobe-acrobat-bates-stamping-alternative
 - https://www.legalbates.com/compare/legalbates-vs-xodo-pdf-redaction
 - https://www.legalbates.com/compare/legalbates-vs-adobe-acrobat
 - https://www.legalbates.com/compare/legalbates-vs-foxit-pdf-editor
@@ -128,14 +121,13 @@ Yes. LegalBates runs natively on desktop (macOS, Windows, Linux) and mobile brow
 - https://www.legalbates.com/free-pdf-redaction-tool
 - https://www.legalbates.com/bates-numbering-software
 
-### Legal Practice Guides, Research & Dedicated Tools (37 Routes)
+### Legal Practice Guides, Research & Dedicated Tools (36 Routes)
 - https://www.legalbates.com/research/state-of-client-side-pdf-security-2026
 - https://www.legalbates.com/guides
 - https://www.legalbates.com/guides/legal-pdf-how-to-questions
 - https://www.legalbates.com/guides/bates-numbering-best-practices
 - https://www.legalbates.com/guides/bates-number-examples
 - https://www.legalbates.com/guides/bates-numbering-machine-history
-- https://www.legalbates.com/guides/adobe-acrobat-redaction-bates-alternative
 - https://www.legalbates.com/guides/how-to-check-if-pdf-is-properly-redacted
 - https://www.legalbates.com/guides/how-to-add-bates-numbers-to-pdf
 - https://www.legalbates.com/guides/bates-numbering-without-adobe-acrobat

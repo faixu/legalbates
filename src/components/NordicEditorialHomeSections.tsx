@@ -1,330 +1,330 @@
 import React from 'react';
-import { ArrowRight, ChevronDown, Cpu, Layers, ShieldCheck } from 'lucide-react';
-import { LEGAL_MEGA_MENU_COLUMNS } from '../data/legalToolsMenu';
-import { renderMegaMenuIcon } from './LegalHeader';
-import { AppRatingSection } from './AppRatingSection';
-import { BrowserRamTrustSection } from './BrowserRamTrustSection';
+import {
+  ArrowRight,
+  CheckCircle2,
+  ChevronDown,
+  FileX,
+  Folder,
+  Hash,
+  Minimize2,
+  Scan,
+  Stamp,
+} from 'lucide-react';
+import { BROWSER_RAM_COMPARISON_ROWS } from '../data/browserRamComparison';
 import { HOME_TOP_5_EXPANDED_FAQS } from '../data/geoAeoContent';
+import { getDescriptiveLinkTitle } from '../data/linkTitles';
 import type { AppRatingSummary, StarRating } from '../utils/appRatings';
 
 interface NordicEditorialHomeSectionsProps {
   onNavigateToRoute: (route: string) => void;
-  ratingSummary: AppRatingSummary;
-  userRatingVote: StarRating | null;
-  isSubmittingRating: boolean;
-  ratingError: string | null;
-  onSubmitRating: (stars: StarRating) => void;
+  ratingSummary?: AppRatingSummary;
+  userRatingVote?: StarRating | null;
+  isSubmittingRating?: boolean;
+  ratingError?: string | null;
+  onSubmitRating?: (stars: StarRating) => void;
 }
 
-const PROCESSING_STEPS = [
+const MAIN_TOOL_LINKS = [
   {
-    number: '01',
-    title: 'Continuous Batch & Local RAM Execution',
-    icon: Cpu,
-    body: 'Queue single exhibits or multi-PDF discovery batches directly in browser RAM via pdf-lib. Continuous cross-file Bates sequencing and Chain-of-Custody Production Certificates run 100% locally.',
+    route: '/bates-numbering',
+    title: 'Bates Numbering',
+    description: 'Sequential prefixes, zero-padded stamps, and production range logs.',
+    icon: Hash,
   },
   {
-    number: '02',
-    title: '300-DPI Burn-In Redaction',
-    icon: Layers,
-    body: 'Permanent redaction flattens each page onto an HTML5 Canvas at up to 600 DPI and burns opaque rectangles into pixels so underlying text cannot be copied or searched.',
+    route: '/redact-pdf',
+    title: 'Permanent PDF Redaction',
+    description: 'Flatten redacted pages to pixels so underlying text cannot be copied.',
+    icon: Scan,
   },
   {
-    number: '03',
-    title: 'Post-Export Verification & Zero Uploads',
-    icon: ShieldCheck,
-    body: 'Built-in checks verify searchable text preservation after Bates stamping and confirm /Author and XMP metadata scrubbing—all strictly free and offline with zero server uploads.',
+    route: '/sanitize-pdf-metadata',
+    title: 'Metadata & XMP Removal',
+    description: 'Inspect and clear hidden author info, XMP XML, and revision data.',
+    icon: FileX,
+  },
+  {
+    route: '/exhibit-sticker-pdf',
+    title: 'Exhibit Stickers',
+    description: 'Plaintiff, Defendant, Joint, and Court badges for filing packets.',
+    icon: Stamp,
+  },
+  {
+    route: '/merge-court-exhibits',
+    title: 'Merge Court Exhibits',
+    description: 'Combine PDFs with divider slip-sheets and a table of contents.',
+    icon: Folder,
+  },
+  {
+    route: '/compress-pdf-efiling',
+    title: 'PDF Compressor',
+    description: 'Resize discovery PDFs to fit 10 MB, 25 MB, or 50 MB court caps.',
+    icon: Minimize2,
   },
 ] as const;
 
-const HOME_FAQS = HOME_TOP_5_EXPANDED_FAQS;
+const HUB_PAGE_LINKS = [
+  {
+    route: '/tools',
+    label: 'All Legal PDF Tools',
+    description: 'Full directory of 14 browser-based tools including regex auto-redaction, pleading paper, and CSV logs.',
+  },
+  {
+    route: '/bates-numbering-guide',
+    label: 'Bates Numbering Hub',
+    description: 'Prefix conventions, format examples, FRCP 34 workflows, and exhibit stamping guides.',
+  },
+  {
+    route: '/pdf-redaction-guide',
+    label: 'PDF Redaction Hub',
+    description: 'Permanent raster redaction, FRCP 5.2 privacy identifiers, medical records, and financial filings.',
+  },
+  {
+    route: '/guides',
+    label: 'Practice Guides',
+    description: 'Step-by-step tutorials, metadata checklists, and malformed PDF troubleshooting.',
+  },
+  {
+    route: '/compare/all-tools',
+    label: 'Tool Comparisons',
+    description: 'Side-by-side comparisons against desktop suites and cloud PDF editors.',
+  },
+  {
+    route: '/sitemap',
+    label: 'HTML Sitemap',
+    description: 'Complete index of every tool, preset, guide, comparison, and policy page.',
+  },
+] as const;
 
 export const NordicEditorialHomeSections: React.FC<NordicEditorialHomeSectionsProps> = ({
   onNavigateToRoute,
-  ratingSummary,
-  userRatingVote,
-  isSubmittingRating,
-  ratingError,
-  onSubmitRating,
 }) => {
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, route: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
     onNavigateToRoute(route);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <div className="space-y-16">
-      {/* Flagship Workflow Spotlight — /bates-numbering */}
+    <div className="space-y-14">
+      {/* 1. Short Explanation */}
       <section
-        aria-labelledby="flagship-bates-heading"
-        data-testid="home-bates-spotlight"
-        className="bg-white border border-zinc-200 rounded-2xl p-6 sm:p-8 shadow-2xs"
+        data-testid="what-is-legalbates-entity"
+        aria-labelledby="home-overview-heading"
+        className="max-w-3xl mx-auto text-center space-y-3"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-7 space-y-3">
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-blue-700">
-              Flagship Discovery Workflow · 100% Local Browser RAM
-            </p>
-            <h2
-              id="flagship-bates-heading"
-              className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950"
-            >
-              Sequential Bates Numbering for Discovery &amp; Court Exhibits
-            </h2>
-            <p className="text-sm sm:text-base text-zinc-600 leading-relaxed max-w-2xl">
-              Apply custom party prefixes, confidentiality suffixes, zero-padded sequential numbers, and 32pt safe-margin stamps across single PDFs or multi-file discovery batches—with zero server uploads, no watermarks, and an automatic Chain-of-Custody range log.
-            </p>
-            <div className="pt-2 flex flex-wrap items-center gap-3">
-              <a
-                href="/bates-numbering"
-                title="Open Free Bates Numbering Tool"
-                onClick={(e) => handleLinkClick(e, '/bates-numbering')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors whitespace-nowrap"
-              >
-                <span>Open Bates Numbering Tool</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-              <a
-                href="/guides/how-to-add-bates-numbers-to-pdf"
-                title="How to Add Bates Numbers to a PDF"
-                onClick={(e) => handleLinkClick(e, '/guides/how-to-add-bates-numbers-to-pdf')}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-zinc-200 bg-zinc-50 hover:border-blue-600 hover:text-blue-700 text-zinc-800 text-sm font-medium transition-colors whitespace-nowrap"
-              >
-                <span>Step-by-Step How-To</span>
-              </a>
-              <a
-                href="/guides/bates-number-examples"
-                title="Bates Numbering Examples and Format Previewer"
-                onClick={(e) => handleLinkClick(e, '/guides/bates-number-examples')}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 hover:text-blue-800 hover:underline px-2 py-2"
-              >
-                <span>Bates Format Examples →</span>
-              </a>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 rounded-xl bg-zinc-50 border border-zinc-200 p-5 space-y-3">
-            <div className="flex items-center justify-between border-b border-zinc-200 pb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-zinc-700">
-                Common Bates Format Examples
-              </span>
-              <span className="font-mono text-[11px] text-zinc-500">32pt safe margin</span>
-            </div>
-            <ul className="space-y-2 text-xs">
-              {[
-                { label: 'Plaintiff Discovery', sample: 'PLTF-000001' },
-                { label: 'Defendant Production', sample: 'DEF-001201' },
-                { label: 'Protective Order', sample: 'ACME-000001-CONFIDENTIAL' },
-                { label: 'Court Motion Exhibit', sample: 'EXH-A-0001' },
-              ].map((ex) => (
-                <li
-                  key={ex.sample}
-                  className="flex items-center justify-between gap-3 bg-white border border-zinc-200 rounded-lg px-3 py-2"
-                >
-                  <span className="text-zinc-600 font-medium">{ex.label}</span>
-                  <code className="font-mono font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">
-                    {ex.sample}
-                  </code>
-                </li>
-              ))}
-            </ul>
-            <div className="pt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs">
-              <a
-                href="/guides/bates-numbering-best-practices"
-                title="Bates Numbering Best Practices"
-                onClick={(e) => handleLinkClick(e, '/guides/bates-numbering-best-practices')}
-                className="text-zinc-600 hover:text-blue-700 underline underline-offset-2"
-              >
-                Best practices
-              </a>
-              <a
-                href="/guides/bates-numbering-requirements-for-legal-discovery"
-                title="FRCP 34 Bates Numbering Requirements"
-                onClick={(e) => handleLinkClick(e, '/guides/bates-numbering-requirements-for-legal-discovery')}
-                className="text-zinc-600 hover:text-blue-700 underline underline-offset-2"
-              >
-                FRCP 34 rules
-              </a>
-              <a
-                href="/guides/bates-numbering-without-adobe-acrobat"
-                title="Bates Numbering Without Adobe Acrobat"
-                onClick={(e) => handleLinkClick(e, '/guides/bates-numbering-without-adobe-acrobat')}
-                className="text-zinc-600 hover:text-blue-700 underline underline-offset-2"
-              >
-                Without Adobe
-              </a>
-            </div>
-          </div>
-        </div>
+        <h2
+          id="home-overview-heading"
+          className="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-950"
+        >
+          How LegalBates Works
+        </h2>
+        <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
+          LegalBates is a browser-based utility for legal teams, paralegals, and accountants who need to Bates-stamp discovery PDFs, flatten redactions, strip hidden metadata, and assemble exhibits without signing up. Every file up to 50 MB is processed locally in your browser memory—no uploads, no retention, and no watermarks.
+        </p>
+        <p className="text-xs text-zinc-500">
+          LegalBates provides PDF processing software, not legal advice, and does not guarantee legal or HIPAA compliance. Verify redacted outputs and applicable court rules before filing.
+        </p>
       </section>
 
-      {/* Directly Below the Main Document Stage Workbench: Browser-RAM Trust & Comparison Section */}
-      <BrowserRamTrustSection onNavigateToRoute={onNavigateToRoute} />
-
-      {/* Ad-Safe Reservation Slot — Strictly Below the Workspace Fold (Zero CLS) */}
-      <aside
-        aria-label="Reserved Advertisement Slot"
-        className="min-h-[250px] sm:min-h-[90px] max-w-4xl mx-auto my-8 border border-dashed border-zinc-200 rounded-xl flex items-center justify-center text-xs text-zinc-600 bg-white/70 overflow-hidden contain-layout"
-      >
-        <span className="font-mono tracking-wide uppercase">Reserved Ad-Safe Placement</span>
-      </aside>
-
-      {/* Section A — How Client-Side Processing Works */}
-      <section aria-labelledby="how-it-works-heading" className="space-y-6">
-        <div className="max-w-2xl">
-          <p className="font-mono text-xs font-medium uppercase tracking-wider text-zinc-600">
-            Architecture
-          </p>
+      {/* 2. Main Tool Links */}
+      <section aria-labelledby="main-tools-heading" className="space-y-5">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <h2
-            id="how-it-works-heading"
-            className="text-2xl font-semibold tracking-tight text-zinc-950 mt-1"
+            id="main-tools-heading"
+            className="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-950"
           >
-            How Client-Side Processing Works
+            Main Tools
           </h2>
+          <a
+            href="/tools"
+            title={getDescriptiveLinkTitle('/tools', 'Browse All Legal PDF Tools')}
+            onClick={(e) => handleLinkClick(e, '/tools')}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 hover:underline whitespace-nowrap"
+          >
+            <span>See all tools</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {PROCESSING_STEPS.map((step) => {
-            const Icon = step.icon;
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {MAIN_TOOL_LINKS.map((tool) => {
+            const Icon = tool.icon;
             return (
-              <article
-                key={step.number}
-                className="bg-white border border-zinc-200 rounded-xl p-6 flex flex-col justify-between"
+              <a
+                key={tool.route}
+                href={tool.route}
+                title={getDescriptiveLinkTitle(tool.route, tool.title)}
+                onClick={(e) => handleLinkClick(e, tool.route)}
+                className="group bg-white border border-zinc-200 hover:border-blue-600 rounded-xl p-5 flex items-start gap-3.5 transition-colors"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-3 mb-4">
-                    <span className="font-mono text-xs font-semibold text-zinc-700 bg-zinc-100 border border-zinc-200 px-2.5 py-1 rounded-md">
-                      Step {step.number}
-                    </span>
-                    <span className="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 border border-blue-100 flex items-center justify-center shrink-0">
-                      <Icon className="w-4 h-4" aria-hidden="true" />
-                    </span>
-                  </div>
-                  <h3 className="text-base font-semibold text-zinc-950 tracking-tight">
-                    {step.title}
-                  </h3>
-                  <p className="text-sm text-zinc-600 mt-2 leading-relaxed">{step.body}</p>
+                <span className="w-9 h-9 rounded-lg bg-blue-50 text-blue-700 border border-blue-100 flex items-center justify-center shrink-0">
+                  <Icon className="w-4 h-4" aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <span className="flex items-center justify-between gap-2 text-sm font-semibold text-zinc-950 group-hover:text-blue-700 transition-colors">
+                    <span>{tool.title}</span>
+                    <ArrowRight
+                      className="w-3.5 h-3.5 text-zinc-400 group-hover:text-blue-700 shrink-0"
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <span className="block text-xs text-zinc-600 mt-1 leading-relaxed">
+                    {tool.description}
+                  </span>
                 </div>
-              </article>
+              </a>
             );
           })}
         </div>
       </section>
 
-      {/* Section B — Complete Legal eDiscovery Suite (Mirrors Mega-Menu 2-Column Layout) */}
-      <section aria-labelledby="ediscovery-suite-heading" className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs font-medium uppercase tracking-wider text-zinc-600">
-              Dedicated Browser Workspaces
-            </p>
+      {/* 3. Comparison Table */}
+      <section aria-labelledby="comparison-table-heading" className="space-y-5">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
             <h2
-              id="ediscovery-suite-heading"
-              className="text-2xl font-semibold tracking-tight text-zinc-950 mt-1"
+              id="comparison-table-heading"
+              className="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-950"
             >
-              Complete Legal eDiscovery Suite
+              Browser-RAM vs. Cloud &amp; Desktop PDF Tools
             </h2>
+            <p className="text-sm text-zinc-600 mt-1">
+              Key architectural differences to evaluate against your firm&apos;s security policy.
+            </p>
           </div>
           <a
-            href="/tools"
-            title="All Legal PDF Tools"
-            onClick={(e) => handleLinkClick(e, '/tools')}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 hover:text-blue-800 whitespace-nowrap shrink-0"
+            href="/compare/all-tools"
+            title={getDescriptiveLinkTitle('/compare/all-tools', 'Full PDF Tool Comparisons')}
+            onClick={(e) => handleLinkClick(e, '/compare/all-tools')}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 hover:underline whitespace-nowrap"
           >
-            <span>All Legal Tools</span>
+            <span>Full comparisons</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {LEGAL_MEGA_MENU_COLUMNS.map((column) => (
-            <div
-              key={column.id}
-              className="bg-white border border-zinc-200 rounded-xl p-6 space-y-4"
-            >
-              <div className="pb-3 border-b border-zinc-200 flex items-center justify-between gap-3">
-                <h3 className="text-xs font-semibold tracking-wider text-zinc-600 uppercase">
-                  {column.heading}
-                </h3>
-                <span className="font-mono text-xs text-zinc-600 tabular-nums">
-                  {column.items.length} tools
-                </span>
-              </div>
-
-              <ul className="divide-y divide-zinc-100">
-                {column.items.map((item) => (
-                  <li key={item.id} className="first:pt-0 last:pb-0 py-1">
-                    <a
-                      href={item.route}
-                      title={item.title}
-                      onClick={(e) => handleLinkClick(e, item.route)}
-                      className="group flex items-center justify-between gap-4 p-3 -mx-3 rounded-xl hover:bg-zinc-50 transition-colors"
-                    >
-                      <div className="flex items-start gap-3.5 min-w-0">
-                        <span className="w-9 h-9 rounded-lg bg-blue-50 text-blue-700 border border-blue-100 group-hover:bg-blue-100/70 flex items-center justify-center shrink-0 transition-colors">
-                          {renderMegaMenuIcon(item.icon, 'w-4 h-4')}
-                        </span>
-                        <div className="min-w-0">
-                          <span className="block text-sm font-semibold text-zinc-950 group-hover:text-blue-700 transition-colors">
-                            {item.title}
-                          </span>
-                          <span className="block text-xs text-zinc-600 mt-0.5 leading-relaxed">
-                            {item.description}
-                          </span>
-                        </div>
-                      </div>
-
-                      <ArrowRight
-                        className="w-4 h-4 text-zinc-500 group-hover:text-blue-700 group-hover:translate-x-0.5 shrink-0 transition-all"
+        <div className="overflow-x-auto rounded-xl border border-zinc-200 bg-white">
+          <table
+            data-testid="browser-ram-comparison-table"
+            className="w-full min-w-[640px] border-collapse text-left text-sm"
+          >
+            <thead className="bg-zinc-50 border-b border-zinc-200">
+              <tr>
+                <th
+                  scope="col"
+                  className="py-3 px-4 font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-600 w-[22%]"
+                >
+                  Criterion
+                </th>
+                <th
+                  scope="col"
+                  className="py-3 px-4 font-semibold text-zinc-950 border-l border-zinc-200 bg-blue-50/50 w-[28%]"
+                >
+                  LegalBates (Browser RAM)
+                </th>
+                <th
+                  scope="col"
+                  className="py-3 px-4 font-semibold text-zinc-950 border-l border-zinc-200 w-[26%]"
+                >
+                  Cloud PDF Tools
+                </th>
+                <th
+                  scope="col"
+                  className="py-3 px-4 font-semibold text-zinc-950 border-l border-zinc-200 w-[24%]"
+                >
+                  Desktop Suites
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-zinc-200">
+              {BROWSER_RAM_COMPARISON_ROWS.map((row) => (
+                <tr key={row.criterion}>
+                  <th
+                    scope="row"
+                    className="py-3 px-4 font-medium text-zinc-900 bg-zinc-50/50 align-top"
+                  >
+                    {row.criterion}
+                  </th>
+                  <td className="py-3 px-4 border-l border-zinc-200 bg-blue-50/20 text-zinc-900 font-medium align-top">
+                    <span className="inline-flex items-start gap-2">
+                      <CheckCircle2
+                        className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5"
                         aria-hidden="true"
                       />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                      <span>{row.legalBates}</span>
+                    </span>
+                  </td>
+                  <td className="py-3 px-4 border-l border-zinc-200 text-zinc-600 align-top">
+                    {row.cloudTools}
+                  </td>
+                  <td className="py-3 px-4 border-l border-zinc-200 text-zinc-600 align-top">
+                    {row.desktopSuites}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* 4. 4–5 FAQs */}
+      <section aria-labelledby="home-faq-heading" className="space-y-5">
+        <h2
+          id="home-faq-heading"
+          className="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-950"
+        >
+          Frequently Asked Questions
+        </h2>
+
+        <div className="divide-y divide-zinc-200 border border-zinc-200 rounded-xl bg-white">
+          {HOME_TOP_5_EXPANDED_FAQS.map((item, idx) => (
+            <details key={item.question} open={idx === 0} className="group">
+              <summary className="flex items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer list-none font-medium text-sm sm:text-base text-zinc-950 hover:bg-zinc-50/70 transition-colors">
+                <span>{item.question}</span>
+                <ChevronDown
+                  className="w-4 h-4 text-zinc-500 shrink-0 transition-transform group-open:rotate-180"
+                  aria-hidden="true"
+                />
+              </summary>
+              <div className="px-5 pb-4 pt-0.5 text-sm text-zinc-600 leading-relaxed max-w-3xl">
+                {item.answer}
+              </div>
+            </details>
           ))}
         </div>
       </section>
 
-      {/* Section C — Live Practitioner Ratings (Synced with WebApplication AggregateRating JSON-LD) */}
-      <AppRatingSection
-        summary={ratingSummary}
-        userVote={userRatingVote}
-        isSubmitting={isSubmittingRating}
-        errorMessage={ratingError}
-        onSubmitRating={onSubmitRating}
-      />
+      {/* 5. Links to Hub Pages */}
+      <section aria-labelledby="hub-pages-heading" className="space-y-5">
+        <h2
+          id="hub-pages-heading"
+          className="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-950"
+        >
+          Explore Guides, Tools &amp; Comparisons
+        </h2>
 
-      {/* Section D — Frequently Asked Questions */}
-      <section aria-labelledby="home-faq-heading" className="space-y-6">
-        <div className="max-w-2xl">
-          <p className="font-mono text-xs font-medium uppercase tracking-wider text-zinc-600">
-            eDiscovery &amp; Security
-          </p>
-          <h2
-            id="home-faq-heading"
-            className="text-2xl font-semibold tracking-tight text-zinc-950 mt-1"
-          >
-            Frequently Asked Questions
-          </h2>
-        </div>
-
-        <div className="divide-y divide-zinc-200 border border-zinc-200 rounded-xl bg-white">
-          {HOME_FAQS.map((item, idx) => (
-            <details key={item.question} open={idx === 0} className="group">
-              <summary className="flex items-center justify-between gap-4 px-6 py-4 text-left cursor-pointer list-none font-medium text-sm sm:text-base text-zinc-950 hover:bg-zinc-50/70 transition-colors">
-                <span>{item.question}</span>
-                <ChevronDown
-                  className="w-4 h-4 text-zinc-600 shrink-0 transition-transform group-open:rotate-180"
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {HUB_PAGE_LINKS.map((hub) => (
+            <a
+              key={hub.route}
+              href={hub.route}
+              title={getDescriptiveLinkTitle(hub.route, hub.label)}
+              onClick={(e) => handleLinkClick(e, hub.route)}
+              className="group bg-white border border-zinc-200 hover:border-blue-600 rounded-xl p-5 flex flex-col justify-between gap-2 transition-colors"
+            >
+              <span className="flex items-center justify-between gap-2 text-sm font-semibold text-zinc-950 group-hover:text-blue-700 transition-colors">
+                <span>{hub.label}</span>
+                <ArrowRight
+                  className="w-3.5 h-3.5 text-zinc-400 group-hover:text-blue-700 shrink-0"
                   aria-hidden="true"
                 />
-              </summary>
-              <div className="px-6 pb-5 pt-1 text-sm text-zinc-600 leading-relaxed max-w-3xl">
-                {item.answer}
-              </div>
-            </details>
+              </span>
+              <span className="text-xs text-zinc-600 leading-relaxed">
+                {hub.description}
+              </span>
+            </a>
           ))}
         </div>
       </section>

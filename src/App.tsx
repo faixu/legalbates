@@ -309,7 +309,7 @@ const HIGH_INTENT_TOOL_ROUTES: readonly HighIntentToolRoute[] = [
   '/redact-pdf',
   '/redact-text-in-pdf',
   '/bates-numbering',
-  '/strip-pdf-metadata',
+  '/sanitize-pdf-metadata',
   '/exhibit-sticker-pdf',
   '/merge-court-exhibits',
   '/privilege-watermark-pdf',
@@ -977,10 +977,10 @@ export default function App() {
       const presetRouteById: Record<WorkflowPresetId, string> = {
         'court-exhibits': '/court-exhibits',
         'discovery-productions': '/discovery-productions',
-        'redact-ssn-pii': '/redact-ssn-pii',
+        'redact-ssn-pii': '/redact-ssn-pii-pdf',
         'confidential-stamps': '/confidential-stamps',
         'financial-redaction': '/financial-redaction',
-        'hipaa-medical': '/hipaa-medical-records',
+        'hipaa-medical': '/tools/redact-medical-records-pdf',
       };
       const targetRoute = presetRouteById[presetId];
       if (targetRoute && window.location.pathname !== targetRoute) {
@@ -3628,7 +3628,7 @@ export default function App() {
                     <HighIntentPresetWorkflowSection route={highIntentPresetRoute} />
                   )}
 
-                  {currentRoutePath === '/hipaa-medical-records' && (
+                  {(isMedicalRedactionToolRoute || currentRoutePath === '/hipaa-medical-records') && (
                     <div className="max-w-5xl mx-auto">
                       <Hipaa18PhiChecklist />
                     </div>

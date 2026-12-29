@@ -61,7 +61,6 @@
 /bates-numbering /bates-numbering/index.html 200
 /redact-pdf /redact-pdf/index.html 200
 /redact-text-in-pdf /redact-text-in-pdf/index.html 200
-/strip-pdf-metadata /strip-pdf-metadata/index.html 200
 /exhibit-sticker-pdf /exhibit-sticker-pdf/index.html 200
 /sanitize-pdf-metadata /sanitize-pdf-metadata/index.html 200
 /privilege-watermark-pdf /privilege-watermark-pdf/index.html 200
@@ -73,16 +72,12 @@
 /auto-redact-pii /auto-redact-pii/index.html 200
 /pleading-paper-generator /pleading-paper-generator/index.html 200
 /bates-production-log /bates-production-log/index.html 200
-/bates-stamp-court-exhibits /bates-stamp-court-exhibits/index.html 200
 /redact-ssn-pii-pdf /redact-ssn-pii-pdf/index.html 200
-/hipaa-compliant-pdf-redaction /hipaa-compliant-pdf-redaction/index.html 200
-/remove-pdf-metadata-before-filing /remove-pdf-metadata-before-filing/index.html 200
 /bates-numbering-guide /bates-numbering-guide/index.html 200
 /pdf-redaction-guide /pdf-redaction-guide/index.html 200
 /free-pdf-redaction-tool /free-pdf-redaction-tool/index.html 200
 /bates-numbering-software /bates-numbering-software/index.html 200
 /compare/legalbates-vs-smallpdf-sejda /compare/legalbates-vs-smallpdf-sejda/index.html 200
-/compare/adobe-acrobat-bates-stamping-alternative /compare/adobe-acrobat-bates-stamping-alternative/index.html 200
 /compare/legalbates-vs-xodo-pdf-redaction /compare/legalbates-vs-xodo-pdf-redaction/index.html 200
 /compare/legalbates-vs-adobe-acrobat /compare/legalbates-vs-adobe-acrobat/index.html 200
 /compare/legalbates-vs-foxit-pdf-editor /compare/legalbates-vs-foxit-pdf-editor/index.html 200
@@ -91,10 +86,8 @@
 /compare/all-tools /compare/all-tools/index.html 200
 /court-exhibits /court-exhibits/index.html 200
 /discovery-productions /discovery-productions/index.html 200
-/redact-ssn-pii /redact-ssn-pii/index.html 200
 /confidential-stamps /confidential-stamps/index.html 200
 /financial-redaction /financial-redaction/index.html 200
-/hipaa-medical-records /hipaa-medical-records/index.html 200
 /guides /guides/index.html 200
 /guides/bates-numbering-best-practices /guides/bates-numbering-best-practices/index.html 200
 /guides/how-to-add-bates-numbers-to-pdf /guides/how-to-add-bates-numbers-to-pdf/index.html 200
@@ -106,7 +99,6 @@
 /guides/pdf-metadata-removal-before-discovery-production /guides/pdf-metadata-removal-before-discovery-production/index.html 200
 /guides/how-client-side-redaction-works /guides/how-client-side-redaction-works/index.html 200
 /guides/bates-number-examples /guides/bates-number-examples/index.html 200
-/guides/adobe-acrobat-redaction-bates-alternative /guides/adobe-acrobat-redaction-bates-alternative/index.html 200
 /guides/how-to-check-if-pdf-is-properly-redacted /guides/how-to-check-if-pdf-is-properly-redacted/index.html 200
 /guides/bates-numbering-machine-history /guides/bates-numbering-machine-history/index.html 200
 /guides/malformed-pdf-structure /guides/malformed-pdf-structure/index.html 200

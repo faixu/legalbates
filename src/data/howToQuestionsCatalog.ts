@@ -89,13 +89,13 @@ export const HOW_TO_QUESTIONS_CATALOG: LegalPdfHowToQuestion[] = [
     shortAnswer:
       'Place court exhibit Bates stamps in the bottom-right corner with at least a 32pt–36pt safe margin so top-of-page federal PACER/CM/ECF headers never overwrite your stamp.',
     steps: [
-      'Switch the anchor alignment to bottom-right inside /bates-stamp-court-exhibits.',
+      'Switch the anchor alignment to bottom-right inside /court-exhibits.',
       'Set the safe margin offset to 32pt or higher and add an optional white-backing pill if scanned footers exist.',
       'If edges are tight on mixed scans, normalize page margins to US Letter first.',
     ],
-    toolRoute: '/bates-stamp-court-exhibits',
+    toolRoute: '/court-exhibits',
     toolLabel: 'Open Court Exhibits Preset',
-    toolTitle: 'Bates Stamp Court Exhibits',
+    toolTitle: 'Court Exhibits Preparation',
   },
   {
     id: 'how-to-add-bates-numbers-without-adobe-pro',
@@ -199,17 +199,17 @@ export const HOW_TO_QUESTIONS_CATALOG: LegalPdfHowToQuestion[] = [
     id: 'how-to-redact-medical-records-hipaa',
     number: 11,
     category: 'Permanent Redaction',
-    question: 'How do I redact medical records for HIPAA Safe Harbor compliance without a cloud BAA?',
+    question: 'How do I redact medical records for HIPAA Safe Harbor review without uploading patient files?',
     shortAnswer:
-      'Process electronic Protected Health Information strictly offline inside local browser RAM so 0 bytes of patient data leave your workstation, combining 18-identifier scanning with manual chart review.',
+      'Process electronic Protected Health Information locally inside browser memory so patient data stays on your device, combining 18-identifier scanning with manual chart review. You remain responsible for verifying compliance with HIPAA and local rules.',
     steps: [
-      'Load your clinical PDF into /hipaa-compliant-pdf-redaction or /tools/redact-medical-records-pdf.',
+      'Load your clinical PDF into /tools/redact-medical-records-pdf.',
       'Run automated Safe Harbor scanning for MRNs, DOBs, patient names, and beneficiary IDs.',
       'Manually box out fax headers, barcodes, and handwritten signatures before flattening at 300 DPI.',
     ],
-    toolRoute: '/hipaa-compliant-pdf-redaction',
-    toolLabel: 'Open HIPAA Safe Harbor Preset',
-    toolTitle: 'HIPAA Compliant PDF Redaction',
+    toolRoute: '/tools/redact-medical-records-pdf',
+    toolLabel: 'Open Medical Records Redaction Tool',
+    toolTitle: 'Redact Medical Records PDF',
   },
   {
     id: 'how-to-redact-bank-accounts-and-ibans',
@@ -301,7 +301,7 @@ export const HOW_TO_QUESTIONS_CATALOG: LegalPdfHowToQuestion[] = [
     shortAnswer:
       'Run a client-side forensic metadata sanitizer to clear both the legacy Document Info dictionary and the embedded Adobe XMP XML /Metadata catalog stream before uploading to PACER or CM/ECF.',
     steps: [
-      'Open /sanitize-pdf-metadata or /remove-pdf-metadata-before-filing.',
+      'Open /sanitize-pdf-metadata.',
       'Inspect the live metadata table showing exposed Author, Creator, Producer, dates, and XMP streams.',
       'Export the sanitized PDF and confirm every metadata field reads empty in the post-export audit.',
     ],
@@ -315,15 +315,15 @@ export const HOW_TO_QUESTIONS_CATALOG: LegalPdfHowToQuestion[] = [
     category: 'Metadata & Security',
     question: 'How do I quickly clear Author, Title, Creator, and Producer properties from a PDF?',
     shortAnswer:
-      'Use /strip-pdf-metadata to wipe all 8 standard Document Info keys visible in Ctrl+D Properties locally without rasterizing fonts or breaking clickable brief bookmarks.',
+      'Use /sanitize-pdf-metadata to wipe all 8 standard Document Info keys visible in Ctrl+D Properties locally without rasterizing fonts or breaking clickable brief bookmarks.',
     steps: [
-      'Drop your finalized brief or contract PDF into /strip-pdf-metadata.',
+      'Drop your finalized brief or contract PDF into /sanitize-pdf-metadata.',
       'Review the 8 Document Info properties currently embedded by Word or Acrobat.',
       'Click Strip & Download Sanitized PDF while preserving vector text and bookmarks.',
     ],
-    toolRoute: '/strip-pdf-metadata',
-    toolLabel: 'Strip Document Info Keys',
-    toolTitle: 'Strip PDF Metadata',
+    toolRoute: '/sanitize-pdf-metadata',
+    toolLabel: 'Sanitize PDF Metadata',
+    toolTitle: 'Sanitize PDF Metadata',
   },
   {
     id: 'how-to-strip-exif-gps-from-evidence-photos',
@@ -349,13 +349,13 @@ export const HOW_TO_QUESTIONS_CATALOG: LegalPdfHowToQuestion[] = [
     shortAnswer:
       'Use non-destructive pdf-lib catalog cleaning instead of "Print to PDF," which deletes only /Info, XMP /Metadata, and /PieceInfo while leaving page streams, OCR layers, and outline bookmarks intact.',
     steps: [
-      'Load your appellate brief or exhibit binder into /remove-pdf-metadata-before-filing.',
+      'Load your appellate brief or exhibit binder into /sanitize-pdf-metadata.',
       'Confirm XMP and Document Info sanitization are toggled on.',
       'Verify in your viewer afterward that bookmarks and Ctrl+F search still function normally.',
     ],
-    toolRoute: '/remove-pdf-metadata-before-filing',
+    toolRoute: '/sanitize-pdf-metadata',
     toolLabel: 'Sanitize Without Losing Text',
-    toolTitle: 'Remove PDF Metadata Before Filing',
+    toolTitle: 'Sanitize PDF Metadata',
   },
   {
     id: 'how-to-fix-malformed-pdf-structure-error',

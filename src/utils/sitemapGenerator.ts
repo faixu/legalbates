@@ -37,7 +37,7 @@ const CORE_LEGAL_TIER_2_ROUTES = new Set<string>([
   '/auto-redact-pii',
   '/pleading-paper-generator',
   '/bates-production-log',
-  '/bates-stamp-court-exhibits',
+  '/court-exhibits',
   '/redact-ssn-pii-pdf',
   '/tools/redact-medical-records-pdf',
   '/financial-redaction',

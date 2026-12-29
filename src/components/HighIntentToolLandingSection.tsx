@@ -43,7 +43,7 @@ export type HighIntentToolRoute =
   | '/redact-pdf'
   | '/redact-text-in-pdf'
   | '/bates-numbering'
-  | '/strip-pdf-metadata'
+  | '/sanitize-pdf-metadata'
   | '/exhibit-sticker-pdf'
   | '/merge-court-exhibits'
   | '/privilege-watermark-pdf';
@@ -52,7 +52,7 @@ export const HIGH_INTENT_TOOL_ROUTES: readonly HighIntentToolRoute[] = [
   '/redact-pdf',
   '/redact-text-in-pdf',
   '/bates-numbering',
-  '/strip-pdf-metadata',
+  '/sanitize-pdf-metadata',
   '/exhibit-sticker-pdf',
   '/merge-court-exhibits',
   '/privilege-watermark-pdf',
@@ -165,7 +165,7 @@ const HIGH_INTENT_CONTENT_BY_ROUTE: Record<HighIntentToolRoute, HighIntentLandin
         heading: 'Why Redact PDF Online with Burn-In Flattening Instead of Black Box Overlays?',
         paragraphs: [
           'Every year, court filings, regulatory disclosures, and FOIA releases leak confidential client data because someone attempted to redact a PDF by drawing an opaque black shape over sensitive text in a standard PDF viewer or word processor. In the PDF specification (ISO 32000), a shape annotation or filled path sits in a separate drawing instruction above the character glyphs in the page /Contents stream. Even when the screen displays solid black, anyone who presses Ctrl+A, copies to Notepad, or runs pdftotext recovers every concealed word verbatim.',
-          'LegalBates helps teams comply with redaction requirements under FRCP Rule 5.2, GDPR, and HIPAA by flattening pages and stripping metadata—always verify redacted files before filing. Rather than appending a removable black rectangle on top of intact text, our local engine uses pdfjs-dist to rasterize redacted pages onto an HTML5 Canvas at print-grade resolution, paints solid opaque black pixels directly over every redaction coordinate, and uses pdf-lib to construct a fresh PDF document containing only the flattened page images.',
+          'LegalBates supports redaction workflows relevant to FRCP Rule 5.2, GDPR, and HIPAA by flattening pages and stripping metadata—it does not guarantee legal or regulatory compliance, so always verify redacted files before filing. Rather than appending a removable black rectangle on top of intact text, our local engine uses pdfjs-dist to rasterize redacted pages onto an HTML5 Canvas at print-grade resolution, paints solid opaque black pixels directly over every redaction coordinate, and uses pdf-lib to construct a fresh PDF document containing only the flattened page images.',
         ],
       },
       {
@@ -274,8 +274,8 @@ const HIGH_INTENT_CONTENT_BY_ROUTE: Record<HighIntentToolRoute, HighIntentLandin
       {
         heading: 'How Permanent Client-Side Burn-In Helps Prevent Un-Redaction Leaks',
         paragraphs: [
-          'LegalBates helps teams comply with redaction requirements under FRCP Rule 5.2, GDPR, and HIPAA by flattening pages and stripping metadata—always verify redacted files before filing. When you export a redacted PDF, LegalBates renders each affected page to pixels on an offscreen HTML5 Canvas, replaces every pixel inside your blackout zones with solid #000000 RGB(0,0,0), and writes a clean new PDF document with zero leftover text operators, zero hidden form fields, and zero XMP metadata.',
-          'Because pages are flattened into high-DPI images to permanently destroy underlying text streams, redacted PDFs become non-searchable by design. Under Federal Rule of Civil Procedure 5.2, court filings generally require redacting Social Security numbers and taxpayer IDs (leaving at most the last four digits), birth dates (year only), minor names (initials only), and financial account numbers (last four digits). Always perform a manual human review of every page after automated pattern matching.',
+          'LegalBates supports redaction workflows relevant to FRCP Rule 5.2, GDPR, and HIPAA by flattening pages and stripping metadata—it does not guarantee legal or regulatory compliance, so always verify redacted files before filing. When you export a redacted PDF, LegalBates renders each affected page to pixels on an offscreen HTML5 Canvas, replaces every pixel inside your blackout zones with solid #000000 RGB(0,0,0), and writes a clean new PDF document with zero leftover text operators, zero hidden form fields, and zero XMP metadata.',
+          'Because pages are flattened into high-DPI images to permanently destroy underlying text streams, redacted PDFs become non-searchable by design. Under Federal Rule of Civil Procedure 5.2, subject to its exceptions, filings may include the last four digits of SSNs, taxpayer ID numbers, and financial account numbers, the year of an individual’s birth, and a minor’s initials. Always perform a manual human review of every page after automated pattern matching.',
         ],
         bullets: [
           'Zero server uploads: sensitive SSNs, tax forms, and bank statements stay strictly inside your local browser RAM.',
@@ -292,9 +292,9 @@ const HIGH_INTENT_CONTENT_BY_ROUTE: Record<HighIntentToolRoute, HighIntentLandin
         summary: '4-step paralegal verification test for text layers, XMP metadata, and hidden annotations.',
       },
       {
-        route: '/strip-pdf-metadata',
-        title: 'Strip PDF Metadata',
-        anchorText: 'Strip PDF Metadata & XMP Data Free Locally',
+        route: '/sanitize-pdf-metadata',
+        title: 'Sanitize PDF Metadata',
+        anchorText: 'Remove PDF Metadata & XMP Data Free Locally',
         summary: 'Confirm zero hidden author names or XMP XML streams remain after redacting text.',
       },
       {
@@ -442,7 +442,7 @@ const HIGH_INTENT_CONTENT_BY_ROUTE: Record<HighIntentToolRoute, HighIntentLandin
     ],
   },
 
-  '/strip-pdf-metadata': {
+  '/sanitize-pdf-metadata': {
     eyebrow: 'PDF Document Info & XMP XML Scrubber · 100% Local pdf-lib Execution',
     howToHeading: 'How to Strip Hidden Metadata, Author Info & XMP XML from a PDF Locally',
     howToIntro:
@@ -528,7 +528,7 @@ const HIGH_INTENT_CONTENT_BY_ROUTE: Record<HighIntentToolRoute, HighIntentLandin
       {
         heading: 'How pdf-lib Performs Clean Local Metadata Removal in Your Browser',
         paragraphs: [
-          'When you drop a PDF onto /strip-pdf-metadata, LegalBates parses the PDF structure directly inside local browser RAM using pdf-lib. Our scrubber clears every standard Document Information dictionary field (/Title, /Author, /Subject, /Keywords, /Creator, /Producer, /CreationDate, /ModDate) and removes catalog-level /Metadata XMP streams and /PieceInfo application dictionaries before serializing a clean output file.',
+          'When you drop a PDF onto /sanitize-pdf-metadata, LegalBates parses the PDF structure directly inside local browser RAM using pdf-lib. Our scrubber clears every standard Document Information dictionary field (/Title, /Author, /Subject, /Keywords, /Creator, /Producer, /CreationDate, /ModDate) and removes catalog-level /Metadata XMP streams and /PieceInfo application dictionaries before serializing a clean output file.',
           'If your document also contains visible sensitive information such as Social Security numbers, bank account numbers, or patient medical details, remember that metadata stripping only removes hidden document properties—it does not erase visible page text. Pair metadata scrubbing with permanent burn-in redaction on /redact-pdf whenever sensitive content appears on the page itself.',
         ],
         bullets: [
@@ -863,7 +863,7 @@ const HIGH_INTENT_CONTENT_BY_ROUTE: Record<HighIntentToolRoute, HighIntentLandin
       {
         criterion: 'Document Info & XMP Scrubbing',
         unsafeOrDesktop: 'Injects the cloud website’s own /Producer tag and leaves original /Author metadata exposed.',
-        legalBates: 'Strips drafting metadata and pairs directly with /strip-pdf-metadata for clean productions.',
+        legalBates: 'Strips drafting metadata and pairs directly with /sanitize-pdf-metadata for clean productions.',
       },
       {
         criterion: 'Cost & Account Friction',
@@ -883,7 +883,7 @@ const HIGH_INTENT_CONTENT_BY_ROUTE: Record<HighIntentToolRoute, HighIntentLandin
         heading: 'Why Local Browser Stamping Matters for Privileged & Trade Secret Files',
         paragraphs: [
           'Uploading a document marked ATTORNEY-CLIENT PRIVILEGED or ATTORNEYS’ EYES ONLY to an unvetted consumer PDF watermark website directly undermines the confidentiality you are trying to protect. LegalBates executes every vector stamp operation locally inside your browser tab using pdf-lib, ensuring zero bytes of your file traverse the internet or touch third-party storage.',
-          'Remember that stamping a confidentiality banner is a visual notice, not a redaction: if a page contains Social Security numbers, privileged paragraphs, or protected health information that must be withheld altogether, permanently burn out those regions first on /redact-pdf before stamping your Protective Order banner and stripping metadata on /strip-pdf-metadata.',
+          'Remember that stamping a confidentiality banner is a visual notice, not a redaction: if a page contains Social Security numbers, privileged paragraphs, or protected health information that must be withheld altogether, permanently burn out those regions first on /redact-pdf before stamping your Protective Order banner and stripping metadata on /sanitize-pdf-metadata.',
         ],
         bullets: [
           'Preserves sharp, searchable vector text across all stamped pages without degrading print clarity.',
@@ -900,9 +900,9 @@ const HIGH_INTENT_CONTENT_BY_ROUTE: Record<HighIntentToolRoute, HighIntentLandin
         summary: 'Stamp bottom-right sequential Bates numbers alongside your confidentiality banners.',
       },
       {
-        route: '/strip-pdf-metadata',
-        title: 'Strip PDF Metadata',
-        anchorText: 'Strip PDF Metadata & XMP Data Free Locally',
+        route: '/sanitize-pdf-metadata',
+        title: 'Sanitize PDF Metadata',
+        anchorText: 'Remove PDF Metadata & XMP Data Free Locally',
         summary: 'Purge /Author, /Creator, and Adobe XMP packets before serving opposing counsel.',
       },
       {
@@ -955,15 +955,15 @@ const PRACTITIONER_AUDITS_BY_ROUTE: Record<HighIntentToolRoute, PractitionerAudi
     paralegalTip:
       'Always export a Chain-of-Custody Production Transmittal Log mapping each source file name to its assigned Bates starting and ending ranges (e.g. DEF-000001 to DEF-000450).',
   },
-  '/strip-pdf-metadata': {
-    badge: 'ABA Model Rule 1.6 Metadata Sanitization',
-    ruleTitle: 'Complete Document Info, XMP & PieceInfo Elimination',
-    ruleCitation: 'ABA Model Rule 1.6 & Formal Ethics Opinion 06-442',
+  '/sanitize-pdf-metadata': {
+    badge: 'ABA Model Rule 1.6(c) Confidentiality Reference',
+    ruleTitle: 'Document Info, XMP & PieceInfo Removal',
+    ruleCitation: 'ABA Model Rule 1.6(c) & Formal Ethics Opinion 06-442',
     forensicCheck:
-      'Verify that /Author, /Creator, /Producer, creation/modification timestamps, and embedded XMP XML streams are completely purged while original vector text streams remain 100% intact.',
+      'Verify that /Author, /Creator, /Producer, creation/modification timestamps, and embedded XMP XML streams are removed while original vector text streams remain intact.',
     auditCommand: 'pdfinfo sanitized.pdf | grep -E "Author|Creator|Producer"',
     paralegalTip:
-      'Word processor revision histories and internal client author names hidden in PDF metadata have caused severe ethical waivers. Always sanitize before filing.',
+      'ABA Model Rule 1.6(c) requires reasonable efforts to prevent unauthorized disclosure of or access to client information. Reviewing and removing hidden PDF metadata before filing helps reduce inadvertent drafting disclosures.',
   },
   '/exhibit-sticker-pdf': {
     badge: 'FRE 901 & Court Exhibit Authentication',
@@ -1028,8 +1028,8 @@ export const HighIntentToolLandingSection: React.FC<HighIntentToolLandingSection
       {/* 0. Contextual Next Step in Workflow Pipeline */}
       <WorkflowNextStepBanner currentRoute={route} onNavigateToRoute={onNavigateToRoute} />
 
-      {/* Priority 2: Sample Draft Brief + Cleanup Scope + Filing Check on /strip-pdf-metadata */}
-      {route === '/strip-pdf-metadata' && (
+      {/* Sample Draft Brief + Cleanup Scope + Filing Check on /sanitize-pdf-metadata */}
+      {route === '/sanitize-pdf-metadata' && (
         <MetadataFilingCheckWidget onLoadSampleDraftBrief={onLoadSampleDraftBrief} />
       )}
 
