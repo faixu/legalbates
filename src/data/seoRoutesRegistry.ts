@@ -45,6 +45,11 @@ import {
   ADDITIONAL_PEOPLE_FIRST_GUIDES,
 } from './additionalGuides';
 import {
+  EDITORIAL_PILLAR_GUIDES,
+  EDITORIAL_PILLAR_GUIDE_LINK_PATHS,
+} from './editorialPillarGuides';
+import { TOOL_EDITORIAL_CONTENT, type EditorialToolRoute } from './toolEditorialContent';
+import {
   TOPIC_CLUSTER_HUB_ROUTES,
   TOPIC_CLUSTER_HUBS,
   isTopicClusterHubRoute,
@@ -1993,6 +1998,7 @@ export const GUIDE_HUB_ARTICLES: GuideArticleDefinition[] = [
     ],
   },
   ...ADDITIONAL_PEOPLE_FIRST_GUIDES,
+  ...EDITORIAL_PILLAR_GUIDES,
 ];
 
 const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
@@ -3665,6 +3671,62 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
     schemaCategory: 'PDF Page Size & Bates Margin Normalization Utility',
   },
 
+  '/redact-pdf-300dpi': {
+    route: '/redact-pdf-300dpi',
+    title: 'Permanent 300-DPI PDF Redaction in Browser | LegalBates',
+    description:
+      'Flatten marked pages at 300 DPI inside browser RAM via pdfjs-dist and pdf-lib so underlying text layers cannot be copied, searched, or extracted.',
+    h1: 'Permanent 300-DPI PDF Redaction in Your Browser',
+    heroBadge: '300-DPI Raster Burn-In · Local Browser RAM · Up to 50 MB',
+    subtitle:
+      'Permanently flatten sensitive text onto a 300-DPI HTML5 Canvas and rebuild a clean metadata-scrubbed PDF via pdf-lib—zero uploads, no OCR, and no removable overlays.',
+    primaryKeyword: '300 dpi pdf redaction',
+    secondaryKeywords: [
+      'permanent 300 dpi pdf redaction',
+      'raster flattened pdf redaction browser',
+      'remove underlying pdf text layer',
+    ],
+    whenToUse:
+      'Use /redact-pdf-300dpi when preparing court exhibits, medical packets, or confidential contracts where overlay black boxes risk leaking selectable text and you need print-grade 300-DPI raster flattening strictly inside local browser RAM.',
+    introParagraphs: TOOL_EDITORIAL_CONTENT['/redact-pdf-300dpi'].architectureParagraphs.slice(),
+    primaryActionLabel: 'Open 300-DPI Redactor',
+    primaryActionRoute: '/redact-pdf',
+    examples: [
+      {
+        label: '300-DPI US Letter Flatten',
+        codeSample: '2,550 × 3,300 px · Solid #000000 Burn-In',
+        useCase: 'Keeps 8pt footnotes sharp while eliminating selectable UTF-8 character streams.',
+      },
+      {
+        label: 'Post-Export Audit',
+        codeSample: 'Ctrl+A / Ctrl+F / Ctrl+D → 0 Hidden Matches',
+        useCase: 'Confirms zero residual text or Document Info fields remain before e-filing.',
+      },
+    ],
+    contextualLinks: [
+      {
+        roleLabel: 'Core Guide',
+        anchorText: 'Permanent PDF Redaction Guide',
+        route: '/guides/permanent-pdf-redaction-guide',
+        description: 'Engineering breakdown of why vector overlays leak text and how 300 DPI stops it.',
+      },
+      {
+        roleLabel: 'Healthcare Workflow',
+        anchorText: 'Redact medical records in PDF',
+        route: '/tools/redact-medical-records-pdf',
+        description: 'Review the 18-identifier HIPAA Safe Harbor checklist locally.',
+      },
+      {
+        roleLabel: 'Metadata Cleanup',
+        anchorText: 'PDF Metadata & XMP Sanitizer',
+        route: '/sanitize-pdf-metadata',
+        description: 'Inspect and clear Document Info, XMP XML, and /PieceInfo dictionaries.',
+      },
+    ],
+    faqs: TOOL_EDITORIAL_CONTENT['/redact-pdf-300dpi'].faqs.slice(),
+    schemaCategory: 'PDF Redaction & Privacy Software',
+  },
+
   '/compress-pdf-efiling': {
     route: '/compress-pdf-efiling',
     title: 'Compress PDF for Court E-Filing (Free) | LegalBates',
@@ -4076,9 +4138,9 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
     primaryKeyword: 'about legalbates',
     secondaryKeywords: ['zero upload browser legal pdf architecture', 'client side wasm ediscovery tools'],
     introParagraphs: [
-      'LegalBates was engineered around a strict zero-server-retention guarantee: every PDF Bates stamp, 300-DPI raster redaction, exhibit slip-sheet merge, and XMP metadata purge runs directly inside your browser’s sandboxed WebAssembly and HTML5 Canvas memory.',
-      'Because your documents never leave your device, law firms, corporate legal departments, and healthcare organizations can process privileged discovery, financial schedules, and HIPAA-regulated records without third-party cloud exposure.',
-      'Every formatting preset, redaction scanner, and compliance guide is tested against automated verification checks and anchored to primary regulatory texts—including Federal Rule of Civil Procedure 5.2, HHS HIPAA Safe Harbor (45 CFR § 164.514(b)), and ABA Model Rule 1.6—with clear disclosures of technical boundaries and human-review requirements.',
+      'LegalBates is built and operated by Faisal Hassan Dar (@faixu), an independent software engineer focused on privacy-first legal document tooling. The suite was created for solo practitioners, paralegals, boutique law firms, and accountants who need dependable Bates numbering, permanent raster redaction, exhibit preparation, and metadata cleanup without routing sensitive client files through third-party upload websites.',
+      'Every PDF Bates stamp, 300-DPI HTML5 Canvas raster redaction, exhibit slip-sheet merge, compression pass, and Document Info/XMP metadata purge runs directly inside your browser tab’s local memory via pdf-lib and pdfjs-dist—supporting PDFs up to 50 MB with zero server uploads, zero file retention, and no account registration.',
+      'Every formatting preset and guide is tested against automated verification fixtures and anchored to primary reference texts—including Federal Rule of Civil Procedure 5.2, HHS HIPAA Safe Harbor (45 CFR § 164.514(b)), and ABA Model Rule 1.6(c)—with clear disclosures that LegalBates is software, not legal advice, and does not guarantee legal or regulatory compliance.',
     ],
     primaryActionLabel: 'Launch Bates Stamp Workspace',
     primaryActionRoute: '/bates-stamp-pdf',
@@ -4215,8 +4277,8 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       '2. Volatile Memory Lifecycle & Local Downloads: During processing, temporary in-memory Blob URLs are generated exclusively within your browser origin so you can preview rendered pages and save the stamped or redacted PDF directly to your local disk. Every Blob URL is revoked automatically when you clear the workspace, load a replacement document, or close the browser tab. LegalBates does not maintain user accounts, login credentials, server-side document databases, or automated file backups, ensuring that no copy of your source or exported file exists outside your own device.',
       '3. Independent Technical Verification (Network & Airplane Mode Audit): Legal professionals handling sensitive materials under ABA Model Rule 1.6(c), FRCP Rule 5.2, or HIPAA Safe Harbor workflows can verify our zero-upload guarantee directly. Open your browser DevTools Network inspector prior to loading a PDF—or disconnect Wi-Fi completely after the application loads—and execute Bates stamping, raster redaction, and metadata sanitization to observe zero outbound file-payload transmissions.',
       '4. GDPR, CCPA/CPRA & Data Processor Posture: Because LegalBates never receives, transmits, stores, or processes user document contents on remote infrastructure, LegalBates does not act as a cloud data processor or business associate for the PDFs you edit locally in your browser. Under the EU General Data Protection Regulation (GDPR Article 28) and the California Consumer Privacy Act (CCPA/CPRA), document contents remain exclusively under your organization’s local custody and control. No Business Associate Agreement (BAA) is required to run client-side browser computations where zero Protected Health Information leaves your machine; however, covered entities remain responsible for workstation security and local regulatory compliance.',
-      '5. Opt-In Website Analytics & No Advertising Trackers: While document contents never leave your device, LegalBates uses Google Analytics (via Google Tag Manager with advertising and remarketing signals permanently disabled) strictly to measure aggregate site traffic and diagnose broken routes. No advertising or remarketing trackers are loaded, and Google Analytics fires only after you click Accept in the cookie consent banner. None of these scripts ever have access to local File objects, ArrayBuffers, or HTML5 Canvas document contents.',
-      '6. First-Party Storage, Offline PWA Cache & Cookie Controls: LegalBates uses a small amount of first-party browser storage (localStorage key legalbates_cookie_consent_v1) to remember your cookie preference, plus a Workbox Service Worker cache solely for static application scripts, stylesheets, and SVG assets to support fast repeat loads and offline Airplane Mode capability—never user PDFs. You can inspect storage entries or change your analytics choice at any time using the Cookie details dialog or the Cookie settings link in the footer without losing access to any PDF tool. For privacy inquiries or security audits, email contact@legalbates.com.',
+      '5. Google AdSense, Advertising Cookies & Analytics Disclosures: While your PDF document contents never leave your device, LegalBates displays third-party advertisements served by Google AdSense to help keep these browser tools free to use, and uses opt-in Google Analytics to measure aggregate traffic and fix broken routes. Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this website or other websites. Google’s use of advertising cookies enables it and its partners to serve ads based on your visits to LegalBates and/or other sites on the Internet. Users may opt out of personalized advertising by visiting Google Ads Settings (https://adssettings.google.com) or by visiting www.aboutads.info/choices. None of these advertising or analytics scripts ever have access to your local File objects, ArrayBuffers, or HTML5 Canvas document contents.',
+      '6. First-Party Storage, Offline PWA Cache & Cookie Controls: LegalBates uses a small amount of first-party browser storage (localStorage key legalbates_cookie_consent_v1) to remember your cookie preference, plus a Workbox Service Worker cache solely for static application scripts, stylesheets, and SVG assets to support fast repeat loads and offline Airplane Mode capability—never user PDFs. You can inspect storage entries or update your consent preferences at any time using the Cookie details dialog or the Cookie settings link in the footer without losing access to any PDF tool. For privacy inquiries or security audits, email contact@legalbates.com.',
     ],
     primaryActionLabel: 'Open Zero-Upload PDF Workspace',
     primaryActionRoute: '/bates-stamp-pdf',
@@ -4248,9 +4310,9 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
           'No. PDF parsing, Bates stamping, 300-DPI raster redaction, and metadata sanitization execute inside your browser tab’s local memory with zero server uploads and zero remote retention.',
       },
       {
-        question: 'Can analytics or advertising scripts inspect the PDFs I load in the workspace?',
+        question: 'Can analytics or Google AdSense scripts inspect the PDFs I load in the workspace?',
         answer:
-          'No. Local File objects and rendered document buffers remain confined to client-side JavaScript memory and are never passed to analytics tags, session replay scripts, or ad networks.',
+          'No. Local File objects and rendered document buffers remain confined to client-side JavaScript memory and are never passed to Google Analytics, Google AdSense, or any external server.',
       },
       {
         question: 'What happens to my PDF in browser memory after I close the tab?',
@@ -5315,6 +5377,7 @@ export function getGuideThreeLinkPath(slugOrRoute: string): GuideWorkflowLinkPat
       },
     },
     ...ADDITIONAL_GUIDE_WORKFLOW_LINK_PATHS,
+    ...EDITORIAL_PILLAR_GUIDE_LINK_PATHS,
   };
 
   return (
@@ -6633,6 +6696,7 @@ export const ALL_PUBLISHED_SITEMAP_ROUTES: string[] = [
   '/bates-stamp-pdf',
   '/bates-numbering',
   '/redact-pdf',
+  '/redact-pdf-300dpi',
   '/redact-text-in-pdf',
   '/strip-pdf-metadata',
   '/exhibit-sticker-pdf',
@@ -7746,6 +7810,7 @@ export function renderStaticRouteHtml(
     def.route === '/bates-stamp-pdf' ||
     def.route === '/bates-numbering' ||
     def.route === '/redact-pdf' ||
+    def.route === '/redact-pdf-300dpi' ||
     def.route === '/redact-text-in-pdf' ||
     def.route === '/strip-pdf-metadata' ||
     def.route === '/exhibit-sticker-pdf' ||
@@ -8247,6 +8312,47 @@ export function renderStaticRouteHtml(
               : ''
           }
            ${uniqueWorkflowExampleHtml}
+          ${(() => {
+            const ed = (TOOL_EDITORIAL_CONTENT as Record<string, (typeof TOOL_EDITORIAL_CONTENT)[EditorialToolRoute] | undefined>)[def.route];
+            if (!ed) return '';
+            return `<article data-testid="tool-editorial-${escapeHtml(def.route.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, ''))}" class="mt-8 bg-white border border-[#E2E8F0] rounded-2xl p-6 space-y-6 text-slate-700">
+              <header class="border-b border-[#E2E8F0] pb-4 space-y-1">
+                <p class="text-xs font-semibold uppercase tracking-wider text-blue-700">${escapeHtml(ed.eyebrow)}</p>
+                <h2 class="text-2xl font-semibold text-[#0F172A]">${escapeHtml(ed.heading)}</h2>
+              </header>
+              <section class="space-y-3">
+                <h3 class="text-lg font-semibold text-[#0F172A]">${escapeHtml(ed.architectureTitle)}</h3>
+                ${ed.architectureParagraphs.map((p) => `<p class="text-sm leading-relaxed">${escapeHtml(p)}</p>`).join('\n                ')}
+              </section>
+              <section class="space-y-3 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-5">
+                <h3 class="text-lg font-semibold text-[#0F172A]">${escapeHtml(ed.workflowTitle)}</h3>
+                <ol class="list-decimal pl-5 space-y-2 text-sm">
+                  ${ed.workflowSteps.map((s) => `<li><strong class="text-[#0F172A]">${escapeHtml(s.title)}:</strong> ${escapeHtml(s.detail)}</li>`).join('\n                  ')}
+                </ol>
+              </section>
+              <section class="space-y-3">
+                <h3 class="text-lg font-semibold text-[#0F172A]">${escapeHtml(ed.useCasesTitle)}</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  ${ed.useCases.map((u) => `<section class="border border-[#E2E8F0] rounded-xl p-4 space-y-1.5 text-xs"><h4 class="font-semibold text-[#0F172A]">${escapeHtml(u.title)}</h4><p><strong>Scenario:</strong> ${escapeHtml(u.scenario)}</p><p><strong>Workflow:</strong> ${escapeHtml(u.outcome)}</p></section>`).join('\n                  ')}
+                </div>
+              </section>
+              <section class="space-y-3">
+                <h3 class="text-lg font-semibold text-[#0F172A]">${escapeHtml(ed.comparisonTitle)}</h3>
+                <table class="w-full border-collapse border border-[#E2E8F0] text-sm">
+                  <thead class="bg-[#F8FAFC]"><tr><th scope="col" class="p-3 border border-[#E2E8F0] text-left">Factor</th><th scope="col" class="p-3 border border-[#E2E8F0] text-left">LegalBates (Local Browser RAM)</th><th scope="col" class="p-3 border border-[#E2E8F0] text-left">Generic Cloud PDF Sites</th></tr></thead>
+                  <tbody>
+                    ${ed.comparisonRows.map((r) => `<tr><th scope="row" class="p-3 border border-[#E2E8F0] text-left bg-[#F8FAFC]">${escapeHtml(r.criterion)}</th><td class="p-3 border border-[#E2E8F0]">${escapeHtml(r.legalBates)}</td><td class="p-3 border border-[#E2E8F0]">${escapeHtml(r.cloudSites)}</td></tr>`).join('\n                    ')}
+                  </tbody>
+                </table>
+              </section>
+              <section class="space-y-3">
+                <h3 class="text-lg font-semibold text-[#0F172A]">${escapeHtml(ed.faqTitle)}</h3>
+                <dl class="divide-y divide-[#E2E8F0] border border-[#E2E8F0] rounded-xl bg-[#F8FAFC]">
+                  ${ed.faqs.map((f) => `<div class="p-4 space-y-1"><dt class="font-semibold text-[#0F172A]">${escapeHtml(f.question)}</dt><dd class="text-sm text-slate-600">${escapeHtml(f.answer)}</dd></div>`).join('\n                  ')}
+                </dl>
+              </section>
+            </article>`;
+          })()}
           <div class="pt-2">
             <a href="${escapeHtml(def.primaryActionRoute)}" title="${escapeHtml(getDescriptiveLinkTitle(def.primaryActionRoute, def.primaryActionLabel))}" class="inline-block px-5 py-2.5 bg-blue-600 text-white font-semibold rounded-lg">${escapeHtml(def.primaryActionLabel)}</a>
           </div>
@@ -8442,6 +8548,7 @@ export function renderStaticRouteHtml(
                 <li><a href="/normalize-pdf-margins" title="Normalize PDF Margins">Normalize PDF Page Size &amp; Margins</a></li>
                 <li><a href="/evidence-photo-prep" title="Evidence Photo Prep Tool">Evidence Photo Prep &amp; EXIF Scrub</a></li>
                 <li><a href="/compress-pdf-efiling" title="PDF Compressor for Court E-Filing">PDF Compressor (E-Filing Limits)</a></li>
+                <li><a href="/redact-pdf-300dpi" title="Permanent 300-DPI PDF Redaction">Permanent 300-DPI PDF Redaction</a></li>
                 <li><a href="/auto-redact-pii" title="Regex Pattern Auto-Redaction">Regex Pattern Auto-Redaction</a></li>
                 <li><a href="/pleading-paper-generator" title="Numbered-Line Pleading Paper Generator">Pleading Paper Generator</a></li>
                 <li><a href="/bates-production-log" title="Bates Production Log CSV Exporter">Bates Production Log CSV</a></li>

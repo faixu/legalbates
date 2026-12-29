@@ -263,8 +263,8 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
   }
 
   // Guides Hub + 33 standalone guide article routes
-  assert.equal(GUIDE_HUB_ARTICLES.length, 33);
-  assert.equal(GUIDE_ARTICLE_ROUTES.length, 33);
+  assert.equal(GUIDE_HUB_ARTICLES.length, 37);
+  assert.equal(GUIDE_ARTICLE_ROUTES.length, 37);
   assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/bates-numbering-machine-history'));
   assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/malformed-pdf-structure'));
   assert.ok(GUIDE_ARTICLE_ROUTES.includes('/guides/legal-pdf-how-to-questions'));
@@ -3574,8 +3574,8 @@ test('Google Search Central Technical SEO Strategies: Canonical consolidation, h
   assert.ok(renderedHome.includes('<meta name="twitter:title"'), 'Prerendered homepage must have twitter:title');
   assert.ok(renderedHome.includes('<meta name="twitter:description"'), 'Prerendered homepage must have twitter:description');
 
-  // 2. Multi-article sequential crawlability: rel="prev" & rel="next" on all 33 guides
-  assert.equal(GUIDE_HUB_ARTICLES.length, 33, 'Expected exactly 33 guide articles in registry');
+  // 2. Multi-article sequential crawlability: rel="prev" & rel="next" on all 37 guides
+  assert.equal(GUIDE_HUB_ARTICLES.length, 37, 'Expected exactly 37 guide articles in registry');
 
   // First guide
   const firstGuide = GUIDE_HUB_ARTICLES[0];

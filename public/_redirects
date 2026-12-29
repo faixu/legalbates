@@ -60,6 +60,7 @@
 /bates-stamp-pdf /bates-stamp-pdf/index.html 200
 /bates-numbering /bates-numbering/index.html 200
 /redact-pdf /redact-pdf/index.html 200
+/redact-pdf-300dpi /redact-pdf-300dpi/index.html 200
 /redact-text-in-pdf /redact-text-in-pdf/index.html 200
 /exhibit-sticker-pdf /exhibit-sticker-pdf/index.html 200
 /sanitize-pdf-metadata /sanitize-pdf-metadata/index.html 200
@@ -122,6 +123,10 @@
 /guides/regex-pattern-auto-redaction-guide /guides/regex-pattern-auto-redaction-guide/index.html 200
 /guides/numbered-line-pleading-paper-guide /guides/numbered-line-pleading-paper-guide/index.html 200
 /guides/bates-production-log-csv-guide /guides/bates-production-log-csv-guide/index.html 200
+/guides/permanent-pdf-redaction-guide /guides/permanent-pdf-redaction-guide/index.html 200
+/guides/client-side-vs-cloud-ediscovery /guides/client-side-vs-cloud-ediscovery/index.html 200
+/guides/pdf-metadata-risks-legal /guides/pdf-metadata-risks-legal/index.html 200
+/guides/court-efiling-pdf-compression-limits /guides/court-efiling-pdf-compression-limits/index.html 200
 /research/state-of-client-side-pdf-security-2026 /research/state-of-client-side-pdf-security-2026/index.html 200
 /tools/redact-medical-records-pdf /tools/redact-medical-records-pdf/index.html 200
 /tools /tools/index.html 200

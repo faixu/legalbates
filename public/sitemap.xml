@@ -674,6 +674,58 @@
     </image:image>
   </url>
   <url>
+    <loc>https://www.legalbates.com/guides/permanent-pdf-redaction-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/guides/permanent-pdf-redaction-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/permanent-pdf-redaction-guide" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/guides/client-side-vs-cloud-ediscovery</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/guides/client-side-vs-cloud-ediscovery" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/client-side-vs-cloud-ediscovery" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/bates-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/guides/pdf-metadata-risks-legal</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/guides/pdf-metadata-risks-legal" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/pdf-metadata-risks-legal" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/metadata-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/guides/court-efiling-pdf-compression-limits</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/guides/court-efiling-pdf-compression-limits" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/guides/court-efiling-pdf-compression-limits" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.legalbates.com/redact-pdf-300dpi</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/redact-pdf-300dpi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/redact-pdf-300dpi" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.legalbates.com/assets/seo/redaction-before-after.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.legalbates.com/redact-text-in-pdf</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.legalbates.com/redact-text-in-pdf" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.legalbates.com/redact-text-in-pdf" />

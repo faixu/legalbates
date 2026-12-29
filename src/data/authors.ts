@@ -109,6 +109,7 @@ export const ROUTE_EDITORIAL_DATES: Record<string, { publishedIso: string; updat
   '/bates-numbering-software': { publishedIso: '2026-12-16', updatedIso: '2026-12-16', reviewedIso: '2026-12-16' },
   '/tools/redact-medical-records-pdf': { publishedIso: '2026-12-08', updatedIso: '2026-12-12', reviewedIso: '2026-12-12' },
   '/compress-pdf-efiling': { publishedIso: '2026-12-28', updatedIso: '2026-12-28', reviewedIso: '2026-12-28' },
+  '/redact-pdf-300dpi': { publishedIso: '2026-12-29', updatedIso: '2026-12-29', reviewedIso: '2026-12-29' },
   '/auto-redact-pii': { publishedIso: '2026-12-28', updatedIso: '2026-12-28', reviewedIso: '2026-12-28' },
   '/pleading-paper-generator': { publishedIso: '2026-12-28', updatedIso: '2026-12-28', reviewedIso: '2026-12-28' },
   '/bates-production-log': { publishedIso: '2026-12-28', updatedIso: '2026-12-28', reviewedIso: '2026-12-28' },
@@ -142,6 +143,10 @@ export const ROUTE_EDITORIAL_DATES: Record<string, { publishedIso: string; updat
   '/guides/regex-pattern-auto-redaction-guide': { publishedIso: '2026-12-28', updatedIso: '2026-12-28', reviewedIso: '2026-12-28' },
   '/guides/numbered-line-pleading-paper-guide': { publishedIso: '2026-12-28', updatedIso: '2026-12-28', reviewedIso: '2026-12-28' },
   '/guides/bates-production-log-csv-guide': { publishedIso: '2026-12-28', updatedIso: '2026-12-28', reviewedIso: '2026-12-28' },
+  '/guides/permanent-pdf-redaction-guide': { publishedIso: '2026-12-29', updatedIso: '2026-12-29', reviewedIso: '2026-12-29' },
+  '/guides/client-side-vs-cloud-ediscovery': { publishedIso: '2026-12-29', updatedIso: '2026-12-29', reviewedIso: '2026-12-29' },
+  '/guides/pdf-metadata-risks-legal': { publishedIso: '2026-12-29', updatedIso: '2026-12-29', reviewedIso: '2026-12-29' },
+  '/guides/court-efiling-pdf-compression-limits': { publishedIso: '2026-12-29', updatedIso: '2026-12-29', reviewedIso: '2026-12-29' },
   '/research/state-of-client-side-pdf-security-2026': { publishedIso: '2026-12-09', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
   '/compare/legalbates-vs-adobe-acrobat': { publishedIso: '2026-12-08', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
   '/compare/legalbates-vs-smallpdf-sejda': { publishedIso: '2026-12-08', updatedIso: '2026-12-14', reviewedIso: '2026-12-14' },
@@ -279,6 +284,7 @@ const YMYL_CIVIC_LEGAL_ROUTES = new Set<string>([
   '/exhibit-sticker-pdf',
   '/merge-court-exhibits',
   '/compress-pdf-efiling',
+  '/redact-pdf-300dpi',
   '/auto-redact-pii',
   '/pleading-paper-generator',
   '/bates-production-log',
@@ -314,6 +320,10 @@ const YMYL_CIVIC_LEGAL_ROUTES = new Set<string>([
   '/guides/compress-pdf-for-court-efiling',
   '/guides/numbered-line-pleading-paper-guide',
   '/guides/bates-production-log-csv-guide',
+  '/guides/permanent-pdf-redaction-guide',
+  '/guides/client-side-vs-cloud-ediscovery',
+  '/guides/pdf-metadata-risks-legal',
+  '/guides/court-efiling-pdf-compression-limits',
 ]);
 
 export function getYmylReliabilityNoticeForRoute(rawRoute: string): YmylReliabilityNotice | null {

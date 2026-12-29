@@ -83,12 +83,13 @@ Yes. LegalBates runs natively on desktop (macOS, Windows, Linux) and mobile brow
 
 ## 5. Complete Canonical URL Directory
 
-### Core Legal Tools & Topic Pillar Hubs (18 Routes)
+### Core Legal Tools & Topic Pillar Hubs (19 Routes)
 - https://www.legalbates.com/
 - https://www.legalbates.com/bates-stamp-pdf
 - https://www.legalbates.com/bates-numbering
 - https://www.legalbates.com/bates-numbering-guide
 - https://www.legalbates.com/redact-pdf
+- https://www.legalbates.com/redact-pdf-300dpi
 - https://www.legalbates.com/pdf-redaction-guide
 - https://www.legalbates.com/redact-text-in-pdf
 - https://www.legalbates.com/exhibit-sticker-pdf
@@ -121,7 +122,7 @@ Yes. LegalBates runs natively on desktop (macOS, Windows, Linux) and mobile brow
 - https://www.legalbates.com/free-pdf-redaction-tool
 - https://www.legalbates.com/bates-numbering-software
 
-### Legal Practice Guides, Research & Dedicated Tools (36 Routes)
+### Legal Practice Guides, Research & Dedicated Tools (40 Routes)
 - https://www.legalbates.com/research/state-of-client-side-pdf-security-2026
 - https://www.legalbates.com/guides
 - https://www.legalbates.com/guides/legal-pdf-how-to-questions
@@ -157,6 +158,10 @@ Yes. LegalBates runs natively on desktop (macOS, Windows, Linux) and mobile brow
 - https://www.legalbates.com/guides/regex-pattern-auto-redaction-guide
 - https://www.legalbates.com/guides/numbered-line-pleading-paper-guide
 - https://www.legalbates.com/guides/bates-production-log-csv-guide
+- https://www.legalbates.com/guides/permanent-pdf-redaction-guide
+- https://www.legalbates.com/guides/client-side-vs-cloud-ediscovery
+- https://www.legalbates.com/guides/pdf-metadata-risks-legal
+- https://www.legalbates.com/guides/court-efiling-pdf-compression-limits
 - https://www.legalbates.com/tools/redact-medical-records-pdf
 
 ### Company & Legal Pages (7 Routes)

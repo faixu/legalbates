@@ -26,6 +26,7 @@ export const ROUTE_LINK_TITLES: Record<string, string> = {
   '/normalize-pdf-margins': 'Normalize PDF Margins',
   '/evidence-photo-prep': 'Evidence Photo Prep Tool',
   '/compress-pdf-efiling': 'PDF Compressor for Court E-Filing',
+  '/redact-pdf-300dpi': '300-DPI Permanent PDF Redaction',
   '/auto-redact-pii': 'Regex Pattern Auto-Redaction',
   '/pleading-paper-generator': 'Numbered-Line Pleading Paper Generator',
   '/bates-production-log': 'Bates Production Log CSV Exporter',
@@ -70,6 +71,10 @@ export const ROUTE_LINK_TITLES: Record<string, string> = {
   '/guides/regex-pattern-auto-redaction-guide': 'Regex Pattern Auto-Redaction Guide for Legal PDFs',
   '/guides/numbered-line-pleading-paper-guide': 'Numbered-Line Pleading Paper Guide for CA and Federal PDFs',
   '/guides/bates-production-log-csv-guide': 'Bates Production Log CSV Guide for Legal Discovery',
+  '/guides/permanent-pdf-redaction-guide': 'Permanent PDF Redaction Guide (300 DPI)',
+  '/guides/client-side-vs-cloud-ediscovery': 'Client-Side vs. Cloud e-Discovery Tools Guide',
+  '/guides/pdf-metadata-risks-legal': 'Hidden PDF Metadata Risks in Legal Filings',
+  '/guides/court-efiling-pdf-compression-limits': 'Court E-Filing PDF Compression Limits Guide',
   '/bates-numbering-guide': 'Bates Numbering Pillar Hub',
   '/pdf-redaction-guide': 'PDF Redaction Pillar Hub',
   '/research/state-of-client-side-pdf-security-2026':

@@ -249,6 +249,16 @@ const BatesProductionLogWorkspace = lazy(() =>
     default: m.BatesProductionLogWorkspace,
   }))
 );
+const RedactPdf300DpiPage = lazy(() =>
+  import('./components/RedactPdf300DpiPage').then((m) => ({
+    default: m.RedactPdf300DpiPage,
+  }))
+);
+const ToolEditorialSection = lazy(() =>
+  import('./components/ToolEditorialSection').then((m) => ({
+    default: m.ToolEditorialSection,
+  }))
+);
 const HtmlSitemapPage = lazy(() =>
   import('./components/HtmlSitemapPage').then((m) => ({
     default: m.HtmlSitemapPage,
@@ -516,6 +526,7 @@ export default function App() {
   const isExhibitMergerRoute = currentRoutePath === '/merge-court-exhibits';
   const isEvidencePhotoPrepRoute = currentRoutePath === '/evidence-photo-prep';
   const isCompressPdfEfilingRoute = currentRoutePath === '/compress-pdf-efiling';
+  const isRedactPdf300DpiRoute = currentRoutePath === '/redact-pdf-300dpi';
   const isAutoRedactPiiRoute = currentRoutePath === '/auto-redact-pii';
   const isPleadingPaperRoute = currentRoutePath === '/pleading-paper-generator';
   const isBatesProductionLogRoute = currentRoutePath === '/bates-production-log';
@@ -1783,6 +1794,11 @@ export default function App() {
                 }
               />
             </>
+          ) : isRedactPdf300DpiRoute ? (
+            <RedactPdf300DpiPage
+              onNavigateToRoute={navigateToPath}
+              emitFaqSchema={false}
+            />
           ) : isCompressPdfEfilingRoute ? (
             <>
               <CompressPdfEfilingWorkspace
@@ -1792,6 +1808,11 @@ export default function App() {
               <div className="mt-6">
                 <ZeroUploadProofBadge compact onNavigateToRoute={navigateToPath} />
               </div>
+              <ToolEditorialSection
+                route="/compress-pdf-efiling"
+                onNavigateToRoute={navigateToPath}
+                emitFaqSchema={false}
+              />
             </>
           ) : isAutoRedactPiiRoute ? (
             <>
@@ -3621,6 +3642,15 @@ export default function App() {
                           hideComparisonImage
                         />
                       }
+                    />
+                  )}
+
+                  {(currentRoutePath === '/bates-numbering' ||
+                    currentRoutePath === '/sanitize-pdf-metadata') && (
+                    <ToolEditorialSection
+                      route={currentRoutePath}
+                      onNavigateToRoute={navigateToPath}
+                      emitFaqSchema={false}
                     />
                   )}
 

@@ -604,6 +604,84 @@ export const GuidesTopicalHubView: React.FC<GuidesTopicalHubViewProps> = ({
           </div>
         </div>
 
+        {/* 5 Core Editorial Guides Featured Library */}
+        <section
+          data-testid="guides-core-editorial-library"
+          aria-labelledby="guides-core-editorial-heading"
+          className="mt-5 p-5 sm:p-6 rounded-2xl bg-white border border-[#E2E8F0] text-left space-y-4"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#E2E8F0] pb-3">
+            <div>
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-700">
+                Core Legal-Workflow Guides
+              </p>
+              <h2
+                id="guides-core-editorial-heading"
+                className="text-base sm:text-lg font-bold text-[#0F172A] tracking-tight"
+              >
+                Essential Reading for Privacy-First Legal Teams
+              </h2>
+            </div>
+            <span className="font-mono text-[11px] text-[#64748B]">5 in-depth guides</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            {[
+              {
+                route: '/guides/bates-numbering-best-practices',
+                label: 'Bates Numbering',
+                title: 'Bates Numbering Best Practices',
+                summary: 'Prefix naming, 6–8 digit zero-padding, safe margins, and supplemental logs.',
+              },
+              {
+                route: '/guides/permanent-pdf-redaction-guide',
+                label: '300-DPI Redaction',
+                title: 'Permanent PDF Redaction Guide',
+                summary: 'Why overlay boxes leak text and how raster burn-in destroys hidden layers.',
+              },
+              {
+                route: '/guides/client-side-vs-cloud-ediscovery',
+                label: 'Architecture',
+                title: 'Client-Side vs. Cloud eDiscovery',
+                summary: 'Browser-RAM processing, ABA Rule 1.6(c), and when cloud platforms still fit.',
+              },
+              {
+                route: '/guides/pdf-metadata-risks-legal',
+                label: 'Metadata Hygiene',
+                title: 'PDF Metadata Risks in Legal Filings',
+                summary: 'Hidden /Info keys, XMP packets, /PieceInfo dictionaries, and pre-filing audits.',
+              },
+              {
+                route: '/guides/court-efiling-pdf-compression-limits',
+                label: 'Court E-Filing',
+                title: 'Court E-Filing PDF Compression Limits',
+                summary: '10 MB, 25 MB, and 50 MB caps with 100/150/200 DPI and grayscale tuning.',
+              },
+            ].map((guide) => (
+              <a
+                key={guide.route}
+                href={guide.route}
+                title={guide.title}
+                onClick={(e) => navigateInternalLink(e, guide.route, onNavigateToRoute)}
+                className="group p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-blue-600 transition-colors flex flex-col justify-between gap-2"
+              >
+                <div className="space-y-1">
+                  <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-blue-700">
+                    {guide.label}
+                  </div>
+                  <h3 className="text-sm font-semibold text-[#0F172A] group-hover:text-blue-700 leading-snug">
+                    {guide.title}
+                  </h3>
+                  <p className="text-xs text-[#475569] leading-relaxed">{guide.summary}</p>
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 pt-1">
+                  <span>Read guide</span>
+                  <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+
         {/* Named Editorial Authorship & Review Attribution Block on /guides */}
         <div
           data-testid="guides-hub-editorial-authorship"

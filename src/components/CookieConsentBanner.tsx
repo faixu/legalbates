@@ -81,10 +81,10 @@ export const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
         >
           <div className="px-4 py-3 sm:px-5 sm:py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-6">
             <p className="text-xs sm:text-[13px] leading-relaxed text-zinc-700">
-              <strong className="font-semibold text-zinc-950">LegalBates</strong> uses Google Analytics
-              to measure aggregate site traffic and a small amount of first-party storage for your
-              preferences. No advertising or remarketing trackers. Analytics fires only after you
-              accept.{' '}
+              <strong className="font-semibold text-zinc-950">LegalBates</strong> processes PDFs
+              strictly in local browser memory. We use opt-in Google Analytics for aggregate site
+              metrics and first-party storage for your preferences; see our Privacy Policy for
+              third-party Google AdSense cookie disclosures. Analytics fires only after you accept.{' '}
               <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                 <button
                   type="button"
@@ -166,8 +166,9 @@ export const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
             <div className="px-5 py-4 sm:px-6 overflow-y-auto space-y-4">
               <p className="text-xs sm:text-[13px] text-zinc-700 leading-relaxed">
                 Your PDF documents and evidence photos always stay inside local browser memory and
-                are never uploaded or shared with analytics. LegalBates runs no advertising or
-                remarketing trackers, and Google Analytics fires only after you click Accept.
+                are never uploaded or shared with analytics or advertising services. Google
+                Analytics fires only after you click Accept; third-party Google AdSense cookie
+                disclosures and opt-out links are detailed in our Privacy Policy.
               </p>
 
               <div className="border border-zinc-200 rounded-xl overflow-hidden">
