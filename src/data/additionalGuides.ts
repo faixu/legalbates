@@ -738,7 +738,7 @@ export const ADDITIONAL_PEOPLE_FIRST_GUIDES: GuideArticleDefinition[] = [
         heading: '1. Why Redacted PDFs Grow Larger (Vector Text vs. 300-DPI Bitmaps)',
         paragraphs: [
           'A clean vector PDF page containing 500 words of Helvetica text occupies roughly 10 KB to 40 KB because it stores character codes and font references rather than pixels. When you permanently redact a page via 300-DPI HTML5 Canvas rasterization (US Letter = 2,550 × 3,300 pixels = 8.4 million pixels per page), that single flattened page typically requires 300 KB to 1.2 MB depending on ink density and JPEG/PNG compression.',
-          'Multiply that across a 100-page exhibit where only 4 pages actually contain Social Security Numbers: rasterizing all 100 pages bloats a 1.5 MB filing to 45+ MB and destroys searchability on the 96 untouched pages. Selectively flattening ONLY the redacted pages—or calibrating DPI to 200 DPI for routine text exhibits—keeps total file size dramatically smaller while preserving full text searchability on every unredacted page.',
+          'Multiply that across a 100-page exhibit where only 4 pages actually contain Social Security Numbers: LegalBates’s redaction export rasterizes every page in the submitted PDF, which can turn a 1.5 MB filing into 45+ MB and remove searchability from the 96 untouched pages. To keep untouched pages compact and searchable, split out only the 4 pages containing sensitive data, redact that smaller file, and merge them back afterward—or calibrate DPI to 200 DPI for routine text exhibits.',
         ],
         table: {
           caption: 'Estimated Page Size & Readability by Redaction Resolution (US Letter)',
@@ -753,7 +753,7 @@ export const ADDITIONAL_PEOPLE_FIRST_GUIDES: GuideArticleDefinition[] = [
               'Untouched Vector Page (No Redaction)',
               'Resolution-independent vector',
               '15–50 KB',
-              'Unredacted pages—always keep vector so text stays searchable & compact',
+              'Split out unredacted pages before redacting if you need them to stay searchable & compact',
             ],
             [
               '200-DPI Raster Burn-In',

@@ -1894,6 +1894,10 @@ export default function App() {
               <div className="mt-6">
                 <ZeroUploadProofBadge compact onNavigateToRoute={navigateToPath} />
               </div>
+              <ServiceRouteSeoSection
+                route={currentRoutePath}
+                onNavigateToRoute={navigateToPath}
+              />
             </>
           ) : isPleadingPaperRoute ? (
             <>
@@ -1904,6 +1908,10 @@ export default function App() {
               <div className="mt-6">
                 <ZeroUploadProofBadge compact onNavigateToRoute={navigateToPath} />
               </div>
+              <ServiceRouteSeoSection
+                route={currentRoutePath}
+                onNavigateToRoute={navigateToPath}
+              />
             </>
           ) : isBatesProductionLogRoute ? (
             <>
@@ -1914,6 +1922,10 @@ export default function App() {
               <div className="mt-6">
                 <ZeroUploadProofBadge compact onNavigateToRoute={navigateToPath} />
               </div>
+              <ServiceRouteSeoSection
+                route={currentRoutePath}
+                onNavigateToRoute={navigateToPath}
+              />
             </>
           ) : isEvidencePhotoPrepRoute ? (
             <>

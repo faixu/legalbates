@@ -77,7 +77,7 @@ test('normalizeIndexNowUrl and buildIndexNowPayload normalize relative paths and
   assert.equal(payload.keyLocation, INDEXNOW_KEY_LOCATION);
   assert.equal(payload.urlList.length, INDEXABLE_CANONICAL_SITEMAP_ROUTES.length);
   assert.ok(payload.urlList.includes('https://www.legalbates.com/'));
-  assert.ok(payload.urlList.includes('https://www.legalbates.com/bates-stamp-pdf'));
+  assert.ok(payload.urlList.includes('https://www.legalbates.com/bates-numbering'));
   assert.ok(payload.urlList.includes('https://www.legalbates.com/terms'));
 
   const subset = buildIndexNowPayload([

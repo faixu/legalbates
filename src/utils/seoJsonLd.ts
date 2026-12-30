@@ -18,7 +18,7 @@ import {
   isComparisonRoute,
 } from '../data/asymmetricSeoData';
 import { getEditorialDatesForRoute, toIsoDateTimeWithTz } from '../data/authors';
-import { buildAggregateRatingSchema, type AppRatingSummary } from './appRatings';
+import { type AppRatingSummary } from './appRatings';
 import { CORE_LEGAL_TOOL_LINKS } from '../data/toolsRegistry';
 
 
@@ -224,7 +224,6 @@ export function buildFaqMainEntity(
       text: faq.answer,
       author: { ...author },
       datePublished: isoPublished,
-      upvoteCount: 1,
     },
   }));
 }
@@ -342,38 +341,6 @@ export function buildAsymmetricJsonLdGraph(
     availability: 'https://schema.org/InStock',
     seller: {
       '@id': 'https://www.legalbates.com/#organization',
-    },
-    shippingDetails: {
-      '@type': 'OfferShippingDetails',
-      shippingRate: {
-        '@type': 'MonetaryAmount',
-        value: 0,
-        currency: 'USD',
-      },
-      shippingDestination: {
-        '@type': 'DefinedRegion',
-        addressCountry: 'US',
-      },
-      deliveryTime: {
-        '@type': 'ShippingDeliveryTime',
-        handlingTime: {
-          '@type': 'QuantitativeValue',
-          minValue: 0,
-          maxValue: 0,
-          unitCode: 'DAY',
-        },
-        transitTime: {
-          '@type': 'QuantitativeValue',
-          minValue: 0,
-          maxValue: 0,
-          unitCode: 'DAY',
-        },
-      },
-    },
-    hasMerchantReturnPolicy: {
-      '@type': 'MerchantReturnPolicy',
-      applicableCountry: 'US',
-      returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
     },
   };
 
@@ -678,8 +645,6 @@ export function buildAsymmetricJsonLdGraph(
             height: 630,
             caption: options.articleImageAlt || `${options.h1} — application screenshot`,
           });
-    const aggregateRating =
-      cleanRoute === '/' ? buildAggregateRatingSchema(options.ratingSummary) : undefined;
     const webAppNode: Record<string, unknown> = {
       '@type': 'WebApplication',
       additionalType: 'https://schema.org/SoftwareApplication',
@@ -708,7 +673,6 @@ export function buildAsymmetricJsonLdGraph(
       screenshot: screenshotValue,
       featureList: resolvedFeatures,
       offers: freeOffer,
-      ...(aggregateRating ? { aggregateRating } : {}),
       author: {
         '@id': 'https://www.legalbates.com/#lead-engineer',
       },
@@ -717,22 +681,6 @@ export function buildAsymmetricJsonLdGraph(
       },
     };
     graph.push(webAppNode);
-    graph.push({
-      '@type': 'Product',
-      '@id': `${canonicalUrl}#product`,
-      name: options.title,
-      description: options.description,
-      url: canonicalUrl,
-      category: 'Legal PDF Software',
-      brand: {
-        '@type': 'Brand',
-        name: 'LegalBates',
-      },
-      image: {
-        '@id': `${canonicalUrl}#primaryimage`,
-      },
-      offers: freeOffer,
-    });
   }
 
   if (

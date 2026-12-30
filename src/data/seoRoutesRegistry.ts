@@ -2541,7 +2541,7 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       'Our local PDF metadata remover clears Document Info keys and XMP catalog streams automatically in quick cleanup, flags sticky-note annotations (/Annots) or attachments that need deeper inspection, and verifies after export that clickable bookmarks (/Outlines) and searchable vector text stay intact.',
     ],
     primaryActionLabel: 'Strip Metadata & Download Clean PDF',
-    primaryActionRoute: '/strip-pdf-metadata',
+    primaryActionRoute: '/sanitize-pdf-metadata',
     examples: [
       {
         label: 'Author & Draft Title Key Wipe',
@@ -2587,7 +2587,7 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       {
         roleLabel: 'HIPAA Safe Harbor Preset',
         anchorText: 'de-identifying medical charts under HIPAA Safe Harbor (45 CFR § 164.514(b))',
-        route: '/hipaa-compliant-pdf-redaction',
+        route: '/tools/redact-medical-records-pdf',
         description: 'De-identify medical PDFs and purge EHR export metadata locally.',
       },
       {
@@ -3009,7 +3009,7 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       'This workflow automatically scans your PDF text layer for SSN and PII patterns, stages reviewable redaction boxes on the live canvas, and raster-flattens pages at 300 DPI so zero underlying characters remain.',
     ],
     primaryActionLabel: 'Scan & Permanently Redact SSN/PII',
-    primaryActionRoute: '/redact-ssn-pii',
+    primaryActionRoute: '/redact-ssn-pii-pdf',
     examples: [
       {
         label: 'US Social Security Numbers',
@@ -3026,7 +3026,7 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       {
         roleLabel: 'Related Workflow',
         anchorText: 'HIPAA Medical Records Redaction',
-        route: '/hipaa-medical-records',
+        route: '/tools/redact-medical-records-pdf',
         description: 'Extend PII redaction to all 18 HIPAA Safe Harbor Protected Health Information identifiers.',
       },
       {
@@ -3236,7 +3236,7 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       'Automatically detect Medical Record Numbers (MRNs), patient name headers, dates of birth and service, Social Security Numbers, telephone numbers, and health plan beneficiary IDs.',
     ],
     primaryActionLabel: 'Scan & Redact HIPAA PHI Identifiers',
-    primaryActionRoute: '/hipaa-medical-records',
+    primaryActionRoute: '/tools/redact-medical-records-pdf',
     examples: [
       {
         label: 'Clinical Chart & MRN De-Identification',
@@ -3253,7 +3253,7 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       {
         roleLabel: 'Related Workflow',
         anchorText: 'Redact SSN and PII',
-        route: '/redact-ssn-pii',
+        route: '/redact-ssn-pii-pdf',
         description: 'Run targeted Social Security Number and personal contact PII detection.',
       },
       {
@@ -3675,7 +3675,7 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
     route: '/redact-pdf-300dpi',
     title: 'Permanent 300-DPI PDF Redaction in Browser | LegalBates',
     description:
-      'Flatten marked pages at 300 DPI inside browser RAM via pdfjs-dist and pdf-lib so underlying text layers cannot be copied, searched, or extracted.',
+      'Flatten every page at 300 DPI inside browser RAM via pdfjs-dist and pdf-lib so underlying text layers cannot be copied, searched, or extracted.',
     h1: 'Permanent 300-DPI PDF Redaction in Your Browser',
     heroBadge: '300-DPI Raster Burn-In · Local Browser RAM · Up to 50 MB',
     subtitle:
@@ -4277,7 +4277,7 @@ const SPECIFIC_ROUTE_SEO_DEFINITIONS: Record<string, RouteSeoPageDefinition> = {
       '2. Volatile Memory Lifecycle & Local Downloads: During processing, temporary in-memory Blob URLs are generated exclusively within your browser origin so you can preview rendered pages and save the stamped or redacted PDF directly to your local disk. Every Blob URL is revoked automatically when you clear the workspace, load a replacement document, or close the browser tab. LegalBates does not maintain user accounts, login credentials, server-side document databases, or automated file backups, ensuring that no copy of your source or exported file exists outside your own device.',
       '3. Independent Technical Verification (Network & Airplane Mode Audit): Legal professionals handling sensitive materials under ABA Model Rule 1.6(c), FRCP Rule 5.2, or HIPAA Safe Harbor workflows can verify our zero-upload guarantee directly. Open your browser DevTools Network inspector prior to loading a PDF—or disconnect Wi-Fi completely after the application loads—and execute Bates stamping, raster redaction, and metadata sanitization to observe zero outbound file-payload transmissions.',
       '4. GDPR, CCPA/CPRA & Data Processor Posture: Because LegalBates never receives, transmits, stores, or processes user document contents on remote infrastructure, LegalBates does not act as a cloud data processor or business associate for the PDFs you edit locally in your browser. Under the EU General Data Protection Regulation (GDPR Article 28) and the California Consumer Privacy Act (CCPA/CPRA), document contents remain exclusively under your organization’s local custody and control. No Business Associate Agreement (BAA) is required to run client-side browser computations where zero Protected Health Information leaves your machine; however, covered entities remain responsible for workstation security and local regulatory compliance.',
-      '5. Google AdSense, Advertising Cookies & Analytics Disclosures: While your PDF document contents never leave your device, LegalBates displays third-party advertisements served by Google AdSense to help keep these browser tools free to use, and uses opt-in Google Analytics to measure aggregate traffic and fix broken routes. Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this website or other websites. Google’s use of advertising cookies enables it and its partners to serve ads based on your visits to LegalBates and/or other sites on the Internet. Users may opt out of personalized advertising by visiting Google Ads Settings (https://adssettings.google.com) or by visiting www.aboutads.info/choices. None of these advertising or analytics scripts ever have access to your local File objects, ArrayBuffers, or HTML5 Canvas document contents.',
+      '5. Google AdSense, Advertising Cookies & Analytics Disclosures: LegalBates uses Google AdSense to help keep these browser tools free to use, and Google Analytics is opt-in only. Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this and other websites. Third parties may place and read cookies on your browser, or use web beacons or IP addresses to collect information as a result of ad serving on this website. Users can opt out of personalized advertising by visiting https://adssettings.google.com or www.aboutads.info/choices. For details on how Google uses data from partner sites, visit https://policies.google.com/technologies/partner-sites. These advertising and analytics scripts are not given your PDF contents, local File objects, ArrayBuffers, or HTML5 Canvas document data.',
       '6. First-Party Storage, Offline PWA Cache & Cookie Controls: LegalBates uses a small amount of first-party browser storage (localStorage key legalbates_cookie_consent_v1) to remember your cookie preference, plus a Workbox Service Worker cache solely for static application scripts, stylesheets, and SVG assets to support fast repeat loads and offline Airplane Mode capability—never user PDFs. You can inspect storage entries or update your consent preferences at any time using the Cookie details dialog or the Cookie settings link in the footer without losing access to any PDF tool. For privacy inquiries or security audits, email contact@legalbates.com.',
     ],
     primaryActionLabel: 'Open Zero-Upload PDF Workspace',
@@ -5739,10 +5739,10 @@ export function getProofAndTrustForRoute(rawRoute: string): ProofAndTrustProfile
       ],
       testingHeading: 'How We Verify Burn-In Redactions & Scope Limits',
       testingMethodology:
-        'Automated regression tests assert that exported redacted pages contain 0 extractable UTF-8 text operators underneath staged redaction coordinates, 0 removable /Annots rectangle objects, and blank /Info and XMP /Metadata dictionaries.',
+        'Redaction export rebuilds every page as a flat image with pdf-lib. Confirm each exported file yourself with Select All, keyword search, and Document Properties before filing.',
       honestLimitations: [
         'Automated SSN, financial, and HIPAA regex detection is a first-pass aid—scanned images without OCR, handwritten notes, and non-standard medical headers always require human visual review before filing.',
-        'Because redacted pages are flattened into 300-DPI bitmaps to permanently destroy hidden text, redacted pages intentionally become non-searchable and larger in file size than vector-only PDFs (50 MB local browser cap).',
+        'Because every exported page is flattened into a 300-DPI bitmap to permanently destroy hidden text, the entire exported PDF intentionally becomes non-searchable and larger in file size than vector-only PDFs (50 MB local browser cap). To keep unredacted pages searchable, split the PDF first and redact only the sensitive pages.',
         sharedLegalDisclaimerLimitation,
       ],
     };
@@ -6822,14 +6822,49 @@ export const NON_INDEXABLE_GENERIC_UTILITY_ROUTES: readonly string[] = [] as con
 const NON_INDEXABLE_GENERIC_UTILITY_SET = new Set<string>(NON_INDEXABLE_GENERIC_UTILITY_ROUTES);
 
 /**
+ * Focused subset of routes allowed to be indexed during AdSense review.
+ * All other live routes remain HTTP 200 with `noindex, follow` (HTTP 410 gone routes remain `noindex, nofollow`).
+ */
+export const ADSENSE_REVIEW_INDEXABLE: ReadonlySet<string> = new Set<string>([
+  '/',
+  '/bates-numbering',
+  '/redact-pdf',
+  '/redact-pdf-300dpi',
+  '/sanitize-pdf-metadata',
+  '/compress-pdf-efiling',
+  '/merge-court-exhibits',
+  '/exhibit-sticker-pdf',
+  '/privilege-watermark-pdf',
+  '/evidence-photo-prep',
+  '/tools/redact-medical-records-pdf',
+  '/guides',
+  '/guides/how-to-add-bates-numbers-to-pdf',
+  '/guides/bates-numbering-requirements-for-legal-discovery',
+  '/guides/bates-numbering-machine-history',
+  '/guides/why-black-boxes-fail-pdf-redaction',
+  '/guides/how-to-check-if-pdf-is-properly-redacted',
+  '/guides/how-client-side-redaction-works',
+  '/guides/compress-pdf-for-court-efiling',
+  '/guides/pdf-metadata-sanitization-legal-guide',
+  '/about',
+  '/author/faisal-hassan-dar',
+  '/privacy',
+  '/terms',
+  '/contact',
+]);
+
+/**
  * Focused, non-cannibalizing primary canonical routes included in sitemap.xml (index, follow).
- * Duplicate-intent variant routes remain live (HTTP 200) with rel="canonical" pointing to their primary URL.
- * Off-focus generic consumer converters remain live (HTTP 200) with `noindex, follow`.
+ * Duplicate-intent variant routes and routes outside ADSENSE_REVIEW_INDEXABLE remain live (HTTP 200)
+ * with `noindex, follow`.
  */
 export const INDEXABLE_CANONICAL_SITEMAP_ROUTES: string[] = Array.from(
   new Set(ALL_PUBLISHED_SITEMAP_ROUTES)
 ).filter(
-  (route) => !CONSOLIDATED_CANONICAL_MAP[route] && !NON_INDEXABLE_GENERIC_UTILITY_SET.has(route)
+  (route) =>
+    !CONSOLIDATED_CANONICAL_MAP[route] &&
+    !NON_INDEXABLE_GENERIC_UTILITY_SET.has(route) &&
+    ADSENSE_REVIEW_INDEXABLE.has(route)
 );
 
 const INDEXABLE_CANONICAL_SET = new Set<string>(INDEXABLE_CANONICAL_SITEMAP_ROUTES);
@@ -6849,19 +6884,14 @@ export function getRouteIndexability(rawRoute: string): RouteIndexabilityInfo {
     canonicalRoute === '/'
       ? 'https://www.legalbates.com/'
       : `https://www.legalbates.com${canonicalRoute}`;
-  const isConsolidatedLiveRoute =
-    !isGone &&
-    Boolean(CONSOLIDATED_CANONICAL_MAP[cleanRoute]) &&
-    ALL_PUBLISHED_ROUTE_SET.has(cleanRoute);
   const indexable = !isGone && INDEXABLE_CANONICAL_SET.has(cleanRoute);
   return {
     indexable,
-    robotsContent:
-      indexable || isConsolidatedLiveRoute
-        ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
-        : isGone
-          ? 'noindex, nofollow'
-          : 'noindex, follow',
+    robotsContent: indexable
+      ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+      : isGone
+        ? 'noindex, nofollow'
+        : 'noindex, follow',
     canonicalRoute,
     canonicalUrl,
   };
@@ -7244,10 +7274,13 @@ export function renderStaticRouteHtml(
       </div>
       ${(() => {
         if (!isStandalone) return '';
-        const guideIndex = GUIDE_HUB_ARTICLES.findIndex((g) => g.slug === art.slug);
+        const liveGuides = GUIDE_HUB_ARTICLES.filter(
+          (g) => !CONSOLIDATED_CANONICAL_MAP[`/guides/${g.slug}`]
+        );
+        const guideIndex = liveGuides.findIndex((g) => g.slug === art.slug);
         if (guideIndex === -1) return '';
-        const prevGuide = guideIndex > 0 ? GUIDE_HUB_ARTICLES[guideIndex - 1] : null;
-        const nextGuide = guideIndex < GUIDE_HUB_ARTICLES.length - 1 ? GUIDE_HUB_ARTICLES[guideIndex + 1] : null;
+        const prevGuide = guideIndex > 0 ? liveGuides[guideIndex - 1] : null;
+        const nextGuide = guideIndex < liveGuides.length - 1 ? liveGuides[guideIndex + 1] : null;
         if (!prevGuide && !nextGuide) return '';
         return `<nav aria-label="Article Sequence Navigation" data-testid="guide-sequence-navigation" class="mt-6 pt-5 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-4">
           ${prevGuide ? `<a href="/guides/${escapeHtml(prevGuide.slug)}" rel="prev" title="${escapeHtml(getDescriptiveLinkTitle(`/guides/${prevGuide.slug}`, `Previous Guide: ${prevGuide.title}`))}" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-500 hover:bg-white text-left block">
@@ -7283,9 +7316,12 @@ export function renderStaticRouteHtml(
         </div>
         ${matchedPreset.workflowSections
           .map(
-            (sec) => `<article class="p-6 bg-white rounded-2xl border border-slate-200">
+            (sec) => {
+              const introSet = new Set(def.introParagraphs);
+              const uniqueParagraphs = sec.paragraphs.filter((p) => !introSet.has(p));
+              return `<article class="p-6 bg-white rounded-2xl border border-slate-200">
               <h2 class="text-xl font-bold text-slate-900">${escapeHtml(sec.heading)}</h2>
-              ${sec.paragraphs.map((p) => `<p class="text-sm text-slate-700 mt-2.5 leading-relaxed">${escapeHtml(p)}</p>`).join('')}
+              ${uniqueParagraphs.map((p) => `<p class="text-sm text-slate-700 mt-2.5 leading-relaxed">${escapeHtml(p)}</p>`).join('')}
               ${
                 sec.bullets && sec.bullets.length > 0
                   ? `<ul class="mt-3 list-disc pl-5 space-y-1.5 text-sm text-slate-700">${sec.bullets
@@ -7293,7 +7329,8 @@ export function renderStaticRouteHtml(
                       .join('')}</ul>`
                   : ''
               }
-            </article>`
+            </article>`;
+            }
           )
           .join('\n')}
       </section>`
@@ -7302,14 +7339,16 @@ export function renderStaticRouteHtml(
   const comparisonTableHtml = matchedComparison
     ? `<section aria-label="LegalBates vs ${escapeHtml(matchedComparison.competitorName)} Comparison Table" class="mt-10 space-y-6">
         <nav aria-label="Competitor Comparison Switcher" class="flex flex-wrap gap-2">
-          ${COMPARISON_ROUTES.map(
-            (cmpRoute) =>
-              `<a href="${escapeHtml(cmpRoute)}" title="${escapeHtml(getDescriptiveLinkTitle(cmpRoute, COMPARISON_PAGES[cmpRoute].h1))}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border ${
-                cmpRoute === matchedComparison.route
-                  ? 'bg-blue-600 text-white border-blue-600'
-                  : 'bg-white text-slate-700 border-slate-200'
-              }">${escapeHtml(COMPARISON_PAGES[cmpRoute].h1.split(':')[0])}</a>`
-          ).join('')}
+          ${COMPARISON_ROUTES.filter((cmpRoute) => !CONSOLIDATED_CANONICAL_MAP[cmpRoute])
+            .map(
+              (cmpRoute) =>
+                `<a href="${escapeHtml(cmpRoute)}" title="${escapeHtml(getDescriptiveLinkTitle(cmpRoute, COMPARISON_PAGES[cmpRoute].h1))}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border ${
+                  cmpRoute === matchedComparison.route
+                    ? 'bg-blue-600 text-white border-blue-600'
+                    : 'bg-white text-slate-700 border-slate-200'
+                }">${escapeHtml(COMPARISON_PAGES[cmpRoute].h1.split(':')[0])}</a>`
+            )
+            .join('')}
         </nav>
         ${
           matchedComparison.route === '/compare/all-tools'
@@ -7683,7 +7722,7 @@ export function renderStaticRouteHtml(
           </aside>
         </section>
         <section aria-label="Featured Legal PDF Practice Guides Directory" class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4">
-          ${GUIDE_HUB_ARTICLES.map(
+          ${GUIDE_HUB_ARTICLES.filter((art) => !CONSOLIDATED_CANONICAL_MAP[`/guides/${art.slug}`]).map(
             (art) => `<article class="p-5 bg-white rounded-2xl border border-slate-200 flex flex-col justify-between space-y-3">
               <div class="space-y-2">
                 <div class="text-xs font-semibold uppercase tracking-wider text-blue-700">${escapeHtml(art.categoryBadge)} · ${escapeHtml(art.readingTime)}</div>
@@ -7881,7 +7920,7 @@ export function renderStaticRouteHtml(
             'Operational standards for FRCP Rule 34 Bates prefixes, zero-padding conventions, safe margins, and confidentiality designations.',
           dates: getEditorialDatesForRoute('/guides/bates-numbering-best-practices'),
         },
-        ...GUIDE_HUB_ARTICLES.map((article) => ({
+        ...GUIDE_HUB_ARTICLES.filter((article) => !CONSOLIDATED_CANONICAL_MAP[`/guides/${article.slug}`]).map((article) => ({
           route: `/guides/${article.slug}`,
           title: article.title,
           summary: article.summary,
@@ -8100,7 +8139,7 @@ export function renderStaticRouteHtml(
         </aside>`;
 
   const examplesHtml =
-    def.examples.length > 0 && !matchedGuide
+    def.examples.length > 0 && !matchedGuide && def.route !== RESEARCH_REPORT_ROUTE
       ? `<section aria-label="Examples and Formatting Specifications" class="mt-10">
           <h2 class="text-2xl font-bold text-slate-900">Practical Examples &amp; Formatting Specifications</h2>
           <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -8123,13 +8162,14 @@ export function renderStaticRouteHtml(
           <h2 class="text-2xl font-bold text-slate-900">Related Workflows, Guides &amp; Legal PDF Tools</h2>
           <ul class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-700">
             ${def.contextualLinks
-              .map(
-                (link) => `<li class="p-4 bg-white rounded-xl border border-slate-200">
+              .map((link) => {
+                const targetRoute = CONSOLIDATED_CANONICAL_MAP[link.route] || link.route;
+                return `<li class="p-4 bg-white rounded-xl border border-slate-200">
                   <span class="block text-xs font-semibold uppercase tracking-wider text-slate-600">${escapeHtml(link.roleLabel)}</span>
-                  <a href="${escapeHtml(link.route)}" title="${escapeHtml(getDescriptiveLinkTitle(link.route, link.anchorText))}" class="text-base font-bold text-blue-600 hover:underline mt-1 inline-block">${escapeHtml(link.anchorText)}</a>
+                  <a href="${escapeHtml(targetRoute)}" title="${escapeHtml(getDescriptiveLinkTitle(targetRoute, link.anchorText))}" class="text-base font-bold text-blue-600 hover:underline mt-1 inline-block">${escapeHtml(link.anchorText)}</a>
                   <p class="text-xs text-slate-600 mt-1">${escapeHtml(link.description)}</p>
-                </li>`
-              )
+                </li>`;
+              })
               .join('')}
           </ul>
         </section>`
@@ -8281,7 +8321,12 @@ export function renderStaticRouteHtml(
         </section>`
     : `<section id="workspace" aria-label="Service Overview" class="max-w-4xl mx-auto space-y-4 text-sm text-slate-700 leading-relaxed">
           ${whenToUseHtml}
-          ${def.introParagraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n          ')}
+          ${(() => {
+            const ed = (TOOL_EDITORIAL_CONTENT as Record<string, (typeof TOOL_EDITORIAL_CONTENT)[EditorialToolRoute] | undefined>)[def.route];
+            const archSet = new Set(ed ? ed.architectureParagraphs : []);
+            const uniqueIntro = def.introParagraphs.filter((p) => !archSet.has(p));
+            return uniqueIntro.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n          ');
+          })()}
           ${
             def.route === '/financial-redaction'
               ? `<div data-testid="financial-cpa-section" class="mt-4 p-5 rounded-xl bg-white border border-slate-200 space-y-2">
@@ -8354,7 +8399,11 @@ export function renderStaticRouteHtml(
             </article>`;
           })()}
           <div class="pt-2">
-            <a href="${escapeHtml(def.primaryActionRoute)}" title="${escapeHtml(getDescriptiveLinkTitle(def.primaryActionRoute, def.primaryActionLabel))}" class="inline-block px-5 py-2.5 bg-blue-600 text-white font-semibold rounded-lg">${escapeHtml(def.primaryActionLabel)}</a>
+            ${(() => {
+              const targetActionRoute =
+                CONSOLIDATED_CANONICAL_MAP[def.primaryActionRoute] || def.primaryActionRoute;
+              return `<a href="${escapeHtml(targetActionRoute)}" title="${escapeHtml(getDescriptiveLinkTitle(targetActionRoute, def.primaryActionLabel))}" class="inline-block px-5 py-2.5 bg-blue-600 text-white font-semibold rounded-lg">${escapeHtml(def.primaryActionLabel)}</a>`;
+            })()}
           </div>
         </section>`;
 

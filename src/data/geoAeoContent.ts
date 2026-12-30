@@ -150,7 +150,7 @@ export const QUICK_ANSWER_CAPSULES: Record<string, QuickAnswerCapsule> = {
   '/guides/redact-pdf-permanently-free': {
     label: 'Quick Answer',
     answer:
-      'Permanently redact PDFs for free by flattening marked pages onto a 300-DPI canvas and rebuilding a clean PDF strictly in browser RAM using pdf-lib—with zero server uploads or watermarks. Unlike reversible black box overlays or blur filters, underlying text is completely destroyed across Mac and Windows and verified via Ctrl+A and Ctrl+F.',
+      'Permanently redact PDFs for free by flattening every page onto a 300-DPI canvas and rebuilding a clean PDF strictly in browser RAM using pdf-lib—with zero server uploads or watermarks. Unlike reversible black box overlays or blur filters, underlying text is completely destroyed across Mac and Windows and verified via Ctrl+A and Ctrl+F.',
   },
   '/guides/compress-pdf-for-court-efiling': {
     label: 'Quick Answer',
@@ -270,7 +270,7 @@ export const LEGALBATES_TECHNICAL_SPECS: TechnicalSpecRow[] = [
   {
     parameter: 'Destructive Redaction Pipeline',
     specification: 'Local pdfjs-dist render at 200–300 DPI → solid #000000 canvas pixel burn → clean pdf-lib rebuild (non-searchable raster output by design)',
-    complianceImpact: 'Flattens marked pages and strips metadata; verify every redacted file manually—LegalBates does not guarantee legal or HIPAA compliance',
+    complianceImpact: 'Flattens every exported page and strips metadata; verify every redacted file manually—LegalBates does not guarantee legal or HIPAA compliance',
   },
   {
     parameter: 'Stripped Metadata Fields',

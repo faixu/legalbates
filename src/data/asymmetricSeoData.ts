@@ -1486,7 +1486,7 @@ export const COMPARISON_PAGES: Record<ComparisonRoute, ComparisonPageDefinition>
       {
         question: 'Why do LegalBates redactions intentionally remove searchability?',
         answer:
-          'Burning solid black pixels into 300-DPI flattened page images removes the underlying text layer on marked pages so redacted text is not selectable or searchable—always verify the exported PDF manually before filing.',
+          'Burning solid black pixels into 300-DPI flattened page images removes the underlying text layer across every exported page so redacted text is not selectable or searchable—always verify the exported PDF manually before filing.',
       },
       {
         question: 'Can I read individual head-to-head breakdowns from this matrix?',

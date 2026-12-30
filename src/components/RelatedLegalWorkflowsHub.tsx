@@ -10,21 +10,14 @@
 import React from 'react';
 import {
   ArrowRight,
-  BookOpen,
   CheckCircle2,
   Compass,
   HelpCircle,
-  Scale,
-  ShieldCheck,
 } from 'lucide-react';
 import {
-  COMPARISON_PAGES,
-  COMPARISON_ROUTES,
   HIGH_INTENT_PRESETS,
-  HIGH_INTENT_PRESET_ROUTES,
   type HighIntentPresetRoute,
 } from '../data/asymmetricSeoData';
-import { getDescriptiveLinkTitle } from '../data/linkTitles';
 
 interface RelatedLegalWorkflowsHubProps {
   currentRoute: string;
@@ -98,11 +91,73 @@ const TECHNICAL_GUIDE_LINKS = [
   },
 ];
 
+function selectRelatedWorkflowLinks(cleanRoute: string) {
+  const allCandidates = [...CORE_LEGAL_HUB_LINKS, ...TECHNICAL_GUIDE_LINKS];
+  const isRedaction = /redact|hipaa|ssn|pii|financial|medical|foia/.test(cleanRoute);
+  const isMetadata = /metadata|sanitize|strip|properties/.test(cleanRoute);
+  const isExhibit = /exhibit|merge|sticker|watermark|pleading|photo|margin|compress/.test(cleanRoute);
+
+  const preferredRoutes = isRedaction
+    ? [
+        '/redact-pdf',
+        '/tools/redact-medical-records-pdf',
+        '/guides/how-client-side-redaction-works',
+        '/sanitize-pdf-metadata',
+        '/',
+      ]
+    : isMetadata
+      ? [
+          '/sanitize-pdf-metadata',
+          '/redact-pdf',
+          '/guides/how-client-side-redaction-works',
+          '/',
+          '/guides',
+        ]
+      : isExhibit
+        ? [
+            '/merge-court-exhibits',
+            '/',
+            '/guides/how-to-add-bates-numbers-to-pdf',
+            '/sanitize-pdf-metadata',
+            '/guides',
+          ]
+        : [
+            '/',
+            '/guides/how-to-add-bates-numbers-to-pdf',
+            '/redact-pdf',
+            '/sanitize-pdf-metadata',
+            '/guides',
+          ];
+
+  const seen = new Set<string>();
+  const picked: typeof allCandidates = [];
+
+  for (const route of preferredRoutes) {
+    if (route === cleanRoute || seen.has(route)) continue;
+    const match = allCandidates.find((item) => item.route === route);
+    if (match) {
+      seen.add(route);
+      picked.push(match);
+    }
+    if (picked.length === 4) return picked;
+  }
+
+  for (const item of allCandidates) {
+    if (item.route === cleanRoute || seen.has(item.route)) continue;
+    seen.add(item.route);
+    picked.push(item);
+    if (picked.length === 4) break;
+  }
+
+  return picked;
+}
+
 export const RelatedLegalWorkflowsHub: React.FC<RelatedLegalWorkflowsHubProps> = ({
   currentRoute,
   onNavigateToRoute,
 }) => {
   const cleanRoute = currentRoute.replace(/\/+$/, '').toLowerCase() || '/';
+  const relatedLinks = selectRelatedWorkflowLinks(cleanRoute);
 
   const handleLink = (e: React.MouseEvent<HTMLAnchorElement>, target: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -114,171 +169,44 @@ export const RelatedLegalWorkflowsHub: React.FC<RelatedLegalWorkflowsHubProps> =
   return (
     <section
       data-testid="related-legal-workflows-hub"
-      aria-label="Related Legal Workflows and Privacy Comparisons"
-      className="mt-12 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-2xs space-y-6"
+      aria-label="Related Legal Workflows"
+      className="mt-12 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-2xs space-y-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
         <div>
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
             <Compass className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Hub-and-Spoke Legal Architecture</span>
+            <span>Related Resources</span>
           </div>
           <h2 className="text-xl font-bold text-[#0F172A] mt-1">
-            Related Legal Workflows &amp; Comparisons
+            Related Legal Workflows
           </h2>
         </div>
         <span className="text-xs font-medium text-slate-600">
-          100% Client-Side · Zero Server Uploads · Free Forever
+          Client-Side · Zero Server Uploads
         </span>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-        {/* Column 1: High-Intent Workflow Presets */}
-        <div className="space-y-2.5">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#2563EB]" aria-hidden="true" />
-            <span>Pre-Configured Legal Presets</span>
-          </div>
-          <ul className="space-y-2">
-            {HIGH_INTENT_PRESET_ROUTES.map((r) => {
-              const preset = HIGH_INTENT_PRESETS[r];
-              const isActive = cleanRoute === r;
-              return (
-                <li key={r}>
-                  <a
-                    href={r}
-                    title={getDescriptiveLinkTitle(r, preset.h1)}
-                    onClick={(e) => handleLink(e, r)}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`block p-3 rounded-xl border transition-colors ${
-                      isActive
-                        ? 'bg-blue-50/70 border-[#2563EB] text-[#2563EB]'
-                        : 'bg-[#F8FAFC] border-slate-200 hover:border-[#2563EB]/50 hover:bg-blue-50/30 text-[#0F172A]'
-                    }`}
-                  >
-                    <span className="flex items-center justify-between gap-1 text-xs font-bold">
-                      <span>{preset.h1.split('(')[0].trim()}</span>
-                      <ArrowRight className="w-3.5 h-3.5 shrink-0 text-[#2563EB]" aria-hidden="true" />
-                    </span>
-                    <span className="block text-[11px] text-slate-600 mt-1 leading-snug">
-                      {preset.heroBadge}
-                    </span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-
-        {/* Column 2: Privacy & Competitor Comparisons */}
-        <div className="space-y-2.5">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600">
-            <Scale className="w-3.5 h-3.5 text-[#2563EB]" aria-hidden="true" />
-            <span>Privacy &amp; Tool Comparisons</span>
-          </div>
-          <ul className="space-y-2">
-            {COMPARISON_ROUTES.map((r) => {
-              const cmp = COMPARISON_PAGES[r];
-              const isActive = cleanRoute === r;
-              return (
-                <li key={r}>
-                  <a
-                    href={r}
-                    title={getDescriptiveLinkTitle(r, cmp.h1)}
-                    onClick={(e) => handleLink(e, r)}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`block p-3 rounded-xl border transition-colors ${
-                      isActive
-                        ? 'bg-blue-50/70 border-[#2563EB] text-[#2563EB]'
-                        : 'bg-[#F8FAFC] border-slate-200 hover:border-[#2563EB]/50 hover:bg-blue-50/30 text-[#0F172A]'
-                    }`}
-                  >
-                    <span className="flex items-center justify-between gap-1 text-xs font-bold">
-                      <span>{cmp.h1.split(':')[0]}</span>
-                      <ArrowRight className="w-3.5 h-3.5 shrink-0 text-[#2563EB]" aria-hidden="true" />
-                    </span>
-                    <span className="block text-[11px] text-slate-600 mt-1 leading-snug">
-                      vs. {cmp.competitorName}
-                    </span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-
-        {/* Column 3: Core Client-Side Legal Tools */}
-        <div className="space-y-2.5">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600">
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#2563EB]" aria-hidden="true" />
-            <span>Legal Tools</span>
-          </div>
-          <ul className="space-y-2">
-            {CORE_LEGAL_HUB_LINKS.map((item) => {
-              const isActive = cleanRoute === item.route;
-              return (
-                <li key={item.route}>
-                  <a
-                    href={item.route}
-                    title={item.title}
-                    onClick={(e) => handleLink(e, item.route)}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`block p-3 rounded-xl border transition-colors ${
-                      isActive
-                        ? 'bg-blue-50/70 border-[#2563EB] text-[#2563EB]'
-                        : 'bg-[#F8FAFC] border-slate-200 hover:border-[#2563EB]/50 hover:bg-blue-50/30 text-[#0F172A]'
-                    }`}
-                  >
-                    <span className="flex items-center justify-between gap-1 text-xs font-bold">
-                      <span>{item.label}</span>
-                      <ArrowRight className="w-3.5 h-3.5 shrink-0 text-[#2563EB]" aria-hidden="true" />
-                    </span>
-                    <span className="block text-[11px] text-slate-600 mt-1 leading-snug">
-                      {item.summary}
-                    </span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-
-        {/* Column 4: Technical Architecture & Guides */}
-        <div className="space-y-2.5">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600">
-            <BookOpen className="w-3.5 h-3.5 text-[#2563EB]" aria-hidden="true" />
-            <span>Technical Privacy Guides</span>
-          </div>
-          <ul className="space-y-2">
-            {TECHNICAL_GUIDE_LINKS.map((item) => {
-              const isActive = cleanRoute === item.route;
-              return (
-                <li key={item.route}>
-                  <a
-                    href={item.route}
-                    title={item.title}
-                    onClick={(e) => handleLink(e, item.route)}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`block p-3 rounded-xl border transition-colors ${
-                      isActive
-                        ? 'bg-blue-50/70 border-[#2563EB] text-[#2563EB]'
-                        : 'bg-[#F8FAFC] border-slate-200 hover:border-[#2563EB]/50 hover:bg-blue-50/30 text-[#0F172A]'
-                    }`}
-                  >
-                    <span className="flex items-center justify-between gap-1 text-xs font-bold">
-                      <span>{item.label}</span>
-                      <ArrowRight className="w-3.5 h-3.5 shrink-0 text-[#2563EB]" aria-hidden="true" />
-                    </span>
-                    <span className="block text-[11px] text-slate-600 mt-1 leading-snug">
-                      {item.summary}
-                    </span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </div>
+      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {relatedLinks.map((item) => (
+          <li key={item.route}>
+            <a
+              href={item.route}
+              title={item.title}
+              onClick={(e) => handleLink(e, item.route)}
+              className="block h-full p-3.5 rounded-xl border bg-[#F8FAFC] border-slate-200 hover:border-[#2563EB]/50 hover:bg-blue-50/30 text-[#0F172A] transition-colors"
+            >
+              <span className="flex items-center justify-between gap-1 text-xs font-bold">
+                <span>{item.label}</span>
+                <ArrowRight className="w-3.5 h-3.5 shrink-0 text-[#2563EB]" aria-hidden="true" />
+              </span>
+              <span className="block text-[11px] text-slate-600 mt-1 leading-snug">
+                {item.summary}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 };

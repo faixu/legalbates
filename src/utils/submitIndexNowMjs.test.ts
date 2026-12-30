@@ -36,7 +36,7 @@ test('loadSiteUrlList and buildIndexNowBody include all main site routes for www
   const urls = loadSiteUrlList(process.cwd());
   assert.ok(urls.length >= 25, `Expected main site routes, got ${urls.length}`);
   assert.equal(urls[0], 'https://www.legalbates.com/');
-  assert.ok(urls.includes('https://www.legalbates.com/bates-stamp-pdf'));
+  assert.ok(urls.includes('https://www.legalbates.com/bates-numbering'));
   assert.ok(urls.includes('https://www.legalbates.com/redact-pdf'));
   assert.ok(urls.includes('https://www.legalbates.com/exhibit-sticker-pdf'));
   assert.ok(urls.includes('https://www.legalbates.com/guides'));

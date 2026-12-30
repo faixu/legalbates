@@ -921,8 +921,10 @@ export const GuideArticlePageView: React.FC<GuideArticlePageViewProps> = ({
   const articleRoute = `/guides/${article.slug}`;
   const seoDef = getRouteSeoPageDefinition(articleRoute);
   const proof = getProofAndTrustForRoute(articleRoute);
-  const otherGuides = GUIDE_HUB_ARTICLES.filter((g) => g.slug !== article.slug);
   const guideIndex = GUIDE_HUB_ARTICLES.findIndex((g) => g.slug === article.slug);
+  const otherGuides = [1, 2, 3].map(
+    (step) => GUIDE_HUB_ARTICLES[(guideIndex + step) % GUIDE_HUB_ARTICLES.length]
+  );
   const prevGuide = guideIndex > 0 ? GUIDE_HUB_ARTICLES[guideIndex - 1] : null;
   const nextGuide = guideIndex >= 0 && guideIndex < GUIDE_HUB_ARTICLES.length - 1 ? GUIDE_HUB_ARTICLES[guideIndex + 1] : null;
 

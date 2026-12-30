@@ -28,7 +28,7 @@ export const EDITORIAL_PILLAR_GUIDES: GuideArticleDefinition[] = [
       'verify permanent pdf redaction',
     ],
     summary:
-      'A practical engineering and legal-workflow guide explaining how PDF character streams survive beneath cosmetic black rectangles, why rasterizing marked pages at 300 DPI destroys recoverable text, and how litigation teams verify redactions before e-filing.',
+      'A practical engineering and legal-workflow guide explaining how PDF character streams survive beneath cosmetic black rectangles, why rasterizing every page at 300 DPI destroys recoverable text, and how litigation teams verify redactions before e-filing.',
     readingTime: '7 min read',
     dateModified: '2026-12-29',
     topCallout: {
@@ -64,7 +64,7 @@ export const EDITORIAL_PILLAR_GUIDES: GuideArticleDefinition[] = [
       {
         heading: '2. How 300-DPI Rasterization Permanently Removes Text Operators',
         paragraphs: [
-          'True destructive redaction ensures that sensitive text never exists inside the exported binary file. LegalBates accomplishes this inside volatile browser RAM without server uploads. First, pdfjs-dist decodes each page scheduled for redaction and renders its typography, borders, and scanned artwork onto an offscreen HTML5 Canvas at 300 dots per inch—producing a 2,550 × 3,300 pixel bitmap for a US Letter sheet. Next, every redaction bounding box is painted with solid opaque #000000 RGB(0,0,0) pixels directly into that image buffer, permanently overwriting the pixel data beneath it.',
+          'True destructive redaction ensures that sensitive text never exists inside the exported binary file. LegalBates accomplishes this inside volatile browser RAM without server uploads. First, pdfjs-dist decodes every page in the PDF and renders its typography, borders, and scanned artwork onto an offscreen HTML5 Canvas at 300 dots per inch—producing a 2,550 × 3,300 pixel bitmap for a US Letter sheet. Next, every redaction bounding box is painted with solid opaque #000000 RGB(0,0,0) pixels directly into that image buffer, permanently overwriting the pixel data beneath it.',
           'Finally, pdf-lib assembles a brand-new PDF document containing only those flattened page images, discarding original vector /Contents text streams, interactive form field values, and hidden XML metadata packets. Why 300 DPI specifically? Lower resolutions such as 72 or 100 DPI can soften 8-point footnote numerals and tabular decimals, whereas 600 DPI quadruples memory pressure and inflates exhibit packet sizes. Three hundred DPI hits the practical courtroom sweet spot for sharp printing and manageable file sizes up to the 50 MB workspace input ceiling.',
         ],
         table: {
@@ -93,7 +93,7 @@ export const EDITORIAL_PILLAR_GUIDES: GuideArticleDefinition[] = [
       },
     ],
     keyTakeaway:
-      'Vector black boxes leave searchable text intact in the PDF /Contents stream. Rasterizing marked pages at 300 DPI in local browser RAM overwrites sensitive regions with flat pixels, clears metadata, and removes recoverable character streams—always verify every output with Ctrl+A, Ctrl+F, and Document Properties before filing.',
+      'Vector black boxes leave searchable text intact in the PDF /Contents stream. Rasterizing every exported page at 300 DPI in local browser RAM overwrites sensitive regions with flat pixels, clears metadata, and removes recoverable character streams—always verify every output with Ctrl+A, Ctrl+F, and Document Properties before filing.',
     faqs: [
       {
         question: 'Does flattening at 300 DPI make a PDF file larger?',
@@ -440,7 +440,7 @@ export const EDITORIAL_PILLAR_GUIDE_LINK_PATHS: Record<string, GuideWorkflowLink
       role: 'Matching Tool',
       anchorText: 'Open 300-DPI PDF Redaction (/redact-pdf-300dpi)',
       route: '/redact-pdf-300dpi',
-      description: 'Flatten marked pages at 300 DPI locally in browser RAM with zero uploads.',
+      description: 'Flatten every page at 300 DPI locally in browser RAM with zero uploads.',
     },
     checklistGuide: {
       role: 'Checklist & Verification Guide',

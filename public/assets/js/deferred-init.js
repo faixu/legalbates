@@ -46,6 +46,12 @@
       ad_user_data: 'denied',
       ad_personalization: 'denied',
     });
+
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    var gtmScript = document.createElement('script');
+    gtmScript.async = true;
+    gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+    document.head.appendChild(gtmScript);
   }
 
   window.__legalbatesLoadAnalytics = applyAnalyticsConsentIfGranted;

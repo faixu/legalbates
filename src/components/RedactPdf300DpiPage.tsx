@@ -46,7 +46,7 @@ export const RedactPdf300DpiPage: React.FC<RedactPdf300DpiPageProps> = ({
             Permanent 300-DPI PDF Redaction in Your Browser
           </h1>
           <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
-            Flatten marked pages onto an offscreen HTML5 Canvas at 300 DPI and rebuild a clean PDF via pdf-lib so underlying text layers cannot be copied, searched, or extracted—with zero uploads and no signup.
+            Flatten every page onto an offscreen HTML5 Canvas at 300 DPI and rebuild a clean PDF via pdf-lib so underlying text layers cannot be copied, searched, or extracted—with zero uploads and no signup.
           </p>
         </div>
 

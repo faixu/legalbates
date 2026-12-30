@@ -15,9 +15,25 @@ test('Google Favorites publisher.js script & CSP headers are configured consiste
     'index.html <head> must load https://news.google.com/swg/js/v1/publisher.js asynchronously'
   );
 
-  const gtmPos = headSection.indexOf('https://www.googletagmanager.com/gtm.js?id=GTM-TQ8VX382');
-  const pubPos = headSection.indexOf('https://news.google.com/swg/js/v1/publisher.js');
-  assert.ok(gtmPos >= 0 && pubPos > gtmPos, 'publisher.js must appear after the GTM tag');
+  assert.ok(
+    !headSection.includes('https://www.googletagmanager.com/gtm.js?id=GTM-TQ8VX382'),
+    'GTM script must not load unconditionally in index.html <head>'
+  );
+  assert.ok(
+    indexHtml.includes('/assets/js/deferred-init.js?v=2'),
+    'index.html must reference cache-busted /assets/js/deferred-init.js?v=2'
+  );
+  const deferredInit = fs.readFileSync(
+    path.resolve(process.cwd(), 'public/assets/js/deferred-init.js'),
+    'utf-8'
+  );
+  const consentFnPos = deferredInit.indexOf('applyAnalyticsConsentIfGranted');
+  const gtmIdDecl = deferredInit.indexOf("GTM_ID = 'GTM-TQ8VX382'");
+  const gtmInjectPos = deferredInit.indexOf("https://www.googletagmanager.com/gtm.js?id=' + GTM_ID");
+  assert.ok(
+    gtmIdDecl >= 0 && consentFnPos >= 0 && gtmInjectPos > consentFnPos,
+    'deferred-init.js must inject GTM only inside applyAnalyticsConsentIfGranted()'
+  );
 
   const vercelJson = fs.readFileSync(path.resolve(process.cwd(), 'vercel.json'), 'utf-8');
   const publicHeaders = fs.readFileSync(path.resolve(process.cwd(), 'public/_headers'), 'utf-8');

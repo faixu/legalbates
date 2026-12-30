@@ -120,6 +120,7 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
   const path = await import('node:path');
   const { ROUTE_SEO_KEYWORD_MAP, getSeoKeywordClusterForRoute } = await import('../data/toolsRegistry');
   const {
+    ADSENSE_REVIEW_INDEXABLE,
     ALL_PUBLISHED_SITEMAP_ROUTES,
     GUIDE_ARTICLE_ROUTES,
     GUIDE_HUB_ARTICLES,
@@ -404,14 +405,20 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
     );
   }
 
-  // Verify primary legal presets remain self-canonical and indexable; consolidated variants point to primary canonicals
+  // Verify primary legal presets keep self-canonical URLs; indexability follows ADSENSE_REVIEW_INDEXABLE allowlist
   for (const presetRoute of [
     '/court-exhibits',
     '/financial-redaction',
     '/confidential-stamps',
   ]) {
     const idx = getRouteIndexability(presetRoute);
-    assert.equal(idx.indexable, true, `Expected ${presetRoute} to be indexable`);
+    const expectedIndexable = ADSENSE_REVIEW_INDEXABLE.has(presetRoute);
+    assert.equal(idx.indexable, expectedIndexable, `Unexpected indexability for ${presetRoute}`);
+    assert.equal(
+      idx.robotsContent,
+      expectedIndexable ? 'index, follow' : 'noindex, follow',
+      `Unexpected robots directive for ${presetRoute}`
+    );
     assert.equal(
       idx.canonicalUrl,
       `https://www.legalbates.com${presetRoute}`,
@@ -506,10 +513,10 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
       ALL_PUBLISHED_SITEMAP_ROUTES.includes(route),
       `Expected ${route} in ALL_PUBLISHED_SITEMAP_ROUTES`
     );
-    if (consolidatedPresetSet.has(route)) {
+    if (consolidatedPresetSet.has(route) || !ADSENSE_REVIEW_INDEXABLE.has(route)) {
       assert.ok(
         !sitemapContent.includes(`<loc>https://www.legalbates.com${route}</loc>`),
-        `Consolidated duplicate preset ${route} must be omitted from public/sitemap.xml`
+        `Excluded or temporarily noindexed route ${route} must be omitted from public/sitemap.xml`
       );
     } else {
       assert.ok(
@@ -552,12 +559,10 @@ test('seoRoutesRegistry and toolsRegistry enforce legal-only non-cannibalizing r
         route !== '/pdf-redaction-guide'
       ) {
         const productNode = graph.find((node) => node['@type'] === 'Product');
-        assert.ok(
-          productNode &&
-            (productNode['offers'] as Record<string, unknown> | undefined)?.['price'] === '0' &&
-            !('aggregateRating' in productNode) &&
-            !('review' in productNode),
-          `Expected free Product + Offer ($0, no fabricated rating) JSON-LD on tool route ${route}`
+        assert.equal(
+          productNode,
+          undefined,
+          `Tool route ${route} must not emit duplicate Product node alongside WebApplication`
         );
       }
       assert.ok(
@@ -679,8 +684,6 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
         if (n['@type'] !== 'WebApplication') return false;
         const brand = n['brand'] as Record<string, unknown> | undefined;
         const offers = n['offers'] as Record<string, unknown> | undefined;
-        const shipping = offers?.['shippingDetails'] as Record<string, unknown> | undefined;
-        const returnPolicy = offers?.['hasMerchantReturnPolicy'] as Record<string, unknown> | undefined;
         return (
           Array.isArray(n['featureList']) &&
           (n['featureList'] as unknown[]).length >= 3 &&
@@ -691,18 +694,16 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
           offers?.['price'] === '0' &&
           offers?.['priceCurrency'] === 'USD' &&
           offers?.['availability'] === 'https://schema.org/InStock' &&
-          shipping?.['@type'] === 'OfferShippingDetails' &&
-          returnPolicy?.['@type'] === 'MerchantReturnPolicy' &&
-          returnPolicy?.['applicableCountry'] === 'US' &&
-          returnPolicy?.['returnPolicyCategory'] === 'https://schema.org/MerchantReturnNotPermitted'
+          !('shippingDetails' in (offers ?? {})) &&
+          !('hasMerchantReturnPolicy' in (offers ?? {}))
         );
       })
     );
     const toolProductNode = graph.find((n) => n['@type'] === 'Product');
-    assert.ok(
-      toolProductNode &&
-        (toolProductNode['offers'] as Record<string, unknown> | undefined)?.['price'] === '0',
-      `Expected Product + Offer ($0) node on ${keyRoute}`
+    assert.equal(
+      toolProductNode,
+      undefined,
+      `Expected no duplicate Product node alongside WebApplication on ${keyRoute}`
     );
     assert.ok(
       !graph.some((n) => 'aggregateRating' in n || 'review' in n),
@@ -824,9 +825,12 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
     const def = getRouteSeoPageDefinition(route);
     assert.equal(def.title, expectedTitle, `Exact title mismatch on ${route}`);
     assert.ok(def.faqs.length >= 4);
-    if (consolidatedHighIntentSet.has(route)) {
+    const { ADSENSE_REVIEW_INDEXABLE } = await import('../data/seoRoutesRegistry');
+    if (consolidatedHighIntentSet.has(route) || !ADSENSE_REVIEW_INDEXABLE.has(route)) {
       assert.ok(!sitemapXmlText.includes(`<loc>https://www.legalbates.com${route}</loc>`));
-      assert.ok(!homeHtml.includes(`href="${route}"`));
+      if (consolidatedHighIntentSet.has(route)) {
+        assert.ok(!homeHtml.includes(`href="${route}"`));
+      }
     } else {
       assert.ok(sitemapXmlText.includes(`<loc>https://www.legalbates.com${route}</loc>`));
       assert.ok(homeHtml.includes(`href="${route}"`));
@@ -859,16 +863,23 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
     assert.ok(!/legalbates/i.test(d.description));
   }
 
-  // Verify index.html includes the single GTM-TQ8VX382 Google tag immediately after <head>, keeps AdSense/Clarity out of <head>, includes AdSense ownership meta, unified LegalBates title, and preloads hero SVG
+  // Verify index.html keeps GTM-TQ8VX382 out of <head> until consent is granted (loaded by deferred-init.js?v=2), keeps AdSense/Clarity out of <head>, includes AdSense ownership meta, unified LegalBates title, and preloads hero SVG
   const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
   const headSection = indexHtml.slice(0, indexHtml.indexOf('</head>'));
-  assert.match(
-    headSection,
-    /<head>\s*<script async src="https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-TQ8VX382"><\/script>\s*<script>\s*window\.dataLayer = window\.dataLayer \|\| \[\];\s*function gtag\(\)\{dataLayer\.push\(arguments\);\}\s*gtag\('js', new Date\(\)\);\s*<\/script>/,
-    'index.html must include the exact GTM-TQ8VX382 Google tag immediately after <head>'
+  assert.ok(
+    !headSection.includes('googletagmanager.com/gtm.js'),
+    'index.html <head> must not unconditionally load GTM before consent'
+  );
+  assert.ok(
+    headSection.includes("gtag('js', new Date());"),
+    'index.html <head> should still initialize gtag dataLayer stub'
+  );
+  assert.ok(
+    indexHtml.includes('/assets/js/deferred-init.js?v=2'),
+    'index.html must load consent-gated /assets/js/deferred-init.js?v=2'
   );
   const gtmScriptMatches = indexHtml.match(/googletagmanager\.com\/gtm\.js/gi) || [];
-  assert.equal(gtmScriptMatches.length, 1, 'index.html must not contain more than one Google tag');
+  assert.equal(gtmScriptMatches.length, 0, 'index.html must not contain any hardcoded GTM script tag');
   assert.ok(
     !headSection.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'),
     'AdSense script must not be loaded in <head>'
@@ -895,8 +906,8 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
     'Google Fonts must load non-blockingly via rel="preload" as="style" without inline onload handlers'
   );
   assert.ok(
-    indexHtml.includes('<script defer src="/assets/js/deferred-init.js"></script>'),
-    'Deferred consent and font activation must load via external deferred-init.js'
+    indexHtml.includes('<script defer src="/assets/js/deferred-init.js?v=2"></script>'),
+    'Deferred consent and font activation must load via external deferred-init.js?v=2'
   );
   const deferredInitJs = fs.readFileSync(
     path.resolve(process.cwd(), 'public/assets/js/deferred-init.js'),
@@ -906,12 +917,12 @@ test('GEO / AEO / LLMO verification: robots.txt AI bots, 100% legal route parity
     deferredInitJs.includes("getElementById('google-fonts-preload')") &&
       deferredInitJs.includes("setAttribute('rel', 'stylesheet')") &&
       deferredInitJs.includes('GTM-TQ8VX382') &&
-      !deferredInitJs.includes('googletagmanager.com/gtm.js') &&
+      deferredInitJs.includes('googletagmanager.com/gtm.js') &&
       deferredInitJs.includes('legalbates_cookie_consent_v1') &&
       deferredInitJs.includes("analytics_storage: 'denied'") &&
       deferredInitJs.includes("ad_storage: 'denied'") &&
       !deferredInitJs.includes('adsbygoogle.js'),
-    'deferred-init.js must activate Google Fonts, manage GTM-TQ8VX382 consent without injecting a duplicate Google tag, and omit advertising trackers'
+    'deferred-init.js must activate Google Fonts, inject GTM-TQ8VX382 only after consent, and omit advertising trackers'
   );
   const notFoundHtml = fs.readFileSync(path.resolve(process.cwd(), 'public/404.html'), 'utf-8');
   const goneHtml = fs.readFileSync(path.resolve(process.cwd(), 'public/410.html'), 'utf-8');
@@ -1631,9 +1642,10 @@ test('GSC Image Metadata: every ImageObject across index.html and all published 
   }
 
   // 3. Regression check: /tools must be self-canonical (never canonicalized to /sitemap)
-  const { getRouteIndexability } = await import('../data/seoRoutesRegistry');
+  const { ADSENSE_REVIEW_INDEXABLE, getRouteIndexability } = await import('../data/seoRoutesRegistry');
   const toolsIdx = getRouteIndexability('/tools');
-  assert.equal(toolsIdx.indexable, true);
+  assert.equal(toolsIdx.indexable, ADSENSE_REVIEW_INDEXABLE.has('/tools'));
+  assert.equal(toolsIdx.robotsContent, ADSENSE_REVIEW_INDEXABLE.has('/tools') ? 'index, follow' : 'noindex, follow');
   assert.equal(toolsIdx.canonicalUrl, 'https://www.legalbates.com/tools');
   const toolsRendered = renderStaticRouteHtml('/tools', indexHtml);
   assert.ok(
@@ -1855,11 +1867,10 @@ test('Topic Cluster Hubs, 8 Comparison Pages, 31 How-To Questions, and Sitewide 
         typeof accepted?.['datePublished'] === 'string' && isoDateTimeRegex.test(accepted['datePublished']),
         `acceptedAnswer.datePublished must be ISO-8601 DateTime on ${routeLabel}`
       );
-      assert.ok(
-        typeof accepted?.['upvoteCount'] === 'number' &&
-          Number.isInteger(accepted['upvoteCount']) &&
-          (accepted['upvoteCount'] as number) >= 0,
-        `acceptedAnswer.upvoteCount must be a non-negative integer on ${routeLabel}`
+      assert.equal(
+        'upvoteCount' in (accepted ?? {}),
+        false,
+        `acceptedAnswer.upvoteCount must not be emitted on ${routeLabel}`
       );
     }
   };
@@ -2069,6 +2080,8 @@ test('SEO tightening: Bates & discovery routes take top sitemap priority and sib
   }));
 
   const priorityByRoute = new Map(urlBlocks.map((u) => [u.loc, u]));
+  const { ADSENSE_REVIEW_INDEXABLE } = await import('../data/seoRoutesRegistry');
+  const { getSitemapPriority } = await import('./sitemapGenerator');
   assert.equal(priorityByRoute.get('/')?.priority, 1.0);
   for (const topLegal of [
     '/bates-stamp-pdf',
@@ -2079,10 +2092,15 @@ test('SEO tightening: Bates & discovery routes take top sitemap priority and sib
     '/discovery-productions',
     '/bates-numbering',
   ]) {
+    assert.equal(getSitemapPriority(topLegal), '0.95', `Expected ${topLegal} to carry priority 0.95`);
     const entry = priorityByRoute.get(topLegal);
-    assert.ok(entry, `Expected ${topLegal} in sitemap.xml`);
-    assert.equal(entry!.priority, 0.95, `Expected ${topLegal} to carry priority 0.95`);
-    assert.equal(entry!.changefreq, 'weekly', `Expected ${topLegal} to carry weekly changefreq`);
+    if (ADSENSE_REVIEW_INDEXABLE.has(topLegal)) {
+      assert.ok(entry, `Expected ${topLegal} in sitemap.xml`);
+      assert.equal(entry!.priority, 0.95, `Expected ${topLegal} to carry priority 0.95`);
+      assert.equal(entry!.changefreq, 'weekly', `Expected ${topLegal} to carry weekly changefreq`);
+    } else {
+      assert.equal(entry, undefined, `Temporarily noindexed ${topLegal} must be omitted from sitemap.xml`);
+    }
   }
   for (const tier2Legal of [
     '/privilege-watermark-pdf',
@@ -2094,9 +2112,14 @@ test('SEO tightening: Bates & discovery routes take top sitemap priority and sib
     '/pdf-redaction-guide',
     '/research/state-of-client-side-pdf-security-2026',
   ]) {
+    assert.equal(getSitemapPriority(tier2Legal), '0.90', `Expected ${tier2Legal} to carry priority 0.90`);
     const entry = priorityByRoute.get(tier2Legal);
-    assert.ok(entry, `Expected ${tier2Legal} in sitemap.xml`);
-    assert.equal(entry!.priority, 0.9, `Expected ${tier2Legal} to carry priority 0.90`);
+    if (ADSENSE_REVIEW_INDEXABLE.has(tier2Legal)) {
+      assert.ok(entry, `Expected ${tier2Legal} in sitemap.xml`);
+      assert.equal(entry!.priority, 0.9, `Expected ${tier2Legal} to carry priority 0.90`);
+    } else {
+      assert.equal(entry, undefined, `Temporarily noindexed ${tier2Legal} must be omitted from sitemap.xml`);
+    }
   }
   for (const utility of ['/about', '/privacy', '/terms', '/contact']) {
     const entry = priorityByRoute.get(utility);
@@ -2259,11 +2282,11 @@ test('Technical SEO Audit Fixes: canonical alias map, hreflang, raster social im
     );
   }
 
-  // 7. Sitemap research report entry & xhtml namespace
+  // 7. Sitemap contains only ADSENSE_REVIEW_INDEXABLE routes (25 total) during review
   const generatedXml = buildSitemapXml();
-  assert.ok(generatedXml.includes('https://www.legalbates.com/research/state-of-client-side-pdf-security-2026'));
-  assert.ok(generatedXml.includes('/assets/seo/research-report-cover.svg'));
-  assert.ok(generatedXml.includes('<priority>0.90</priority>'));
+  const generatedLocs = Array.from(generatedXml.matchAll(/<loc>(.*?)<\/loc>/g)).map((m) => m[1]);
+  assert.equal(generatedLocs.length, 25);
+  assert.ok(!generatedXml.includes('https://www.legalbates.com/research/state-of-client-side-pdf-security-2026'));
 
   // 8. Discovery, manifest, security.txt, headers, and index.md frontmatter
   const securityTxt = fs.readFileSync(path.resolve(process.cwd(), 'public/.well-known/security.txt'), 'utf-8');
@@ -2291,6 +2314,7 @@ test('GSC CTR Optimization Audit: exact sharpened metadata, duplicate-intent can
   const fs = await import('node:fs');
   const path = await import('node:path');
   const {
+    ADSENSE_REVIEW_INDEXABLE,
     ALL_PUBLISHED_SITEMAP_ROUTES,
     INDEXABLE_CANONICAL_SITEMAP_ROUTES,
     getGuideArticleByRoute,
@@ -2368,10 +2392,17 @@ test('GSC CTR Optimization Audit: exact sharpened metadata, duplicate-intent can
       !sitemapXml.includes(`<loc>https://www.legalbates.com${variantRoute}</loc>`),
       `Consolidated variant ${variantRoute} must be omitted from public/sitemap.xml`
     );
-    assert.ok(
-      sitemapXml.includes(`<loc>https://www.legalbates.com${primaryRoute}</loc>`),
-      `Primary canonical ${primaryRoute} must remain in public/sitemap.xml`
-    );
+    if (ADSENSE_REVIEW_INDEXABLE.has(primaryRoute)) {
+      assert.ok(
+        sitemapXml.includes(`<loc>https://www.legalbates.com${primaryRoute}</loc>`),
+        `Primary canonical ${primaryRoute} must remain in public/sitemap.xml`
+      );
+    } else {
+      assert.ok(
+        !sitemapXml.includes(`<loc>https://www.legalbates.com${primaryRoute}</loc>`),
+        `Temporarily noindexed primary ${primaryRoute} must be omitted from public/sitemap.xml`
+      );
+    }
     const idx = getRouteIndexability(variantRoute);
     const expectedCanonical = `https://www.legalbates.com${primaryRoute}`;
     assert.equal(idx.canonicalUrl, expectedCanonical, `Canonical mismatch on ${variantRoute}`);
@@ -2514,19 +2545,13 @@ test('AEO & GEO Audit: deduplicated llms.txt with Entity & Verification, Softwar
   assert.equal((homeApp['offers'] as Record<string, unknown>)['price'], '0');
   assert.equal((homeApp['offers'] as Record<string, unknown>)['priceCurrency'], 'USD');
 
-  // 2b. Verify dynamic AggregateRating sync when real ratings exist (and zero fake ratings when count=0)
-  assert.equal('aggregateRating' in homeApp, false, 'Homepage must not emit fabricated aggregateRating when ratingCount is 0');
+  // 2b. Verify AggregateRating is omitted (even when ratingSummary is passed) per Task 6
+  assert.equal('aggregateRating' in homeApp, false, 'Homepage must not emit aggregateRating');
   const { computeRatingSummaryFromVotes } = await import('./appRatings');
   const realSummary = computeRatingSummaryFromVotes([5, 5, 5, 4, 5]);
   const ratedHomeGraph = buildRouteJsonLdGraph('/', { ratingSummary: realSummary })['@graph'] as Array<Record<string, unknown>>;
   const ratedWebApp = ratedHomeGraph.find((n) => n['@id'] === 'https://www.legalbates.com/#webapp');
-  assert.deepEqual(ratedWebApp?.['aggregateRating'], {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: 5,
-    bestRating: '5',
-    worstRating: '1',
-  });
+  assert.equal('aggregateRating' in (ratedWebApp ?? {}), false, 'WebApplication must not emit aggregateRating');
   const indexHtmlRaw = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
   const indexLd = JSON.parse(
     indexHtmlRaw.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/i)![1]
@@ -2599,9 +2624,7 @@ test('AEO & GEO Audit: deduplicated llms.txt with Entity & Verification, Softwar
     const faqNode = graph.find((n) => n['@type'] === 'FAQPage');
     assert.equal(appNode['@type'], 'WebApplication', `Expected WebApplication on ${toolRoute}`);
     assert.equal(graph.some((n) => n['@type'] === 'HowTo'), false, `Unexpected HowTo on ${toolRoute}`);
-    assert.ok(productNode, `Expected Product on ${toolRoute}`);
-    assert.equal((productNode!['offers'] as Record<string, unknown>)['price'], '0');
-    assert.equal('aggregateRating' in productNode! || 'review' in productNode!, false);
+    assert.equal(productNode, undefined, `Unexpected duplicate Product node on ${toolRoute}`);
     assert.ok(faqNode, `Expected FAQPage on ${toolRoute}`);
   }
 
@@ -2857,7 +2880,7 @@ test('Google AI-Content Guidance Refinements: scaled-content consolidation, plai
     assert.equal(getRouteIndexability(variant).canonicalUrl, `https://www.legalbates.com${primary}`);
     assert.ok(!sitemapXml.includes(`<loc>https://www.legalbates.com${variant}</loc>`), `${variant} must not appear in public/sitemap.xml`);
     assert.ok(!llmsTxt.includes(`https://www.legalbates.com${variant})`), `${variant} must not appear in public/llms.txt`);
-    assert.ok(sitemapXml.includes(`<loc>https://www.legalbates.com${primary}</loc>`), `Primary ${primary} must remain in public/sitemap.xml`);
+    assert.ok(!sitemapXml.includes(`<loc>https://www.legalbates.com${primary}</loc>`), `Temporarily noindexed primary ${primary} must be omitted from public/sitemap.xml`);
   }
 
   // 2. Plain-English AI assistance disclosure appears on standalone guides and uses direct wording
@@ -3336,10 +3359,19 @@ test('3 Consolidated 2026-12-19 Pillar Guides (Exhibit Stickers, Metadata Saniti
 
     assert.ok(serverTs.includes(`'${route}'`), `Expected ${route} in server.ts VALID_SPA_PATHS`);
     assert.ok(vercelJson.includes(`"${route}"`), `Expected ${route} in vercel.json rewrites`);
-    assert.ok(sitemapXml.includes(`<loc>https://www.legalbates.com${route}</loc>`), `Expected ${route} in sitemap.xml`);
+    const { ADSENSE_REVIEW_INDEXABLE } = await import('../data/seoRoutesRegistry');
+    assert.equal(
+      sitemapXml.includes(`<loc>https://www.legalbates.com${route}</loc>`),
+      ADSENSE_REVIEW_INDEXABLE.has(route),
+      `Unexpected sitemap.xml inclusion for ${route}`
+    );
     assert.ok(llmsTxt.includes(`https://www.legalbates.com${route}`), `Expected ${route} in llms.txt`);
     assert.ok(llmsFullTxt.includes(`https://www.legalbates.com${route}`), `Expected ${route} in llms-full.txt`);
-    assert.ok(metaCsv.includes(`"${route}"`), `Expected ${route} in legalbates-seo-meta.csv`);
+    assert.equal(
+      metaCsv.includes(`"${route}"`),
+      ADSENSE_REVIEW_INDEXABLE.has(route),
+      `Unexpected legalbates-seo-meta.csv inclusion for ${route}`
+    );
 
     const dates = getEditorialDatesForRoute(route);
     assert.equal(dates.publishedIso, '2026-12-19', `Expected 2026-12-19 publish date on ${route}`);
@@ -3405,10 +3437,10 @@ test('2 Consolidated 2026-12-22 Guides (Exhibit Stickers & Stamps, Permanent Fre
 
     assert.ok(serverTs.includes(`'${route}'`), `Expected ${route} in server.ts VALID_SPA_PATHS`);
     assert.ok(vercelJson.includes(`"${route}"`), `Expected ${route} in vercel.json rewrites`);
-    assert.ok(sitemapXml.includes(`<loc>https://www.legalbates.com${route}</loc>`), `Expected ${route} in sitemap.xml`);
+    assert.ok(!sitemapXml.includes(`<loc>https://www.legalbates.com${route}</loc>`), `Temporarily noindexed ${route} must be omitted from sitemap.xml`);
     assert.ok(llmsTxt.includes(`https://www.legalbates.com${route}`), `Expected ${route} in llms.txt`);
     assert.ok(llmsFullTxt.includes(`https://www.legalbates.com${route}`), `Expected ${route} in llms-full.txt`);
-    assert.ok(metaCsv.includes(`"${route}"`), `Expected ${route} in legalbates-seo-meta.csv`);
+    assert.ok(!metaCsv.includes(`"${route}"`), `Temporarily noindexed ${route} must be omitted from legalbates-seo-meta.csv`);
 
     const dates = getEditorialDatesForRoute(route);
     assert.equal(dates.publishedIso, '2026-12-22', `Expected 2026-12-22 publish date on ${route}`);
@@ -3488,17 +3520,30 @@ test('Request #10 GSC CTR, Keyword Cannibalization, Indexability & Structured Da
     assert.equal(def.description, expected.description);
     assert.equal(def.h1, expected.h1);
 
+    const { ADSENSE_REVIEW_INDEXABLE } = await import('../data/seoRoutesRegistry');
     const idx = getRouteIndexability(route);
-    assert.equal(idx.indexable, true, `${route} must be indexable`);
-    assert.ok(idx.robotsContent.startsWith('index, follow'), `Expected index, follow robots directive on ${route}, got ${idx.robotsContent}`);
+    const shouldBeIndexable = ADSENSE_REVIEW_INDEXABLE.has(route);
+    assert.equal(idx.indexable, shouldBeIndexable, `Unexpected indexability for ${route}`);
+    assert.ok(
+      idx.robotsContent.startsWith(shouldBeIndexable ? 'index, follow' : 'noindex, follow'),
+      `Unexpected robots directive on ${route}, got ${idx.robotsContent}`
+    );
     assert.equal(idx.canonicalUrl, `https://www.legalbates.com${route}`);
-    assert.ok(INDEXABLE_CANONICAL_SITEMAP_ROUTES.includes(route), `${route} must be in INDEXABLE_CANONICAL_SITEMAP_ROUTES`);
-    assert.ok(sitemapXml.includes(`<loc>https://www.legalbates.com${route}</loc>`), `${route} must be in public/sitemap.xml`);
+    assert.equal(
+      INDEXABLE_CANONICAL_SITEMAP_ROUTES.includes(route),
+      shouldBeIndexable,
+      `Unexpected sitemap inclusion for ${route}`
+    );
+    assert.equal(
+      sitemapXml.includes(`<loc>https://www.legalbates.com${route}</loc>`),
+      shouldBeIndexable,
+      `Unexpected public/sitemap.xml inclusion for ${route}`
+    );
     assert.ok(llmsTxt.includes(`https://www.legalbates.com${route}`), `${route} must be in public/llms.txt`);
 
     const html = renderStaticRouteHtml(route, indexHtml);
     assert.ok(html.includes(`<link rel="canonical" id="canonical-url-link" href="https://www.legalbates.com${route}" />`));
-    assert.ok(html.includes('<meta name="robots" content="index, follow'));
+    assert.ok(html.includes(`<meta name="robots" content="${shouldBeIndexable ? 'index, follow' : 'noindex, follow'}`));
 
     const graph = buildRouteJsonLdGraph(route)['@graph'] as Array<Record<string, unknown>>;
     const webAppNodes = graph.filter((n) => n['@type'] === 'WebApplication');
