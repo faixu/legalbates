@@ -54,6 +54,19 @@ export type WorkflowPresetId =
   | 'financial-redaction'
   | 'hipaa-medical';
 
+export type ConfidentialityNoticePreset =
+  | 'None'
+  | 'CONFIDENTIAL'
+  | "CONFIDENTIAL — ATTORNEY'S EYES ONLY"
+  | 'HIGHLY CONFIDENTIAL'
+  | 'ATTORNEY-CLIENT PRIVILEGED'
+  | 'SUBJECT TO PROTECTIVE ORDER'
+  | 'Custom...';
+
+export type ExhibitLabelFormat = 'letters' | 'numbers';
+
+export type ExhibitLabelPlacement = 'same-line' | 'separate-corner';
+
 export interface BatesConfig {
   prefix: string;
   suffix: string;
@@ -66,6 +79,23 @@ export interface BatesConfig {
   sanitizeMetadataOnExport: boolean;
   batchMode: boolean;
   textColor?: StampTextColor;
+  // Feature 1: Shrink page to add blank border (margin protection)
+  shrinkPageForMargin?: boolean;
+  shrinkBorderPt?: number; // 24 to 96 pt, default 50
+  // Feature 2: Confidentiality legend preset
+  confidentialityPreset?: ConfidentialityNoticePreset;
+  confidentialityCustomText?: string;
+  confidentialityPosition?: StampAlignment;
+  confidentialityFontFamily?: StampFontFamily;
+  confidentialityFontSize?: number; // 8 to 20 pt
+  confidentialityOpacity?: number; // 0.2 to 1.0
+  // Feature 3: Auto-incrementing Exhibit label per batch file
+  exhibitLabelEnabled?: boolean;
+  exhibitLabelFormat?: ExhibitLabelFormat;
+  exhibitLabelPrefix?: string;
+  exhibitLabelStartIndex?: number; // 1-based (1 = A or 1)
+  exhibitLabelPlacement?: ExhibitLabelPlacement;
+  exhibitLabelCorner?: StampAlignment;
 }
 
 export interface RedactionBox {
@@ -135,6 +165,20 @@ export interface LegalWorkflowPreset {
 }
 
 export const MAX_PDF_FILE_SIZE_BYTES = 50 * 1024 * 1024; // 50 MB
+export const MAX_BATCH_FILES = 100;
+export const MIN_SHRINK_BORDER_PT = 24;
+export const MAX_SHRINK_BORDER_PT = 96;
+export const DEFAULT_SHRINK_BORDER_PT = 50;
+
+export const CONFIDENTIALITY_NOTICE_PRESETS: readonly ConfidentialityNoticePreset[] = [
+  'None',
+  'CONFIDENTIAL',
+  "CONFIDENTIAL — ATTORNEY'S EYES ONLY",
+  'HIGHLY CONFIDENTIAL',
+  'ATTORNEY-CLIENT PRIVILEGED',
+  'SUBJECT TO PROTECTIVE ORDER',
+  'Custom...',
+] as const;
 
 export const DEFAULT_BATES_CONFIG: BatesConfig = {
   prefix: 'EXHIBIT-A-',
@@ -148,6 +192,20 @@ export const DEFAULT_BATES_CONFIG: BatesConfig = {
   sanitizeMetadataOnExport: true,
   batchMode: false,
   textColor: 'black',
+  shrinkPageForMargin: false,
+  shrinkBorderPt: DEFAULT_SHRINK_BORDER_PT,
+  confidentialityPreset: 'None',
+  confidentialityCustomText: '',
+  confidentialityPosition: 'bottom-left',
+  confidentialityFontFamily: 'Helvetica',
+  confidentialityFontSize: 9,
+  confidentialityOpacity: 0.9,
+  exhibitLabelEnabled: false,
+  exhibitLabelFormat: 'letters',
+  exhibitLabelPrefix: 'EXHIBIT ',
+  exhibitLabelStartIndex: 1,
+  exhibitLabelPlacement: 'separate-corner',
+  exhibitLabelCorner: 'top-left',
 };
 
 export function getStampColorHex(color: StampTextColor = 'black'): string {
@@ -262,6 +320,195 @@ export function formatBatesLabel(config: Pick<BatesConfig, 'prefix' | 'suffix' |
   return `${config.prefix}${paddedNumber}${config.suffix}`;
 }
 
+export function clampShrinkBorderPt(value: number | undefined): number {
+  if (typeof value !== 'number' || !Number.isFinite(value)) {
+    return DEFAULT_SHRINK_BORDER_PT;
+  }
+  return Math.max(MIN_SHRINK_BORDER_PT, Math.min(MAX_SHRINK_BORDER_PT, Math.round(value)));
+}
+
+export function clampOpacity(value: number | undefined): number {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return 0.9;
+  return Math.max(0.2, Math.min(1, Number(value.toFixed(2))));
+}
+
+export interface MarginShrinkTransform {
+  origWidth: number;
+  origHeight: number;
+  marginPt: number;
+  scale: number;
+  drawW: number;
+  drawH: number;
+  offsetX: number;
+  offsetY: number;
+}
+
+/**
+ * Computes a uniform, distortion-free shrink transform that fits the source
+ * page inside a padded inner box surrounded by a clean white border.
+ */
+export function computeMarginShrinkTransform(
+  origWidth: number,
+  origHeight: number,
+  rawMarginPt: number = DEFAULT_SHRINK_BORDER_PT
+): MarginShrinkTransform {
+  const safeW = Math.max(1, origWidth);
+  const safeH = Math.max(1, origHeight);
+  const clamped = clampShrinkBorderPt(rawMarginPt);
+  // Guard against tiny pages where 2 * marginPt would consume the entire page
+  const effectiveMargin = Math.min(clamped, Math.max(0, Math.min(safeW, safeH) / 2 - 4));
+  const scale = Math.min(
+    (safeW - 2 * effectiveMargin) / safeW,
+    (safeH - 2 * effectiveMargin) / safeH
+  );
+  const drawW = safeW * scale;
+  const drawH = safeH * scale;
+  const offsetX = (safeW - drawW) / 2;
+  const offsetY = (safeH - drawH) / 2;
+
+  return {
+    origWidth: safeW,
+    origHeight: safeH,
+    marginPt: effectiveMargin,
+    scale,
+    drawW,
+    drawH,
+    offsetX,
+    offsetY,
+  };
+}
+
+/**
+ * Converts a 1-based sequence index into Excel-style alphabetic column labels:
+ * 1 -> "A", 2 -> "B", ..., 26 -> "Z", 27 -> "AA", 28 -> "AB", 52 -> "AZ", 53 -> "BA".
+ */
+export function toExcelColumnLabel(index: number): string {
+  let n = Math.max(1, Math.floor(Number.isFinite(index) ? index : 1));
+  let result = '';
+  while (n > 0) {
+    const remainder = (n - 1) % 26;
+    result = String.fromCharCode(65 + remainder) + result;
+    n = Math.floor((n - 1) / 26);
+  }
+  return result;
+}
+
+export function resolveConfidentialityNoticeText(
+  config: Pick<BatesConfig, 'confidentialityPreset' | 'confidentialityCustomText'>
+): string {
+  const preset = config.confidentialityPreset ?? 'None';
+  if (preset === 'None') return '';
+  if (preset === 'Custom...') {
+    return (config.confidentialityCustomText ?? '').trim();
+  }
+  return preset;
+}
+
+export function formatExhibitLabelForBatchIndex(
+  config: Pick<
+    BatesConfig,
+    | 'exhibitLabelEnabled'
+    | 'exhibitLabelFormat'
+    | 'exhibitLabelPrefix'
+    | 'exhibitLabelStartIndex'
+  >,
+  fileIndex: number
+): string {
+  if (!config.exhibitLabelEnabled) return '';
+  const startIdx = Math.max(
+    1,
+    Math.floor(
+      typeof config.exhibitLabelStartIndex === 'number' &&
+        Number.isFinite(config.exhibitLabelStartIndex)
+        ? config.exhibitLabelStartIndex
+        : 1
+    )
+  );
+  const currentIdx = startIdx + Math.max(0, Math.floor(fileIndex));
+  const token =
+    (config.exhibitLabelFormat ?? 'letters') === 'numbers'
+      ? String(currentIdx)
+      : toExcelColumnLabel(currentIdx);
+  const prefix = config.exhibitLabelPrefix ?? 'EXHIBIT ';
+  return `${prefix}${token}`;
+}
+
+export function combineBatesAndExhibitLine(
+  batesText: string,
+  exhibitLabel: string,
+  placement: ExhibitLabelPlacement = 'separate-corner'
+): string {
+  const cleanExhibit = exhibitLabel.trim();
+  if (!cleanExhibit || placement !== 'same-line') return batesText;
+  return `${cleanExhibit} | ${batesText}`;
+}
+
+export interface StampOverlapConflict {
+  corner: StampAlignment;
+  labels: string[];
+  message: string;
+}
+
+export interface StampOverlapValidation {
+  hasOverlap: boolean;
+  conflicts: StampOverlapConflict[];
+}
+
+export function validateStampPlacementOverlap(config: BatesConfig): StampOverlapValidation {
+  const cornerOwners = new Map<StampAlignment, string[]>();
+  const addOwner = (corner: StampAlignment, label: string) => {
+    const existing = cornerOwners.get(corner) ?? [];
+    existing.push(label);
+    cornerOwners.set(corner, existing);
+  };
+
+  addOwner(config.alignment, 'Bates Number');
+
+  const noticeText = resolveConfidentialityNoticeText(config);
+  if (noticeText) {
+    addOwner(config.confidentialityPosition ?? 'bottom-left', 'Confidentiality Notice');
+  }
+
+  if (
+    config.exhibitLabelEnabled &&
+    (config.exhibitLabelPlacement ?? 'separate-corner') === 'separate-corner'
+  ) {
+    addOwner(config.exhibitLabelCorner ?? 'top-left', 'Exhibit Label');
+  }
+
+  const conflicts: StampOverlapConflict[] = [];
+  for (const [corner, labels] of cornerOwners.entries()) {
+    if (labels.length > 1) {
+      conflicts.push({
+        corner,
+        labels,
+        message: `${labels.join(' & ')} are both placed at ${corner.replace('-', ' ')}. Move one to a separate corner to prevent stamp overlap.`,
+      });
+    }
+  }
+
+  return {
+    hasOverlap: conflicts.length > 0,
+    conflicts,
+  };
+}
+
+export function reorderBatchItems<T>(items: T[], fromIndex: number, toIndex: number): T[] {
+  if (
+    fromIndex === toIndex ||
+    fromIndex < 0 ||
+    toIndex < 0 ||
+    fromIndex >= items.length ||
+    toIndex >= items.length
+  ) {
+    return items.slice();
+  }
+  const next = items.slice();
+  const [moved] = next.splice(fromIndex, 1);
+  next.splice(toIndex, 0, moved);
+  return next;
+}
+
 export interface BatchDocumentRange {
   fileName: string;
   pageCount: number;
@@ -269,19 +516,31 @@ export interface BatchDocumentRange {
   endSequence: number;
   firstStamp: string;
   lastStamp: string;
+  exhibitLabel?: string;
 }
 
 export function computeBatchBatesRanges(
   files: Array<{ name: string; pageCount: number }>,
-  config: Pick<BatesConfig, 'prefix' | 'suffix' | 'startNumber' | 'padding'>
+  config: Pick<
+    BatesConfig,
+    | 'prefix'
+    | 'suffix'
+    | 'startNumber'
+    | 'padding'
+    | 'exhibitLabelEnabled'
+    | 'exhibitLabelFormat'
+    | 'exhibitLabelPrefix'
+    | 'exhibitLabelStartIndex'
+  >
 ): BatchDocumentRange[] {
   let runningOffset = 0;
-  return files.map((file) => {
+  return files.map((file, idx) => {
     const pages = Math.max(1, file.pageCount);
     const startSeq = config.startNumber + runningOffset;
     const endSeq = startSeq + pages - 1;
     const firstStamp = formatBatesLabel(config, runningOffset);
     const lastStamp = formatBatesLabel(config, runningOffset + pages - 1);
+    const exhibitLabel = formatExhibitLabelForBatchIndex(config, idx);
     runningOffset += pages;
     return {
       fileName: file.name,
@@ -290,6 +549,7 @@ export function computeBatchBatesRanges(
       endSequence: endSeq,
       firstStamp,
       lastStamp,
+      ...(exhibitLabel ? { exhibitLabel } : {}),
     };
   });
 }

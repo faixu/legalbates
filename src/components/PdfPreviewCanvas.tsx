@@ -18,9 +18,14 @@ import {
 } from 'lucide-react';
 import type * as pdfjsLib from 'pdfjs-dist';
 import {
+  clampOpacity,
+  clampShrinkBorderPt,
+  combineBatesAndExhibitLine,
+  computeMarginShrinkTransform,
   evaluateForensicCompliance,
   formatBatesLabel,
   getStampColorHex,
+  resolveConfidentialityNoticeText,
   type BatesConfig,
   type PdfMetadataSnapshot,
   type RedactionBox,
@@ -49,6 +54,7 @@ interface PdfPreviewCanvasProps {
   toolMode: WorkspaceToolMode;
   batesConfig: BatesConfig;
   batchStartOffset: number;
+  activeExhibitLabel?: string;
   redactionBoxes: RedactionBox[];
   redactionOptions: RedactionExportOptions;
   metadataSnapshot: PdfMetadataSnapshot | null;
@@ -125,6 +131,7 @@ export const PdfPreviewCanvas: React.FC<PdfPreviewCanvasProps> = ({
   toolMode,
   batesConfig,
   batchStartOffset,
+  activeExhibitLabel = '',
   redactionBoxes,
   redactionOptions,
   metadataSnapshot,
@@ -376,7 +383,26 @@ export const PdfPreviewCanvas: React.FC<PdfPreviewCanvasProps> = ({
     setIsDraggingSticker(true);
   };
 
-  const liveBatesStamp = formatBatesLabel(batesConfig, batchStartOffset + (currentPage - 1));
+  const baseBatesStamp = formatBatesLabel(batesConfig, batchStartOffset + (currentPage - 1));
+  const liveExhibitLabel = batesConfig.exhibitLabelEnabled ? activeExhibitLabel.trim() : '';
+  const exhibitPlacement = batesConfig.exhibitLabelPlacement ?? 'separate-corner';
+  const liveBatesStamp = combineBatesAndExhibitLine(
+    baseBatesStamp,
+    liveExhibitLabel,
+    exhibitPlacement
+  );
+  const liveConfidentialityNotice = resolveConfidentialityNoticeText(batesConfig);
+  const noticePosition: StampAlignment = batesConfig.confidentialityPosition ?? 'bottom-left';
+  const noticeFontFamily = batesConfig.confidentialityFontFamily ?? batesConfig.fontFamily;
+  const noticeFontSize = Math.max(8, Math.min(20, batesConfig.confidentialityFontSize ?? 9));
+  const noticeOpacity = clampOpacity(batesConfig.confidentialityOpacity);
+  const shrinkEnabled = Boolean(batesConfig.shrinkPageForMargin);
+  const shrinkBorderPt = clampShrinkBorderPt(batesConfig.shrinkBorderPt);
+  const previewShrinkTransform = computeMarginShrinkTransform(
+    canvasSize.width / Math.max(0.1, zoomScale),
+    canvasSize.height / Math.max(0.1, zoomScale),
+    shrinkBorderPt
+  );
   const stampColorHex = getStampColorHex(batesConfig.textColor);
   const currentPageBoxes = redactionBoxes.filter((b) => b.page === currentPage && b.enabled);
   const forensicReport = metadataSnapshot ? evaluateForensicCompliance(metadataSnapshot) : null;
@@ -967,16 +993,52 @@ export const PdfPreviewCanvas: React.FC<PdfPreviewCanvasProps> = ({
         )}
 
         <div
-          className="relative mx-auto shrink-0 bg-white shadow-sm border border-zinc-300 select-none"
+          data-testid="pdf-preview-page-frame"
+          className="relative mx-auto shrink-0 bg-white shadow-sm border border-zinc-300 select-none overflow-hidden"
           style={{ width: `${canvasSize.width}px`, height: `${canvasSize.height}px` }}
         >
-          <canvas
-            ref={canvasRef}
-            data-testid="pdf-preview-canvas"
-            className="block bg-white"
-          />
+          {/* Scaled Canvas Wrapper (shows clean white border when Margin Protection is enabled) */}
+          <div
+            data-testid="pdf-preview-shrink-wrapper"
+            className={
+              toolMode === 'bates' && shrinkEnabled
+                ? 'absolute inset-0 flex items-center justify-center bg-white'
+                : 'relative'
+            }
+          >
+            <div
+              style={
+                toolMode === 'bates' && shrinkEnabled
+                  ? {
+                      width: `${previewShrinkTransform.drawW * zoomScale}px`,
+                      height: `${previewShrinkTransform.drawH * zoomScale}px`,
+                      boxShadow: 'inset 0 0 0 1px rgba(148, 163, 184, 0.55)',
+                    }
+                  : undefined
+              }
+              className={
+                toolMode === 'bates' && shrinkEnabled
+                  ? 'overflow-hidden border border-dashed border-slate-300/90 transition-all duration-150'
+                  : ''
+              }
+            >
+              <canvas
+                ref={canvasRef}
+                data-testid="pdf-preview-canvas"
+                className="block bg-white"
+                style={
+                  toolMode === 'bates' && shrinkEnabled
+                    ? {
+                        width: `${previewShrinkTransform.drawW * zoomScale}px`,
+                        height: `${previewShrinkTransform.drawH * zoomScale}px`,
+                      }
+                    : undefined
+                }
+              />
+            </div>
+          </div>
 
-          {/* Interactive Overlay for Live Bates Stamp & Redaction Bounding Boxes */}
+          {/* Interactive Overlay for Live Bates Stamp, Confidentiality Notice, Exhibit Label & Redaction Boxes */}
           <div
             ref={overlayRef}
             onMouseDown={handleMouseDown}
@@ -987,22 +1049,113 @@ export const PdfPreviewCanvas: React.FC<PdfPreviewCanvasProps> = ({
             }`}
           >
             {/* Live Positioned Bates Stamp Badge Preview */}
-            {toolMode === 'bates' && (
-              <div
-                data-testid="live-bates-stamp-overlay"
-                className={`absolute px-2 py-0.5 rounded border border-zinc-400/70 bg-white/95 shadow-2xs transition-all duration-150 ${getOverlayPositionClasses(
-                  batesConfig.alignment
-                )}`}
-                style={{
-                  fontFamily: getCssFontFamily(batesConfig.fontFamily),
-                  fontSize: `${Math.round(batesConfig.fontSize * zoomScale)}px`,
-                  color: stampColorHex,
-                  lineHeight: 1.25,
-                }}
-              >
-                {liveBatesStamp}
-              </div>
-            )}
+            {toolMode === 'bates' && (() => {
+              const bandOffsetYPercent =
+                previewShrinkTransform.origHeight > 0
+                  ? (previewShrinkTransform.offsetY / 2 / previewShrinkTransform.origHeight) * 100
+                  : 4;
+              const horizInsetPercent = shrinkEnabled
+                ? Math.max(2.2, Math.min(4.8, ((previewShrinkTransform.offsetX / 2) / Math.max(1, previewShrinkTransform.origWidth)) * 100))
+                : 5.2;
+
+              const getCornerStyle = (alignment: StampAlignment): React.CSSProperties => {
+                if (!shrinkEnabled) return {};
+                const style: React.CSSProperties = {};
+                if (alignment.startsWith('top')) {
+                  style.top = `${bandOffsetYPercent}%`;
+                  style.transform = alignment.endsWith('center')
+                    ? 'translate(-50%, -50%)'
+                    : 'translateY(-50%)';
+                } else {
+                  style.bottom = `${bandOffsetYPercent}%`;
+                  style.transform = alignment.endsWith('center')
+                    ? 'translate(-50%, 50%)'
+                    : 'translateY(50%)';
+                }
+                if (alignment.endsWith('left')) {
+                  style.left = `${horizInsetPercent}%`;
+                  style.textAlign = 'left';
+                } else if (alignment.endsWith('right')) {
+                  style.right = `${horizInsetPercent}%`;
+                  style.textAlign = 'right';
+                } else {
+                  style.left = '50%';
+                  style.textAlign = 'center';
+                }
+                return style;
+              };
+
+              return (
+                <>
+                  <div
+                    data-testid="live-bates-stamp-overlay"
+                    className={`absolute px-1.5 py-0.5 rounded border ${
+                      shrinkEnabled
+                        ? 'border-transparent bg-transparent'
+                        : `border-zinc-400/70 bg-white/95 shadow-2xs ${getOverlayPositionClasses(
+                            batesConfig.alignment
+                          )}`
+                    } transition-all duration-150 whitespace-nowrap`}
+                    style={{
+                      ...getCornerStyle(batesConfig.alignment),
+                      fontFamily: getCssFontFamily(batesConfig.fontFamily),
+                      fontSize: `${Math.max(8, Math.round(batesConfig.fontSize * zoomScale))}px`,
+                      color: stampColorHex,
+                      lineHeight: 1.2,
+                    }}
+                  >
+                    {liveBatesStamp}
+                  </div>
+
+                  {/* Live Separate-Corner Auto Exhibit Label */}
+                  {liveExhibitLabel && exhibitPlacement === 'separate-corner' && (
+                    <div
+                      data-testid="live-exhibit-label-overlay"
+                      className={`absolute px-1.5 py-0.5 rounded border ${
+                        shrinkEnabled
+                          ? 'border-transparent bg-transparent'
+                          : `border-zinc-400/70 bg-white/95 shadow-2xs ${getOverlayPositionClasses(
+                              batesConfig.exhibitLabelCorner ?? 'top-left'
+                            )}`
+                      } transition-all duration-150 whitespace-nowrap`}
+                      style={{
+                        ...getCornerStyle(batesConfig.exhibitLabelCorner ?? 'top-left'),
+                        fontFamily: getCssFontFamily(batesConfig.fontFamily),
+                        fontSize: `${Math.max(8, Math.round(batesConfig.fontSize * zoomScale))}px`,
+                        color: stampColorHex,
+                        lineHeight: 1.2,
+                      }}
+                    >
+                      {liveExhibitLabel}
+                    </div>
+                  )}
+
+                  {/* Live Confidentiality Legend Preview */}
+                  {liveConfidentialityNotice && (
+                    <div
+                      data-testid="live-confidentiality-overlay"
+                      className={`absolute px-1.5 py-0.5 rounded border ${
+                        shrinkEnabled
+                          ? 'border-transparent bg-transparent'
+                          : `border-zinc-300/80 bg-white/90 ${getOverlayPositionClasses(
+                              noticePosition
+                            )}`
+                      } transition-all duration-150 max-w-[65%]`}
+                      style={{
+                        ...getCornerStyle(noticePosition),
+                        fontFamily: getCssFontFamily(noticeFontFamily),
+                        fontSize: `${Math.max(7, Math.round(noticeFontSize * zoomScale))}px`,
+                        color: stampColorHex,
+                        opacity: noticeOpacity,
+                        lineHeight: 1.2,
+                      }}
+                    >
+                      {liveConfidentialityNotice}
+                    </div>
+                  )}
+                </>
+              );
+            })()}
 
             {/* Live Draggable & Positioned Court Exhibit Sticker Card Overlay */}
             {toolMode === 'exhibit-sticker' &&

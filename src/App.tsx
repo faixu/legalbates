@@ -6,12 +6,15 @@
 import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
+  ArrowDown,
+  ArrowUp,
   ArrowUpRight,
   CheckCircle2,
   Download,
   FileBadge,
   FileCheck2,
   FilePlus2,
+  GripVertical,
   Layers,
   Minus,
   Plus,
@@ -27,13 +30,16 @@ import {
   DEFAULT_BATES_CONFIG,
   DEFAULT_METADATA_STRIP_OPTIONS,
   DEFAULT_REDACTION_EXPORT_OPTIONS,
+  MAX_BATCH_FILES,
   applyWorkflowPreset,
   buildBatesCtaSummary,
   clampPaddingDigits,
+  combineBatesAndExhibitLine,
   computeBatchBatesRanges,
   evaluateForensicCompliance,
   formatBatesLabel,
   getStampColorHex,
+  reorderBatchItems,
   scanTextItemsForRedactions,
   validatePdfFile,
   type AuditLogEntry,
@@ -53,6 +59,7 @@ import {
   type WorkflowPresetId,
   type WorkspaceToolMode,
 } from './utils/legalWorkflows';
+import { BatesEnhancementsPanel } from './components/BatesEnhancementsPanel';
 import {
   getQuickAnswerCapsuleForRoute,
   LEGALBATES_WHAT_IS_ENTITY_BLOCK,
@@ -346,12 +353,26 @@ const INITIAL_NORDIC_BATES_CONFIG: BatesConfig = {
   prefix: 'EXH-',
   suffix: '',
   startNumber: 1,
-  padding: 4,
+  padding: 5,
   fontFamily: 'Helvetica',
   fontSize: 11,
   alignment: 'bottom-right',
   textColor: 'black',
   sanitizeMetadataOnExport: true,
+  shrinkPageForMargin: false,
+  shrinkBorderPt: 50,
+  confidentialityPreset: 'None',
+  confidentialityCustomText: '',
+  confidentialityPosition: 'bottom-left',
+  confidentialityFontFamily: 'Helvetica',
+  confidentialityFontSize: 9,
+  confidentialityOpacity: 0.9,
+  exhibitLabelEnabled: false,
+  exhibitLabelFormat: 'letters',
+  exhibitLabelPrefix: 'EXHIBIT ',
+  exhibitLabelStartIndex: 1,
+  exhibitLabelPlacement: 'separate-corner',
+  exhibitLabelCorner: 'top-left',
 };
 
 const ALIGNMENT_OPTIONS: Array<{ value: StampAlignment; label: string }> = [
@@ -410,6 +431,7 @@ export default function App() {
     'slip-sheets'
   );
   const [isDragOver, setIsDragOver] = useState<boolean>(false);
+  const [draggedBatchIndex, setDraggedBatchIndex] = useState<number | null>(null);
   const [infoModal, setInfoModal] = useState<'privacy' | 'terms' | 'about' | 'contact' | null>(null);
   const [cookieDetailsSignal, setCookieDetailsSignal] = useState(0);
   const [appRatingSummary, setAppRatingSummary] = useState<AppRatingSummary>(() => {
@@ -687,6 +709,12 @@ export default function App() {
   );
 
   const handleAddSupplementalBatchVolume = async () => {
+    if (documents.length >= MAX_BATCH_FILES) {
+      setErrorMessage(
+        `Batch limit reached: up to ${MAX_BATCH_FILES} files can be queued in local browser memory at once.`
+      );
+      return;
+    }
     setIsProcessing(true);
     setErrorMessage(null);
     try {
@@ -927,10 +955,17 @@ export default function App() {
       }
 
       if (loadedItems.length > 0) {
-        const nextDocs =
-          batesConfig.batchMode || loadedItems.length > 1
-            ? [...documents, ...loadedItems]
-            : [loadedItems[0]];
+        const isMultiAdd = batesConfig.batchMode || loadedItems.length > 1;
+        const proposedCount = isMultiAdd ? documents.length + loadedItems.length : 1;
+        if (proposedCount > MAX_BATCH_FILES) {
+          setErrorMessage(
+            `Batch limit reached: up to ${MAX_BATCH_FILES} files can be queued in local browser memory at once.`
+          );
+          return;
+        }
+        const nextDocs = isMultiAdd
+          ? [...documents, ...loadedItems]
+          : [loadedItems[0]];
         if (loadedItems.length > 1) {
           setBatesConfig((prev) => ({ ...prev, batchMode: true }));
         }
@@ -1113,12 +1148,17 @@ export default function App() {
         const doc = documents[i];
         const range = ranges[i];
         const offset = range.startSequence - batesConfig.startNumber;
-        const stamped = await exportBatesStampedPdf(doc.bytes, batesConfig, offset);
+        const stamped = await exportBatesStampedPdf(doc.bytes, batesConfig, offset, {
+          exhibitLabel: range.exhibitLabel,
+        });
         if (i === 0) {
           firstDocOrigReport = await verifySearchableTextInPdfBytes(doc.bytes);
           firstDocStampedReport = await verifySearchableTextInPdfBytes(stamped.bytes);
         }
-        triggerBrowserDownload(stamped.bytes, `bates_${range.firstStamp}_${doc.name}`);
+        const exhSlug = range.exhibitLabel
+          ? `${range.exhibitLabel.trim().replace(/[^a-zA-Z0-9]+/g, '_')}_`
+          : '';
+        triggerBrowserDownload(stamped.bytes, `bates_${exhSlug}${range.firstStamp}_${doc.name}`);
       }
 
       if (firstDocOrigReport && firstDocStampedReport) {
@@ -1211,12 +1251,14 @@ export default function App() {
         documents.map((d) => ({ name: d.name, pageCount: d.pageCount })),
         batesConfig
       );
-      const startOffset =
-        batchRanges[activeDocIndex]
-          ? batchRanges[activeDocIndex].startSequence - batesConfig.startNumber
-          : 0;
+      const activeRange = batchRanges[activeDocIndex];
+      const startOffset = activeRange
+        ? activeRange.startSequence - batesConfig.startNumber
+        : 0;
       const origReport = await verifySearchableTextInPdfBytes(activeDoc.bytes);
-      const stamped = await exportBatesStampedPdf(activeDoc.bytes, batesConfig, startOffset);
+      const stamped = await exportBatesStampedPdf(activeDoc.bytes, batesConfig, startOffset, {
+        exhibitLabel: activeRange?.exhibitLabel,
+      });
       const postReport = await verifySearchableTextInPdfBytes(stamped.bytes);
       setBatesSearchableCheck({
         fileName: activeDoc.name,
@@ -1403,13 +1445,15 @@ export default function App() {
           documents.map((d) => ({ name: d.name, pageCount: d.pageCount })),
           batesConfig
         );
-        const startOffset =
-          batchRanges[activeDocIndex]
-            ? batchRanges[activeDocIndex].startSequence - batesConfig.startNumber
-            : 0;
+        const activeRange = batchRanges[activeDocIndex];
+        const startOffset = activeRange
+          ? activeRange.startSequence - batesConfig.startNumber
+          : 0;
 
         const origTextReport = await verifySearchableTextInPdfBytes(activeDoc.bytes);
-        const result = await exportBatesStampedPdf(activeDoc.bytes, batesConfig, startOffset);
+        const result = await exportBatesStampedPdf(activeDoc.bytes, batesConfig, startOffset, {
+          exhibitLabel: activeRange?.exhibitLabel,
+        });
         const stampedTextReport = await verifySearchableTextInPdfBytes(result.bytes);
         setBatesSearchableCheck({
           fileName: activeDoc.name,
@@ -1511,10 +1555,11 @@ export default function App() {
     documents.map((d) => ({ name: d.name, pageCount: d.pageCount })),
     batesConfig
   );
-  const currentDocBatchOffset =
-    batchRanges[activeDocIndex]
-      ? batchRanges[activeDocIndex].startSequence - batesConfig.startNumber
-      : 0;
+  const activeDocBatchRange = batchRanges[activeDocIndex];
+  const currentDocBatchOffset = activeDocBatchRange
+    ? activeDocBatchRange.startSequence - batesConfig.startNumber
+    : 0;
+  const activeBatchExhibitLabel = activeDocBatchRange?.exhibitLabel ?? '';
   const enabledRedactionCount = redactionBoxes.filter((b) => b.enabled).length;
   const forensicReport = metadataSnapshot ? evaluateForensicCompliance(metadataSnapshot) : null;
   const batesCtaSummary = buildBatesCtaSummary({
@@ -1522,11 +1567,37 @@ export default function App() {
     sanitizeMetadataOnExport: batesConfig.sanitizeMetadataOnExport,
     searchableCheck: batesSearchableCheck,
   });
-  const liveFormattedBates = formatBatesLabel(
-    batesConfig,
-    currentDocBatchOffset + (currentPage - 1)
+  const liveFormattedBates = combineBatesAndExhibitLine(
+    formatBatesLabel(batesConfig, currentDocBatchOffset + (currentPage - 1)),
+    batesConfig.exhibitLabelEnabled ? activeBatchExhibitLabel : '',
+    batesConfig.exhibitLabelPlacement ?? 'separate-corner'
   );
   const liveStampColorHex = getStampColorHex(batesConfig.textColor);
+
+  const handleReorderBatchQueue = (fromIndex: number, toIndex: number) => {
+    if (fromIndex === toIndex || fromIndex < 0 || toIndex < 0 || fromIndex >= documents.length || toIndex >= documents.length) {
+      return;
+    }
+    const activeId = documents[activeDocIndex]?.id;
+    const reordered = reorderBatchItems(documents, fromIndex, toIndex);
+    setDocuments(reordered);
+    const nextActiveIdx = activeId ? reordered.findIndex((d) => d.id === activeId) : 0;
+    setActiveDocIndex(nextActiveIdx >= 0 ? nextActiveIdx : 0);
+    setStatusMessage('Updated batch queue order — Exhibit labels and Bates ranges recalculated.');
+  };
+
+  const handleRemoveBatchFile = (removeIdx: number) => {
+    if (removeIdx < 0 || removeIdx >= documents.length) return;
+    const remaining = documents.filter((_, idx) => idx !== removeIdx);
+    setDocuments(remaining);
+    if (remaining.length === 0) {
+      handleTryAnotherFile();
+      return;
+    }
+    const nextIdx = Math.min(activeDocIndex, remaining.length - 1);
+    setActiveDocIndex(nextIdx);
+    hydrateActiveDocument(remaining[nextIdx]);
+  };
 
   const isHomepage = currentRoutePath === '/';
   const isRedactPdfRoute = currentRoutePath === '/redact-pdf';
@@ -2131,6 +2202,7 @@ export default function App() {
                       toolMode={toolMode}
                       batesConfig={batesConfig}
                       batchStartOffset={currentDocBatchOffset}
+                      activeExhibitLabel={activeBatchExhibitLabel}
                       redactionBoxes={redactionBoxes}
                       redactionOptions={redactionOptions}
                       metadataSnapshot={metadataSnapshot}
@@ -2690,13 +2762,29 @@ export default function App() {
                             </div>
                           </div>
 
+                          {/* Margin Protection, Confidentiality Legend & Auto-Incrementing Exhibit Labels */}
+                          <BatesEnhancementsPanel
+                            config={batesConfig}
+                            onChange={setBatesConfig}
+                            activeDocIndex={activeDocIndex}
+                            batchFileCount={documents.length}
+                            onEnableBatchMode={() =>
+                              setBatesConfig((prev) => ({ ...prev, batchMode: true }))
+                            }
+                          />
+
                           {/* Multi-File Batch Queue (when batch mode or multiple files loaded) */}
-                          {(batesConfig.batchMode || documents.length > 1) && (
-                            <div className="p-3.5 bg-white border border-zinc-200 rounded-xl space-y-2.5">
+                          {(batesConfig.batchMode || documents.length > 1 || batesConfig.exhibitLabelEnabled) && (
+                            <div
+                              data-testid="bates-batch-queue-panel"
+                              className="p-3.5 bg-white border border-zinc-200 rounded-xl space-y-2.5"
+                            >
                               <div className="flex items-center justify-between gap-2">
                                 <span className="text-xs font-semibold text-zinc-900 flex items-center gap-1.5">
                                   <Layers className="w-3.5 h-3.5 text-zinc-700" />
-                                  <span>Discovery Batch ({documents.length})</span>
+                                  <span>
+                                    Discovery Batch ({documents.length}/{MAX_BATCH_FILES})
+                                  </span>
                                 </span>
                                 <div className="flex items-center gap-2">
                                   <button
@@ -2719,26 +2807,99 @@ export default function App() {
                               </div>
 
                               {batchRanges.length > 0 && (
-                                <div className="space-y-1.5 max-h-28 overflow-y-auto">
+                                <div className="space-y-1.5 max-h-56 overflow-y-auto pr-0.5">
                                   {batchRanges.map((range, idx) => (
-                                    <button
+                                    <div
                                       key={documents[idx]?.id || idx}
-                                      type="button"
-                                      onClick={() => {
-                                        setActiveDocIndex(idx);
-                                        hydrateActiveDocument(documents[idx]);
+                                      draggable={batchRanges.length > 1}
+                                      onDragStart={() => setDraggedBatchIndex(idx)}
+                                      onDragOver={(e) => {
+                                        if (draggedBatchIndex !== null && draggedBatchIndex !== idx) {
+                                          e.preventDefault();
+                                        }
                                       }}
-                                      className={`w-full flex items-center justify-between px-2.5 py-1.5 text-xs rounded-lg border text-left transition-colors ${
+                                      onDrop={(e) => {
+                                        e.preventDefault();
+                                        if (draggedBatchIndex !== null && draggedBatchIndex !== idx) {
+                                          handleReorderBatchQueue(draggedBatchIndex, idx);
+                                        }
+                                        setDraggedBatchIndex(null);
+                                      }}
+                                      onDragEnd={() => setDraggedBatchIndex(null)}
+                                      data-testid={`batch-queue-item-${idx}`}
+                                      className={`flex items-center gap-1.5 px-2 py-1.5 text-xs rounded-lg border transition-colors ${
                                         idx === activeDocIndex
                                           ? 'bg-zinc-100 border-zinc-900 font-semibold text-zinc-950'
                                           : 'bg-white border-zinc-200 text-zinc-700 hover:bg-zinc-50'
-                                      }`}
+                                      } ${draggedBatchIndex === idx ? 'opacity-50' : ''}`}
                                     >
-                                      <span className="truncate max-w-[155px]">{range.fileName}</span>
-                                      <span className="font-mono tabular-nums text-[11px] text-zinc-900 shrink-0">
-                                        {range.firstStamp} → {range.lastStamp}
-                                      </span>
-                                    </button>
+                                      {batchRanges.length > 1 && (
+                                        <span
+                                          className="text-zinc-400 cursor-grab shrink-0"
+                                          title="Drag to reorder"
+                                          aria-hidden="true"
+                                        >
+                                          <GripVertical className="w-3.5 h-3.5" />
+                                        </span>
+                                      )}
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          setActiveDocIndex(idx);
+                                          hydrateActiveDocument(documents[idx]);
+                                        }}
+                                        className="min-w-0 flex-1 text-left space-y-0.5"
+                                      >
+                                        <div className="flex items-center gap-1.5 min-w-0">
+                                          {range.exhibitLabel && (
+                                            <span
+                                              data-testid={`batch-exhibit-badge-${idx}`}
+                                              className="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] shrink-0"
+                                            >
+                                              {range.exhibitLabel}
+                                            </span>
+                                          )}
+                                          <span className="truncate">{range.fileName}</span>
+                                        </div>
+                                        <div className="font-mono tabular-nums text-[10px] text-zinc-600">
+                                          {range.firstStamp} → {range.lastStamp} ({range.pageCount}p)
+                                        </div>
+                                      </button>
+                                      <div className="flex items-center gap-0.5 shrink-0">
+                                        {batchRanges.length > 1 && (
+                                          <>
+                                            <button
+                                              type="button"
+                                              aria-label={`Move ${range.fileName} up`}
+                                              data-testid={`batch-move-up-${idx}`}
+                                              disabled={idx === 0}
+                                              onClick={() => handleReorderBatchQueue(idx, idx - 1)}
+                                              className="p-1 rounded text-zinc-600 hover:bg-zinc-200 disabled:opacity-30 transition-colors"
+                                            >
+                                              <ArrowUp className="w-3 h-3" />
+                                            </button>
+                                            <button
+                                              type="button"
+                                              aria-label={`Move ${range.fileName} down`}
+                                              data-testid={`batch-move-down-${idx}`}
+                                              disabled={idx === batchRanges.length - 1}
+                                              onClick={() => handleReorderBatchQueue(idx, idx + 1)}
+                                              className="p-1 rounded text-zinc-600 hover:bg-zinc-200 disabled:opacity-30 transition-colors"
+                                            >
+                                              <ArrowDown className="w-3 h-3" />
+                                            </button>
+                                          </>
+                                        )}
+                                        <button
+                                          type="button"
+                                          aria-label={`Remove ${range.fileName} from batch`}
+                                          onClick={() => handleRemoveBatchFile(idx)}
+                                          className="p-1 rounded text-zinc-500 hover:text-red-700 hover:bg-red-50 transition-colors"
+                                        >
+                                          <Trash2 className="w-3 h-3" />
+                                        </button>
+                                      </div>
+                                    </div>
                                   ))}
                                 </div>
                               )}

@@ -2,17 +2,24 @@ import type * as PdfLibNamespace from 'pdf-lib';
 import type * as PdfJsNamespace from 'pdfjs-dist';
 import {
   calculateBatesPosition,
+  clampOpacity,
+  combineBatesAndExhibitLine,
+  computeMarginShrinkTransform,
   DEFAULT_METADATA_STRIP_OPTIONS,
   DEFAULT_REDACTION_EXPORT_OPTIONS,
+  DEFAULT_SHRINK_BORDER_PT,
   formatBatesLabel,
   getStampColorRgb,
+  resolveConfidentialityNoticeText,
   resolveRedactionRenderScale,
   type BatesConfig,
   type ExtractedTextItem,
+  type MarginShrinkTransform,
   type MetadataStripOptions,
   type PdfMetadataSnapshot,
   type RedactionBox,
   type RedactionExportOptions,
+  type StampAlignment,
   type StampFontFamily,
 } from './legalWorkflows';
 import {
@@ -323,44 +330,196 @@ async function resolveStandardFont(
   }
 }
 
+/**
+ * Embeds a source PDF page into a new blank page of identical dimensions inside `outDoc`,
+ * uniformly scaled and centered inside a clean white border zone of `marginPt` points.
+ * Prevents stamps, exhibit labels, or confidentiality legends from overlapping page content.
+ */
+export async function applyMarginShrink(
+  outDoc: PdfLibNamespace.PDFDocument,
+  srcPage: PdfLibNamespace.PDFPage,
+  marginPt: number = DEFAULT_SHRINK_BORDER_PT
+): Promise<{ page: PdfLibNamespace.PDFPage; transform: MarginShrinkTransform }> {
+  const { width: origWidth, height: origHeight } = srcPage.getSize();
+  const transform = computeMarginShrinkTransform(origWidth, origHeight, marginPt);
+  const embedded = await outDoc.embedPage(srcPage);
+  const targetPage = outDoc.addPage([origWidth, origHeight]);
+
+  targetPage.drawPage(embedded, {
+    x: transform.offsetX,
+    y: transform.offsetY,
+    width: transform.drawW,
+    height: transform.drawH,
+  });
+
+  return { page: targetPage, transform };
+}
+
+function calculateStampPositionInBand(
+  pageWidth: number,
+  pageHeight: number,
+  textWidth: number,
+  fontSize: number,
+  alignment: StampAlignment,
+  marginPt: number,
+  shrinkTransform: MarginShrinkTransform | null
+): { x: number; y: number } {
+  if (!shrinkTransform) {
+    return calculateBatesPosition(pageWidth, pageHeight, textWidth, fontSize, alignment, marginPt);
+  }
+
+  const horizontalInset = Math.max(14, Math.min(28, shrinkTransform.offsetX * 0.5));
+  let x = horizontalInset;
+  if (alignment.endsWith('center')) {
+    x = (pageWidth - textWidth) / 2;
+  } else if (alignment.endsWith('right')) {
+    x = pageWidth - horizontalInset - textWidth;
+  }
+
+  const borderBand = Math.max(fontSize + 4, shrinkTransform.offsetY);
+  const y = alignment.startsWith('top')
+    ? pageHeight - (borderBand + fontSize) / 2
+    : (borderBand - fontSize) / 2;
+
+  return {
+    x: Math.max(8, Math.min(pageWidth - textWidth - 8, x)),
+    y: Math.max(6, Math.min(pageHeight - fontSize - 6, y)),
+  };
+}
+
+export interface ExportBatesOptions {
+  exhibitLabel?: string;
+}
+
 export async function exportBatesStampedPdf(
   sourceBytes: Uint8Array,
   config: BatesConfig,
-  startingOffset = 0
-): Promise<{ bytes: Uint8Array; firstStamp: string; lastStamp: string; pageCount: number }> {
+  startingOffset = 0,
+  options?: ExportBatesOptions
+): Promise<{
+  bytes: Uint8Array;
+  firstStamp: string;
+  lastStamp: string;
+  pageCount: number;
+  shrunkForMargin: boolean;
+}> {
   const { PDFDocument, PDFName, StandardFonts, rgb } = await getPdfLib();
-  const pdfDoc = await PDFDocument.load(sourceBytes);
+  const srcDoc = await PDFDocument.load(sourceBytes);
+  const srcPages = srcDoc.getPages();
+
+  const shouldShrink = Boolean(config.shrinkPageForMargin);
+  const pdfDoc = shouldShrink ? await PDFDocument.create() : srcDoc;
+
   const font = await resolveStandardFont(pdfDoc, config.fontFamily, StandardFonts);
-  const pages = pdfDoc.getPages();
+  const noticeFontFamily = config.confidentialityFontFamily ?? config.fontFamily;
+  const noticeFont =
+    noticeFontFamily === config.fontFamily
+      ? font
+      : await resolveStandardFont(pdfDoc, noticeFontFamily, StandardFonts);
+
+  const stampColor = getStampColorRgb(config.textColor);
+  const stampRgb = rgb(stampColor.r, stampColor.g, stampColor.b);
+
+  const noticeTextRaw = resolveConfidentialityNoticeText(config);
+  const noticeTextSafe = noticeTextRaw ? toSafeWinAnsiText(noticeTextRaw) : '';
+  const noticeFontSize = Math.max(8, Math.min(20, config.confidentialityFontSize ?? Math.max(8, config.fontSize - 1)));
+  const noticeOpacity = clampOpacity(config.confidentialityOpacity);
+  const noticePosition: StampAlignment = config.confidentialityPosition ?? 'bottom-left';
+
+  const rawExhibitLabel = (options?.exhibitLabel ?? '').trim();
+  const exhibitLabelSafe = rawExhibitLabel ? toSafeWinAnsiText(rawExhibitLabel) : '';
+  const exhibitPlacement = config.exhibitLabelPlacement ?? 'separate-corner';
+  const exhibitCorner: StampAlignment = config.exhibitLabelCorner ?? 'top-left';
 
   let firstStamp = '';
   let lastStamp = '';
 
-  pages.forEach((page, idx) => {
-    const label = formatBatesLabel(config, startingOffset + idx);
-    if (idx === 0) firstStamp = label;
-    if (idx === pages.length - 1) lastStamp = label;
+  for (let idx = 0; idx < srcPages.length; idx++) {
+    const srcPage = srcPages[idx];
+    let targetPage = srcPage;
+    let shrinkTransform: MarginShrinkTransform | null = null;
 
-    const { width, height } = page.getSize();
-    const textWidth = font.widthOfTextAtSize(label, config.fontSize);
-    const pos = calculateBatesPosition(
-      width,
-      height,
-      textWidth,
-      config.fontSize,
-      config.alignment,
-      config.marginPt
+    if (shouldShrink) {
+      const shrunk = await applyMarginShrink(
+        pdfDoc,
+        srcPage,
+        config.shrinkBorderPt ?? DEFAULT_SHRINK_BORDER_PT
+      );
+      targetPage = shrunk.page;
+      shrinkTransform = shrunk.transform;
+    }
+
+    const baseBatesLabel = formatBatesLabel(config, startingOffset + idx);
+    if (idx === 0) firstStamp = baseBatesLabel;
+    if (idx === srcPages.length - 1) lastStamp = baseBatesLabel;
+
+    const primaryLabel = toSafeWinAnsiText(
+      combineBatesAndExhibitLine(baseBatesLabel, exhibitLabelSafe, exhibitPlacement)
     );
 
-    const stampColor = getStampColorRgb(config.textColor);
-    page.drawText(label, {
-      x: pos.x,
-      y: pos.y,
+    const { width, height } = targetPage.getSize();
+    const batesWidth = font.widthOfTextAtSize(primaryLabel, config.fontSize);
+    const batesPos = calculateStampPositionInBand(
+      width,
+      height,
+      batesWidth,
+      config.fontSize,
+      config.alignment,
+      config.marginPt,
+      shrinkTransform
+    );
+
+    targetPage.drawText(primaryLabel, {
+      x: batesPos.x,
+      y: batesPos.y,
       size: config.fontSize,
       font,
-      color: rgb(stampColor.r, stampColor.g, stampColor.b),
+      color: stampRgb,
     });
-  });
+
+    // Separate-corner Exhibit label (when enabled and not combined on the Bates line)
+    if (exhibitLabelSafe && exhibitPlacement === 'separate-corner') {
+      const exhWidth = font.widthOfTextAtSize(exhibitLabelSafe, config.fontSize);
+      const exhPos = calculateStampPositionInBand(
+        width,
+        height,
+        exhWidth,
+        config.fontSize,
+        exhibitCorner,
+        config.marginPt,
+        shrinkTransform
+      );
+      targetPage.drawText(exhibitLabelSafe, {
+        x: exhPos.x,
+        y: exhPos.y,
+        size: config.fontSize,
+        font,
+        color: stampRgb,
+      });
+    }
+
+    // Confidentiality legend (independent corner, font, size & opacity)
+    if (noticeTextSafe) {
+      const noticeWidth = noticeFont.widthOfTextAtSize(noticeTextSafe, noticeFontSize);
+      const noticePos = calculateStampPositionInBand(
+        width,
+        height,
+        noticeWidth,
+        noticeFontSize,
+        noticePosition,
+        config.marginPt,
+        shrinkTransform
+      );
+      targetPage.drawText(noticeTextSafe, {
+        x: noticePos.x,
+        y: noticePos.y,
+        size: noticeFontSize,
+        font: noticeFont,
+        color: stampRgb,
+        opacity: noticeOpacity,
+      });
+    }
+  }
 
   if (config.sanitizeMetadataOnExport) {
     sanitizePdfLibDocumentMetadata(pdfDoc, PDFName);
@@ -371,7 +530,8 @@ export async function exportBatesStampedPdf(
     bytes,
     firstStamp,
     lastStamp,
-    pageCount: pages.length,
+    pageCount: srcPages.length,
+    shrunkForMargin: shouldShrink,
   };
 }
 
@@ -970,6 +1130,7 @@ export async function generateBatchProductionCertificatePdf(
     pageCount: number;
     firstStamp: string;
     lastStamp: string;
+    exhibitLabel?: string;
   }>,
   config: BatesConfig
 ): Promise<Uint8Array> {
@@ -979,7 +1140,7 @@ export async function generateBatchProductionCertificatePdf(
   const serifBold = await pdfDoc.embedFont(StandardFonts.TimesRomanBold);
   const monoFont = await pdfDoc.embedFont(StandardFonts.Courier);
 
-  const page = pdfDoc.addPage([612, 792]);
+  let page = pdfDoc.addPage([612, 792]);
   page.drawText('LEGALBATES — CERTIFICATE OF BATES PRODUCTION & CHAIN OF CUSTODY', {
     x: 54,
     y: 725,
@@ -987,18 +1148,32 @@ export async function generateBatchProductionCertificatePdf(
     font: serifBold,
     color: rgb(0.07, 0.09, 0.15),
   });
+  const activeNotice = resolveConfidentialityNoticeText(config);
+  const marginNote = config.shrinkPageForMargin
+    ? `Margin Shrink: ${config.shrinkBorderPt ?? DEFAULT_SHRINK_BORDER_PT}pt`
+    : 'Margin Shrink: Off';
   page.drawText(
-    `Generated UTC: ${new Date().toISOString().slice(0, 19).replace('T', ' ')} | Alignment: ${config.alignment} | Font: ${config.fontFamily} ${config.fontSize}pt`,
-    { x: 54, y: 704, size: 9.5, font: serifFont, color: rgb(0.3, 0.34, 0.4) }
+    toSafeWinAnsiText(
+      `Generated UTC: ${new Date().toISOString().slice(0, 19).replace('T', ' ')} | Alignment: ${config.alignment} | Font: ${config.fontFamily} ${config.fontSize}pt | ${marginNote}`
+    ),
+    { x: 54, y: 704, size: 8.5, font: serifFont, color: rgb(0.3, 0.34, 0.4) }
   );
+  if (activeNotice) {
+    page.drawText(
+      toSafeWinAnsiText(
+        `Confidentiality Legend: ${activeNotice} (${config.confidentialityPosition ?? 'bottom-left'})`
+      ),
+      { x: 54, y: 691, size: 8.5, font: serifFont, color: rgb(0.3, 0.34, 0.4) }
+    );
+  }
   page.drawLine({
-    start: { x: 54, y: 692 },
-    end: { x: 558, y: 692 },
+    start: { x: 54, y: activeNotice ? 682 : 692 },
+    end: { x: 558, y: activeNotice ? 682 : 692 },
     thickness: 0.75,
     color: rgb(0.75, 0.78, 0.82),
   });
 
-  let y = 662;
+  let y = activeNotice ? 658 : 662;
   const totalPages = ranges.reduce((acc, r) => acc + r.pageCount, 0);
   page.drawText(
     `Total Documents Produced: ${ranges.length}   |   Aggregate Pages Stamped: ${totalPages}   |   Metadata Stripped: ${
@@ -1006,23 +1181,30 @@ export async function generateBatchProductionCertificatePdf(
     }`,
     { x: 54, y, size: 10, font: serifBold, color: rgb(0.1, 0.12, 0.16) }
   );
-  y -= 30;
+  y -= 28;
 
   ranges.forEach((item, idx) => {
-    if (y < 90) return;
+    if (y < 76) {
+      page = pdfDoc.addPage([612, 792]);
+      y = 740;
+    }
+    const exhSuffix = item.exhibitLabel ? `  [${item.exhibitLabel}]` : '';
     page.drawText(
-      `${String(idx + 1).padStart(2, '0')}. ${item.fileName} (${item.pageCount} pages)`,
-      { x: 54, y, size: 10.5, font: serifBold, color: rgb(0.1, 0.12, 0.16) }
+      toSafeWinAnsiText(`${String(idx + 1).padStart(2, '0')}. ${item.fileName} (${item.pageCount} pages)${exhSuffix}`),
+      { x: 54, y, size: 10, font: serifBold, color: rgb(0.1, 0.12, 0.16) }
     );
-    y -= 16;
-    page.drawText(`    Bates Sequence Range: ${item.firstStamp}  -->  ${item.lastStamp}`, {
-      x: 54,
-      y,
-      size: 10,
-      font: monoFont,
-      color: rgb(0.2, 0.24, 0.3),
-    });
-    y -= 24;
+    y -= 15;
+    page.drawText(
+      toSafeWinAnsiText(`    Bates Sequence Range: ${item.firstStamp}  -->  ${item.lastStamp}`),
+      {
+        x: 54,
+        y,
+        size: 9.5,
+        font: monoFont,
+        color: rgb(0.2, 0.24, 0.3),
+      }
+    );
+    y -= 22;
   });
 
   sanitizePdfLibDocumentMetadata(pdfDoc, PDFName);
